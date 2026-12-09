@@ -1,0 +1,5 @@
+# CodeWorld – márkanév-kapu (SHA-256). Más oldal nevét a kész alkalmazás nem használhatja (spec 4.12, 13.5).
+# Formátum és normalizálás: mint a forbidden-terms.sha256. Hatókör: csak az alkalmazás (forrás, asset, áruházi szöveg, csomag);
+# a specifikáció hivatkozhat a forrásra.
+# Formátum: <sha256-hex> <kategória> <mód> <hossz>
+837b4dd78b79b035d100d464cf27fa50681045f1c06365ae0c247cf32ad3e4d4 M P 12

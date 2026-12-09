@@ -1,0 +1,10 @@
+# CodeWorld – tiltott kifejezések (SHA-256). A kifejezéseket magukat sehol nem írjuk le.
+# Normalizálás: NFKD, ékezetjelek elhagyása, kisbetű; szavakra bontás minden nem betű/szám karakternél;
+# az 1–4 egymást követő szó elválasztó nélkül összefűzve. Mód: E = teljes egyezés, P = előtag (a hossz
+# a negyedik mező), így a toldalékos alakok is fennakadnak. Kategória: N név, K kód, I intézmény, F félévjel.
+# Formátum: <sha256-hex> <kategória> <mód> <hossz>
+55b0c1ee41783c21a59d8fb7f35c31f3f6d76977a4957562a2a0e2041021c626 N P 17
+b9ee4ed139decbf8a95c5dfb6267cea962923b4e359ea684560d8f3b3fe51165 K P 8
+5eb724d22a9271bbf07b791bedaf2acc7c0952c31ef567530ab029b7b61e5af8 I P 22
+6dc012ce468fa9824db37ba295c30213737c879f1272406d8646171d2f31cb25 I P 25
+7e317bebd6490a089f1a1a25d9f052214f36cecc32760c6f432c0ad781b3e4d3 F E 7

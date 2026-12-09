@@ -1,0 +1,277 @@
+# -*- coding: utf-8 -*-
+"""Referencia-hangkészlet: a Rendezőpályaudvar teljes zenéje (5 réteg, 5 világállapot), jelzések,
+diegetikus hangok, ambiensek, mind a 9 szektor 8 ütemes témája, és egy szimulált játékkeverék.
+
+Használat: python3 tools/audio/build_reference.py <kimeneti mappa>
+Kimenet: master/*.wav (24 bit), release/android/*.ogg, release/web/*.mp3, gate_audio.json, provenance.json
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import zlib
+
+import numpy as np
+import scipy.io.wavfile as W
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import synth as S       # noqa: E402
+import music as M       # noqa: E402
+import sfx as X         # noqa: E402
+
+# Célértékek (spec 12.7). M = max. momentán hangosság (400 ms), I = integrált.
+TARGET = {
+    'music': ('I', -18.0, -1.0),      # teljes zenei keverék (5. állapot)
+    'stinger': ('M', -15.0, -1.0),
+    'diegetic': ('M', -16.0, -3.0),
+    'loop_sfx': ('I', -22.0, -3.0),
+    'ambience': ('I', -28.0, -6.0),
+}
+BITRATE = {'music': ('q4', '128k'), 'stinger': ('q5', '128k'), 'ambience': ('q4', '96k'), 'diegetic': ('q5', '128k'), 'loop_sfx': ('q5', '128k')}
+
+
+def seed_of(name):
+    return zlib.crc32(name.encode('utf-8'))
+
+
+def ffmpeg(*args):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', *args], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr)
+
+
+def _jump(st, i):
+    d = np.diff(st, axis=0)
+    return float(np.max(np.abs(st[i % len(st)] - st[i - 1]) / (d.std(axis=0) + 1e-12)))
+
+
+def _flux_at(mono, i, win):
+    seg = np.concatenate([mono[i - 4096:], mono[:max(0, i + 4096 - len(mono))]]) if i + 4096 > len(mono) else mono[max(0, i - 4096):i + 4096]
+    if i - 4096 < 0:
+        seg = np.concatenate([mono[i - 4096:], mono[:i + 4096]])
+    fr = [np.abs(np.fft.rfft(seg[k:k + 1024] * win)) for k in range(0, len(seg) - 1024, 256)]
+    fl = [np.sum(np.maximum(fr[k] - fr[k - 1], 0)) for k in range(1, len(fr))]
+    m = len(fl) // 2
+    return float(max(fl[m - 3:m + 3]))
+
+
+def seam_metrics(x, grid=None):
+    """Varrat-ellenőrzés a hurokponton: z = ugrás / a mintakülönbségek szórása; fluxus = spektrális fluxus.
+    Zenei huroknál a viszonyítás a többi ütemhatár (ott is lehet hangindítás): a varrat nem lehet
+    élesebb a legélesebb belső ütemhatárnál; ambiensnél a belső viszonyítás 16 egyenletes pont."""
+    st = x if x.ndim == 2 else x[:, None]
+    mono = st.mean(axis=1)
+    win = np.hanning(1024)
+    n = len(st)
+    pts = list(range(grid, n - 4096, grid)) if grid else [int(n * (k + 1) / 17) for k in range(16)]
+    zs = [_jump(st, p) for p in pts]
+    fs = [_flux_at(mono, p, win) for p in pts]
+    z0, f0 = _jump(st, 0), _flux_at(mono, 0, win)
+    return dict(seam_z=round(z0, 2), seam_z_ref=round(max(zs), 2), seam_flux=round(f0 / (max(fs) + 1e-12), 2))
+
+
+def measure(x):
+    st = x if x.ndim == 2 else np.stack([x, x], axis=1)
+    L = S.loudness(st)
+    mono = st.mean(axis=1)
+    Lm = S.loudness(np.stack([mono, mono], axis=1))['I'] if np.isfinite(L['I']) else -np.inf
+    corr = float(np.corrcoef(st[:, 0], st[:, 1])[0, 1]) if x.ndim == 2 and st[:, 0].std() > 0 else 1.0
+    lead = int(np.argmax(np.abs(mono) > 10 ** (-60 / 20)))
+    return dict(seconds=round(len(st) / S.FS, 3), I=round(L['I'], 2), M=round(L['M'], 2), S=round(L['S'], 2), LRA=round(L['LRA'], 2),
+                TP=round(S.true_peak_db(st), 2), DC=round(float(np.abs(st.mean(axis=0)).max()), 6),
+                mono_loss=round(L['I'] - Lm, 2) if np.isfinite(L['I']) else 0.0, corr=round(corr, 3), lead_ms=round(lead / S.FS * 1000, 2))
+
+
+def normalize(x, cat):
+    mode, target, ceil = TARGET[cat]
+    st = x if x.ndim == 2 else np.stack([x, x], axis=1)
+    L = S.loudness(st)[mode]
+    y = x * 10 ** ((target - L) / 20)
+    for _ in range(4):                 # erősítés → korlátozás → újramérés, amíg a cél ±0,1 LU-n belül van
+        if S.true_peak_db(y) > ceil:
+            y = S.limit_tp(y, ceil)
+        yy = y if y.ndim == 2 else np.stack([y, y], axis=1)
+        d = target - S.loudness(yy)[mode]
+        if abs(d) <= 0.1:
+            break
+        y = y * 10 ** (d / 20)
+    if S.true_peak_db(y) > ceil:
+        y = S.limit_tp(y, ceil)
+    return y
+
+
+class Out:
+    def __init__(self, root):
+        self.root = root
+        for d in ('master', 'release/android', 'release/web', 'img'):
+            os.makedirs(os.path.join(root, d), exist_ok=True)
+        self.items = []
+
+    def write(self, name, x, cat, recipe, seed, loop=False, extra=None, grid=None):
+        st = x if x.ndim == 2 else x[:, None]
+        mpath = os.path.join(self.root, 'master', name + '.wav')
+        W.write(mpath, S.FS, st.astype(np.float32))
+        pcm = S.to_pcm16(st, np.random.default_rng(seed_of(name + '#dither')))
+        wpath = os.path.join(self.root, 'master', name + '.pcm16.wav')
+        W.write(wpath, S.FS, pcm)
+        q, br = BITRATE[cat]
+        ogg = os.path.join(self.root, 'release/android', name + '.ogg')
+        mp3 = os.path.join(self.root, 'release/web', name + '.mp3')
+        ffmpeg('-i', wpath, '-c:a', 'libvorbis', '-q:a', q[1:], '-map_metadata', '-1', ogg)
+        if loop:   # web: a hurok elé és mögé 4096 mintányi körbefordított tartalom (wrap padding)
+            pad = 4096
+            wrapped = np.concatenate([pcm[-pad:], pcm, pcm[:pad]])
+            tmp = os.path.join(self.root, 'master', name + '.wrap.wav')
+            W.write(tmp, S.FS, wrapped)
+            ffmpeg('-i', tmp, '-c:a', 'libmp3lame', '-b:a', br, '-map_metadata', '-1', '-id3v2_version', '0', '-write_xing', '1', mp3)
+            os.remove(tmp)
+        else:
+            ffmpeg('-i', wpath, '-c:a', 'libmp3lame', '-b:a', br, '-map_metadata', '-1', '-id3v2_version', '0', mp3)
+        m = measure(x)
+        if loop:
+            m.update(seam_metrics(x, grid))
+        # kodek utáni hangosság-eltérés (Android OGG)
+        dec = os.path.join(self.root, 'master', name + '.dec.wav')
+        ffmpeg('-i', ogg, '-ar', str(S.FS), '-c:a', 'pcm_f32le', dec)
+        _, y = W.read(dec)
+        os.remove(dec)
+        yy = y if y.ndim == 2 else np.stack([y, y], axis=1)
+        m['ogg_dI'] = round(S.loudness(yy)['I'] - m['I'], 2) if np.isfinite(m['I']) else 0.0
+        m['ogg_TP'] = round(S.true_peak_db(yy), 2)
+        m['ogg_kB'] = round(os.path.getsize(ogg) / 1024, 1)
+        m['mp3_kB'] = round(os.path.getsize(mp3) / 1024, 1)
+        m['wav16_kB'] = round(os.path.getsize(wpath) / 1024, 1)
+        m['sha256_pcm16'] = hashlib.sha256(pcm.tobytes()).hexdigest()
+        rec = dict(id=name, category=cat, loop=loop, channels=st.shape[1], samples=len(st), recipe=recipe, seed=seed, source='synth',
+                   license='saját mű (tools/audio)', **m)
+        if extra:
+            rec.update(extra)
+        self.items.append(rec)
+        print('%-28s %-9s I=%6.1f M=%6.1f TP=%5.1f ogg=%6.1fkB mp3=%6.1fkB' % (name, cat, m['I'], m['M'], m['TP'], m['ogg_kB'], m['mp3_kB']), flush=True)
+        return rec
+
+
+def mp3_calibration(root):
+    """Dekóder-késleltetés kalibráció: 1 s csend, egyetlen impulzus a 4800. mintán."""
+    x = np.zeros(S.FS, dtype=np.int16); x[4800] = 20000
+    w = os.path.join(root, 'master', 'calib_impulse.wav'); W.write(w, S.FS, x)
+    mp3 = os.path.join(root, 'release/web', 'calib_impulse.mp3')
+    ffmpeg('-i', w, '-c:a', 'libmp3lame', '-b:a', '128k', '-map_metadata', '-1', '-id3v2_version', '0', mp3)
+    dec = os.path.join(root, 'master', 'calib.dec.wav'); ffmpeg('-i', mp3, '-c:a', 'pcm_f32le', dec)
+    _, y = W.read(dec); os.remove(dec)
+    pos = int(np.argmax(np.abs(y)))
+    return dict(encoded_impulse=4800, decoded_impulse=pos, offset=pos - 4800, decoded_len=len(y), input_len=S.FS, decoder='ffmpeg (LAME/Xing gapless fejléc)')
+
+
+def ffmpeg_ebur128(path):
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True)
+    txt = r.stderr
+    sec = txt[txt.rfind('Summary:'):]
+    I = float(sec.split('I:')[1].split('LUFS')[0])
+    tp = float(sec.split('Peak:')[1].split('dBFS')[0])
+    return dict(I=I, TP=tp)
+
+
+def main(root):
+    out = Out(root)
+    res = dict(targets={k: dict(mode=v[0], target=v[1], tp_ceiling=v[2]) for k, v in TARGET.items()})
+    cfg = M.SECTOR_MUSIC[1]
+    # 1) Rendezőpályaudvar: 32 ütem, 5 réteg, 5 világállapot
+    sc = M.Score(cfg)
+    res['rail_score'] = dict(bars=sc.bars, bpm=cfg['bpm'], seconds=round(sc.length, 3), samples=int(round(sc.length * S.FS)),
+                             events={L: sum(1 for e in sc.ev if e[0] == L) for L in M.LAYERS},
+                             piano_roll=[[e[0], e[1], round(e[2], 4), round(e[3], 4), e[4]] for e in sc.ev])
+    stems = M.render_stems(sc)
+    bar_n = int(round(sc.bar_s * S.FS))
+    stems2 = M.render_stems(M.Score(cfg))
+    res['determinism'] = dict(L0_equal=bool(np.array_equal(stems['L0'], stems2['L0'])), L3_equal=bool(np.array_equal(stems['L3'], stems2['L3'])))
+    full = M.state_mix(stems, 5)
+    g = 10 ** ((TARGET['music'][1] - S.loudness(full)['I']) / 20)
+    for L in M.LAYERS:
+        out.write('mus_rail_%s' % L, stems[L] * g, 'music', 'music.render_stems(sector=1).%s' % L, cfg['seed'], loop=True,
+                  extra=dict(layer=L, layer_name=M.LAYER_NAMES[L]), grid=bar_n)
+    res['rail_states'] = []
+    for s in range(1, 6):
+        mx = M.state_mix(stems, s) * g
+        rec = out.write('mus_rail_state%d' % s, mx, 'music', 'music.state_mix(sector=1, state=%d)' % s, cfg['seed'], loop=True, extra=dict(state=s), grid=bar_n)
+        res['rail_states'].append(rec)
+        if s in (1, 5):
+            np.save(os.path.join(root, 'master', 'state%d_st.npy' % s), mx[:int(30 * S.FS)].astype(np.float32))
+    # 2) jelzések (stingerek)
+    for kind in ('correct', 'streak', 'mastery', 'worldstate'):
+        y = normalize(M.stinger(cfg, kind), 'stinger')
+        out.write('stg_rail_%s' % kind, y, 'stinger', 'music.stinger(sector=1, kind=%s)' % kind, cfg['seed'])
+    # 3) diegetikus hangok
+    for name, (fn, desc) in X.RAIL_SFX.items():
+        y = fn(np.random.default_rng(seed_of(name)))
+        cat = 'loop_sfx' if name.endswith('_loop') else 'diegetic'
+        y = normalize(y, cat)
+        out.write(name, y, cat, 'sfx.%s' % name, seed_of(name), loop=name.endswith('_loop'), extra=dict(desc=desc))
+    # 4) ambiensek három világállapotban
+    for s in (1, 3, 5):
+        name = 'amb_rail_state%d' % s
+        y = normalize(X.ambience_railyard(np.random.default_rng(seed_of(name)), s), 'ambience')
+        out.write(name, y, 'ambience', 'sfx.ambience_railyard(state=%d)' % s, seed_of(name), loop=True, extra=dict(state=s))
+    # 5) mind a 9 szektor témája (8 ütem, 5. állapot)
+    res['sector_themes'] = []
+    for sid, c in M.SECTOR_MUSIC.items():
+        s8 = M.Score(c, bars=8)
+        st8 = M.render_stems(s8)
+        mx = M.state_mix(st8, 5)
+        mx = mx * 10 ** ((TARGET['music'][1] - S.loudness(mx)['I']) / 20)
+        rec = out.write('mus_theme_s%d' % sid, mx, 'music', 'music.render_stems(sector=%d, bars=8)' % sid, c['seed'], loop=True,
+                        extra=dict(sector=sid, sector_name=c['name'], bpm=c['bpm'], mode=c['mode'], root=c['root'], meter='%d×%d' % c['meter']),
+                        grid=int(round(s8.bar_s * S.FS)))
+        res['sector_themes'].append(rec)
+    # 6) szimulált játékkeverék: 3. állapot zenéje + ambiens + diegetikus események + jelzések, duckolással
+    T = 60.0; n = int(T * S.FS)
+    mus = np.tile(M.state_mix(stems, 3) * g, (2, 1))[:n]
+    amb_rec = [i for i in out.items if i['id'] == 'amb_rail_state3'][0]
+    _, amb = W.read(os.path.join(root, 'master', 'amb_rail_state3.wav')); amb = np.tile(amb, (2, 1))[:n]
+    sfx_mix = np.zeros((n, 2)); duck = np.ones(n)
+    rng = np.random.default_rng(seed_of('gameplay-sim'))
+    tcur = 1.0; log = []
+    names = ['rail_wheel_squeal', 'rail_buffer_clank', 'rail_container_thud', 'rail_crane_start']
+    while tcur < T - 3:
+        nm = names[int(rng.integers(len(names)))]
+        _, y = W.read(os.path.join(root, 'master', nm + '.wav'))
+        y = y if y.ndim == 2 else np.stack([y, y], axis=1)
+        i = int(tcur * S.FS); y = y[:n - i]; sfx_mix[i:i + len(y)] += y          # alapértelmezett buszállás: 0 dB
+        log.append(nm)
+        if rng.random() < 0.35:
+            _, st_ = W.read(os.path.join(root, 'master', 'stg_rail_correct.wav'))
+            j = i + int(0.6 * S.FS); st_ = st_[:n - j]; sfx_mix[j:j + len(st_)] += st_
+            a, r_ = int(0.15 * S.FS), int(0.6 * S.FS)
+            k0, k1 = j, min(n, j + len(st_))
+            duck[k0:k1] = np.minimum(duck[k0:k1], 10 ** (-4 / 20))
+            log.append('stg_rail_correct')
+        tcur += rng.uniform(2.0, 3.5)
+    from scipy.ndimage import uniform_filter1d
+    duck = uniform_filter1d(duck, int(0.15 * S.FS))
+    game = mus * duck[:, None] + amb + sfx_mix
+    pre = measure(game)
+    game_l = S.limit_tp(game, -1.0)
+    post = measure(game_l)
+    W.write(os.path.join(root, 'master', 'sim_gameplay.wav'), S.FS, game_l.astype(np.float32))
+    ffmpeg('-i', os.path.join(root, 'master', 'sim_gameplay.wav'), '-c:a', 'libmp3lame', '-b:a', '160k', os.path.join(root, 'release/web', 'sim_gameplay.mp3'))
+    res['gameplay_sim'] = dict(seconds=T, events=len(log), stingers=log.count('stg_rail_correct'), pre=pre, post=post)
+    # 7) MP3 dekóder-kalibráció és független ellenőrzés ffmpeg ebur128-cal
+    res['mp3_calibration'] = mp3_calibration(root)
+    res['crosscheck'] = []
+    for nm in ('mus_rail_state5', 'amb_rail_state3', 'stg_rail_mastery', 'sim_gameplay'):
+        p = os.path.join(root, 'master', nm + '.wav')
+        ours = [i for i in out.items if i['id'] == nm]
+        mine = ours[0] if ours else post
+        fx = ffmpeg_ebur128(p)
+        res['crosscheck'].append(dict(id=nm, ours_I=mine['I'], ffmpeg_I=fx['I'], ours_TP=mine['TP'], ffmpeg_TP=fx['TP']))
+    res['items'] = out.items
+    json.dump(res, open(os.path.join(root, 'gate_audio.json'), 'w'), ensure_ascii=False, indent=1)
+    prov = [dict(id=i['id'], file_android='release/android/%s.ogg' % i['id'], file_web='release/web/%s.mp3' % i['id'], source='synth',
+                 generator='tools/audio', recipe=i['recipe'], seed=i['seed'], license='saját mű', sha256_pcm16=i['sha256_pcm16']) for i in out.items]
+    json.dump(prov, open(os.path.join(root, 'provenance.json'), 'w'), ensure_ascii=False, indent=1)
+    print('OK', len(out.items))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else 'out')
