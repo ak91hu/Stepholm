@@ -16,7 +16,7 @@ Aktuális sprint: 1 – "Járható váz: beszúró rendezés Megfigyelés és J�
 | S1-06 | Játékszabályok | algo-engineer | DONE | |
 | S1-16 | Didaktika és végtelen gyakorlás (T03) | algo-engineer | DONE | |
 | S1-07 | Hangszintézis | algo-engineer | DONE | |
-| S1-18 | Hang-pipeline, hangkapu, Rendezőpályaudvar hangja | audio-designer | IN_PROGRESS | |
+| S1-18 | Hang-pipeline, hangkapu, Rendezőpályaudvar hangja | audio-designer | DONE | |
 | S1-08 | Magyar szövegek, T03-szintek | content-author | IN_PROGRESS | |
 | S1-20 | Kétnyelvű felület alapjai (HU/EN) | content-author | IN_PROGRESS | |
 | S1-09 | Magyar ékezetes font | gdx-engineer | DONE | |
