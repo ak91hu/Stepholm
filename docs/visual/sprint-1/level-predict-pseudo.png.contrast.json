@@ -59,13 +59,13 @@
   {"text": "[JÓŠLÁŠ ~·~]", "ratio": 5.24, "required": 4.5},
   {"text": "[Mélýîk hélýré kérül á külçš (3) ébbéñ á körbéñ? ~·~·~·~·~·~·~·]", "ratio": 9.24, "required": 3.0},
   {"text": "1", "ratio": 4.03, "required": 3.0},
-  {"text": "[1. hélý ~·]", "ratio": 8.88, "required": 4.5},
+  {"text": "[1. hélý ~·]", "ratio": 11.75, "required": 4.5},
   {"text": "2", "ratio": 4.00, "required": 3.0},
-  {"text": "[4. hélý ~·]", "ratio": 8.70, "required": 4.5},
+  {"text": "[4. hélý ~·]", "ratio": 11.75, "required": 4.5},
   {"text": "3", "ratio": 4.00, "required": 3.0},
-  {"text": "[2. hélý ~·]", "ratio": 9.24, "required": 4.5},
+  {"text": "[2. hélý ~·]", "ratio": 11.75, "required": 4.5},
   {"text": "4", "ratio": 3.99, "required": 3.0},
-  {"text": "[3. hélý ~·]", "ratio": 9.15, "required": 4.5}
+  {"text": "[3. hélý ~·]", "ratio": 11.75, "required": 4.5}
  ],
  "failures": 0
 }
