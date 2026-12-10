@@ -1,0 +1,54 @@
+{
+  "lang": "hu",
+  "items": [
+    {
+      "key": "misconception.KEY_TO_FRONT",
+      "title": "A kulcs mindig az elejére megy",
+      "explain": "A kulcs csak addig halad balra, amíg nagyobb elemet talál. Az első nem nagyobb elem előtt megáll – nem feltétlenül a sor elején.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "misconception.OFF_BY_ONE_LEFT",
+      "title": "Eggyel túl messzire ment",
+      "explain": "Eltolás ({shiftLine, hu:art} {shiftLine}. sor) csak akkor jön, ha {testLine, hu:art} {testLine}. sor feltétele (A[i] > kulcs) igaz. Ennél az elemnél hamis, ezért itt a ciklus megáll.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "misconception.OFF_BY_ONE_RIGHT",
+      "title": "Túl korán állt meg",
+      "explain": "Az elem nagyobb a kulcsnál, ezért még egy eltolás jön, így a kulcs egy hellyel előrébb kerül.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "misconception.STOP_ON_EQUAL_SWAPPED",
+      "title": "Egyenlő kulcsot is átlépett",
+      "explain": "Egyenlő kulcsnál A[i] > kulcs hamis, így a ciklus megáll. Ettől stabil a beszúró rendezés: az egyenlő elemek sorrendje megmarad.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.INS_SWAP",
+      "title": "Csere eltolás helyett",
+      "explain": "A kulcs a daruban marad; a nagyobb elem egy hellyel jobbra gördül, a kulcs csak a végén kerül le. A csere két írás, az eltolás egy.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.INS_NOCMP",
+      "title": "Összehasonlítás nélküli eltolás",
+      "explain": "Minden eltolás előtt összehasonlítás kell: A[i] > kulcs. Enélkül a kulcs mindig a sor elejére kerülne.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.INS_SKIP",
+      "title": "Kimaradt az első elem",
+      "explain": "A ciklus feltétele i > 0, tehát a sor legelső elemét is megvizsgáljuk. Ha az is nagyobb a kulcsnál, a kulcs {first, hu:art} {first}. helyre kerül.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    }
+  ]
+}
