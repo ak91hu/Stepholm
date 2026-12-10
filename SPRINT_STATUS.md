@@ -9,7 +9,7 @@ Aktuális sprint: 1 – "Járható váz: beszúró rendezés Megfigyelés és J�
 | S1-02 | Tananyag-modell és lefedettség | algo-engineer | IN_PROGRESS | |
 | S1-03 | Minőségkapuk | build-engineer | IN_PROGRESS | |
 | S1-17 | Tiltott kifejezések kapuja | build-engineer | IN_PROGRESS | |
-| S1-13 | Web modul (gdx-teavm 1.6.2) | platform-engineer | IN_PROGRESS | |
+| S1-13 | Web modul (gdx-teavm 1.6.2) | platform-engineer | DONE | |
 | S1-14 | Android modul, 16 KB-ellenőrzés | platform-engineer | IN_PROGRESS | |
 | S1-04 | Trace-mag | algo-engineer | DONE | |
 | S1-05 | Beszúró rendezés (T03) | algo-engineer | DONE | |

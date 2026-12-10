@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110d">
+<meta name="codeworld-build" content="@BUILD_HASH@">
+<title>CodeWorld</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  html, body { margin: 0; height: 100%; background: #14110d; overflow: hidden; }
+  body { font: 16px/1.4 system-ui, sans-serif; color: #f3ead9; }
+  #canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 14px; background: radial-gradient(ellipse at center, #2a2118 0%, #14110d 75%); }
+  #loader.done { display: none; }
+  #brand { font-size: 56px; font-weight: 800; letter-spacing: 0.04em; color: #f2b544; }
+  #bar { width: min(420px, 70vw); height: 8px; border-radius: 4px; background: #3a3127; overflow: hidden; }
+  #fill { width: 0; height: 100%; background: #f2b544; transition: width 120ms linear; }
+  #status, #hint { min-height: 1.4em; text-align: center; max-width: 80vw; }
+  #hint { color: #cfc2ab; }
+  #retry { display: none; font: inherit; padding: 8px 22px; border: 0; border-radius: 6px; background: #f2b544; color: #14110d; cursor: pointer; }
+  #retry:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }
+  #build { position: fixed; right: 10px; bottom: 8px; font-size: 12px; color: #8f836f; }
+</style>
+</head>
+<body oncontextmenu="return false">
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="loader" role="status" aria-live="polite">
+  <div id="brand">CodeWorld</div>
+  <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+  <div id="status"></div>
+  <div id="hint"></div>
+  <button id="retry" type="button"></button>
+</div>
+<div id="build">build @BUILD_HASH@</div>
+<script>
+(function () {
+  "use strict";
+  // Loader (spec 4.6, S01): WebGL 2 check, JS build download with real byte count,
+  // slow-connection hint after 8 s, offline / failed download with retry, build hash.
+  var TEXT = {
+    hu: {
+      loading: "A játék betöltése",
+      starting: "Indítás…",
+      slow: "Lassú a kapcsolat, ezért a betöltés tovább tart.",
+      offline: "Az első indításhoz internet kell.",
+      failed: "A letöltés nem sikerült.",
+      retry: "Újra",
+      noWebgl: "Ez a böngésző nem támogatja a WebGL 2-t, ezért a játék itt nem fut. Próbáld meg egy friss Chrome, Edge, Firefox vagy Safari böngészővel."
+    },
+    en: {
+      loading: "Loading the game",
+      starting: "Starting…",
+      slow: "Your connection is slow, so loading is taking longer.",
+      offline: "You need an internet connection the first time you start the game.",
+      failed: "The download did not finish.",
+      retry: "Try again",
+      noWebgl: "This browser does not support WebGL 2, so the game cannot run here. Try a recent version of Chrome, Edge, Firefox or Safari."
+    }
+  };
+  var lang = (navigator.language || "hu").toLowerCase().indexOf("hu") === 0 ? "hu" : "en";
+  var t = TEXT[lang];
+  document.documentElement.lang = lang === "hu" ? "hu" : "en-GB";
+
+  var loader = document.getElementById("loader");
+  var fill = document.getElementById("fill");
+  var bar = document.getElementById("bar");
+  var status = document.getElementById("status");
+  var hint = document.getElementById("hint");
+  var retry = document.getElementById("retry");
+  retry.textContent = t.retry;
+
+  function kb(n) { return Math.round(n / 1024).toLocaleString(lang === "hu" ? "hu-HU" : "en-GB") + " KB"; }
+  function progress(done, total) {
+    var p = total > 0 ? Math.min(100, Math.round(done * 100 / total)) : 0;
+    fill.style.width = (total > 0 ? p : 100) + "%";
+    bar.setAttribute("aria-valuenow", String(p));
+    status.textContent = t.loading + " — " + kb(done) + (total > 0 ? " / " + kb(total) : "");
+  }
+
+  function hasWebGL2() {
+    try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; }
+  }
+
+  async function download(url) {
+    var res = await fetch(url, { cache: "no-cache" });
+    if (!res.ok) { throw new Error("HTTP " + res.status); }
+    var total = Number(res.headers.get("Content-Length")) || 0;
+    if (!res.body || !res.body.getReader) {
+      var whole = await res.blob();
+      progress(whole.size, whole.size);
+      return whole;
+    }
+    var reader = res.body.getReader();
+    var chunks = [];
+    var done = 0;
+    for (;;) {
+      var step = await reader.read();
+      if (step.done) { break; }
+      chunks.push(step.value);
+      done += step.value.length;
+      progress(done, total);
+    }
+    return new Blob(chunks, { type: "text/javascript" });
+  }
+
+  function run(blob) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = URL.createObjectURL(blob);
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error("script")); };
+      document.body.appendChild(s);
+    });
+  }
+
+  async function start() {
+    retry.style.display = "none";
+    hint.textContent = "";
+    if (!hasWebGL2()) {
+      bar.style.display = "none";
+      status.textContent = t.noWebgl;
+      return;
+    }
+    progress(0, 0);
+    var slow = setTimeout(function () { hint.textContent = t.slow; }, 8000);
+    try {
+      await run(await download("app.js"));
+    } catch (e) {
+      clearTimeout(slow);
+      status.textContent = navigator.onLine === false ? t.offline : t.failed;
+      hint.textContent = "";
+      retry.style.display = "inline-block";
+      retry.focus();
+      return;
+    }
+    clearTimeout(slow);
+    status.textContent = t.starting;
+    loader.className = "done";
+    document.getElementById("canvas").focus();
+    main();
+  }
+
+  retry.addEventListener("click", start);
+  window.addEventListener("load", start);
+})();
+</script>
+</body>
+</html>
