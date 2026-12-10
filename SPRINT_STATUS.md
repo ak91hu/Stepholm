@@ -12,7 +12,7 @@ Aktuális sprint: 1 – "Járható váz: beszúró rendezés Megfigyelés és J�
 | S1-13 | Web modul (gdx-teavm 1.6.2) | platform-engineer | IN_PROGRESS | |
 | S1-14 | Android modul, 16 KB-ellenőrzés | platform-engineer | IN_PROGRESS | |
 | S1-04 | Trace-mag | algo-engineer | DONE | |
-| S1-05 | Beszúró rendezés (T03) | algo-engineer | IN_PROGRESS | |
+| S1-05 | Beszúró rendezés (T03) | algo-engineer | DONE | |
 | S1-06 | Játékszabályok | algo-engineer | IN_PROGRESS | |
 | S1-16 | Didaktika és végtelen gyakorlás (T03) | algo-engineer | IN_PROGRESS | |
 | S1-07 | Hangszintézis | algo-engineer | IN_PROGRESS | |
