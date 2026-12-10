@@ -22,7 +22,7 @@ Aktuális sprint: 1 – "Járható váz: beszúró rendezés Megfigyelés és J�
 | S1-09 | Magyar ékezetes font | gdx-engineer | DONE | |
 | S1-15 | Art pipeline, Rendezőpályaudvar | art-pipeline | IN_PROGRESS | |
 | S1-19 | Fotoreál UI-anyagkészlet, NinePatch-skin | art-pipeline | DONE | gdx-oldali skin-kód az S1-10 commitjában |
-| S1-10 | Alkalmazásváz, VisualProbe | gdx-engineer | IN_PROGRESS | |
+| S1-10 | Alkalmazásváz, VisualProbe | gdx-engineer | DONE | 3. QA-körben PASS |
 | S1-11 | Szintképernyő, Megfigyelés/Jóslás | gdx-engineer | IN_PROGRESS | |
 | S1-12 | Vizuális ellenőrzés, README | gdx-engineer | IN_PROGRESS | |
 

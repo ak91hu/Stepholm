@@ -1,0 +1,18 @@
+{
+ "max": 2.0,
+ "draws": [
+  {"element": "plaque_sector", "w": 455.0, "h": 136.0, "stretch": 1.867, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 134.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 220.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 220.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 220.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 220.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 220.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 220.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 220.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 220.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 220.0, "stretch": 0.789, "ok": true},
+  {"element": "panel_glass", "w": 575.0, "h": 474.0, "stretch": 1.990, "ok": true}
+ ],
+ "failures": 0
+}

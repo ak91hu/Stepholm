@@ -1,0 +1,13 @@
+{
+ "runs": [
+  {"text": "Stepholm", "ratio": 4.78, "required": 3.0},
+  {"text": "Algoritmusok – kézbe véve", "ratio": 6.20, "required": 3.0},
+  {"text": "Játék", "ratio": 8.31, "required": 3.0},
+  {"text": "Kezdés: Rendezőpályaudvar", "ratio": 4.99, "required": 4.5},
+  {"text": "Beállítások", "ratio": 5.10, "required": 3.0},
+  {"text": "Nyelv: magyar", "ratio": 4.90, "required": 3.0},
+  {"text": "Kilépés", "ratio": 6.17, "required": 3.0},
+  {"text": "Fel/le: választás · Enter: indítás · Esc: kilépés", "ratio": 6.49, "required": 4.5}
+ ],
+ "failures": 0
+}

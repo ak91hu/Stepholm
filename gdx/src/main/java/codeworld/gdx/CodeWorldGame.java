@@ -1,0 +1,279 @@
+package codeworld.gdx;
+
+import codeworld.algo.trace.DecisionKind;
+import codeworld.content.Level;
+import codeworld.content.LevelCatalog;
+import codeworld.curriculum.Sector;
+import codeworld.curriculum.Topic;
+import codeworld.game.Mode;
+import codeworld.game.SessionState;
+import codeworld.gdx.level.ArrayLevelScreen;
+import codeworld.gdx.screen.MainMenuScreen;
+import codeworld.gdx.screen.SectorMapScreen;
+import codeworld.gdx.screen.SettingsScreen;
+import codeworld.gdx.ui.Backdrop;
+import codeworld.gdx.ui.Contrast;
+import codeworld.gdx.ui.Draw;
+import codeworld.gdx.ui.SkinFactory;
+import codeworld.gdx.ui.Surfaces;
+import codeworld.gdx.ui.UiKit;
+import codeworld.learn.WorldState;
+import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.PixmapIO;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.utils.ScreenUtils;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Application entry shared by all platforms; owns the current screen. */
+public class CodeWorldGame extends ApplicationAdapter {
+
+    private final LaunchOptions options;
+    private Services services;
+    private UiKit kit;
+    private Skin skin;
+    private Draw draw;
+    private Backdrop backdrop;
+    private Surfaces surfaces;
+    private Screen screen;
+    private int frames;
+
+    public CodeWorldGame() {
+        this(LaunchOptions.none());
+    }
+
+    public CodeWorldGame(LaunchOptions options) {
+        this.options = options;
+    }
+
+    @Override
+    public void create() {
+        services = new Services(options);
+        kit = new UiKit(UiKit.density(Gdx.graphics.getBackBufferHeight()));
+        skin = SkinFactory.create(services, kit);
+        draw = new Draw();
+        backdrop = new Backdrop();
+        surfaces = new Surfaces(skin, backdrop, kit, services.tokens());
+        if (options.probing()) {
+            openProbe(options.probe());
+        } else {
+            showMenu();
+        }
+    }
+
+    private void openProbe(String probe) {
+        Level l1 = LevelCatalog.byId("T03-L1");
+        switch (probe) {
+            case "menu":
+                showMenu();
+                break;
+            case "settings":
+                show(new SettingsScreen(this));
+                break;
+            case "sector-map":
+                show(new SectorMapScreen(this, true));
+                break;
+            case "level-watch": {
+                ArrayLevelScreen s = new ArrayLevelScreen(this, l1, Mode.WATCH, true);
+                s.session().seek(16);
+                s.snap();
+                show(s);
+                break;
+            }
+            case "level-predict": {
+                ArrayLevelScreen s = new ArrayLevelScreen(this, l1, Mode.PREDICT, true);
+                s.fastForward(ss -> ArrayLevelScreen.asks(ss, DecisionKind.INSERT_POSITION, 4));
+                show(s);
+                break;
+            }
+            case "level-feedback": {
+                ArrayLevelScreen s = new ArrayLevelScreen(this, l1, Mode.PREDICT, true);
+                s.fastForward(ss -> ArrayLevelScreen.asks(ss, DecisionKind.INSERT_POSITION, 4));
+                int correct = s.session().prediction().correctIndex();
+                s.player().answer(correct == 0 ? 1 : 0);
+                show(s);
+                break;
+            }
+            case "level-correct": {
+                ArrayLevelScreen s = new ArrayLevelScreen(this, l1, Mode.PREDICT, true);
+                s.fastForward(ss -> ArrayLevelScreen.asks(ss, DecisionKind.INSERT_POSITION, 4));
+                s.player().answer(s.session().prediction().correctIndex());
+                show(s);
+                break;
+            }
+            case "level-result": {
+                ArrayLevelScreen s = new ArrayLevelScreen(this, l1, Mode.PREDICT, true);
+                s.fastForward(ss -> ss.state() == SessionState.FINISHED);
+                show(s);
+                break;
+            }
+            default:
+                throw new IllegalArgumentException("Unknown probe: " + probe);
+        }
+    }
+
+    public Services services() {
+        return services;
+    }
+
+    public Skin skin() {
+        return skin;
+    }
+
+    public Draw draw() {
+        return draw;
+    }
+
+    public Surfaces surfaces() {
+        return surfaces;
+    }
+
+    public boolean probing() {
+        return options.probing();
+    }
+
+    /** World state 1–5 of the Marshalling Yard from the mastery of its topics (spec 9.3); 3 in probes. */
+    public int worldState() {
+        if (options.probing()) {
+            return 3;
+        }
+        List<Integer> levels = new ArrayList<>();
+        for (Topic t : Topic.values()) {
+            if (t.sector() == Sector.RAIL_YARD) {
+                levels.add(services.mastery(t.name()).level());
+            }
+        }
+        return WorldState.of(Sector.RAIL_YARD, levels).state();
+    }
+
+    public void showMenu() {
+        show(new MainMenuScreen(this));
+    }
+
+    public void showSectorMap(boolean levelsOpen) {
+        show(new SectorMapScreen(this, levelsOpen));
+    }
+
+    public void showSettings() {
+        show(new SettingsScreen(this));
+    }
+
+    public void showLevel(Level level, Mode mode) {
+        show(new ArrayLevelScreen(this, level, mode, false));
+    }
+
+    /** Replaces the current screen and disposes the old one. */
+    public void show(Screen next) {
+        Screen old = screen;
+        screen = next;
+        if (old != null) {
+            old.hide();
+            old.dispose();
+        }
+        screen.show();
+        screen.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+    }
+
+    @Override
+    public void render() {
+        float delta = Math.min(Gdx.graphics.getDeltaTime(), 0.1f);
+        if (!options.probing()) {
+            if (screen != null) {
+                screen.render(delta);
+            }
+            return;
+        }
+        frames++;
+        if (frames < options.frames()) {
+            screen.render(1f / 60);
+            return;
+        }
+        draw.record(true);
+        draw.hideText(true);
+        surfaces.recordStretch(true);
+        screen.render(0f);
+        surfaces.recordStretch(false);
+        byte[] background = pixels();
+        List<Draw.TextRun> runs = draw.runs();
+        draw.hideText(false);
+        draw.record(false);
+        screen.render(0f);
+        capture(options.out());
+        int low = Contrast.report(options.out(), runs, background, Gdx.graphics.getBackBufferWidth(),
+                Gdx.graphics.getBackBufferHeight());
+        stretchReport(options.out(), surfaces.stretches());
+        if (low > 0) {
+            throw new IllegalStateException(low + " text run(s) below the contrast threshold (see " + options.out() + ".contrast.json)");
+        }
+        Gdx.app.exit();
+    }
+
+    /**
+     * Writes {@code <png>.stretch.json}: every nine-patch drawn in the probe frame with the stretch of its
+     * middle (spec 9.4: at most 2.0); throws above the limit so the probe run fails.
+     */
+    private static void stretchReport(String png, List<Surfaces.Stretch> draws) {
+        List<String> entries = new ArrayList<>();
+        int fails = 0;
+        for (Surfaces.Stretch s : draws) {
+            boolean ok = s.stretch() <= UiKit.MAX_STRETCH;
+            fails += ok ? 0 : 1;
+            entries.add(String.format(java.util.Locale.ROOT, "  {\"element\": \"%s\", \"w\": %.1f, \"h\": %.1f, \"stretch\": %.3f, \"ok\": %b}",
+                    s.element(), s.w(), s.h(), s.stretch(), ok));
+        }
+        String json = "{\n \"max\": " + UiKit.MAX_STRETCH + ",\n \"draws\": [\n" + String.join(",\n", entries)
+                + "\n ],\n \"failures\": " + fails + "\n}\n";
+        Gdx.files.absolute(new java.io.File(png + ".stretch.json").getAbsolutePath()).writeString(json, false, "UTF-8");
+        Gdx.app.log("Stretch", draws.size() + " nine-patch draws, " + fails + " above " + UiKit.MAX_STRETCH);
+        if (fails > 0) {
+            throw new IllegalStateException(fails + " nine-patch draw(s) stretched above " + UiKit.MAX_STRETCH + " (see " + png + ".stretch.json)");
+        }
+    }
+
+    private static byte[] pixels() {
+        int w = Gdx.graphics.getBackBufferWidth();
+        int h = Gdx.graphics.getBackBufferHeight();
+        return ScreenUtils.getFrameBufferPixels(0, 0, w, h, false);
+    }
+
+    private static void capture(String out) {
+        int w = Gdx.graphics.getBackBufferWidth();
+        int h = Gdx.graphics.getBackBufferHeight();
+        byte[] px = ScreenUtils.getFrameBufferPixels(0, 0, w, h, true);
+        for (int i = 3; i < px.length; i += 4) {
+            px[i] = (byte) 255;
+        }
+        Pixmap pm = new Pixmap(w, h, Pixmap.Format.RGBA8888);
+        ByteBuffer buf = pm.getPixels();
+        buf.clear();
+        buf.put(px);
+        buf.flip();
+        PixmapIO.writePNG(Gdx.files.absolute(new java.io.File(out).getAbsolutePath()), pm, -1, false);
+        pm.dispose();
+        Gdx.app.log("VisualProbe", "saved " + out + " (" + w + "x" + h + ")");
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        if (screen != null) {
+            screen.resize(width, height);
+        }
+    }
+
+    @Override
+    public void dispose() {
+        if (screen != null) {
+            screen.hide();
+            screen.dispose();
+        }
+        for (com.badlogic.gdx.utils.Disposable d : new com.badlogic.gdx.utils.Disposable[] {skin, kit, backdrop, draw, services}) {
+            if (d != null) {
+                d.dispose();
+            }
+        }
+    }
+}

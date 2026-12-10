@@ -1,0 +1,233 @@
+package codeworld.gdx;
+
+import codeworld.audio.SfxCatalog;
+import codeworld.audio.SfxRecipe;
+import codeworld.game.Progress;
+import codeworld.gdx.ui.Palette;
+import codeworld.gdx.ui.SkinFactory;
+import codeworld.gdx.ui.Tokens;
+import codeworld.i18n.Lang;
+import codeworld.i18n.Msg;
+import codeworld.i18n.Pseudo;
+import codeworld.learn.MasteryTracker;
+import codeworld.learn.SaveGame;
+import codeworld.learn.TopicMastery;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Preferences;
+import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.utils.Disposable;
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** Shared resources of the running game: fonts, sounds, textures, texts, settings and saves. */
+public final class Services implements Disposable {
+
+    private static final String PREFS = "codeworld";
+
+    public final Palette palette = new Palette();
+    public final BitmapFont small;
+    public final BitmapFont body;
+    public final BitmapFont heading;
+    public final BitmapFont large;
+    public final BitmapFont title;
+    public final BitmapFont mono;
+    private final Map<String, Sound> sounds = new HashMap<>();
+    private final Map<String, Texture> textures = new HashMap<>();
+    private final Preferences prefs;
+    private final boolean pseudo;
+    private final boolean probing;
+    private final Tokens tokens;
+    private Msg msg;
+    private Lang lang;
+    private float volume;
+    private Progress progress;
+    /** The save as loaded; fields this layer does not edit yet (streak, skills, items) are written back unchanged. */
+    private final SaveGame loaded;
+    private final Map<String, MasteryTracker> mastery = new LinkedHashMap<>();
+
+    public Services(LaunchOptions options) {
+        small = font("inter-20");
+        body = font("inter-26");
+        heading = font("inter-34");
+        large = font("inter-52");
+        title = font("anton-96");
+        mono = font("mono-22");
+        for (SfxRecipe r : SfxCatalog.all()) {
+            FileHandle f = Gdx.files.internal("sfx/" + r.id() + ".wav");
+            if (f.exists() && Gdx.audio != null) {
+                sounds.put(r.id(), Gdx.audio.newSound(f));
+            }
+        }
+        prefs = Gdx.app.getPreferences(PREFS);
+        pseudo = options.pseudo();
+        probing = options.probing();
+        String tokenFile = text("ui/tokens.json");
+        tokens = tokenFile == null ? Tokens.defaults() : Tokens.parse(tokenFile);
+        Lang system = Lang.fromSystem(java.util.Locale.getDefault().toLanguageTag());
+        if (options.lang() != null) {
+            lang = Lang.fromCode(options.lang(), system);
+        } else if (probing) {
+            lang = Lang.HU;
+        } else {
+            lang = Lang.fromCode(prefs.getString("lang", ""), system);
+        }
+        volume = options.probing() ? 0f : prefs.getFloat("volume", 0.8f);
+        Map<String, String> stored = new HashMap<>();
+        if (!options.probing()) {
+            for (Map.Entry<String, ?> e : prefs.get().entrySet()) {
+                stored.put(e.getKey(), String.valueOf(e.getValue()));
+            }
+        }
+        progress = Progress.fromMap(stored);
+        loaded = SaveGame.fromMap(stored.containsKey("schemaVersion") ? stored : Map.of("schemaVersion", "4"), LocalDate.now());
+        for (TopicMastery t : loaded.topics().values()) {
+            mastery.put(t.topic(), new MasteryTracker(t));
+        }
+        loadMsg();
+    }
+
+    /** BMFont with its page converted to premultiplied alpha and mipmapped (for downscaled views). */
+    private static BitmapFont font(String name) {
+        Pixmap pm = new Pixmap(Gdx.files.internal("fonts/" + name + ".png"));
+        SkinFactory.premultiply(pm);
+        Texture page = new Texture(pm, true);
+        pm.dispose();
+        page.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
+        BitmapFont f = new BitmapFont(Gdx.files.internal("fonts/" + name + ".fnt"), new TextureRegion(page), false);
+        f.setOwnsTexture(true);
+        f.setUseIntegerPositions(false);
+        f.getData().markupEnabled = false;
+        return f;
+    }
+
+    private void loadMsg() {
+        Msg m = Msg.load(lang);
+        if (pseudo) {
+            Map<String, String> b = new LinkedHashMap<>();
+            for (String k : m.keys()) {
+                b.put(k, m.pattern(k));
+            }
+            m = new Msg(lang, Pseudo.localize(b));
+        }
+        msg = m;
+    }
+
+    public Msg msg() {
+        return msg;
+    }
+
+    public Lang lang() {
+        return lang;
+    }
+
+    /** Switches the language immediately and stores it. */
+    public void setLang(Lang l) {
+        lang = l;
+        loadMsg();
+        prefs.putString("lang", l.code());
+        prefs.flush();
+    }
+
+    public float volume() {
+        return volume;
+    }
+
+    public void setVolume(float v) {
+        volume = Math.max(0f, Math.min(1f, v));
+        prefs.putFloat("volume", volume);
+        prefs.flush();
+    }
+
+    public void play(String id) {
+        play(id, 1f);
+    }
+
+    public void play(String id, float pitch) {
+        Sound s = sounds.get(id);
+        if (s != null && volume > 0) {
+            s.play(volume, pitch, 0f);
+        }
+    }
+
+    /**
+     * Lazily loaded texture, or null if the file does not exist. PNG files with straight alpha
+     * (the object sprites) are converted to premultiplied alpha on load; the batch blends premultiplied.
+     */
+    public Texture texture(String path) {
+        if (textures.containsKey(path)) {
+            return textures.get(path);
+        }
+        FileHandle f = Gdx.files.internal(path);
+        Texture t = null;
+        if (f.exists()) {
+            Pixmap pm = new Pixmap(f);
+            if (path.endsWith(".png")) {
+                SkinFactory.premultiply(pm);
+            }
+            t = new Texture(pm, true);
+            pm.dispose();
+            t.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
+            t.setWrap(Texture.TextureWrap.ClampToEdge, Texture.TextureWrap.ClampToEdge);
+        }
+        textures.put(path, t);
+        return t;
+    }
+
+    /** Text content of an internal file, or null if it does not exist. */
+    public String text(String path) {
+        FileHandle f = Gdx.files.internal(path);
+        return f.exists() ? f.readString("UTF-8") : null;
+    }
+
+    public Tokens tokens() {
+        return tokens;
+    }
+
+    public boolean probing() {
+        return probing;
+    }
+
+    public FileHandle file(String path) {
+        return Gdx.files.internal(path);
+    }
+
+    public Progress progress() {
+        return progress;
+    }
+
+    public MasteryTracker mastery(String topic) {
+        return mastery.computeIfAbsent(topic, MasteryTracker::new);
+    }
+
+    /** Persists progress and mastery (save schema 4). */
+    public void save() {
+        Map<String, TopicMastery> topics = new LinkedHashMap<>();
+        mastery.forEach((k, v) -> topics.put(k, v.snapshot()));
+        Map<String, String> all = new LinkedHashMap<>(progress.toMap());
+        all.putAll(new SaveGame(topics, loaded.skills(), loaded.items(), loaded.streak(), Map.of("lang", lang.code())).toMap());
+        prefs.put(all);
+        prefs.flush();
+    }
+
+    @Override
+    public void dispose() {
+        for (BitmapFont f : new BitmapFont[] {small, body, heading, large, title, mono}) {
+            f.dispose();
+        }
+        for (Sound s : sounds.values()) {
+            s.dispose();
+        }
+        for (Texture t : textures.values()) {
+            if (t != null) {
+                t.dispose();
+            }
+        }
+    }
+}
