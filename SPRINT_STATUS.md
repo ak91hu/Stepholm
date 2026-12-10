@@ -5,7 +5,7 @@ Aktuális sprint: 1 – "Járható váz: beszúró rendezés Megfigyelés és J�
 
 | Story | Cím | Agent | Státusz | Megjegyzés |
 |-------|-----|-------|---------|------------|
-| S1-01 | Build-alap, wrapper, verzióellenőrzés | build-engineer | IN_PROGRESS | |
+| S1-01 | Build-alap, wrapper, verzióellenőrzés | build-engineer | DONE | |
 | S1-02 | Tananyag-modell és lefedettség | algo-engineer | IN_PROGRESS | |
 | S1-03 | Minőségkapuk | build-engineer | IN_PROGRESS | |
 | S1-17 | Tiltott kifejezések kapuja | build-engineer | IN_PROGRESS | |
