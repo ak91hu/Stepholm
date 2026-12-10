@@ -1,0 +1,122 @@
+{
+ "com.badlogic.gdx.graphics.Color": {
+  "bg_depth": {
+   "r": 0.0549,
+   "g": 0.0667,
+   "b": 0.0863,
+   "a": 1
+  },
+  "panel_base": {
+   "r": 0.102,
+   "g": 0.1176,
+   "b": 0.1412,
+   "a": 1
+  },
+  "text_1": {
+   "r": 0.9569,
+   "g": 0.9451,
+   "b": 0.9176,
+   "a": 1
+  },
+  "text_2": {
+   "r": 0.7255,
+   "g": 0.702,
+   "b": 0.6549,
+   "a": 1
+  },
+  "text_cap": {
+   "r": 0.6118,
+   "g": 0.5882,
+   "b": 0.5412,
+   "a": 1
+  },
+  "signal": {
+   "r": 0.949,
+   "g": 0.698,
+   "b": 0.2,
+   "a": 1
+  },
+  "key": {
+   "r": 0.4784,
+   "g": 0.6549,
+   "b": 1.0,
+   "a": 1
+  },
+  "ok": {
+   "r": 0.2471,
+   "g": 0.749,
+   "b": 0.498,
+   "a": 1
+  },
+  "bad": {
+   "r": 0.898,
+   "g": 0.2824,
+   "b": 0.302,
+   "a": 1
+  },
+  "info": {
+   "r": 0.3098,
+   "g": 0.6902,
+   "b": 0.7765,
+   "a": 1
+  }
+ },
+ "com.badlogic.gdx.scenes.scene2d.ui.Button$ButtonStyle": {
+  "default": {
+   "up": "btn_normal",
+   "over": "btn_hover",
+   "down": "btn_pressed",
+   "disabled": "btn_disabled"
+  },
+  "toggle": {
+   "up": "toggle_off",
+   "checked": "toggle_on",
+   "down": "toggle_on"
+  }
+ },
+ "com.badlogic.gdx.scenes.scene2d.ui.TextButton$TextButtonStyle": {
+  "default": {
+   "up": "btn_normal",
+   "over": "btn_hover",
+   "down": "btn_pressed",
+   "disabled": "btn_disabled",
+   "font": "body",
+   "fontColor": "text_1",
+   "disabledFontColor": "text_cap"
+  }
+ },
+ "com.badlogic.gdx.scenes.scene2d.ui.Label$LabelStyle": {
+  "default": {
+   "font": "body",
+   "fontColor": "text_1"
+  },
+  "caption": {
+   "font": "small",
+   "fontColor": "text_2"
+  },
+  "heading": {
+   "font": "heading",
+   "fontColor": "text_1"
+  },
+  "title": {
+   "font": "title",
+   "fontColor": "signal"
+  },
+  "code": {
+   "font": "mono",
+   "fontColor": "text_1"
+  }
+ },
+ "com.badlogic.gdx.scenes.scene2d.ui.Window$WindowStyle": {
+  "glass": {
+   "background": "panel_glass",
+   "titleFont": "title",
+   "titleFontColor": "text_1"
+  },
+  "card": {
+   "background": "panel_card",
+   "titleFont": "body",
+   "titleFontColor": "bg_depth"
+  }
+ }
+}
