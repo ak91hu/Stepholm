@@ -18,7 +18,7 @@ Aktuális sprint: 1 – "Járható váz: beszúró rendezés Megfigyelés és J�
 | S1-07 | Hangszintézis | algo-engineer | DONE | |
 | S1-18 | Hang-pipeline, hangkapu, Rendezőpályaudvar hangja | audio-designer | DONE | |
 | S1-08 | Magyar szövegek, T03-szintek | content-author | DONE | |
-| S1-20 | Kétnyelvű felület alapjai (HU/EN) | content-author | IN_PROGRESS | |
+| S1-20 | Kétnyelvű felület alapjai (HU/EN) | content-author | DONE | |
 | S1-09 | Magyar ékezetes font | gdx-engineer | DONE | |
 | S1-15 | Art pipeline, Rendezőpályaudvar | art-pipeline | IN_PROGRESS | |
 | S1-19 | Fotoreál UI-anyagkészlet, NinePatch-skin | art-pipeline | IN_PROGRESS | |

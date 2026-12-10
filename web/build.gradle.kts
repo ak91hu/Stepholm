@@ -37,7 +37,7 @@ gdxTeaVM {
     assets(rootDir.resolve("assets"))
     js("release") {
         mainClass.set("codeworld.web.WebLauncher")
-        htmlTitle.set("CodeWorld")
+        htmlTitle.set("Stepholm")
         // Own loader (web/src/main/webapp/index.html), installed by webDist.
         generateIndexHtml.set(false)
         copyLoadingAsset.set(false)
@@ -50,7 +50,7 @@ val webappDir = layout.buildDirectory.dir("dist/js/release/webapp")
 
 val webDist = tasks.register("webDist") {
     group = "build"
-    description = "JavaScript web build with the CodeWorld loader and PWA manifest (web/build/dist/js/release/webapp)."
+    description = "JavaScript web build with the Stepholm loader and PWA manifest (web/build/dist/js/release/webapp)."
     dependsOn(jsBuildTask)
     val shell = layout.projectDirectory.dir("src/main/webapp")
     val out = webappDir

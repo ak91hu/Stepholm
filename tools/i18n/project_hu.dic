@@ -1,0 +1,9 @@
+# Projektszótár (hu): csak szótárban nem szereplő, jogos szavak – eljárásnevek, jelölések, a játék neve.
+# Soronként egy szó; „#” után megjegyzés.
+Stepholm        # a játék neve
+Esc             # billentyűnév
+RSA             # eljárásnév (Rivest–Shamir–Adleman)
+prefixfüggvény  # szakszó a magyar kiadásból (terms_hu)
+# A spylls a hu_HU szótár kétszintű toldalékolását nem minden esetben bontja; a hunspell ismeri ezeket:
+te              # személyes névmás (tegező szöveg: „a te válaszod”)
+sorok           # „elsőbbségi sorok”

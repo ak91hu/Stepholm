@@ -60,8 +60,34 @@ tasks.jacocoTestCoverageVerification {
     }
 }
 
+val i18nPython = listOf(".venv-i18n/Scripts/python.exe", ".venv-i18n/bin/python")
+    .map { rootDir.resolve(it) }.firstOrNull { it.exists() } ?: rootDir.resolve(".venv-i18n/Scripts/python.exe")
+val spellcheckReport = layout.buildDirectory.file("reports/spellcheck.txt")
+
+val spellcheck = tasks.register<Exec>("spellcheck") {
+    group = "verification"
+    description = "Hunspell hu_HU + en_GB with the project word lists over the i18n texts: 0 unknown words (tools/i18n/spellcheck.py)."
+    val script = rootDir.resolve("tools/i18n/spellcheck.py")
+    inputs.files(fileTree("src/main/resources/i18n") { include("messages_*.properties", "misconceptions_*.json") })
+    inputs.files(script, rootDir.resolve("tools/i18n/project_hu.dic"), rootDir.resolve("tools/i18n/project_en.dic"))
+    outputs.file(spellcheckReport)
+    executable = i18nPython.absolutePath
+    args("-I", script.absolutePath)
+    val report = spellcheckReport
+    val python = i18nPython
+    doFirst {
+        if (!python.exists()) {
+            throw GradleException("Missing $python: python -m venv .venv-i18n && .venv-i18n/Scripts/python -m pip install spylls")
+        }
+    }
+    doLast {
+        report.get().asFile.writeText("SPELLCHECK PASSED\n")
+    }
+}
+
 tasks.check {
     dependsOn(tasks.jacocoTestCoverageVerification)
+    dependsOn(spellcheck)
 }
 
 val sprintNumber = providers.gradleProperty("sprint").orElse("1")

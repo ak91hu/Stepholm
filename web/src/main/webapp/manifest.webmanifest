@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "CodeWorld",
-  "short_name": "CodeWorld",
+  "name": "Stepholm",
+  "short_name": "Stepholm",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
