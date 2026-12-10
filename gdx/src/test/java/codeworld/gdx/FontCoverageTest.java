@@ -1,0 +1,63 @@
+package codeworld.gdx;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+/** S1-09: every BMFont used by the game has all 18 Hungarian accented letters (no GL needed). */
+class FontCoverageTest {
+
+    static final String HUNGARIAN = "áéíóöőúüűÁÉÍÓÖŐÚÜŰ";
+    static final Path FONTS = Path.of("..", "assets", "fonts");
+
+    static Stream<Path> fonts() throws IOException {
+        List<Path> l = new ArrayList<>();
+        try (Stream<Path> s = Files.list(FONTS)) {
+            s.filter(p -> p.toString().endsWith(".fnt")).sorted().forEach(l::add);
+        }
+        assertThat(l).extracting(p -> p.getFileName().toString())
+                .contains("inter-20.fnt", "inter-26.fnt", "inter-34.fnt", "inter-52.fnt", "anton-96.fnt", "mono-22.fnt");
+        return l.stream();
+    }
+
+    static Set<Integer> chars(Path fnt) throws IOException {
+        Set<Integer> ids = new HashSet<>();
+        Matcher m = Pattern.compile("(?m)^char id=(\\d+)\\s").matcher(Files.readString(fnt, StandardCharsets.UTF_8));
+        while (m.find()) {
+            ids.add(Integer.parseInt(m.group(1)));
+        }
+        return ids;
+    }
+
+    @ParameterizedTest
+    @MethodSource("fonts")
+    void hasAllHungarianLetters(Path fnt) throws IOException {
+        Set<Integer> ids = chars(fnt);
+        assertThat(HUNGARIAN.codePoints().boxed().toList()).hasSize(18).allSatisfy(cp -> assertThat(ids).contains(cp));
+        assertThat(ids).contains((int) 'ő', (int) 'ű', (int) 'Ő', (int) 'Ű');
+    }
+
+    @ParameterizedTest
+    @MethodSource("fonts")
+    void hasTextbookSymbols(Path fnt) throws IOException {
+        if (fnt.getFileName().toString().startsWith("anton")) {
+            return;
+        }
+        Set<Integer> ids = chars(fnt);
+        for (int cp : "←‥▹−×·–…".codePoints().toArray()) {
+            assertThat(ids).as("U+%04X in %s", cp, fnt.getFileName()).contains(cp);
+        }
+    }
+}
