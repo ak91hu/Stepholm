@@ -1,6 +1,13 @@
 package codeworld.content;
 
+import codeworld.algo.sort.BucketSort;
+import codeworld.algo.sort.CountingSort;
+import codeworld.algo.sort.HeapSort;
 import codeworld.algo.sort.InsertionSort;
+import codeworld.algo.sort.MergeSort;
+import codeworld.algo.sort.QuickSort;
+import codeworld.algo.sort.RadixSort;
+import codeworld.algo.sort.RandomizedQuickSort;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,7 +16,14 @@ import java.util.Map;
 public final class AlgorithmRegistry {
 
     private static final AlgorithmRegistry STANDARD = new AlgorithmRegistry(List.of(
-            PlayableAlgorithm.ofArray(new InsertionSort(), LevelInput.IntArray.class, Level::questions)));
+            PlayableAlgorithm.ofArray(new InsertionSort(), LevelInput.IntArray.class, Level::questions),
+            PlayableAlgorithm.ofArray(new MergeSort(), LevelInput.IntArray.class, QuestionSelector.all()),
+            PlayableAlgorithm.ofArray(new HeapSort(), LevelInput.IntArray.class, QuestionSelector.all()),
+            PlayableAlgorithm.ofArray(new QuickSort(), LevelInput.IntArray.class, QuestionSelector.all()),
+            PlayableAlgorithm.ofArray(new RandomizedQuickSort(), LevelInput.IntArray.class, QuestionSelector.all()),
+            PlayableAlgorithm.ofArray(new CountingSort(), LevelInput.IntArray.class, QuestionSelector.all()),
+            PlayableAlgorithm.ofArray(new RadixSort(), LevelInput.IntArray.class, QuestionSelector.all()),
+            PlayableAlgorithm.ofArray(new BucketSort(), LevelInput.Fractions.class, QuestionSelector.all())));
 
     private final Map<String, PlayableAlgorithm> byId;
 

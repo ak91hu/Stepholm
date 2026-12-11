@@ -4,7 +4,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import codeworld.algo.Algorithm;
+import codeworld.algo.sort.BucketSort;
+import codeworld.algo.sort.CountingSort;
+import codeworld.algo.sort.HeapSort;
 import codeworld.algo.sort.InsertionSort;
+import codeworld.algo.sort.MergeSort;
+import codeworld.algo.sort.QuickSort;
+import codeworld.algo.sort.RadixSort;
+import codeworld.algo.sort.RandomizedQuickSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
@@ -66,9 +73,9 @@ class LevelGeneralizationTest {
 
     @Test
     void insertionSortLevelsGoThroughTheStandardRegistry() {
-        assertThat(AlgorithmRegistry.standard().ids()).containsExactly(InsertionSort.ID);
+        assertThat(AlgorithmRegistry.standard().ids()).startsWith(InsertionSort.ID);
         assertThat(AlgorithmRegistry.standard().contains(InsertionSort.ID)).isTrue();
-        assertThat(AlgorithmRegistry.standard().contains("MERGE-SORT")).isFalse();
+        assertThat(AlgorithmRegistry.standard().contains("TEST-DISTRIBUTE")).isFalse();
         for (Level l : LevelCatalog.forTopic(Topic.T03)) {
             assertThat(l.algorithmId()).isEqualTo(InsertionSort.ID);
             assertThat(l.levelInput()).isEqualTo(new LevelInput.IntArray(l.input()));
@@ -76,6 +83,28 @@ class LevelGeneralizationTest {
             assertThat(l.trace()).isEqualTo(new InsertionSort().run(l.input(), l.seed()));
             assertThat(l.session(Mode.PREDICT).askedDecisions()).isEqualTo(Level.questions(l.trace()));
         }
+    }
+
+    @Test
+    void standardRegistryRunsEverySortOfTheRailYard() {
+        AlgorithmRegistry r = AlgorithmRegistry.standard();
+        assertThat(r.ids()).containsExactly(InsertionSort.ID, MergeSort.ID, HeapSort.ID, QuickSort.ID,
+                RandomizedQuickSort.ID, CountingSort.ID, RadixSort.ID, BucketSort.ID);
+        int[] whole = {329, 457, 657, 839, 436, 720, 355};
+        int[] sorted = whole.clone();
+        Arrays.sort(sorted);
+        for (String id : List.of(MergeSort.ID, HeapSort.ID, QuickSort.ID, RandomizedQuickSort.ID, RadixSort.ID)) {
+            Trace t = r.get(id).run(new LevelInput.IntArray(whole), 3);
+            assertThat(t.algorithmId()).isEqualTo(id);
+            assertThat(t.finalValues()).as(id).containsExactly(sorted);
+            assertThat(r.get(id).questions().select(t)).isEqualTo(t.decisions());
+        }
+        Trace counting = r.get(CountingSort.ID).run(new LevelInput.IntArray(new int[] {2, 5, 3, 0, 2, 3, 0, 3}), 0);
+        assertThat(counting.finalState().array(CountingSort.B)).containsExactly(0, 0, 2, 2, 3, 3, 3, 5);
+        Trace bucket = r.get(BucketSort.ID).run(new LevelInput.Fractions(CLRS_8_4), 0);
+        assertThat(bucket.finalValues()).containsExactly(12, 17, 21, 23, 26, 39, 68, 72, 78, 94);
+        assertThatThrownBy(() -> r.get(BucketSort.ID).run(new LevelInput.IntArray(CLRS_8_4), 0))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test

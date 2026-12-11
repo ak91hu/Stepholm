@@ -70,12 +70,21 @@ class CurriculumTest {
     }
 
     @Test
-    void registryDeclaresT03Playable() {
+    void registryDeclaresT03PlayableAndTheSortingEngines() {
         CoverageRegistry r = CoverageRegistry.current();
         assertThat(r.level(Topic.T03)).isEqualTo(CoverageLevel.PLAYABLE);
         assertThat(r.entry(Topic.T03).evidence().levelIds()).containsExactly("T03-L1", "T03-L2", "T03-L3");
+        Map<Topic, String> engines = Map.of(Topic.T04, "MergeSort", Topic.T05, "HeapSort", Topic.T06, "QuickSort",
+                Topic.T07, "CountingSort", Topic.T08, "RadixSort", Topic.T09, "BucketSort");
+        for (Map.Entry<Topic, String> e : engines.entrySet()) {
+            Evidence ev = r.entry(e.getKey()).evidence();
+            assertThat(r.level(e.getKey())).isEqualTo(CoverageLevel.ENGINE);
+            assertThat(ev.algorithmClass()).isEqualTo("codeworld.algo.sort." + e.getValue());
+            assertThat(ev.testClasses()).contains("codeworld.algo.sort." + e.getValue() + "Test");
+            assertThat(ev.levelIds()).isEmpty();
+        }
         for (Topic t : Topic.values()) {
-            if (t != Topic.T03) {
+            if (t != Topic.T03 && !engines.containsKey(t)) {
                 assertThat(r.level(t)).isEqualTo(CoverageLevel.NONE);
             }
         }
@@ -97,7 +106,7 @@ class CurriculumTest {
         String md = new CoverageReport(CoverageRegistry.current()).markdown();
         assertThat(md).contains("| T03 | Beszúró rendezés | Rendezőpályaudvar | PLAYABLE |");
         assertThat(md).contains("`InsertionSort`").contains("szintek: T03-L1, T03-L2, T03-L3");
-        assertThat(md).contains("| T47 |").contains("- NONE: 46").contains("- PLAYABLE: 1");
+        assertThat(md).contains("| T47 |").contains("- NONE: 40").contains("- ENGINE: 6").contains("- PLAYABLE: 1");
         Path out = dir.resolve("sub/coverage.md");
         WriteCoverageReport.main(new String[] {out.toString()});
         assertThat(Files.readString(out, StandardCharsets.UTF_8)).isEqualTo(md);
