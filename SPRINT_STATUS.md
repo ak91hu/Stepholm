@@ -1,29 +1,44 @@
 # Sprint-állapot
 
-Aktuális sprint: 1 – "Járható váz: beszúró rendezés Megfigyelés és Jóslás módban"
-Ág: sprint/1
+Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Végrehajtás mód, a Növekedési verseny és a kvízbank"
+Ág: sprint/2
 
 | Story | Cím | Agent | Státusz | Megjegyzés |
 |-------|-----|-------|---------|------------|
-| S1-01 | Build-alap, wrapper, verzióellenőrzés | build-engineer | DONE | |
-| S1-02 | Tananyag-modell és lefedettség | algo-engineer | DONE | |
-| S1-03 | Minőségkapuk | build-engineer | DONE | |
-| S1-17 | Tiltott kifejezések kapuja | build-engineer | DONE | |
-| S1-13 | Web modul (gdx-teavm 1.6.2) | platform-engineer | DONE | |
-| S1-14 | Android modul, 16 KB-ellenőrzés | platform-engineer | DONE | |
-| S1-04 | Trace-mag | algo-engineer | DONE | |
-| S1-05 | Beszúró rendezés (T03) | algo-engineer | DONE | |
-| S1-06 | Játékszabályok | algo-engineer | DONE | |
-| S1-16 | Didaktika és végtelen gyakorlás (T03) | algo-engineer | DONE | |
-| S1-07 | Hangszintézis | algo-engineer | DONE | |
-| S1-18 | Hang-pipeline, hangkapu, Rendezőpályaudvar hangja | audio-designer | DONE | |
-| S1-08 | Magyar szövegek, T03-szintek | content-author | DONE | |
-| S1-20 | Kétnyelvű felület alapjai (HU/EN) | content-author | DONE | |
-| S1-09 | Magyar ékezetes font | gdx-engineer | DONE | |
-| S1-15 | Art pipeline, Rendezőpályaudvar | art-pipeline | DONE | teljes render 2026-12-11 (plate-ek 3,8 h, 285 sprite 4,1 h); rail-gate PASS, determinizmus 18/18 |
-| S1-19 | Fotoreál UI-anyagkészlet, NinePatch-skin | art-pipeline | DONE | gdx-oldali skin-kód az S1-10 commitjában |
-| S1-10 | Alkalmazásváz, VisualProbe | gdx-engineer | DONE | 3. QA-körben PASS |
-| S1-11 | Szintképernyő, Megfigyelés/Jóslás | gdx-engineer | DONE | |
-| S1-12 | Vizuális ellenőrzés, README | gdx-engineer | DONE | |
+| S2-13 | Trace-mag bővítése: segédtömbök, edények, hívási keretek, általános szint | algo-engineer | TODO | |
+| S2-25 | Mellékvágány-variáns (L, R, B): plate-ek, slot-sprite-ok | art-pipeline | TODO | hosszú render (≤ 11 h), leválasztott folyamat |
+| S2-26 | Edény-variáns: plate-ek, sprite-ok | art-pipeline | TODO | hosszú render (≤ 8 h), leválasztott folyamat |
+| S2-27 | Dioráma és Főmenü-renderek | art-pipeline | TODO | hosszú render (≤ 7 h), leválasztott folyamat |
+| S2-28 | Menütéma | audio-designer | TODO | |
+| S2-03 | Összefésülő rendezés, rekurziós fa adatai | algo-engineer | TODO | |
+| S2-04 | Kupacrendezés: MAX-HEAPIFY, BUILD-MAX-HEAP, HEAPSORT | algo-engineer | TODO | |
+| S2-05 | Gyorsrendezés: PARTITION, RANDOMIZED-QUICKSORT | algo-engineer | TODO | |
+| S2-06 | Leszámláló, számjegyes és edényrendezés | algo-engineer | TODO | |
+| S2-08 | Növekedési verseny core | algo-engineer | TODO | |
+| S2-01 | Végrehajtás mód a core-ban | algo-engineer | TODO | |
+| S2-14 | Hibás modellek a rendezés-fejezethez (D2) | algo-engineer | TODO | |
+| S2-15 | Feladatgenerátorok T04–T06 | algo-engineer | TODO | |
+| S2-16 | Feladatgenerátorok T07–T09 | algo-engineer | TODO | |
+| S2-17 | Feladatgenerátorok T01–T02 | algo-engineer | TODO | |
+| S2-18 | Adaptív motor, Gyakorlópálya-session, adaptív szimuláció (D2) | algo-engineer | TODO | |
+| S2-10 | Kvízmodell és kvízbank, T01/T02 szintszövegek | content-author | TODO | |
+| S2-11 | Szintek és tévhitek T04–T09 | content-author | TODO | |
+| S2-20 | Tanítási terv T01–T09 oktatói jóváhagyásra (D2) | content-author | TODO | a végső jóváhagyás a felhasználóé |
+| S2-F1 | Feladatműhely-keret (core codeworld.puzzle), sablonok, puzzleGate | puzzle-designer | TODO | |
+| S2-F2 | P01 Vágányfoglalás (K04), HU/EN, arany adatok | puzzle-designer | TODO | |
+| S2-21 | Web: Wasm GC build, funkciódetektálás (P2) | platform-engineer | TODO | |
+| S2-22 | Android: immerzív mód, insets, haptika (P2) | platform-engineer | TODO | |
+| S2-23 | Zenemotor asztalon és weben, MP3-kalibráció (P2) | platform-engineer | TODO | |
+| S2-24 | Android zenemotor: AudioTrackMusicEngine (P2) | platform-engineer | TODO | |
+| S2-07 | Fa- és rekurziónézet, segédtömbök és edények | gdx-engineer | TODO | |
+| S2-02 | Végrehajtás interakciók a képernyőn | gdx-engineer | TODO | |
+| S2-09 | Növekedési verseny képernyő | gdx-engineer | TODO | |
+| S2-19 | Gyakorlópálya képernyő | gdx-engineer | TODO | |
+| S2-31 | Feladatműhely képernyő (S21), Saját kód | gdx-engineer | TODO | |
+| S2-29 | Főmenü és szektortérkép az új renderekkel, menütéma | gdx-engineer | TODO | |
+| S2-30 | Sprint 2 kapu: COMPLETE-bizonyíték, terv-jóváhagyás, szimuláció | build-engineer | TODO | |
+| S2-12 | Probe-képek, lefedettségi riport | gdx-engineer | TODO | |
 
 Státuszok: TODO, IN_PROGRESS, DONE, BLOCKED (ok a megjegyzésben). A story-k a táblázat sorrendjében (függőségi sorrend) készülnek.
+
+A Sprint 1 lezárva: tag `sprint-1`, review: `docs/sprints/S1-review.md`.
