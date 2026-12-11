@@ -17,6 +17,8 @@ run('railyard_game', lambda: R.build([2, 4, 5, 6, None, 3], key_value=1, key_slo
 run('railyard_run', lambda: R.build([1, 4, 6, None, 3, 2], key_value=5, key_slot=4, compare_slot=3, cam='game', world=4))
 run('railyard_detail', lambda: R.build([1, 2, 3, 4, 5, 6], cam='detail'))
 for w in (1, 2, 3, 4, 5):
+    run('railyard_plate_w%d' % w, lambda w=w: R.build([None] * 6, cam='game', world=w))
+for w in (1, 2, 3, 4, 5):
     run('railyard_menu_w%d' % w, lambda w=w: R.build([5, 2, 4, 6, 1, 3], cam='menu', world=w))
 run('forest', lambda: F.build())
 json.dump(out, open(sys.argv[-1], 'w'), indent=1)

@@ -47,11 +47,12 @@ public final class Surfaces {
     /**
      * The smoke tint is the token value (× 0.64 dark, × 0.48 light, spec 9.4) with a slight cold shift and the
      * extra density the measured text contrast needs over the bright warehouse wall: the rendered frosted
-     * glass adds its own lit veil (about 25 % alpha) over the smoke, so the smoke is a third darker.
+     * glass adds its own lit veil (about 25 % alpha) over the smoke, so the smoke is 0.58 of the token: the brightest
+     * full-quality plates (worlds 2 and 5) still keep every label at 4.5 : 1.
      */
     public Surfaces(Skin skin, Backdrop backdrop, UiKit kit, Tokens tokens) {
-        float d = tokens.tintDark() * 0.65f;
-        float l = tokens.tintLight() * 0.65f;
+        float d = tokens.tintDark() * 0.58f;
+        float l = tokens.tintLight() * 0.58f;
         smokeDark = new Color(d * 0.78f, d * 0.81f, d * 0.875f, 1f);
         smokeLight = new Color(l * 0.69f, l * 0.73f, l * 0.81f, 1f);
         this.skin = skin;

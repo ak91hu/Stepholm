@@ -1,0 +1,18 @@
+{
+ "file": "slot1_v3_w1.png",
+ "world": 1,
+ "offset": [
+  384,
+  738
+ ],
+ "size": [
+  420,
+  330
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "fog_transmittance": 0.7423
+}

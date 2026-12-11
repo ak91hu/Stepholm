@@ -20,7 +20,7 @@ Aktuális sprint: 1 – "Járható váz: beszúró rendezés Megfigyelés és J�
 | S1-08 | Magyar szövegek, T03-szintek | content-author | DONE | |
 | S1-20 | Kétnyelvű felület alapjai (HU/EN) | content-author | DONE | |
 | S1-09 | Magyar ékezetes font | gdx-engineer | DONE | |
-| S1-15 | Art pipeline, Rendezőpályaudvar | art-pipeline | IN_PROGRESS | kód kész, determinizmus OK; teljes render (`build_rail.py -- --only all --force --tiles 6`, kb. 7–8 óra) szünetel |
+| S1-15 | Art pipeline, Rendezőpályaudvar | art-pipeline | DONE | teljes render 2026-12-11 (plate-ek 3,8 h, 285 sprite 4,1 h); rail-gate PASS, determinizmus 18/18 |
 | S1-19 | Fotoreál UI-anyagkészlet, NinePatch-skin | art-pipeline | DONE | gdx-oldali skin-kód az S1-10 commitjában |
 | S1-10 | Alkalmazásváz, VisualProbe | gdx-engineer | DONE | 3. QA-körben PASS |
 | S1-11 | Szintképernyő, Megfigyelés/Jóslás | gdx-engineer | DONE | |

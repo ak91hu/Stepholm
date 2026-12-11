@@ -1,0 +1,18 @@
+{
+ "file": "slot4_v4_w4.png",
+ "world": 4,
+ "offset": [
+  1577,
+  729
+ ],
+ "size": [
+  332,
+  320
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "fog_transmittance": 0.9831
+}

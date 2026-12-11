@@ -21,18 +21,30 @@ def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
+RENDER_THREADS = 8
+RENDER_SEED = 0
+
+
 def render_setup(w=1600, h=900, samples=64, exposure=0.0, look='AgX - Medium High Contrast', bounces=6, normalize=True):
     sc = bpy.context.scene
     if normalize:
         print('NORMALIZED', normalize_materials())
     sc.render.engine = 'CYCLES'
     sc.cycles.device = 'CPU'
+    # determinism: fixed thread count, sampling seed and CPU denoiser (same command -> same bytes)
+    sc.render.threads_mode = 'FIXED'
+    sc.render.threads = RENDER_THREADS
+    sc.cycles.seed = RENDER_SEED
+    sc.cycles.use_animated_seed = False
     sc.cycles.samples = samples
     sc.cycles.use_adaptive_sampling = True
-    sc.cycles.adaptive_threshold = 0.03
+    sc.cycles.adaptive_threshold = 0.05
     sc.cycles.use_denoising = True
+    sc.cycles.denoiser = 'OPENIMAGEDENOISE'
+    sc.cycles.denoising_use_gpu = False
+    sc.cycles.denoising_prefilter = 'ACCURATE'
     sc.cycles.max_bounces = bounces
-    sc.cycles.diffuse_bounces = 3
+    sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 3
     sc.cycles.transmission_bounces = 6
     sc.cycles.transparent_max_bounces = 8
@@ -77,7 +89,7 @@ def _noise(nt, scale, detail=8, rough=0.6, coord='Object'):
     tc = nt.nodes.new('ShaderNodeTexCoord')
     nz = nt.nodes.new('ShaderNodeTexNoise')
     nz.inputs['Scale'].default_value = scale
-    nz.inputs['Detail'].default_value = detail
+    nz.inputs['Detail'].default_value = min(detail, 6)   # finer octaves are far below a pixel and only cost time
     nz.inputs['Roughness'].default_value = rough
     nt.links.new(tc.outputs[coord], nz.inputs['Vector'])
     return nz, tc
@@ -117,24 +129,86 @@ def _bump(nt, height, strength, distance=0.02, normal=None):
     return b.outputs[0]
 
 
-def mat_paint(name, hexcolor, rust=0.25, dirt=0.45, rough=0.42, scale=3.0, corrugate=0.0, rib=0.12, axis='X', metallic=0.15, ao=True):
+def _math(nt, op, a, b=None, clamp=False):
+    n = nt.nodes.new('ShaderNodeMath')
+    n.operation = op
+    n.use_clamp = clamp
+    for src, dst in ((a, n.inputs[0]), (b, n.inputs[1])):
+        if src is None:
+            continue
+        if isinstance(src, (int, float)):
+            dst.default_value = src
+        else:
+            nt.links.new(src, dst)
+    return n.outputs[0]
+
+
+def edge_mask(nt, radius=0.035, samples=4):
+    """Convex/concave edge factor (0 on flat faces): 1 - dot(bevel normal, shading normal)."""
+    bv = nt.nodes.new('ShaderNodeBevel')
+    bv.samples = samples
+    bv.inputs['Radius'].default_value = radius
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    dp = nt.nodes.new('ShaderNodeVectorMath')
+    dp.operation = 'DOT_PRODUCT'
+    nt.links.new(bv.outputs['Normal'], dp.inputs[0])
+    nt.links.new(geo.outputs['Normal'], dp.inputs[1])
+    return _math(nt, 'SUBTRACT', 1.0, dp.outputs['Value'])
+
+
+def _streak_noise(nt, tc, scale):
+    """Vertically stretched noise (object space): run-off streaks below edges and fixings."""
+    mp = nt.nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (scale, scale, scale * 0.06)
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    sn = nt.nodes.new('ShaderNodeTexNoise')
+    sn.inputs['Scale'].default_value = 1.0
+    sn.inputs['Detail'].default_value = 5
+    sn.inputs['Roughness'].default_value = 0.55
+    nt.links.new(mp.outputs[0], sn.inputs['Vector'])
+    return sn
+
+
+def mat_paint(name, hexcolor, rust=0.25, dirt=0.45, rough=0.42, scale=3.0, corrugate=0.0, rib=0.12, axis='X', metallic=0.15, ao=True,
+              wear=0.5, streaks=0.35, fade=0.12):
+    """Painted metal/wood: sun-faded patches, fine grime, run-off streaks, edge wear (chipped paint -> primer/rust),
+    sparse rust spots, AO-driven dirt in creases (spec 9.2)."""
     m, nt, bsdf = _nodes(name)
     paint = srgb(hexcolor)
     nz, tc = _noise(nt, scale, 10, 0.62)
-    rust_mask = _ramp(nt, nz.outputs['Fac'], 0.62 - rust * 0.25, 0.70 - rust * 0.25)
     nz2, _ = _noise(nt, scale * 9, 6, 0.7)
-    grime = _ramp(nt, nz2.outputs['Fac'], 0.35, 0.75, (0.55, 0.52, 0.48, 1), (1, 1, 1, 1))
-    col = _mix(nt, 1.0, paint, grime.outputs[0], 'MULTIPLY')
-    rustcol = _mix(nt, nz2.outputs['Fac'], srgb('#5a2c14'), srgb('#9a5226'))
-    col = _mix(nt, rust_mask.outputs[0], col, rustcol)
+    lo = tuple(c * (1 - fade) for c in paint[:3]) + (1,)
+    hi = tuple(min(1.0, c * (1 + fade) + 0.012 * fade / 0.12) for c in paint[:3]) + (1,)
+    faded = _ramp(nt, nz.outputs['Fac'], 0.3, 0.72, lo, hi)
+    grime = _ramp(nt, nz2.outputs['Fac'], 0.35, 0.75, (0.62, 0.59, 0.55, 1), (1, 1, 1, 1))
+    col = _mix(nt, 1.0, faded.outputs[0], grime.outputs[0], 'MULTIPLY')
+    if streaks > 0:
+        sn = _streak_noise(nt, tc, scale * 6)
+        st = _ramp(nt, sn.outputs['Fac'], 0.48, 0.78, (1, 1, 1, 1), (1 - 0.42 * streaks, 1 - 0.47 * streaks, 1 - 0.56 * streaks, 1))
+        col = _mix(nt, 1.0, col, st.outputs[0], 'MULTIPLY')
+    spots = _ramp(nt, nz.outputs['Fac'], 0.71 - rust * 0.22, 0.74 - rust * 0.22)
+    if wear > 0:
+        nzc, _ = _noise(nt, scale * 16, 8, 0.72)
+        e = _math(nt, 'MULTIPLY', edge_mask(nt), 6.0 + 14.0 * wear)
+        chip = _math(nt, 'MULTIPLY', e, nzc.outputs['Fac'])
+        chipm = _ramp(nt, chip, 0.42, 0.5)
+        rust_mask = _math(nt, 'MAXIMUM', chipm.outputs[0], spots.outputs[0])
+    else:
+        rust_mask = spots.outputs[0]
+    rustcol = _ramp(nt, nz2.outputs['Fac'], 0.38, 0.66, srgb('#4b2716'), srgb('#8a4b24'))
+    primer = _mix(nt, nz.outputs['Fac'], srgb('#6e6a63'), rustcol.outputs[0])
+    col = _mix(nt, rust_mask, col, primer)
     if ao and dirt > 0:
         aon = nt.nodes.new('ShaderNodeAmbientOcclusion')
+        aon.samples = 6
         aon.inputs['Distance'].default_value = 0.35
         aor = _ramp(nt, aon.outputs['AO'], 0.15, 0.95, (1 - dirt, 1 - dirt * 1.05, 1 - dirt * 1.15, 1), (1, 1, 1, 1))
         col = _mix(nt, 1.0, col, aor.outputs[0], 'MULTIPLY')
     nt.links.new(col, bsdf.inputs['Base Color'])
-    rr = _ramp(nt, rust_mask.outputs[0], 0.0, 1.0, (rough, rough, rough, 1), (0.85, 0.85, 0.85, 1))
-    nt.links.new(rr.outputs[0], bsdf.inputs['Roughness'])
+    rr = _ramp(nt, rust_mask, 0.0, 1.0, (rough, rough, rough, 1), (0.85, 0.85, 0.85, 1))
+    rg = _ramp(nt, nz2.outputs['Fac'], 0.3, 0.8, (0.9, 0.9, 0.9, 1), (1.15, 1.15, 1.15, 1))
+    rough_s = _mix(nt, 1.0, rr.outputs[0], rg.outputs[0], 'MULTIPLY')
+    nt.links.new(rough_s, bsdf.inputs['Roughness'])
     bsdf.inputs['Metallic'].default_value = metallic
     height = nz2.outputs['Fac']
     normal = _bump(nt, height, 0.08, 0.01)
@@ -146,7 +220,7 @@ def mat_paint(name, hexcolor, rust=0.25, dirt=0.45, rough=0.42, scale=3.0, corru
         wv.inputs['Scale'].default_value = 2 * math.pi / (20 * rib)
         nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
         normal = _bump(nt, wv.outputs['Fac'], corrugate, 0.03, normal)
-    rb = _bump(nt, rust_mask.outputs[0], 0.25, 0.004, normal)
+    rb = _bump(nt, rust_mask, 0.3, 0.004, normal)
     nt.links.new(rb, bsdf.inputs['Normal'])
     return m
 
@@ -193,6 +267,14 @@ def mat_wood(name, light='#8a6844', dark='#4a3220', rough=0.7, scale=2.0, weathe
     col = r.outputs[0]
     if weather > 0:
         col = _mix(nt, weather, col, srgb('#77736b'))
+        # worn, silver-grey arrises: edge wear on timber (spec 9.2)
+        e = _math(nt, 'MULTIPLY', edge_mask(nt, 0.03), 9.0, clamp=True)
+        col = _mix(nt, _math(nt, 'MULTIPLY', e, weather), col, srgb('#8c877d'))
+    aon = nt.nodes.new('ShaderNodeAmbientOcclusion')
+    aon.samples = 6
+    aon.inputs['Distance'].default_value = 0.25
+    aor = _ramp(nt, aon.outputs['AO'], 0.2, 0.95, (0.55, 0.52, 0.48, 1), (1, 1, 1, 1))
+    col = _mix(nt, 1.0, col, aor.outputs[0], 'MULTIPLY')
     nt.links.new(col, bsdf.inputs['Base Color'])
     bsdf.inputs['Roughness'].default_value = rough
     nt.links.new(_bump(nt, grain, 0.35, 0.01), bsdf.inputs['Normal'])
@@ -229,6 +311,224 @@ def mat_concrete(name, hexcolor='#8f8c86', scale=3, rough=0.85, stains=0.4):
     bsdf.inputs['Roughness'].default_value = rough
     nt.links.new(_bump(nt, nz2.outputs['Fac'], 0.25, 0.01), bsdf.inputs['Normal'])
     return m
+
+
+def mat_apron(name, base='#8b877f', base2='#77736b', slab=(4.0, 3.0), joint=0.03, oil=0.5, cracks=0.6, wet=0.0, scale=1.0):
+    """Cast concrete apron: per-slab tone, sealed joints, hairline cracks, oil and tyre stains, aggregate,
+    puddles in the low spots (wet 0..1: share of standing water and damp sheen)."""
+    m, nt, bsdf = _nodes(name)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    br = nt.nodes.new('ShaderNodeTexBrick')
+    br.offset = 0.0
+    br.offset_frequency = 1
+    br.inputs['Scale'].default_value = 1.0
+    br.inputs['Mortar Size'].default_value = joint
+    br.inputs['Mortar Smooth'].default_value = 0.2
+    br.inputs['Brick Width'].default_value = slab[0]
+    br.inputs['Row Height'].default_value = slab[1]
+    br.inputs['Color1'].default_value = (0.15, 0.15, 0.15, 1)
+    br.inputs['Color2'].default_value = (0.85, 0.85, 0.85, 1)
+    br.inputs['Mortar'].default_value = (0.5, 0.5, 0.5, 1)
+    nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
+    tone = _mix(nt, br.outputs['Color'], srgb(base), srgb(base2))
+    nzL = nt.nodes.new('ShaderNodeTexNoise')
+    nzL.inputs['Scale'].default_value = 0.11 * scale
+    nzL.inputs['Detail'].default_value = 5
+    nzL.inputs['Roughness'].default_value = 0.62
+    nt.links.new(tc.outputs['Object'], nzL.inputs['Vector'])
+    stain = _ramp(nt, nzL.outputs['Fac'], 0.35, 0.68, (0.66, 0.64, 0.6, 1), (1, 1, 1, 1))
+    col = _mix(nt, 1.0, tone, stain.outputs[0], 'MULTIPLY')
+    vor = nt.nodes.new('ShaderNodeTexVoronoi')
+    vor.inputs['Scale'].default_value = 160
+    nt.links.new(tc.outputs['Object'], vor.inputs['Vector'])
+    agg = _ramp(nt, vor.outputs['Distance'], 0.0, 0.9, (0.78, 0.77, 0.75, 1), (1.04, 1.03, 1.02, 1))
+    col = _mix(nt, 1.0, col, agg.outputs[0], 'MULTIPLY')
+    nzF, _ = _noise(nt, 38 * scale, 8, 0.7)
+    fine = _ramp(nt, nzF.outputs['Fac'], 0.3, 0.75, (0.84, 0.83, 0.82, 1), (1.05, 1.05, 1.05, 1))
+    col = _mix(nt, 1.0, col, fine.outputs[0], 'MULTIPLY')
+    # hairline cracks: distorted Voronoi cell edges, only partly present
+    nzD, _ = _noise(nt, 0.9, 4, 0.5)
+    off = nt.nodes.new('ShaderNodeVectorMath')
+    off.operation = 'MULTIPLY_ADD'
+    nt.links.new(nzD.outputs['Color'], off.inputs[0])
+    off.inputs[1].default_value = (0.35, 0.35, 0.35)
+    nt.links.new(tc.outputs['Object'], off.inputs[2])
+    cv = nt.nodes.new('ShaderNodeTexVoronoi')
+    cv.feature = 'DISTANCE_TO_EDGE'
+    cv.inputs['Scale'].default_value = 0.55
+    nt.links.new(off.outputs[0], cv.inputs['Vector'])
+    cline = _ramp(nt, cv.outputs['Distance'], 0.0, 0.007, (1, 1, 1, 1), (0, 0, 0, 1))
+    nzC, _ = _noise(nt, 0.35, 3, 0.5)
+    cpart = _ramp(nt, nzC.outputs['Fac'], 0.64 - cracks * 0.1, 0.68 - cracks * 0.1)
+    crack = _math(nt, 'MULTIPLY', cline.outputs[0], cpart.outputs[0])
+    col = _mix(nt, _math(nt, 'MULTIPLY', crack, 0.75), col, srgb('#46433d'))
+    jm = _ramp(nt, br.outputs['Fac'], 0.3, 0.7)
+    col = _mix(nt, jm.outputs[0], col, srgb('#37342f'))
+    nzO, _ = _noise(nt, 0.42 * scale, 4, 0.55)
+    oilm = _ramp(nt, nzO.outputs['Fac'], 0.71 - oil * 0.06, 0.75 - oil * 0.06)
+    col = _mix(nt, _math(nt, 'MULTIPLY', oilm.outputs[0], 0.85), col, srgb('#2b2824'))
+    nzP, _ = _noise(nt, 0.16 * scale, 3, 0.45)
+    pud = _ramp(nt, nzP.outputs['Fac'], 0.66 - wet * 0.11, 0.672 - wet * 0.11)
+    damp = _ramp(nt, nzP.outputs['Fac'], 0.6 - wet * 0.14, 0.66 - wet * 0.11)
+    col = _mix(nt, _math(nt, 'MULTIPLY', damp.outputs[0], 0.45 + 0.2 * wet), col, (0.5, 0.48, 0.46, 1), 'MULTIPLY')
+    nt.links.new(col, bsdf.inputs['Base Color'])
+    r0 = 0.86 - 0.3 * wet
+    rgh = _ramp(nt, nzF.outputs['Fac'], 0.3, 0.8, (r0 - 0.06, 0, 0, 1), (r0 + 0.06, 0, 0, 1))
+    rgh = _mix(nt, oilm.outputs[0], rgh.outputs[0], (0.42, 0, 0, 1))
+    rgh = _mix(nt, damp.outputs[0], rgh, (0.32, 0, 0, 1))
+    rgh = _mix(nt, pud.outputs[0], rgh, (0.03, 0, 0, 1))
+    sep = nt.nodes.new('ShaderNodeSeparateColor')
+    nt.links.new(rgh, sep.inputs[0])
+    nt.links.new(sep.outputs[0], bsdf.inputs['Roughness'])
+    hgt = _math(nt, 'ADD', _math(nt, 'MULTIPLY', vor.outputs['Distance'], 0.4), nzF.outputs['Fac'])
+    hgt = _math(nt, 'SUBTRACT', hgt, _math(nt, 'MULTIPLY', jm.outputs[0], 1.2))
+    hgt = _math(nt, 'SUBTRACT', hgt, crack)
+    bs = _math(nt, 'MULTIPLY', _math(nt, 'SUBTRACT', 1.0, pud.outputs[0]), 0.35)
+    b = nt.nodes.new('ShaderNodeBump')
+    b.inputs['Distance'].default_value = 0.006
+    nt.links.new(bs, b.inputs['Strength'])
+    nt.links.new(hgt, b.inputs['Height'])
+    nt.links.new(b.outputs[0], bsdf.inputs['Normal'])
+    return m
+
+
+def mat_brick(name, c1='#7b3b2a', c2='#9a5a3f', mortar='#8f8a80', grime=0.5):
+    m, nt, bsdf = _nodes(name)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    mp = nt.nodes.new('ShaderNodeMapping')
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    mp.inputs['Rotation'].default_value = (math.pi / 2, 0, 0)       # wall faces -Y: brick pattern in the XZ plane
+    br = nt.nodes.new('ShaderNodeTexBrick')
+    br.offset = 0.5
+    br.inputs['Scale'].default_value = 1.0
+    br.inputs['Mortar Size'].default_value = 0.011
+    br.inputs['Brick Width'].default_value = 0.25
+    br.inputs['Row Height'].default_value = 0.077
+    br.inputs['Color1'].default_value = (0.1, 0.1, 0.1, 1)
+    br.inputs['Color2'].default_value = (0.9, 0.9, 0.9, 1)
+    nt.links.new(mp.outputs[0], br.inputs['Vector'])
+    col = _mix(nt, br.outputs['Color'], srgb(c1), srgb(c2))
+    nz, _ = _noise(nt, 30, 6, 0.6)
+    spec = _ramp(nt, nz.outputs['Fac'], 0.3, 0.75, (0.8, 0.8, 0.8, 1), (1.05, 1.03, 1.0, 1))
+    col = _mix(nt, 1.0, col, spec.outputs[0], 'MULTIPLY')
+    jm = _ramp(nt, br.outputs['Fac'], 0.3, 0.7)
+    col = _mix(nt, jm.outputs[0], col, srgb(mortar))
+    sn = _streak_noise(nt, tc, 4)
+    st = _ramp(nt, sn.outputs['Fac'], 0.45, 0.8, (1, 1, 1, 1), (1 - 0.5 * grime, 1 - 0.52 * grime, 1 - 0.55 * grime, 1))
+    col = _mix(nt, 1.0, col, st.outputs[0], 'MULTIPLY')
+    aon = nt.nodes.new('ShaderNodeAmbientOcclusion')
+    aon.samples = 6
+    aon.inputs['Distance'].default_value = 0.6
+    aor = _ramp(nt, aon.outputs['AO'], 0.2, 0.95, (0.6, 0.58, 0.55, 1), (1, 1, 1, 1))
+    col = _mix(nt, 1.0, col, aor.outputs[0], 'MULTIPLY')
+    nt.links.new(col, bsdf.inputs['Base Color'])
+    bsdf.inputs['Roughness'].default_value = 0.88
+    h = _math(nt, 'SUBTRACT', nz.outputs['Fac'], jm.outputs[0])
+    nt.links.new(_bump(nt, h, 0.6, 0.01), bsdf.inputs['Normal'])
+    return m
+
+
+def mat_grass(name, green='#556325', dry='#8b7c45'):
+    """Weeds in joints and ballast shoulders: per-instance hue between green and straw, thin-leaf translucency."""
+    m, nt, bsdf = _nodes(name)
+    oi = nt.nodes.new('ShaderNodeObjectInfo')
+    col = _mix(nt, oi.outputs['Random'], srgb(green), srgb(dry))
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 40
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    var = _ramp(nt, nz.outputs['Fac'], 0.3, 0.7, (0.75, 0.75, 0.72, 1), (1.05, 1.05, 1.0, 1))
+    col = _mix(nt, 1.0, col, var.outputs[0], 'MULTIPLY')
+    nt.links.new(col, bsdf.inputs['Base Color'])
+    bsdf.inputs['Roughness'].default_value = 0.6
+    out = [n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'][0]
+    tr = nt.nodes.new('ShaderNodeBsdfTranslucent')
+    nt.links.new(col, tr.inputs['Color'])
+    mx = nt.nodes.new('ShaderNodeMixShader')
+    mx.inputs[0].default_value = 0.3
+    nt.links.new(bsdf.outputs[0], mx.inputs[1])
+    nt.links.new(tr.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs[0])
+    return m
+
+
+def tuft_mesh(name, seed, blades=11, h=(0.1, 0.32), spread=0.05, mat=None):
+    """A clump of tapered, bent grass blades (metres)."""
+    rnd = random.Random(seed)
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    for _ in range(blades):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(0, spread)
+        x0, y0 = r * math.cos(a), r * math.sin(a)
+        hh = rnd.uniform(*h)
+        lean = rnd.uniform(0.15, 0.8)
+        la = rnd.uniform(0, 2 * math.pi)
+        w = rnd.uniform(0.004, 0.009)
+        px, py = -math.sin(la + 0.7), math.cos(la + 0.7)
+        prev = None
+        n = 4
+        for k in range(n + 1):
+            t = k / n
+            cx = x0 + math.cos(la) * lean * hh * t * t
+            cy = y0 + math.sin(la) * lean * hh * t * t
+            cz = hh * t * (1 - 0.25 * lean * t)
+            ww = w * (1 - t) + 0.0005
+            v1 = bm.verts.new((cx - px * ww, cy - py * ww, cz))
+            v2 = bm.verts.new((cx + px * ww, cy + py * ww, cz))
+            if prev:
+                bm.faces.new((prev[0], prev[1], v2, v1))
+            prev = (v1, v2)
+    bm.to_mesh(me)
+    bm.free()
+    if mat:
+        me.materials.append(mat)
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def rock_mesh(name, seed, mat=None, sub=1):
+    rnd = random.Random(seed)
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=1)
+    for v in bm.verts:
+        v.co *= 0.7 + rnd.random() * 0.55
+    bm.to_mesh(me)
+    bm.free()
+    if mat:
+        me.materials.append(mat)
+    return me
+
+
+def instance(name, me, loc, scale=(1, 1, 1), rot=(0, 0, 0)):
+    ob = link(bpy.data.objects.new(name, me))
+    ob.location = loc
+    ob.scale = scale
+    ob.rotation_euler = rot
+    return ob
+
+
+def extrude_x(name, profile, x0, x1, mat=None, loc_y=0.0):
+    """Prism along X from a closed (y, z) profile - ballast beds, kerbs, gutters."""
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    a = [bm.verts.new((x0, loc_y + y, z)) for y, z in profile]
+    b = [bm.verts.new((x1, loc_y + y, z)) for y, z in profile]
+    n = len(profile)
+    for i in range(n):
+        j = (i + 1) % n
+        bm.faces.new((a[i], a[j], b[j], b[i]))
+    bm.faces.new(list(reversed(a)))
+    bm.faces.new(b)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    ob = link(bpy.data.objects.new(name, me))
+    if mat:
+        me.materials.append(mat)
+    return ob
 
 
 def mat_simple(name, hexcolor, rough=0.5, metallic=0.0, emission=None, strength=0.0, transmission=0.0, ior=1.45, alpha=1.0, coat=0.0, sss=0.0):
@@ -504,6 +804,7 @@ def look(ob, target):
 def camera(loc, target, lens=40, fstop=None, focus=None, ortho=None, shift_y=0.0):
     cd = bpy.data.cameras.new('cam')
     cd.lens = lens
+    cd.clip_end = 60000.0
     cd.shift_y = shift_y
     if ortho:
         cd.type = 'ORTHO'
@@ -582,17 +883,74 @@ def plate_camera():
         cam.data.ortho_scale = cam.data.ortho_scale * 9 / 16
 
 
+def set_border(x0, y0, x1, y1):
+    """Render border in pixels (x right, y down; x1/y1 exclusive). The +0.25 px keeps Blender's float->int
+    truncation on the intended pixel, so the crop offset is exact."""
+    sc = bpy.context.scene
+    w, h = sc.render.resolution_x, sc.render.resolution_y
+    sc.render.use_border = True
+    sc.render.use_crop_to_border = True
+    sc.render.border_min_x, sc.render.border_max_x = (x0 + 0.25) / w, (x1 + 0.25) / w
+    sc.render.border_min_y, sc.render.border_max_y = (h - y1 + 0.25) / h, (h - y0 + 0.25) / h
+
+
+TILES = 3
+
+
+def render_tiled(path, tiles=None, overlap=48):
+    """Full-frame render in vertical strips (each denoised on its own: OpenImageDenoise needs far less memory),
+    cross-faded in the overlaps. Persistent data keeps the BVH between strips."""
+    import numpy as np
+    from PIL import Image
+    tiles = tiles or TILES
+    sc = bpy.context.scene
+    w, h = sc.render.resolution_x, sc.render.resolution_y
+    if tiles <= 1:
+        render(path)
+        return
+    keep = (sc.render.use_border, sc.render.use_crop_to_border, sc.render.use_persistent_data)
+    sc.render.use_persistent_data = True
+    acc = np.zeros((h, w, 4))
+    wsum = np.zeros((h, w, 1))
+    for i in range(tiles):
+        a, b = round(i * w / tiles), round((i + 1) * w / tiles)
+        x0, x1 = max(0, a - overlap), min(w, b + overlap)
+        set_border(x0, 0, x1, h)
+        tp = path[:-4] + '_tile%d.png' % i
+        render(tp)
+        im = np.asarray(Image.open(tp).convert('RGBA')).astype(np.float64)
+        os.remove(tp)
+        assert im.shape[1] == x1 - x0 and im.shape[0] == h, (im.shape, x0, x1)
+        xs = np.arange(x0, x1)
+        wt = np.ones(x1 - x0)
+        if x0 > 0:
+            wt = np.minimum(wt, np.clip((xs - x0 + 0.5) / (2 * overlap), 0, 1))
+        if x1 < w:
+            wt = np.minimum(wt, np.clip((x1 - xs - 0.5) / (2 * overlap), 0, 1))
+        acc[:, x0:x1] += im * wt[None, :, None]
+        wsum[:, x0:x1] += wt[None, :, None]
+    out = np.round(acc / np.maximum(wsum, 1e-9)).clip(0, 255).astype(np.uint8)
+    mode = 'RGBA' if sc.render.image_settings.color_mode == 'RGBA' else 'RGB'
+    Image.fromarray(out if mode == 'RGBA' else out[..., :3], mode).save(path)
+    sc.render.use_border, sc.render.use_crop_to_border, sc.render.use_persistent_data = keep
+
+
 def render_with_mask(path):
     """Beauty render, then a 1-sample transparent-film pass whose alpha is the sky mask (gate input)."""
     import time
     sc = bpy.context.scene
     t0 = time.time()
-    render(path)
+    render_tiled(path)
     print('BEAUTY_SECONDS', round(time.time() - t0, 1))
     keep = (sc.cycles.samples, sc.cycles.use_denoising, sc.render.film_transparent, sc.render.image_settings.color_mode)
     sc.cycles.samples, sc.cycles.use_denoising, sc.render.film_transparent = 1, False, True
     sc.render.image_settings.color_mode = 'RGBA'
+    sky_layer = [o for o in sc.objects if o.get('sky_layer') and not o.hide_render]   # haze volume, cloud deck: part of the sky
+    for o in sky_layer:
+        o.hide_render = True
     render(path[:-4] + '_alpha.png')
+    for o in sky_layer:
+        o.hide_render = False
     sc.cycles.samples, sc.cycles.use_denoising, sc.render.film_transparent, sc.render.image_settings.color_mode = keep
 
 

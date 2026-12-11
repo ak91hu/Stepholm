@@ -1,0 +1,18 @@
+{
+ "file": "key_v1.png",
+ "world": 3,
+ "offset": [
+  1187,
+  413
+ ],
+ "size": [
+  332,
+  299
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "fog_transmittance": 0.989
+}

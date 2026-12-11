@@ -1,0 +1,5996 @@
+{
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "key_slot": 3,
+ "note": "offsets are pixels on the high plate (3200x1440); scale by plate_width/3200 for mid/low",
+ "sprites": [
+  {
+   "file": "crane_w1.png",
+   "world": 1,
+   "offset": [
+    1103,
+    108
+   ],
+   "size": [
+    461,
+    1145
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7874,
+   "kind": "crane",
+   "slot": 3,
+   "value": 0
+  },
+  {
+   "file": "key_v1_w1.png",
+   "world": 1,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7587,
+   "kind": "key",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "key_v2_w1.png",
+   "world": 1,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7587,
+   "kind": "key",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "key_v3_w1.png",
+   "world": 1,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7587,
+   "kind": "key",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "key_v4_w1.png",
+   "world": 1,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7587,
+   "kind": "key",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "key_v5_w1.png",
+   "world": 1,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7587,
+   "kind": "key",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "key_v6_w1.png",
+   "world": 1,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7587,
+   "kind": "key",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "key_v7_w1.png",
+   "world": 1,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7587,
+   "kind": "key",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "key_v8_w1.png",
+   "world": 1,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7587,
+   "kind": "key",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot1_v1_w1.png",
+   "world": 1,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7423,
+   "kind": "slot",
+   "slot": 1,
+   "value": 1
+  },
+  {
+   "file": "slot1_v2_w1.png",
+   "world": 1,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7423,
+   "kind": "slot",
+   "slot": 1,
+   "value": 2
+  },
+  {
+   "file": "slot1_v3_w1.png",
+   "world": 1,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7423,
+   "kind": "slot",
+   "slot": 1,
+   "value": 3
+  },
+  {
+   "file": "slot1_v4_w1.png",
+   "world": 1,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7423,
+   "kind": "slot",
+   "slot": 1,
+   "value": 4
+  },
+  {
+   "file": "slot1_v5_w1.png",
+   "world": 1,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7423,
+   "kind": "slot",
+   "slot": 1,
+   "value": 5
+  },
+  {
+   "file": "slot1_v6_w1.png",
+   "world": 1,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7423,
+   "kind": "slot",
+   "slot": 1,
+   "value": 6
+  },
+  {
+   "file": "slot1_v7_w1.png",
+   "world": 1,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7423,
+   "kind": "slot",
+   "slot": 1,
+   "value": 7
+  },
+  {
+   "file": "slot1_v8_w1.png",
+   "world": 1,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7423,
+   "kind": "slot",
+   "slot": 1,
+   "value": 8
+  },
+  {
+   "file": "slot2_v1_w1.png",
+   "world": 1,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7506,
+   "kind": "slot",
+   "slot": 2,
+   "value": 1
+  },
+  {
+   "file": "slot2_v2_w1.png",
+   "world": 1,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7506,
+   "kind": "slot",
+   "slot": 2,
+   "value": 2
+  },
+  {
+   "file": "slot2_v3_w1.png",
+   "world": 1,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7506,
+   "kind": "slot",
+   "slot": 2,
+   "value": 3
+  },
+  {
+   "file": "slot2_v4_w1.png",
+   "world": 1,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7506,
+   "kind": "slot",
+   "slot": 2,
+   "value": 4
+  },
+  {
+   "file": "slot2_v5_w1.png",
+   "world": 1,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7506,
+   "kind": "slot",
+   "slot": 2,
+   "value": 5
+  },
+  {
+   "file": "slot2_v6_w1.png",
+   "world": 1,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7506,
+   "kind": "slot",
+   "slot": 2,
+   "value": 6
+  },
+  {
+   "file": "slot2_v7_w1.png",
+   "world": 1,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7506,
+   "kind": "slot",
+   "slot": 2,
+   "value": 7
+  },
+  {
+   "file": "slot2_v8_w1.png",
+   "world": 1,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7506,
+   "kind": "slot",
+   "slot": 2,
+   "value": 8
+  },
+  {
+   "file": "slot3_v1_w1.png",
+   "world": 1,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7544,
+   "kind": "slot",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "slot3_v2_w1.png",
+   "world": 1,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7544,
+   "kind": "slot",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "slot3_v3_w1.png",
+   "world": 1,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7544,
+   "kind": "slot",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "slot3_v4_w1.png",
+   "world": 1,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7544,
+   "kind": "slot",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "slot3_v5_w1.png",
+   "world": 1,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7544,
+   "kind": "slot",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "slot3_v6_w1.png",
+   "world": 1,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7544,
+   "kind": "slot",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "slot3_v7_w1.png",
+   "world": 1,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7544,
+   "kind": "slot",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "slot3_v8_w1.png",
+   "world": 1,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7544,
+   "kind": "slot",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot4_v1_w1.png",
+   "world": 1,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7532,
+   "kind": "slot",
+   "slot": 4,
+   "value": 1
+  },
+  {
+   "file": "slot4_v2_w1.png",
+   "world": 1,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7532,
+   "kind": "slot",
+   "slot": 4,
+   "value": 2
+  },
+  {
+   "file": "slot4_v3_w1.png",
+   "world": 1,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7532,
+   "kind": "slot",
+   "slot": 4,
+   "value": 3
+  },
+  {
+   "file": "slot4_v4_w1.png",
+   "world": 1,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7532,
+   "kind": "slot",
+   "slot": 4,
+   "value": 4
+  },
+  {
+   "file": "slot4_v5_w1.png",
+   "world": 1,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7532,
+   "kind": "slot",
+   "slot": 4,
+   "value": 5
+  },
+  {
+   "file": "slot4_v6_w1.png",
+   "world": 1,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7532,
+   "kind": "slot",
+   "slot": 4,
+   "value": 6
+  },
+  {
+   "file": "slot4_v7_w1.png",
+   "world": 1,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7532,
+   "kind": "slot",
+   "slot": 4,
+   "value": 7
+  },
+  {
+   "file": "slot4_v8_w1.png",
+   "world": 1,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7532,
+   "kind": "slot",
+   "slot": 4,
+   "value": 8
+  },
+  {
+   "file": "slot5_v1_w1.png",
+   "world": 1,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7473,
+   "kind": "slot",
+   "slot": 5,
+   "value": 1
+  },
+  {
+   "file": "slot5_v2_w1.png",
+   "world": 1,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7473,
+   "kind": "slot",
+   "slot": 5,
+   "value": 2
+  },
+  {
+   "file": "slot5_v3_w1.png",
+   "world": 1,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7473,
+   "kind": "slot",
+   "slot": 5,
+   "value": 3
+  },
+  {
+   "file": "slot5_v4_w1.png",
+   "world": 1,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7473,
+   "kind": "slot",
+   "slot": 5,
+   "value": 4
+  },
+  {
+   "file": "slot5_v5_w1.png",
+   "world": 1,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7473,
+   "kind": "slot",
+   "slot": 5,
+   "value": 5
+  },
+  {
+   "file": "slot5_v6_w1.png",
+   "world": 1,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7473,
+   "kind": "slot",
+   "slot": 5,
+   "value": 6
+  },
+  {
+   "file": "slot5_v7_w1.png",
+   "world": 1,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7473,
+   "kind": "slot",
+   "slot": 5,
+   "value": 7
+  },
+  {
+   "file": "slot5_v8_w1.png",
+   "world": 1,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.7473,
+   "kind": "slot",
+   "slot": 5,
+   "value": 8
+  },
+  {
+   "file": "slot6_v1_w1.png",
+   "world": 1,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.737,
+   "kind": "slot",
+   "slot": 6,
+   "value": 1
+  },
+  {
+   "file": "slot6_v2_w1.png",
+   "world": 1,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.737,
+   "kind": "slot",
+   "slot": 6,
+   "value": 2
+  },
+  {
+   "file": "slot6_v3_w1.png",
+   "world": 1,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.737,
+   "kind": "slot",
+   "slot": 6,
+   "value": 3
+  },
+  {
+   "file": "slot6_v4_w1.png",
+   "world": 1,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.737,
+   "kind": "slot",
+   "slot": 6,
+   "value": 4
+  },
+  {
+   "file": "slot6_v5_w1.png",
+   "world": 1,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.737,
+   "kind": "slot",
+   "slot": 6,
+   "value": 5
+  },
+  {
+   "file": "slot6_v6_w1.png",
+   "world": 1,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.737,
+   "kind": "slot",
+   "slot": 6,
+   "value": 6
+  },
+  {
+   "file": "slot6_v7_w1.png",
+   "world": 1,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.737,
+   "kind": "slot",
+   "slot": 6,
+   "value": 7
+  },
+  {
+   "file": "slot6_v8_w1.png",
+   "world": 1,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.737,
+   "kind": "slot",
+   "slot": 6,
+   "value": 8
+  },
+  {
+   "file": "crane_w2.png",
+   "world": 2,
+   "offset": [
+    1103,
+    108
+   ],
+   "size": [
+    461,
+    1145
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9717,
+   "kind": "crane",
+   "slot": 3,
+   "value": 0
+  },
+  {
+   "file": "key_v1_w2.png",
+   "world": 2,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9674,
+   "kind": "key",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "key_v2_w2.png",
+   "world": 2,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9674,
+   "kind": "key",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "key_v3_w2.png",
+   "world": 2,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9674,
+   "kind": "key",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "key_v4_w2.png",
+   "world": 2,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9674,
+   "kind": "key",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "key_v5_w2.png",
+   "world": 2,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9674,
+   "kind": "key",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "key_v6_w2.png",
+   "world": 2,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9674,
+   "kind": "key",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "key_v7_w2.png",
+   "world": 2,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9674,
+   "kind": "key",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "key_v8_w2.png",
+   "world": 2,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9674,
+   "kind": "key",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot1_v1_w2.png",
+   "world": 2,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    736,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9649,
+   "kind": "slot",
+   "slot": 1,
+   "value": 1
+  },
+  {
+   "file": "slot1_v2_w2.png",
+   "world": 2,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    736,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9649,
+   "kind": "slot",
+   "slot": 1,
+   "value": 2
+  },
+  {
+   "file": "slot1_v3_w2.png",
+   "world": 2,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    736,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9649,
+   "kind": "slot",
+   "slot": 1,
+   "value": 3
+  },
+  {
+   "file": "slot1_v4_w2.png",
+   "world": 2,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    736,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9649,
+   "kind": "slot",
+   "slot": 1,
+   "value": 4
+  },
+  {
+   "file": "slot1_v5_w2.png",
+   "world": 2,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    736,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9649,
+   "kind": "slot",
+   "slot": 1,
+   "value": 5
+  },
+  {
+   "file": "slot1_v6_w2.png",
+   "world": 2,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    736,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9649,
+   "kind": "slot",
+   "slot": 1,
+   "value": 6
+  },
+  {
+   "file": "slot1_v7_w2.png",
+   "world": 2,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    736,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9649,
+   "kind": "slot",
+   "slot": 1,
+   "value": 7
+  },
+  {
+   "file": "slot1_v8_w2.png",
+   "world": 2,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    736,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9649,
+   "kind": "slot",
+   "slot": 1,
+   "value": 8
+  },
+  {
+   "file": "slot2_v1_w2.png",
+   "world": 2,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    676,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9662,
+   "kind": "slot",
+   "slot": 2,
+   "value": 1
+  },
+  {
+   "file": "slot2_v2_w2.png",
+   "world": 2,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    676,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9662,
+   "kind": "slot",
+   "slot": 2,
+   "value": 2
+  },
+  {
+   "file": "slot2_v3_w2.png",
+   "world": 2,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    676,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9662,
+   "kind": "slot",
+   "slot": 2,
+   "value": 3
+  },
+  {
+   "file": "slot2_v4_w2.png",
+   "world": 2,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    676,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9662,
+   "kind": "slot",
+   "slot": 2,
+   "value": 4
+  },
+  {
+   "file": "slot2_v5_w2.png",
+   "world": 2,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    676,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9662,
+   "kind": "slot",
+   "slot": 2,
+   "value": 5
+  },
+  {
+   "file": "slot2_v6_w2.png",
+   "world": 2,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    676,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9662,
+   "kind": "slot",
+   "slot": 2,
+   "value": 6
+  },
+  {
+   "file": "slot2_v7_w2.png",
+   "world": 2,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    676,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9662,
+   "kind": "slot",
+   "slot": 2,
+   "value": 7
+  },
+  {
+   "file": "slot2_v8_w2.png",
+   "world": 2,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    676,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9662,
+   "kind": "slot",
+   "slot": 2,
+   "value": 8
+  },
+  {
+   "file": "slot3_v1_w2.png",
+   "world": 2,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    647,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9667,
+   "kind": "slot",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "slot3_v2_w2.png",
+   "world": 2,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    647,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9667,
+   "kind": "slot",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "slot3_v3_w2.png",
+   "world": 2,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    647,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9667,
+   "kind": "slot",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "slot3_v4_w2.png",
+   "world": 2,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    647,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9667,
+   "kind": "slot",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "slot3_v5_w2.png",
+   "world": 2,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    647,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9667,
+   "kind": "slot",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "slot3_v6_w2.png",
+   "world": 2,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    647,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9667,
+   "kind": "slot",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "slot3_v7_w2.png",
+   "world": 2,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    647,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9667,
+   "kind": "slot",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "slot3_v8_w2.png",
+   "world": 2,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    647,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9667,
+   "kind": "slot",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot4_v1_w2.png",
+   "world": 2,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    634,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9666,
+   "kind": "slot",
+   "slot": 4,
+   "value": 1
+  },
+  {
+   "file": "slot4_v2_w2.png",
+   "world": 2,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    634,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9666,
+   "kind": "slot",
+   "slot": 4,
+   "value": 2
+  },
+  {
+   "file": "slot4_v3_w2.png",
+   "world": 2,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    634,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9666,
+   "kind": "slot",
+   "slot": 4,
+   "value": 3
+  },
+  {
+   "file": "slot4_v4_w2.png",
+   "world": 2,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    634,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9666,
+   "kind": "slot",
+   "slot": 4,
+   "value": 4
+  },
+  {
+   "file": "slot4_v5_w2.png",
+   "world": 2,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    634,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9666,
+   "kind": "slot",
+   "slot": 4,
+   "value": 5
+  },
+  {
+   "file": "slot4_v6_w2.png",
+   "world": 2,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    634,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9666,
+   "kind": "slot",
+   "slot": 4,
+   "value": 6
+  },
+  {
+   "file": "slot4_v7_w2.png",
+   "world": 2,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    634,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9666,
+   "kind": "slot",
+   "slot": 4,
+   "value": 7
+  },
+  {
+   "file": "slot4_v8_w2.png",
+   "world": 2,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    634,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9666,
+   "kind": "slot",
+   "slot": 4,
+   "value": 8
+  },
+  {
+   "file": "slot5_v1_w2.png",
+   "world": 2,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    647,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9656,
+   "kind": "slot",
+   "slot": 5,
+   "value": 1
+  },
+  {
+   "file": "slot5_v2_w2.png",
+   "world": 2,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    647,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9656,
+   "kind": "slot",
+   "slot": 5,
+   "value": 2
+  },
+  {
+   "file": "slot5_v3_w2.png",
+   "world": 2,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    647,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9656,
+   "kind": "slot",
+   "slot": 5,
+   "value": 3
+  },
+  {
+   "file": "slot5_v4_w2.png",
+   "world": 2,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    647,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9656,
+   "kind": "slot",
+   "slot": 5,
+   "value": 4
+  },
+  {
+   "file": "slot5_v5_w2.png",
+   "world": 2,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    647,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9656,
+   "kind": "slot",
+   "slot": 5,
+   "value": 5
+  },
+  {
+   "file": "slot5_v6_w2.png",
+   "world": 2,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    647,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9656,
+   "kind": "slot",
+   "slot": 5,
+   "value": 6
+  },
+  {
+   "file": "slot5_v7_w2.png",
+   "world": 2,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    647,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9656,
+   "kind": "slot",
+   "slot": 5,
+   "value": 7
+  },
+  {
+   "file": "slot5_v8_w2.png",
+   "world": 2,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    647,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9656,
+   "kind": "slot",
+   "slot": 5,
+   "value": 8
+  },
+  {
+   "file": "slot6_v1_w2.png",
+   "world": 2,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    662,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.964,
+   "kind": "slot",
+   "slot": 6,
+   "value": 1
+  },
+  {
+   "file": "slot6_v2_w2.png",
+   "world": 2,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    662,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.964,
+   "kind": "slot",
+   "slot": 6,
+   "value": 2
+  },
+  {
+   "file": "slot6_v3_w2.png",
+   "world": 2,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    662,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.964,
+   "kind": "slot",
+   "slot": 6,
+   "value": 3
+  },
+  {
+   "file": "slot6_v4_w2.png",
+   "world": 2,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    662,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.964,
+   "kind": "slot",
+   "slot": 6,
+   "value": 4
+  },
+  {
+   "file": "slot6_v5_w2.png",
+   "world": 2,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    662,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.964,
+   "kind": "slot",
+   "slot": 6,
+   "value": 5
+  },
+  {
+   "file": "slot6_v6_w2.png",
+   "world": 2,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    662,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.964,
+   "kind": "slot",
+   "slot": 6,
+   "value": 6
+  },
+  {
+   "file": "slot6_v7_w2.png",
+   "world": 2,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    662,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.964,
+   "kind": "slot",
+   "slot": 6,
+   "value": 7
+  },
+  {
+   "file": "slot6_v8_w2.png",
+   "world": 2,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    662,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.964,
+   "kind": "slot",
+   "slot": 6,
+   "value": 8
+  },
+  {
+   "file": "crane.png",
+   "world": 3,
+   "offset": [
+    1103,
+    108
+   ],
+   "size": [
+    461,
+    1145
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9905,
+   "kind": "crane",
+   "slot": 3,
+   "value": 0
+  },
+  {
+   "file": "key_v1.png",
+   "world": 3,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.989,
+   "kind": "key",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "key_v2.png",
+   "world": 3,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.989,
+   "kind": "key",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "key_v3.png",
+   "world": 3,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.989,
+   "kind": "key",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "key_v4.png",
+   "world": 3,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.989,
+   "kind": "key",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "key_v5.png",
+   "world": 3,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.989,
+   "kind": "key",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "key_v6.png",
+   "world": 3,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.989,
+   "kind": "key",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "key_v7.png",
+   "world": 3,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.989,
+   "kind": "key",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "key_v8.png",
+   "world": 3,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.989,
+   "kind": "key",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot1_v1.png",
+   "world": 3,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    732,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9881,
+   "kind": "slot",
+   "slot": 1,
+   "value": 1
+  },
+  {
+   "file": "slot1_v2.png",
+   "world": 3,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    732,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9881,
+   "kind": "slot",
+   "slot": 1,
+   "value": 2
+  },
+  {
+   "file": "slot1_v3.png",
+   "world": 3,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    732,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9881,
+   "kind": "slot",
+   "slot": 1,
+   "value": 3
+  },
+  {
+   "file": "slot1_v4.png",
+   "world": 3,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    732,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9881,
+   "kind": "slot",
+   "slot": 1,
+   "value": 4
+  },
+  {
+   "file": "slot1_v5.png",
+   "world": 3,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    732,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9881,
+   "kind": "slot",
+   "slot": 1,
+   "value": 5
+  },
+  {
+   "file": "slot1_v6.png",
+   "world": 3,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    732,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9881,
+   "kind": "slot",
+   "slot": 1,
+   "value": 6
+  },
+  {
+   "file": "slot1_v7.png",
+   "world": 3,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    732,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9881,
+   "kind": "slot",
+   "slot": 1,
+   "value": 7
+  },
+  {
+   "file": "slot1_v8.png",
+   "world": 3,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    732,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9881,
+   "kind": "slot",
+   "slot": 1,
+   "value": 8
+  },
+  {
+   "file": "slot2_v1.png",
+   "world": 3,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    665,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9886,
+   "kind": "slot",
+   "slot": 2,
+   "value": 1
+  },
+  {
+   "file": "slot2_v2.png",
+   "world": 3,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    665,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9886,
+   "kind": "slot",
+   "slot": 2,
+   "value": 2
+  },
+  {
+   "file": "slot2_v3.png",
+   "world": 3,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    665,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9886,
+   "kind": "slot",
+   "slot": 2,
+   "value": 3
+  },
+  {
+   "file": "slot2_v4.png",
+   "world": 3,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    665,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9886,
+   "kind": "slot",
+   "slot": 2,
+   "value": 4
+  },
+  {
+   "file": "slot2_v5.png",
+   "world": 3,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    665,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9886,
+   "kind": "slot",
+   "slot": 2,
+   "value": 5
+  },
+  {
+   "file": "slot2_v6.png",
+   "world": 3,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    665,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9886,
+   "kind": "slot",
+   "slot": 2,
+   "value": 6
+  },
+  {
+   "file": "slot2_v7.png",
+   "world": 3,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    665,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9886,
+   "kind": "slot",
+   "slot": 2,
+   "value": 7
+  },
+  {
+   "file": "slot2_v8.png",
+   "world": 3,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    665,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9886,
+   "kind": "slot",
+   "slot": 2,
+   "value": 8
+  },
+  {
+   "file": "slot3_v1.png",
+   "world": 3,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    629,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9888,
+   "kind": "slot",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "slot3_v2.png",
+   "world": 3,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    629,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9888,
+   "kind": "slot",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "slot3_v3.png",
+   "world": 3,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    629,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9888,
+   "kind": "slot",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "slot3_v4.png",
+   "world": 3,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    629,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9888,
+   "kind": "slot",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "slot3_v5.png",
+   "world": 3,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    629,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9888,
+   "kind": "slot",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "slot3_v6.png",
+   "world": 3,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    629,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9888,
+   "kind": "slot",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "slot3_v7.png",
+   "world": 3,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    629,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9888,
+   "kind": "slot",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "slot3_v8.png",
+   "world": 3,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    629,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9888,
+   "kind": "slot",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot4_v1.png",
+   "world": 3,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    608,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9887,
+   "kind": "slot",
+   "slot": 4,
+   "value": 1
+  },
+  {
+   "file": "slot4_v2.png",
+   "world": 3,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    608,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9887,
+   "kind": "slot",
+   "slot": 4,
+   "value": 2
+  },
+  {
+   "file": "slot4_v3.png",
+   "world": 3,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    608,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9887,
+   "kind": "slot",
+   "slot": 4,
+   "value": 3
+  },
+  {
+   "file": "slot4_v4.png",
+   "world": 3,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    608,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9887,
+   "kind": "slot",
+   "slot": 4,
+   "value": 4
+  },
+  {
+   "file": "slot4_v5.png",
+   "world": 3,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    608,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9887,
+   "kind": "slot",
+   "slot": 4,
+   "value": 5
+  },
+  {
+   "file": "slot4_v6.png",
+   "world": 3,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    608,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9887,
+   "kind": "slot",
+   "slot": 4,
+   "value": 6
+  },
+  {
+   "file": "slot4_v7.png",
+   "world": 3,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    608,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9887,
+   "kind": "slot",
+   "slot": 4,
+   "value": 7
+  },
+  {
+   "file": "slot4_v8.png",
+   "world": 3,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    608,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9887,
+   "kind": "slot",
+   "slot": 4,
+   "value": 8
+  },
+  {
+   "file": "slot5_v1.png",
+   "world": 3,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    616,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9884,
+   "kind": "slot",
+   "slot": 5,
+   "value": 1
+  },
+  {
+   "file": "slot5_v2.png",
+   "world": 3,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    616,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9884,
+   "kind": "slot",
+   "slot": 5,
+   "value": 2
+  },
+  {
+   "file": "slot5_v3.png",
+   "world": 3,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    616,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9884,
+   "kind": "slot",
+   "slot": 5,
+   "value": 3
+  },
+  {
+   "file": "slot5_v4.png",
+   "world": 3,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    616,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9884,
+   "kind": "slot",
+   "slot": 5,
+   "value": 4
+  },
+  {
+   "file": "slot5_v5.png",
+   "world": 3,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    616,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9884,
+   "kind": "slot",
+   "slot": 5,
+   "value": 5
+  },
+  {
+   "file": "slot5_v6.png",
+   "world": 3,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    616,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9884,
+   "kind": "slot",
+   "slot": 5,
+   "value": 6
+  },
+  {
+   "file": "slot5_v7.png",
+   "world": 3,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    616,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9884,
+   "kind": "slot",
+   "slot": 5,
+   "value": 7
+  },
+  {
+   "file": "slot5_v8.png",
+   "world": 3,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    616,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9884,
+   "kind": "slot",
+   "slot": 5,
+   "value": 8
+  },
+  {
+   "file": "slot6_v1.png",
+   "world": 3,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    624,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9879,
+   "kind": "slot",
+   "slot": 6,
+   "value": 1
+  },
+  {
+   "file": "slot6_v2.png",
+   "world": 3,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    624,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9879,
+   "kind": "slot",
+   "slot": 6,
+   "value": 2
+  },
+  {
+   "file": "slot6_v3.png",
+   "world": 3,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    624,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9879,
+   "kind": "slot",
+   "slot": 6,
+   "value": 3
+  },
+  {
+   "file": "slot6_v4.png",
+   "world": 3,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    624,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9879,
+   "kind": "slot",
+   "slot": 6,
+   "value": 4
+  },
+  {
+   "file": "slot6_v5.png",
+   "world": 3,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    624,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9879,
+   "kind": "slot",
+   "slot": 6,
+   "value": 5
+  },
+  {
+   "file": "slot6_v6.png",
+   "world": 3,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    624,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9879,
+   "kind": "slot",
+   "slot": 6,
+   "value": 6
+  },
+  {
+   "file": "slot6_v7.png",
+   "world": 3,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    624,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9879,
+   "kind": "slot",
+   "slot": 6,
+   "value": 7
+  },
+  {
+   "file": "slot6_v8.png",
+   "world": 3,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    624,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9879,
+   "kind": "slot",
+   "slot": 6,
+   "value": 8
+  },
+  {
+   "file": "crane_w4.png",
+   "world": 4,
+   "offset": [
+    1103,
+    108
+   ],
+   "size": [
+    461,
+    1145
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9858,
+   "kind": "crane",
+   "slot": 3,
+   "value": 0
+  },
+  {
+   "file": "key_v1_w4.png",
+   "world": 4,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9836,
+   "kind": "key",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "key_v2_w4.png",
+   "world": 4,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9836,
+   "kind": "key",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "key_v3_w4.png",
+   "world": 4,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9836,
+   "kind": "key",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "key_v4_w4.png",
+   "world": 4,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9836,
+   "kind": "key",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "key_v5_w4.png",
+   "world": 4,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9836,
+   "kind": "key",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "key_v6_w4.png",
+   "world": 4,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9836,
+   "kind": "key",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "key_v7_w4.png",
+   "world": 4,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9836,
+   "kind": "key",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "key_v8_w4.png",
+   "world": 4,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9836,
+   "kind": "key",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot1_v1_w4.png",
+   "world": 4,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9823,
+   "kind": "slot",
+   "slot": 1,
+   "value": 1
+  },
+  {
+   "file": "slot1_v2_w4.png",
+   "world": 4,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9823,
+   "kind": "slot",
+   "slot": 1,
+   "value": 2
+  },
+  {
+   "file": "slot1_v3_w4.png",
+   "world": 4,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9823,
+   "kind": "slot",
+   "slot": 1,
+   "value": 3
+  },
+  {
+   "file": "slot1_v4_w4.png",
+   "world": 4,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9823,
+   "kind": "slot",
+   "slot": 1,
+   "value": 4
+  },
+  {
+   "file": "slot1_v5_w4.png",
+   "world": 4,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9823,
+   "kind": "slot",
+   "slot": 1,
+   "value": 5
+  },
+  {
+   "file": "slot1_v6_w4.png",
+   "world": 4,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9823,
+   "kind": "slot",
+   "slot": 1,
+   "value": 6
+  },
+  {
+   "file": "slot1_v7_w4.png",
+   "world": 4,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9823,
+   "kind": "slot",
+   "slot": 1,
+   "value": 7
+  },
+  {
+   "file": "slot1_v8_w4.png",
+   "world": 4,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9823,
+   "kind": "slot",
+   "slot": 1,
+   "value": 8
+  },
+  {
+   "file": "slot2_v1_w4.png",
+   "world": 4,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9829,
+   "kind": "slot",
+   "slot": 2,
+   "value": 1
+  },
+  {
+   "file": "slot2_v2_w4.png",
+   "world": 4,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9829,
+   "kind": "slot",
+   "slot": 2,
+   "value": 2
+  },
+  {
+   "file": "slot2_v3_w4.png",
+   "world": 4,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9829,
+   "kind": "slot",
+   "slot": 2,
+   "value": 3
+  },
+  {
+   "file": "slot2_v4_w4.png",
+   "world": 4,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9829,
+   "kind": "slot",
+   "slot": 2,
+   "value": 4
+  },
+  {
+   "file": "slot2_v5_w4.png",
+   "world": 4,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9829,
+   "kind": "slot",
+   "slot": 2,
+   "value": 5
+  },
+  {
+   "file": "slot2_v6_w4.png",
+   "world": 4,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9829,
+   "kind": "slot",
+   "slot": 2,
+   "value": 6
+  },
+  {
+   "file": "slot2_v7_w4.png",
+   "world": 4,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9829,
+   "kind": "slot",
+   "slot": 2,
+   "value": 7
+  },
+  {
+   "file": "slot2_v8_w4.png",
+   "world": 4,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9829,
+   "kind": "slot",
+   "slot": 2,
+   "value": 8
+  },
+  {
+   "file": "slot3_v1_w4.png",
+   "world": 4,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9832,
+   "kind": "slot",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "slot3_v2_w4.png",
+   "world": 4,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9832,
+   "kind": "slot",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "slot3_v3_w4.png",
+   "world": 4,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9832,
+   "kind": "slot",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "slot3_v4_w4.png",
+   "world": 4,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9832,
+   "kind": "slot",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "slot3_v5_w4.png",
+   "world": 4,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9832,
+   "kind": "slot",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "slot3_v6_w4.png",
+   "world": 4,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9832,
+   "kind": "slot",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "slot3_v7_w4.png",
+   "world": 4,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9832,
+   "kind": "slot",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "slot3_v8_w4.png",
+   "world": 4,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9832,
+   "kind": "slot",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot4_v1_w4.png",
+   "world": 4,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9831,
+   "kind": "slot",
+   "slot": 4,
+   "value": 1
+  },
+  {
+   "file": "slot4_v2_w4.png",
+   "world": 4,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9831,
+   "kind": "slot",
+   "slot": 4,
+   "value": 2
+  },
+  {
+   "file": "slot4_v3_w4.png",
+   "world": 4,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9831,
+   "kind": "slot",
+   "slot": 4,
+   "value": 3
+  },
+  {
+   "file": "slot4_v4_w4.png",
+   "world": 4,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9831,
+   "kind": "slot",
+   "slot": 4,
+   "value": 4
+  },
+  {
+   "file": "slot4_v5_w4.png",
+   "world": 4,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9831,
+   "kind": "slot",
+   "slot": 4,
+   "value": 5
+  },
+  {
+   "file": "slot4_v6_w4.png",
+   "world": 4,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9831,
+   "kind": "slot",
+   "slot": 4,
+   "value": 6
+  },
+  {
+   "file": "slot4_v7_w4.png",
+   "world": 4,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9831,
+   "kind": "slot",
+   "slot": 4,
+   "value": 7
+  },
+  {
+   "file": "slot4_v8_w4.png",
+   "world": 4,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9831,
+   "kind": "slot",
+   "slot": 4,
+   "value": 8
+  },
+  {
+   "file": "slot5_v1_w4.png",
+   "world": 4,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9827,
+   "kind": "slot",
+   "slot": 5,
+   "value": 1
+  },
+  {
+   "file": "slot5_v2_w4.png",
+   "world": 4,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9827,
+   "kind": "slot",
+   "slot": 5,
+   "value": 2
+  },
+  {
+   "file": "slot5_v3_w4.png",
+   "world": 4,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9827,
+   "kind": "slot",
+   "slot": 5,
+   "value": 3
+  },
+  {
+   "file": "slot5_v4_w4.png",
+   "world": 4,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9827,
+   "kind": "slot",
+   "slot": 5,
+   "value": 4
+  },
+  {
+   "file": "slot5_v5_w4.png",
+   "world": 4,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9827,
+   "kind": "slot",
+   "slot": 5,
+   "value": 5
+  },
+  {
+   "file": "slot5_v6_w4.png",
+   "world": 4,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9827,
+   "kind": "slot",
+   "slot": 5,
+   "value": 6
+  },
+  {
+   "file": "slot5_v7_w4.png",
+   "world": 4,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9827,
+   "kind": "slot",
+   "slot": 5,
+   "value": 7
+  },
+  {
+   "file": "slot5_v8_w4.png",
+   "world": 4,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9827,
+   "kind": "slot",
+   "slot": 5,
+   "value": 8
+  },
+  {
+   "file": "slot6_v1_w4.png",
+   "world": 4,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9819,
+   "kind": "slot",
+   "slot": 6,
+   "value": 1
+  },
+  {
+   "file": "slot6_v2_w4.png",
+   "world": 4,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9819,
+   "kind": "slot",
+   "slot": 6,
+   "value": 2
+  },
+  {
+   "file": "slot6_v3_w4.png",
+   "world": 4,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9819,
+   "kind": "slot",
+   "slot": 6,
+   "value": 3
+  },
+  {
+   "file": "slot6_v4_w4.png",
+   "world": 4,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9819,
+   "kind": "slot",
+   "slot": 6,
+   "value": 4
+  },
+  {
+   "file": "slot6_v5_w4.png",
+   "world": 4,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9819,
+   "kind": "slot",
+   "slot": 6,
+   "value": 5
+  },
+  {
+   "file": "slot6_v6_w4.png",
+   "world": 4,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9819,
+   "kind": "slot",
+   "slot": 6,
+   "value": 6
+  },
+  {
+   "file": "slot6_v7_w4.png",
+   "world": 4,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9819,
+   "kind": "slot",
+   "slot": 6,
+   "value": 7
+  },
+  {
+   "file": "slot6_v8_w4.png",
+   "world": 4,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9819,
+   "kind": "slot",
+   "slot": 6,
+   "value": 8
+  },
+  {
+   "file": "crane_w5.png",
+   "world": 5,
+   "offset": [
+    1103,
+    108
+   ],
+   "size": [
+    461,
+    1145
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9811,
+   "kind": "crane",
+   "slot": 3,
+   "value": 0
+  },
+  {
+   "file": "key_v1_w5.png",
+   "world": 5,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9781,
+   "kind": "key",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "key_v2_w5.png",
+   "world": 5,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9781,
+   "kind": "key",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "key_v3_w5.png",
+   "world": 5,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9781,
+   "kind": "key",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "key_v4_w5.png",
+   "world": 5,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9781,
+   "kind": "key",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "key_v5_w5.png",
+   "world": 5,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9781,
+   "kind": "key",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "key_v6_w5.png",
+   "world": 5,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9781,
+   "kind": "key",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "key_v7_w5.png",
+   "world": 5,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9781,
+   "kind": "key",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "key_v8_w5.png",
+   "world": 5,
+   "offset": [
+    1187,
+    413
+   ],
+   "size": [
+    332,
+    299
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9781,
+   "kind": "key",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot1_v1_w5.png",
+   "world": 5,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9764,
+   "kind": "slot",
+   "slot": 1,
+   "value": 1
+  },
+  {
+   "file": "slot1_v2_w5.png",
+   "world": 5,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9764,
+   "kind": "slot",
+   "slot": 1,
+   "value": 2
+  },
+  {
+   "file": "slot1_v3_w5.png",
+   "world": 5,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9764,
+   "kind": "slot",
+   "slot": 1,
+   "value": 3
+  },
+  {
+   "file": "slot1_v4_w5.png",
+   "world": 5,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9764,
+   "kind": "slot",
+   "slot": 1,
+   "value": 4
+  },
+  {
+   "file": "slot1_v5_w5.png",
+   "world": 5,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9764,
+   "kind": "slot",
+   "slot": 1,
+   "value": 5
+  },
+  {
+   "file": "slot1_v6_w5.png",
+   "world": 5,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9764,
+   "kind": "slot",
+   "slot": 1,
+   "value": 6
+  },
+  {
+   "file": "slot1_v7_w5.png",
+   "world": 5,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9764,
+   "kind": "slot",
+   "slot": 1,
+   "value": 7
+  },
+  {
+   "file": "slot1_v8_w5.png",
+   "world": 5,
+   "offset": [
+    384,
+    738
+   ],
+   "size": [
+    420,
+    330
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9764,
+   "kind": "slot",
+   "slot": 1,
+   "value": 8
+  },
+  {
+   "file": "slot2_v1_w5.png",
+   "world": 5,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9773,
+   "kind": "slot",
+   "slot": 2,
+   "value": 1
+  },
+  {
+   "file": "slot2_v2_w5.png",
+   "world": 5,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9773,
+   "kind": "slot",
+   "slot": 2,
+   "value": 2
+  },
+  {
+   "file": "slot2_v3_w5.png",
+   "world": 5,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9773,
+   "kind": "slot",
+   "slot": 2,
+   "value": 3
+  },
+  {
+   "file": "slot2_v4_w5.png",
+   "world": 5,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9773,
+   "kind": "slot",
+   "slot": 2,
+   "value": 4
+  },
+  {
+   "file": "slot2_v5_w5.png",
+   "world": 5,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9773,
+   "kind": "slot",
+   "slot": 2,
+   "value": 5
+  },
+  {
+   "file": "slot2_v6_w5.png",
+   "world": 5,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9773,
+   "kind": "slot",
+   "slot": 2,
+   "value": 6
+  },
+  {
+   "file": "slot2_v7_w5.png",
+   "world": 5,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9773,
+   "kind": "slot",
+   "slot": 2,
+   "value": 7
+  },
+  {
+   "file": "slot2_v8_w5.png",
+   "world": 5,
+   "offset": [
+    794,
+    735
+   ],
+   "size": [
+    369,
+    327
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9773,
+   "kind": "slot",
+   "slot": 2,
+   "value": 8
+  },
+  {
+   "file": "slot3_v1_w5.png",
+   "world": 5,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9777,
+   "kind": "slot",
+   "slot": 3,
+   "value": 1
+  },
+  {
+   "file": "slot3_v2_w5.png",
+   "world": 5,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9777,
+   "kind": "slot",
+   "slot": 3,
+   "value": 2
+  },
+  {
+   "file": "slot3_v3_w5.png",
+   "world": 5,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9777,
+   "kind": "slot",
+   "slot": 3,
+   "value": 3
+  },
+  {
+   "file": "slot3_v4_w5.png",
+   "world": 5,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9777,
+   "kind": "slot",
+   "slot": 3,
+   "value": 4
+  },
+  {
+   "file": "slot3_v5_w5.png",
+   "world": 5,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9777,
+   "kind": "slot",
+   "slot": 3,
+   "value": 5
+  },
+  {
+   "file": "slot3_v6_w5.png",
+   "world": 5,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9777,
+   "kind": "slot",
+   "slot": 3,
+   "value": 6
+  },
+  {
+   "file": "slot3_v7_w5.png",
+   "world": 5,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9777,
+   "kind": "slot",
+   "slot": 3,
+   "value": 7
+  },
+  {
+   "file": "slot3_v8_w5.png",
+   "world": 5,
+   "offset": [
+    1196,
+    732
+   ],
+   "size": [
+    325,
+    323
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9777,
+   "kind": "slot",
+   "slot": 3,
+   "value": 8
+  },
+  {
+   "file": "slot4_v1_w5.png",
+   "world": 5,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9776,
+   "kind": "slot",
+   "slot": 4,
+   "value": 1
+  },
+  {
+   "file": "slot4_v2_w5.png",
+   "world": 5,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9776,
+   "kind": "slot",
+   "slot": 4,
+   "value": 2
+  },
+  {
+   "file": "slot4_v3_w5.png",
+   "world": 5,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9776,
+   "kind": "slot",
+   "slot": 4,
+   "value": 3
+  },
+  {
+   "file": "slot4_v4_w5.png",
+   "world": 5,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9776,
+   "kind": "slot",
+   "slot": 4,
+   "value": 4
+  },
+  {
+   "file": "slot4_v5_w5.png",
+   "world": 5,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9776,
+   "kind": "slot",
+   "slot": 4,
+   "value": 5
+  },
+  {
+   "file": "slot4_v6_w5.png",
+   "world": 5,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9776,
+   "kind": "slot",
+   "slot": 4,
+   "value": 6
+  },
+  {
+   "file": "slot4_v7_w5.png",
+   "world": 5,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9776,
+   "kind": "slot",
+   "slot": 4,
+   "value": 7
+  },
+  {
+   "file": "slot4_v8_w5.png",
+   "world": 5,
+   "offset": [
+    1577,
+    729
+   ],
+   "size": [
+    332,
+    320
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9776,
+   "kind": "slot",
+   "slot": 4,
+   "value": 8
+  },
+  {
+   "file": "slot5_v1_w5.png",
+   "world": 5,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.977,
+   "kind": "slot",
+   "slot": 5,
+   "value": 1
+  },
+  {
+   "file": "slot5_v2_w5.png",
+   "world": 5,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.977,
+   "kind": "slot",
+   "slot": 5,
+   "value": 2
+  },
+  {
+   "file": "slot5_v3_w5.png",
+   "world": 5,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.977,
+   "kind": "slot",
+   "slot": 5,
+   "value": 3
+  },
+  {
+   "file": "slot5_v4_w5.png",
+   "world": 5,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.977,
+   "kind": "slot",
+   "slot": 5,
+   "value": 4
+  },
+  {
+   "file": "slot5_v5_w5.png",
+   "world": 5,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.977,
+   "kind": "slot",
+   "slot": 5,
+   "value": 5
+  },
+  {
+   "file": "slot5_v6_w5.png",
+   "world": 5,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.977,
+   "kind": "slot",
+   "slot": 5,
+   "value": 6
+  },
+  {
+   "file": "slot5_v7_w5.png",
+   "world": 5,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.977,
+   "kind": "slot",
+   "slot": 5,
+   "value": 7
+  },
+  {
+   "file": "slot5_v8_w5.png",
+   "world": 5,
+   "offset": [
+    1924,
+    726
+   ],
+   "size": [
+    367,
+    317
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.977,
+   "kind": "slot",
+   "slot": 5,
+   "value": 8
+  },
+  {
+   "file": "slot6_v1_w5.png",
+   "world": 5,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9759,
+   "kind": "slot",
+   "slot": 6,
+   "value": 1
+  },
+  {
+   "file": "slot6_v2_w5.png",
+   "world": 5,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9759,
+   "kind": "slot",
+   "slot": 6,
+   "value": 2
+  },
+  {
+   "file": "slot6_v3_w5.png",
+   "world": 5,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9759,
+   "kind": "slot",
+   "slot": 6,
+   "value": 3
+  },
+  {
+   "file": "slot6_v4_w5.png",
+   "world": 5,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9759,
+   "kind": "slot",
+   "slot": 6,
+   "value": 4
+  },
+  {
+   "file": "slot6_v5_w5.png",
+   "world": 5,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9759,
+   "kind": "slot",
+   "slot": 6,
+   "value": 5
+  },
+  {
+   "file": "slot6_v6_w5.png",
+   "world": 5,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9759,
+   "kind": "slot",
+   "slot": 6,
+   "value": 6
+  },
+  {
+   "file": "slot6_v7_w5.png",
+   "world": 5,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9759,
+   "kind": "slot",
+   "slot": 6,
+   "value": 7
+  },
+  {
+   "file": "slot6_v8_w5.png",
+   "world": 5,
+   "offset": [
+    2264,
+    722
+   ],
+   "size": [
+    403,
+    315
+   ],
+   "plate_size": [
+    3200,
+    1440
+   ],
+   "premultiplied": true,
+   "fog_transmittance": 0.9759,
+   "kind": "slot",
+   "slot": 6,
+   "value": 8
+  }
+ ]
+}
