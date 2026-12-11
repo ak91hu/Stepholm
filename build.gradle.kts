@@ -61,6 +61,8 @@ tasks.register("sprintGate") {
     dependsOn(":core:curriculumGate", ":gdx:check", ":lwjgl3:check", "forbiddenTerms", "forbiddenBrands")
     dependsOn(platformTasks)
     val androidMissing = !skipAndroid && !androidIncluded
+    // a task-local provider: the doLast lambda must not capture the build script object (configuration cache)
+    val sprint = sprintNumber
     doFirst {
         if (androidMissing) {
             throw GradleException("Android SDK (platform 36) not found, the android module is not in the build. " +
@@ -68,6 +70,6 @@ tasks.register("sprintGate") {
         }
     }
     doLast {
-        println("SPRINT GATE PASSED: S" + sprintNumber.get())
+        println("SPRINT GATE PASSED: S" + sprint.get())
     }
 }
