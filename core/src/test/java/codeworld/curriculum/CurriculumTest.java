@@ -74,6 +74,16 @@ class CurriculumTest {
         CoverageRegistry r = CoverageRegistry.current();
         assertThat(r.level(Topic.T03)).isEqualTo(CoverageLevel.PLAYABLE);
         assertThat(r.entry(Topic.T03).evidence().levelIds()).containsExactly("T03-L1", "T03-L2", "T03-L3");
+        assertThat(r.level(Topic.T01)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.entry(Topic.T01).evidence().algorithmClass()).isEqualTo("codeworld.growth.GrowthRace");
+        assertThat(r.entry(Topic.T01).evidence().testClasses())
+                .contains("codeworld.growth.GrowthRaceTest", "codeworld.growth.GrowthQuestionsTest");
+        assertThat(r.entry(Topic.T01).evidence().levelIds()).containsExactly("T01-L1", "T01-L2", "T01-L3");
+        assertThat(r.level(Topic.T02)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.entry(Topic.T02).evidence().algorithmClass()).isEqualTo("codeworld.growth.AsymptoticOrder");
+        assertThat(r.entry(Topic.T02).evidence().testClasses())
+                .contains("codeworld.growth.GrowthOrderTest", "codeworld.growth.RatioTest");
+        assertThat(r.entry(Topic.T02).evidence().levelIds()).containsExactly("T02-L1", "T02-L2", "T02-L3");
         Map<Topic, String> engines = Map.of(Topic.T04, "MergeSort", Topic.T05, "HeapSort", Topic.T06, "QuickSort",
                 Topic.T07, "CountingSort", Topic.T08, "RadixSort", Topic.T09, "BucketSort");
         for (Map.Entry<Topic, String> e : engines.entrySet()) {
@@ -84,7 +94,7 @@ class CurriculumTest {
             assertThat(ev.levelIds()).isEmpty();
         }
         for (Topic t : Topic.values()) {
-            if (t != Topic.T03 && !engines.containsKey(t)) {
+            if (t != Topic.T03 && t != Topic.T01 && t != Topic.T02 && !engines.containsKey(t)) {
                 assertThat(r.level(t)).isEqualTo(CoverageLevel.NONE);
             }
         }
@@ -106,7 +116,11 @@ class CurriculumTest {
         String md = new CoverageReport(CoverageRegistry.current()).markdown();
         assertThat(md).contains("| T03 | Beszúró rendezés | Rendezőpályaudvar | PLAYABLE |");
         assertThat(md).contains("`InsertionSort`").contains("szintek: T03-L1, T03-L2, T03-L3");
-        assertThat(md).contains("| T47 |").contains("- NONE: 40").contains("- ENGINE: 6").contains("- PLAYABLE: 1");
+        assertThat(md).contains("| T01 | Algoritmusok hatékonysága | Rendezőpályaudvar | ENGINE |");
+        assertThat(md).contains("| T02 | Aszimptotikus függvényosztályok | Rendezőpályaudvar | ENGINE |");
+        assertThat(md).contains("`GrowthRace`").contains("szintek: T01-L1, T01-L2, T01-L3");
+        assertThat(md).contains("`AsymptoticOrder`").contains("szintek: T02-L1, T02-L2, T02-L3");
+        assertThat(md).contains("| T47 |").contains("- NONE: 38").contains("- ENGINE: 8").contains("- PLAYABLE: 1");
         Path out = dir.resolve("sub/coverage.md");
         WriteCoverageReport.main(new String[] {out.toString()});
         assertThat(Files.readString(out, StandardCharsets.UTF_8)).isEqualTo(md);

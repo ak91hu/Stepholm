@@ -66,7 +66,8 @@ class I18nBundleTest {
             needed.add(l.titleKey());
             needed.add(l.goalKey());
         }
-        for (String kind : List.of("INSERT_POSITION", "SHIFT_OR_STOP", "NEXT_STEP")) {
+        for (String kind : List.of("INSERT_POSITION", "SHIFT_OR_STOP", "NEXT_STEP", "STEP_COUNT",
+                "GROWTH_ORDER")) {
             needed.add("q." + kind);
             needed.add("feedback.correct." + kind);
         }
@@ -213,7 +214,8 @@ class I18nBundleTest {
     void everyMessageFormatsInBothLanguages() {
         Map<String, Object> args = new java.util.HashMap<>();
         for (String name : List.of("key", "value", "j", "to", "pos", "n", "k", "total", "count", "stars", "max", "correct",
-                "asked", "compares", "shifts", "speed", "pct", "level", "topic", "title", "name", "testLine", "shiftLine", "first")) {
+                "asked", "compares", "shifts", "speed", "pct", "level", "topic", "title", "name", "testLine", "shiftLine", "first",
+                "formula")) {
             args.put(name, 5);
         }
         for (Msg m : List.of(hu, en, new Msg(Lang.EN, Pseudo.localize(Map.of("x", en.pattern("narr.end")))))) {

@@ -27,5 +27,9 @@ public enum DecisionKind {
     /** RADIX-SORT: the 0-based index of the element after the current pass. */
     RADIX_POSITION,
     /** BUCKET-SORT: the bucket ⌊n · A[i]⌋ the element goes into. */
-    BUCKET_INDEX
+    BUCKET_INDEX,
+    /** Growth race (T01): predict the total number of comparisons of the run. */
+    STEP_COUNT,
+    /** Growth race (T02): predict the Θ-class of the run (index into the canonical class list). */
+    GROWTH_ORDER
 }

@@ -8,11 +8,13 @@ import codeworld.algo.sort.MergeSort;
 import codeworld.algo.sort.QuickSort;
 import codeworld.algo.sort.RadixSort;
 import codeworld.algo.sort.RandomizedQuickSort;
+import codeworld.algo.trace.Trace;
+import codeworld.growth.GrowthQuestions;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Immutable lookup of the playable algorithms by CLRS identifier. */
+/** Immutable lookup of the playable algorithms by identifier (CLRS procedures plus race runners). */
 public final class AlgorithmRegistry {
 
     private static final AlgorithmRegistry STANDARD = new AlgorithmRegistry(List.of(
@@ -23,7 +25,8 @@ public final class AlgorithmRegistry {
             PlayableAlgorithm.ofArray(new RandomizedQuickSort(), LevelInput.IntArray.class, QuestionSelector.all()),
             PlayableAlgorithm.ofArray(new CountingSort(), LevelInput.IntArray.class, QuestionSelector.all()),
             PlayableAlgorithm.ofArray(new RadixSort(), LevelInput.IntArray.class, QuestionSelector.all()),
-            PlayableAlgorithm.ofArray(new BucketSort(), LevelInput.Fractions.class, QuestionSelector.all())));
+            PlayableAlgorithm.ofArray(new BucketSort(), LevelInput.Fractions.class, QuestionSelector.all()),
+            stepCountRace(), orderClassRace()));
 
     private final Map<String, PlayableAlgorithm> byId;
 
@@ -42,7 +45,7 @@ public final class AlgorithmRegistry {
         return STANDARD;
     }
 
-    /** Whether an algorithm with this CLRS id is registered. */
+    /** Whether an algorithm with this id is registered. */
     public boolean contains(String id) {
         return byId.containsKey(id);
     }
@@ -59,5 +62,54 @@ public final class AlgorithmRegistry {
     /** Identifiers in registration order. */
     public List<String> ids() {
         return List.copyOf(byId.keySet());
+    }
+
+    /** Race runner asking the measured step count: one race run plus a STEP_COUNT question. */
+    private static PlayableAlgorithm stepCountRace() {
+        return new PlayableAlgorithm(GrowthQuestions.STEP_COUNT_RACE, LevelInput.GrowthRace.class,
+                (input, seed) -> GrowthQuestions
+                        .withStepCount(raceTrace((LevelInput.GrowthRace) input, seed)),
+                GrowthQuestions::predictionQuestions);
+    }
+
+    /** Race runner asking the growth class: one race run plus a GROWTH_ORDER question. */
+    private static PlayableAlgorithm orderClassRace() {
+        return new PlayableAlgorithm(GrowthQuestions.ORDER_CLASS_RACE, LevelInput.GrowthRace.class,
+                (input, seed) -> {
+                    LevelInput.GrowthRace race = (LevelInput.GrowthRace) input;
+                    return GrowthQuestions.withOrderClass(raceTrace(race, seed), orderClass(race));
+                }, GrowthQuestions::predictionQuestions);
+    }
+
+    /**
+     * The single race run behind a growth level: one algorithm on the family input of size n
+     * (a level fixes one n, the chart of spec 9.6 S11 uses {@code codeworld.growth.GrowthRace}).
+     */
+    private static Trace raceTrace(LevelInput.GrowthRace race, long seed) {
+        if (race.algorithmIds().size() != 1) {
+            throw new IllegalArgumentException("a race level runs one algorithm, got " + race.algorithmIds());
+        }
+        if (race.minN() != race.maxN()) {
+            throw new IllegalArgumentException(
+                    "a race level fixes one n, got " + race.minN() + "‥" + race.maxN());
+        }
+        String id = race.algorithmIds().get(0);
+        int[] array = race.family().input(race.maxN(), seed);
+        return standard().get(id).run(new LevelInput.IntArray(array), seed);
+    }
+
+    /**
+     * Canonical class of a race run: merge sort is n·lg n, insertion sort is linear on sorted
+     * input and quadratic otherwise (average case).
+     */
+    private static int orderClass(LevelInput.GrowthRace race) {
+        String id = race.algorithmIds().get(0);
+        if (id.equals(MergeSort.ID)) {
+            return 2;
+        }
+        if (!id.equals(InsertionSort.ID)) {
+            throw new IllegalArgumentException("no growth class for " + id);
+        }
+        return race.family() == LevelInput.Family.SORTED ? 1 : 3;
     }
 }

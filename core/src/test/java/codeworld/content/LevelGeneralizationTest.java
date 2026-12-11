@@ -23,6 +23,7 @@ import codeworld.curriculum.Topic;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
 import codeworld.game.SessionState;
+import codeworld.growth.GrowthQuestions;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -89,7 +90,8 @@ class LevelGeneralizationTest {
     void standardRegistryRunsEverySortOfTheRailYard() {
         AlgorithmRegistry r = AlgorithmRegistry.standard();
         assertThat(r.ids()).containsExactly(InsertionSort.ID, MergeSort.ID, HeapSort.ID, QuickSort.ID,
-                RandomizedQuickSort.ID, CountingSort.ID, RadixSort.ID, BucketSort.ID);
+                RandomizedQuickSort.ID, CountingSort.ID, RadixSort.ID, BucketSort.ID,
+                GrowthQuestions.STEP_COUNT_RACE, GrowthQuestions.ORDER_CLASS_RACE);
         int[] whole = {329, 457, 657, 839, 436, 720, 355};
         int[] sorted = whole.clone();
         Arrays.sort(sorted);

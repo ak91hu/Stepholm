@@ -6,6 +6,7 @@ import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.game.PredictionSet;
+import codeworld.growth.GrowthQuestions;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -79,6 +80,12 @@ public final class Narration {
             int i = ((Step.CompareValue) next).i();
             return o.answer() == 1 ? line("opt.shift", "value", state.value(i)) : line("opt.stop", "pos", i + 2);
         }
+        if (kind == DecisionKind.STEP_COUNT) {
+            return line("opt.count", "count", o.answer());
+        }
+        if (kind == DecisionKind.GROWTH_ORDER) {
+            return line("opt.growthClass", "formula", GrowthQuestions.ORDER_CLASSES.get(o.answer()).formula());
+        }
         return line("opt.position", "pos", o.answer() + 1);
     }
 
@@ -87,6 +94,12 @@ public final class Narration {
         Map<String, Object> m = codeArgs();
         m.put("key", state.register(0));
         m.put("pos", d.correctAnswer() + 1);
+        if (d.kind() == DecisionKind.STEP_COUNT) {
+            m.put("count", d.correctAnswer());
+        }
+        if (d.kind() == DecisionKind.GROWTH_ORDER) {
+            m.put("formula", GrowthQuestions.ORDER_CLASSES.get(d.correctAnswer()).formula());
+        }
         return m;
     }
 

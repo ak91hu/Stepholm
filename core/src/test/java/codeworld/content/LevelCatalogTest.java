@@ -15,14 +15,20 @@ import codeworld.game.SessionState;
 import codeworld.i18n.Lang;
 import codeworld.i18n.Msg;
 import java.util.Arrays;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class LevelCatalogTest {
 
     @Test
     void threeInsertionSortLevels() {
-        assertThat(LevelCatalog.all()).extracting(Level::id).containsExactly("T03-L1", "T03-L2", "T03-L3");
+        assertThat(LevelCatalog.all()).extracting(Level::id).containsExactly("T03-L1", "T03-L2", "T03-L3",
+                "T01-L1", "T01-L2", "T01-L3", "T02-L1", "T02-L2", "T02-L3");
         assertThat(LevelCatalog.forTopic(Topic.T03)).hasSize(3);
+        assertThat(LevelCatalog.forTopic(Topic.T01)).extracting(Level::id)
+                .containsExactly("T01-L1", "T01-L2", "T01-L3");
+        assertThat(LevelCatalog.forTopic(Topic.T02)).extracting(Level::id)
+                .containsExactly("T02-L1", "T02-L2", "T02-L3");
         assertThat(LevelCatalog.forTopic(Topic.T04)).isEmpty();
         Level l1 = LevelCatalog.byId("T03-L1");
         assertThat(l1.input()).containsExactly(5, 2, 4, 6, 1, 3);
@@ -32,14 +38,23 @@ class LevelCatalogTest {
         assertThat(LevelCatalog.byId("T03-L3").input()).hasSize(10);
         assertThat(LevelCatalog.byId("nope")).isNull();
         assertThat(LevelCatalog.exists("T03-L3")).isTrue();
+        assertThat(LevelCatalog.exists("T02-L1")).isTrue();
         for (Level l : LevelCatalog.all()) {
-            assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT);
-            assertThat(l.topic()).isEqualTo(Topic.T03);
+            if (l.topic() == Topic.T03) {
+                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT);
+            } else {
+                assertThat(l.modes()).isNotEmpty().isSubsetOf(List.of(Mode.WATCH, Mode.PREDICT));
+            }
             assertThat(l.titleKey()).isEqualTo("level." + l.id() + ".title");
             assertThat(l.goalKey()).isEqualTo("level." + l.id() + ".goal");
-            int[] sorted = l.input();
-            Arrays.sort(sorted);
-            assertThat(l.trace().finalValues()).containsExactly(sorted);
+            if (l.levelInput() instanceof LevelInput.GrowthRace) {
+                assertThat(l.input()).isEmpty();
+                assertThat(l.trace().finalValues()).isSorted();
+            } else {
+                int[] sorted = l.input();
+                Arrays.sort(sorted);
+                assertThat(l.trace().finalValues()).containsExactly(sorted);
+            }
             assertThat(l.trace().steps()).isEqualTo(l.trace().steps());
         }
     }
@@ -82,22 +97,26 @@ class LevelCatalogTest {
                 }
                 Narration.Line end = Narration.end(t);
                 assertThat(msg.format(end.key(), end.args())).isNotBlank();
-                LevelSession s = l.session(Mode.PREDICT);
-                while (s.state() != SessionState.FINISHED) {
-                    if (s.state() == SessionState.AWAITING_PREDICTION) {
-                        PredictionSet p = s.prediction();
-                        ArrayState st = s.current();
-                        Narration.Line q = Narration.question(p, st, s.nextStep());
-                        assertThat(msg.format(q.key(), q.args())).isNotBlank();
-                        for (PredictionSet.Option o : p.options()) {
-                            Narration.Line ol = Narration.option(o, p.decision().kind(), st, s.nextStep());
-                            assertThat(msg.format(ol.key(), ol.args())).isNotBlank();
+                for (Mode mode : l.modes()) {
+                    LevelSession s = l.session(mode);
+                    int guard = 0;
+                    while (s.state() != SessionState.FINISHED && guard++ < 20_000) {
+                        if (s.state() == SessionState.AWAITING_PREDICTION) {
+                            PredictionSet p = s.prediction();
+                            ArrayState st = s.current();
+                            Narration.Line q = Narration.question(p, st, s.nextStep());
+                            assertThat(msg.format(q.key(), q.args())).isNotBlank();
+                            for (PredictionSet.Option o : p.options()) {
+                                Narration.Line ol = Narration.option(o, p.decision().kind(), st, s.nextStep());
+                                assertThat(msg.format(ol.key(), ol.args())).isNotBlank();
+                            }
+                            assertThat(msg.format("feedback.correct." + p.decision().kind(), Narration.feedbackArgs(p.decision(), st))).isNotBlank();
+                            s.answer(p.correctIndex());
+                        } else {
+                            s.advance();
                         }
-                        assertThat(msg.format("feedback.correct." + p.decision().kind(), Narration.feedbackArgs(p.decision(), st))).isNotBlank();
-                        s.answer(p.correctIndex());
-                    } else {
-                        s.advance();
                     }
+                    assertThat(s.state()).isEqualTo(SessionState.FINISHED);
                 }
             }
         }

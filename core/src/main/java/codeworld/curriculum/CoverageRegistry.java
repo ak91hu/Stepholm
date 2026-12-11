@@ -27,6 +27,14 @@ public final class CoverageRegistry {
         for (Topic t : Topic.values()) {
             map.put(t, new Entry(CoverageLevel.NONE, Evidence.none()));
         }
+        map.put(Topic.T01, new Entry(CoverageLevel.ENGINE,
+                new Evidence("codeworld.growth.GrowthRace",
+                        List.of("codeworld.growth.GrowthRaceTest", "codeworld.growth.GrowthQuestionsTest"),
+                        List.of("T01-L1", "T01-L2", "T01-L3"))));
+        map.put(Topic.T02, new Entry(CoverageLevel.ENGINE,
+                new Evidence("codeworld.growth.AsymptoticOrder",
+                        List.of("codeworld.growth.GrowthOrderTest", "codeworld.growth.RatioTest"),
+                        List.of("T02-L1", "T02-L2", "T02-L3"))));
         map.put(Topic.T03, new Entry(CoverageLevel.PLAYABLE, new Evidence(
                 "codeworld.algo.sort.InsertionSort",
                 List.of("codeworld.algo.sort.InsertionSortTest",

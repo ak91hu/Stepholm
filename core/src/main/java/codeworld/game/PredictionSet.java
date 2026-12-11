@@ -74,6 +74,19 @@ public final class PredictionSet {
                         ? Misconception.STOP_ON_EQUAL_SWAPPED : Misconception.OFF_BY_ONE_LEFT;
             }
             byAnswer.put(wrong, new Option(wrong, m));
+        } else if (d.kind() == DecisionKind.STEP_COUNT) {
+            addWrong(byAnswer, d, d.correctAnswer() - 1, Misconception.OFF_BY_ONE_LEFT);
+            addWrong(byAnswer, d, d.correctAnswer() + 1, Misconception.OFF_BY_ONE_RIGHT);
+            addWrong(byAnswer, d, d.correctAnswer() - 2, Misconception.OFF_BY_ONE_LEFT);
+            addWrong(byAnswer, d, d.correctAnswer() + 2, Misconception.OFF_BY_ONE_RIGHT);
+        } else if (d.kind() == DecisionKind.GROWTH_ORDER) {
+            for (int candidate : d.candidates()) {
+                if (candidate != d.correctAnswer()) {
+                    addWrong(byAnswer, d, candidate,
+                            candidate < d.correctAnswer() ? Misconception.OFF_BY_ONE_LEFT
+                                    : Misconception.OFF_BY_ONE_RIGHT);
+                }
+            }
         } else {
             throw new IllegalArgumentException("Unsupported decision kind: " + d.kind());
         }
