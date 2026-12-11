@@ -1,0 +1,54 @@
+{
+  "lang": "en",
+  "items": [
+    {
+      "key": "misconception.KEY_TO_FRONT",
+      "title": "The key always goes to the front",
+      "explain": "The key only moves left while it meets larger elements. It stops in front of the first element that is not larger – not necessarily at the front.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "misconception.OFF_BY_ONE_LEFT",
+      "title": "One place too far",
+      "explain": "Line {shiftLine} shifts an element only if the test on line {testLine}, A[i] > key, holds. Here that test is false, so the loop stops.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "misconception.OFF_BY_ONE_RIGHT",
+      "title": "Stopped too early",
+      "explain": "This element is larger than the key, so one more shift follows and the key ends up one place further left.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "misconception.STOP_ON_EQUAL_SWAPPED",
+      "title": "Stepped past an equal key",
+      "explain": "With an equal key, A[i] > key is false and the loop stops. That is what makes insertion sort stable: equal elements keep their order.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.INS_SWAP",
+      "title": "A swap instead of a shift",
+      "explain": "The key stays on the crane while the larger element rolls one place right; the key only comes down at the end. A swap costs two writes – a shift costs one.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.INS_NOCMP",
+      "title": "Shifting without comparing",
+      "explain": "Every shift needs a comparison first: A[i] > key. Without it the key would always end up at the front.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.INS_SKIP",
+      "title": "The first element was skipped",
+      "explain": "The loop test is i > 0, so the very first element is examined too. If it is also larger than the key, the key goes into place {first}.",
+      "author": "content-author",
+      "reviewer": "pending"
+    }
+  ]
+}

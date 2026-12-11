@@ -1,0 +1,105 @@
+package codeworld.curriculum;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class CurriculumTest {
+
+    @Test
+    void fortySevenTopicsWithUniqueIdsAndTitles() {
+        assertThat(Topic.values()).hasSize(47);
+        Set<String> titles = new HashSet<>();
+        for (int i = 0; i < 47; i++) {
+            Topic t = Topic.values()[i];
+            assertThat(t.name()).isEqualTo(String.format("T%02d", i + 1));
+            assertThat(t.huTitle()).isNotBlank();
+            assertThat(titles.add(t.huTitle())).isTrue();
+            assertThat(t.plannedSprint()).isBetween(1, SprintPlan.LAST_SPRINT);
+        }
+        assertThat(Topic.T03.huTitle()).isEqualTo("Beszúró rendezés");
+        assertThat(Topic.T21.huTitle()).isEqualTo("Nyílt címzés: lineáris és négyzetes kipróbálás");
+    }
+
+    @Test
+    void everySectorHasTopics() {
+        Set<Sector> used = EnumSet.noneOf(Sector.class);
+        for (Topic t : Topic.values()) {
+            used.add(t.sector());
+        }
+        assertThat(used).containsExactlyInAnyOrder(Sector.values());
+        assertThat(Sector.values()).hasSize(9);
+        for (Sector s : Sector.values()) {
+            assertThat(s.number()).isEqualTo(s.ordinal() + 1);
+            assertThat(s.key()).matches("[a-z]+");
+            assertThat(s.huName()).isNotBlank();
+        }
+    }
+
+    @Test
+    void sprintPlanIsCumulativeAndMonotone() {
+        for (int s = 1; s < SprintPlan.LAST_SPRINT; s++) {
+            Map<Topic, CoverageLevel> now = SprintPlan.requirements(s);
+            Map<Topic, CoverageLevel> next = SprintPlan.requirements(s + 1);
+            for (Map.Entry<Topic, CoverageLevel> e : now.entrySet()) {
+                assertThat(next.get(e.getKey())).isNotNull();
+                assertThat(next.get(e.getKey()).atLeast(e.getValue())).isTrue();
+            }
+        }
+        assertThat(SprintPlan.requirements(1)).containsExactly(Map.entry(Topic.T03, CoverageLevel.PLAYABLE));
+        assertThat(SprintPlan.requirements(2)).hasSize(9).containsEntry(Topic.T03, CoverageLevel.COMPLETE);
+        assertThat(SprintPlan.requirements(8)).hasSize(47).allSatisfy((t, l) -> assertThat(l).isEqualTo(CoverageLevel.COMPLETE));
+    }
+
+    @Test
+    void probes() {
+        assertThat(SprintPlan.requiredProbes(1)).containsExactly("menu", "sector-map", "level-watch", "level-predict");
+        assertThat(SprintPlan.probesUpTo(2)).hasSize(8);
+        assertThatThrownBy(() -> SprintPlan.requiredProbes(0)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> SprintPlan.requirements(9)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void registryDeclaresT03Playable() {
+        CoverageRegistry r = CoverageRegistry.current();
+        assertThat(r.level(Topic.T03)).isEqualTo(CoverageLevel.PLAYABLE);
+        assertThat(r.entry(Topic.T03).evidence().levelIds()).containsExactly("T03-L1", "T03-L2", "T03-L3");
+        for (Topic t : Topic.values()) {
+            if (t != Topic.T03) {
+                assertThat(r.level(t)).isEqualTo(CoverageLevel.NONE);
+            }
+        }
+        CoverageRegistry custom = CoverageRegistry.of(Map.of(Topic.T01,
+                new CoverageRegistry.Entry(CoverageLevel.ENGINE, new Evidence(null, List.of("X"), List.of()))));
+        assertThat(custom.level(Topic.T01)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(custom.entry(Topic.T01).evidence().algorithmClass()).isEmpty();
+        assertThat(custom.entries()).hasSize(47);
+    }
+
+    @Test
+    void levelOrdering() {
+        assertThat(CoverageLevel.COMPLETE.atLeast(CoverageLevel.PLAYABLE)).isTrue();
+        assertThat(CoverageLevel.NONE.atLeast(CoverageLevel.ENGINE)).isFalse();
+    }
+
+    @Test
+    void reportListsEveryTopic(@TempDir Path dir) throws Exception {
+        String md = new CoverageReport(CoverageRegistry.current()).markdown();
+        assertThat(md).contains("| T03 | Beszúró rendezés | Rendezőpályaudvar | PLAYABLE |");
+        assertThat(md).contains("`InsertionSort`").contains("szintek: T03-L1, T03-L2, T03-L3");
+        assertThat(md).contains("| T47 |").contains("- NONE: 46").contains("- PLAYABLE: 1");
+        Path out = dir.resolve("sub/coverage.md");
+        WriteCoverageReport.main(new String[] {out.toString()});
+        assertThat(Files.readString(out, StandardCharsets.UTF_8)).isEqualTo(md);
+    }
+}

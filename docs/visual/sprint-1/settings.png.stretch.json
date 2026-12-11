@@ -1,0 +1,9 @@
+{
+ "max": 2.0,
+ "draws": [
+  {"element": "panel_glass", "w": 499.0, "h": 454.0, "stretch": 1.891, "ok": true},
+  {"element": "panel_glass", "w": 735.0, "h": 464.0, "stretch": 1.997, "ok": true},
+  {"element": "fader_volume", "w": 330.0, "h": 80.0, "stretch": 1.946, "ok": true}
+ ],
+ "failures": 0
+}

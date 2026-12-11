@@ -1,0 +1,109 @@
+
+ui_kit@1x.png
+size: 1024, 1024
+format: RGBA8888
+filter: MipMapLinearLinear, Linear
+repeat: none
+pma: true
+btn_disabled
+  rotate: false
+  xy: 448, 277
+  size: 115, 115
+  orig: 115, 115
+  offset: 0, 0
+  index: -1
+btn_hover
+  rotate: false
+  xy: 565, 277
+  size: 115, 115
+  orig: 115, 115
+  offset: 0, 0
+  index: -1
+btn_normal
+  rotate: false
+  xy: 682, 277
+  size: 115, 115
+  orig: 115, 115
+  offset: 0, 0
+  index: -1
+btn_pressed
+  rotate: false
+  xy: 799, 277
+  size: 115, 115
+  orig: 115, 115
+  offset: 0, 0
+  index: -1
+fader_volume
+  rotate: false
+  xy: 0, 541
+  size: 430, 80
+  split: 40, 40, 35, 35
+  orig: 430, 80
+  offset: 0, 0
+  index: -1
+flap_4
+  rotate: false
+  xy: 224, 277
+  size: 110, 140
+  orig: 110, 140
+  offset: 0, 0
+  index: -1
+flap_7_mid
+  rotate: false
+  xy: 336, 277
+  size: 110, 140
+  orig: 110, 140
+  offset: 0, 0
+  index: -1
+gauge_level
+  rotate: false
+  xy: 754, 0
+  size: 235, 235
+  orig: 235, 235
+  offset: 0, 0
+  index: -1
+lamps_level
+  rotate: false
+  xy: 347, 429
+  size: 345, 85
+  orig: 345, 85
+  offset: 0, 0
+  index: -1
+panel_card
+  rotate: false
+  xy: 407, 0
+  size: 345, 265
+  split: 75, 37, 49, 37
+  orig: 345, 265
+  offset: 0, 0
+  index: -1
+panel_glass
+  rotate: false
+  xy: 0, 0
+  size: 405, 275
+  split: 37, 37, 37, 37
+  orig: 405, 275
+  offset: 0, 0
+  index: -1
+plaque_sector
+  rotate: false
+  xy: 0, 429
+  size: 345, 110
+  split: 32, 32, 40, 40
+  orig: 345, 110
+  offset: 0, 0
+  index: -1
+toggle_off
+  rotate: false
+  xy: 0, 277
+  size: 110, 150
+  orig: 110, 150
+  offset: 0, 0
+  index: -1
+toggle_on
+  rotate: false
+  xy: 112, 277
+  size: 110, 150
+  orig: 110, 150
+  offset: 0, 0
+  index: -1

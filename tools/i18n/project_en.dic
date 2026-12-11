@@ -1,0 +1,6 @@
+# Project word list (en): only legitimate words missing from the dictionary – procedure names, notation, the game's name.
+# One word per line; text after "#" is a comment.
+Stepholm        # the game's name
+Esc             # key name
+RSA             # procedure name (Rivest–Shamir–Adleman)
+automata        # CLRS term (plural of automaton)

@@ -8,4 +8,11 @@ out/
 .DS_Store
 .kotlin/
 *.log
+*.jfr
 .claude/settings.local.json
+.venv*/
+__pycache__/
+/CodeWorld_Spec_v3_4.docx
+/CodeWorld_Specifikacio_v3_4.pdf
+local.properties
+tools/i18n/.dict-cache/

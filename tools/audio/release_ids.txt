@@ -1,0 +1,36 @@
+# A kiadott hangtételek azonosítói (assets/audio/provenance.json); a build_reference.py publish és a :assets:audioProvenance ellenőrzi.
+# calib_impulse: csak web (8A.6 kalibráló impulzus), a többi tételnek Android- és web-fájlja is van.
+mus_rail_L0
+mus_rail_L1
+mus_rail_L2
+mus_rail_L3
+mus_rail_L4
+mus_rail_state1
+mus_rail_state2
+mus_rail_state3
+mus_rail_state4
+mus_rail_state5
+stg_rail_correct
+stg_rail_streak
+stg_rail_mastery
+stg_rail_worldstate
+rail_wheel_squeal
+rail_buffer_clank
+rail_crane_start
+rail_crane_loop
+rail_crane_stop
+rail_container_thud
+rail_shunt_horn
+amb_rail_state1
+amb_rail_state3
+amb_rail_state5
+mus_theme_s1
+mus_theme_s2
+mus_theme_s3
+mus_theme_s4
+mus_theme_s5
+mus_theme_s6
+mus_theme_s7
+mus_theme_s8
+mus_theme_s9
+calib_impulse

@@ -1,0 +1,18 @@
+{
+ "file": "slot6_v2_w5.png",
+ "world": 5,
+ "offset": [
+  2264,
+  722
+ ],
+ "size": [
+  403,
+  315
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "fog_transmittance": 0.9759
+}

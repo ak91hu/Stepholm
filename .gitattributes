@@ -5,3 +5,8 @@
 *.wav binary
 *.docx binary
 *.ttf binary
+# generated assets are stored byte-exact: assets/manifest.json hashes the files as written
+assets/manifest.json -text
+assets/plates/** -text
+assets/sprites/** -text
+assets/ui/** -text

@@ -10,7 +10,7 @@ Kimenet: <mappa>/<elem>@<n>x.png (premultiplikált), ui_kit.json (atlasz-leíró
 import json
 import math
 import os
-import os, sys
+import sys
 
 import numpy as np
 from PIL import Image
@@ -56,6 +56,18 @@ def to_png(prem_lin, path):
     Image.fromarray(np.round(arr * 255).astype(np.uint8), 'RGBA').save(path, optimize=True)
 
 
+def premul_file_ok(path):
+    """The written PNG is premultiplied: RGB <= A (±1 LSB), and un-premultiply -> premultiply in 8 bit gives the
+    stored value back (±1 LSB)."""
+    px = np.asarray(Image.open(path).convert('RGBA')).astype(np.int32)
+    rgb, a = px[..., :3], px[..., 3:4]
+    if (rgb > a + 1).any():
+        return False
+    straight = np.where(a > 0, np.minimum(255, np.round(rgb * 255.0 / np.maximum(a, 1))), 0)
+    back = np.round(straight * a / 255.0)
+    return bool((np.abs(back - rgb) <= 1).all())
+
+
 def lapvar(rgb, alpha):
     L = 0.2126 * rgb[..., 0] + 0.7152 * rgb[..., 1] + 0.0722 * rgb[..., 2]
     L = L * 255
@@ -88,7 +100,7 @@ def main(sheet, outdir):
         st = base[2][..., :3] / np.maximum(base[2][..., 3:4], 1e-6)
         png = np.asarray(Image.open(os.path.join(outdir, '%s@2x.png' % name))).astype(int)
         rec['color_in_transparent'] = int(((png[..., 3] == 0) & (png[..., :3].sum(axis=-1) > 0)).sum())
-        rec['premul_ok'] = bool((base[2][..., :3] <= base[2][..., 3:4] + 1e-6).all())
+        rec['premul_ok'] = all(premul_file_ok(os.path.join(outdir, '%s@%dx.png' % (name, n))) for n in (1, 2, 3))
         # mikrorészlet 2×-en, átlátszatlan területen (sRGB-ben mérve)
         s2 = lin_to_srgb(st)
         rec['lapvar_med_2x'] = round(lapvar(s2, a2), 1)
@@ -98,7 +110,12 @@ def main(sheet, outdir):
             rec['nine_3x'] = it['nine']
             rec['nine_ok'] = bool(ok)
             rec['nine_1x'] = [int(round(v / 3)) for v in it['nine']]
-        atlas[name] = dict(kind=it['kind'], state=it['state'], nine_px_1x=rec.get('nine_1x'), size_1x=[int(round(w / 3)), int(round(h / 3))])
+        # insets of the opaque object (alpha > 0.9) inside the sprite: the transparent rim holds only the contact
+        # shadow, so the runtime draws the sprite that much larger than the layout rectangle
+        ys, xs = np.nonzero(crop[..., 3] > 0.9)
+        content = [int(round(v / 3)) for v in (xs.min(), w - 1 - xs.max(), ys.min(), h - 1 - ys.max())]
+        atlas[name] = dict(kind=it['kind'], state=it['state'], nine_px_1x=rec.get('nine_1x'), size_1x=[int(round(w / 3)), int(round(h / 3))],
+                           content_px_1x=content)
         res['items'][name] = rec
     for dev, hpx in DEVICES:
         s = hpx / 900.0

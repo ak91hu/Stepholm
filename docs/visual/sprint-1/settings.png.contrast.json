@@ -1,0 +1,12 @@
+{
+ "runs": [
+  {"text": "Beállítások", "ratio": 6.21, "required": 3.0},
+  {"text": "Hangerő: 0 %", "ratio": 9.82, "required": 3.0},
+  {"text": "Nyelv: magyar", "ratio": 6.08, "required": 3.0},
+  {"text": "Vissza", "ratio": 6.50, "required": 3.0},
+  {"text": "Kulcs, Kiválasztás, Összefésülő, Űrlap, Őrszem", "ratio": 10.80, "required": 3.0},
+  {"text": "Az indexelés 1-gyel kezdődik, ahogy a tankönyvben", "ratio": 6.62, "required": 4.5},
+  {"text": "Bal/jobb: érték · Enter: váltás · Esc: vissza", "ratio": 7.86, "required": 4.5}
+ ],
+ "failures": 0
+}

@@ -1,0 +1,271 @@
+{
+ "sheet": "ui_kit@3x.png",
+ "sheet_px": [
+  3600,
+  2250
+ ],
+ "lint": [],
+ "px_per_unit_3x": 150.0,
+ "items": {
+  "panel_glass": {
+   "kind": "9slice",
+   "state": null,
+   "size3x": [
+    1215,
+    825
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 293.9,
+   "nine_3x": [
+    110,
+    110,
+    110,
+    110
+   ],
+   "nine_ok": true,
+   "nine_1x": [
+    37,
+    37,
+    37,
+    37
+   ]
+  },
+  "panel_card": {
+   "kind": "9slice",
+   "state": null,
+   "size3x": [
+    1035,
+    795
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 12.8,
+   "nine_3x": [
+    225,
+    112,
+    146,
+    112
+   ],
+   "nine_ok": true,
+   "nine_1x": [
+    75,
+    37,
+    49,
+    37
+   ]
+  },
+  "plaque_sector": {
+   "kind": "9slice",
+   "state": null,
+   "size3x": [
+    1035,
+    330
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 94.5,
+   "nine_3x": [
+    97,
+    97,
+    120,
+    120
+   ],
+   "nine_ok": true,
+   "nine_1x": [
+    32,
+    32,
+    40,
+    40
+   ]
+  },
+  "flap_4": {
+   "kind": "sprite",
+   "state": null,
+   "size3x": [
+    330,
+    420
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 2.3
+  },
+  "flap_7_mid": {
+   "kind": "sprite",
+   "state": null,
+   "size3x": [
+    330,
+    420
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 2.8
+  },
+  "btn_normal": {
+   "kind": "sprite",
+   "state": "normal",
+   "size3x": [
+    345,
+    345
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 32.0
+  },
+  "btn_hover": {
+   "kind": "sprite",
+   "state": "hover",
+   "size3x": [
+    345,
+    345
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 53.8
+  },
+  "btn_pressed": {
+   "kind": "sprite",
+   "state": "pressed",
+   "size3x": [
+    345,
+    345
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 37.9
+  },
+  "btn_disabled": {
+   "kind": "sprite",
+   "state": "disabled",
+   "size3x": [
+    345,
+    345
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 8.8
+  },
+  "toggle_off": {
+   "kind": "sprite",
+   "state": "off",
+   "size3x": [
+    330,
+    450
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 90.9
+  },
+  "toggle_on": {
+   "kind": "sprite",
+   "state": "on",
+   "size3x": [
+    330,
+    450
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 82.1
+  },
+  "gauge_level": {
+   "kind": "sprite",
+   "state": null,
+   "size3x": [
+    705,
+    705
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 15.1
+  },
+  "fader_volume": {
+   "kind": "9slice",
+   "state": null,
+   "size3x": [
+    1290,
+    240
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 133.8,
+   "nine_3x": [
+    120,
+    120,
+    105,
+    105
+   ],
+   "nine_ok": true,
+   "nine_1x": [
+    40,
+    40,
+    35,
+    35
+   ]
+  },
+  "lamps_level": {
+   "kind": "sprite",
+   "state": null,
+   "size3x": [
+    1035,
+    255
+   ],
+   "color_in_transparent": 0,
+   "premul_ok": true,
+   "lapvar_med_2x": 53.2
+  }
+ },
+ "devices": [
+  {
+   "device": "Galaxy A21s",
+   "view_h": 720,
+   "scale": 0.8,
+   "bucket": 1,
+   "texel_ratio": 1.6
+  },
+  {
+   "device": "Galaxy A35 5G",
+   "view_h": 1080,
+   "scale": 1.2,
+   "bucket": 2,
+   "texel_ratio": 2.14
+  },
+  {
+   "device": "Galaxy Tab S10 FE",
+   "view_h": 1440,
+   "scale": 1.6,
+   "bucket": 2,
+   "texel_ratio": 1.6
+  },
+  {
+   "device": "asztali 1080p",
+   "view_h": 1080,
+   "scale": 1.2,
+   "bucket": 2,
+   "texel_ratio": 2.14
+  },
+  {
+   "device": "asztali 1440p",
+   "view_h": 1440,
+   "scale": 1.6,
+   "bucket": 2,
+   "texel_ratio": 1.6
+  },
+  {
+   "device": "asztali 4K",
+   "view_h": 2160,
+   "scale": 2.4,
+   "bucket": 3,
+   "texel_ratio": 1.6
+  }
+ ],
+ "control_flat_lapvar": 0.0,
+ "checks": {
+  "lint_ok": true,
+  "texel_ok": true,
+  "edge_ok": true,
+  "premul_ok": true,
+  "nine_ok": true,
+  "micro_ok": true
+ },
+ "ok": true
+}

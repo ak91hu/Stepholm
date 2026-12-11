@@ -1,0 +1,135 @@
+package codeworld.gdx.screen;
+
+import codeworld.gdx.CodeWorldGame;
+import codeworld.gdx.Services;
+import codeworld.gdx.level.ValueMapping;
+import codeworld.gdx.ui.Draw;
+import codeworld.gdx.ui.Surfaces;
+import codeworld.i18n.Msg;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
+
+/**
+ * Common base: a 1600 × 900 u design view that extends sideways up to 20:9 (the plate edges show),
+ * the off-screen world layer with its blurred copy for the frosted panels, and the shared services.
+ */
+public abstract class BaseScreen extends ScreenAdapter {
+
+    /** Design width in u. */
+    public static final float W = 1600;
+    /** Design height in u. */
+    public static final float H = 900;
+    /** Widest visible world (20:9 plate). */
+    public static final float MAX_W = 2000;
+
+    protected final CodeWorldGame game;
+    protected final Services services;
+    protected final Draw draw;
+    protected final Surfaces surfaces;
+    protected final ExtendViewport viewport = new ExtendViewport(W, H, MAX_W, H);
+    private final Color shadeFrom = new Color(0.03f, 0.04f, 0.05f, 1f);
+    private final Color shadeTo = new Color(0.03f, 0.04f, 0.05f, 0f);
+    private final Color vignetteFrom = new Color(0, 0, 0, 1f);
+    private final Color vignetteTo = new Color(0, 0, 0, 0);
+    private float time;
+
+    protected BaseScreen(CodeWorldGame game) {
+        this.game = game;
+        this.services = game.services();
+        this.draw = game.draw();
+        this.surfaces = game.surfaces();
+    }
+
+    protected Msg msg() {
+        return services.msg();
+    }
+
+    /** Left edge of the visible world (negative on screens wider than 16:9). */
+    protected float left() {
+        return (W - viewport.getWorldWidth()) / 2;
+    }
+
+    protected float visibleWidth() {
+        return viewport.getWorldWidth();
+    }
+
+    /** Seconds since the screen was shown (for ambient animation). */
+    protected float time() {
+        return time;
+    }
+
+    protected void tick(float delta) {
+        time += delta;
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        viewport.update(width, height, false);
+        viewport.getCamera().position.set(W / 2, H / 2, 0);
+        viewport.getCamera().update();
+    }
+
+    /** Renders the world layer off-screen; {@code world} draws it inside a running batch. */
+    protected void renderWorld(Runnable world) {
+        viewport.getCamera().update();
+        draw.batch.setProjectionMatrix(viewport.getCamera().combined);
+        draw.shapes.setProjectionMatrix(viewport.getCamera().combined);
+        surfaces.backdrop().begin(services.palette.background);
+        draw.batch.begin();
+        world.run();
+        draw.batch.end();
+        surfaces.backdrop().end();
+        surfaces.view(left(), 0, visibleWidth(), H);
+    }
+
+    /** Clears the screen and draws the sharp world layer; the batch is left running. */
+    protected void presentWorld() {
+        ScreenUtils.clear(Color.BLACK);
+        viewport.apply();
+        draw.batch.setProjectionMatrix(viewport.getCamera().combined);
+        draw.shapes.setProjectionMatrix(viewport.getCamera().combined);
+        draw.batch.begin();
+        surfaces.backdrop().drawScene(draw.batch, left(), 0, visibleWidth(), H);
+    }
+
+    /** Path of the rail plate for a world state at the tier matching the screen height. */
+    protected String platePath(int world, boolean blur) {
+        String tier = ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight());
+        return "plates/rail/rail_game_w" + world + "_" + tier + (blur ? "_blur" : "") + ".jpg";
+    }
+
+    /** Draws a 20:9 plate so that its 16:9 centre covers the design view exactly. */
+    protected void drawPlate(Texture plate) {
+        if (plate == null) {
+            return;
+        }
+        float w = H * plate.getWidth() / plate.getHeight();
+        draw.batch.setColor(1, 1, 1, 1);
+        draw.batch.draw(plate, (W - w) / 2, 0, w, H);
+    }
+
+    /** Horizontal shade gradient over the visible area, strongest at the left edge. */
+    protected void leftShade(float strength, float reach) {
+        draw.beginShapes();
+        float l = left();
+        float w = visibleWidth() * reach;
+        shadeFrom.a = strength;
+        draw.shapes.rect(l, 0, w, H, shadeFrom, shadeTo, shadeTo, shadeFrom);
+        draw.endShapes();
+    }
+
+    /** Darkening vignette at the top and bottom edges. */
+    protected void vignette(float strength) {
+        draw.beginShapes();
+        float l = left();
+        float w = visibleWidth();
+        vignetteFrom.a = strength;
+        draw.shapes.rect(l, 0, w, 140, vignetteFrom, vignetteFrom, vignetteTo, vignetteTo);
+        draw.shapes.rect(l, H - 140, w, 140, vignetteTo, vignetteTo, vignetteFrom, vignetteFrom);
+        draw.endShapes();
+    }
+}

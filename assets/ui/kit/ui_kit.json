@@ -1,0 +1,232 @@
+{
+ "panel_glass": {
+  "kind": "9slice",
+  "state": null,
+  "nine_px_1x": [
+   37,
+   37,
+   37,
+   37
+  ],
+  "size_1x": [
+   405,
+   275
+  ],
+  "content_px_1x": [
+   18,
+   17,
+   17,
+   17
+  ]
+ },
+ "panel_card": {
+  "kind": "9slice",
+  "state": null,
+  "nine_px_1x": [
+   75,
+   37,
+   49,
+   37
+  ],
+  "size_1x": [
+   345,
+   265
+  ],
+  "content_px_1x": [
+   22,
+   22,
+   21,
+   25
+  ]
+ },
+ "plaque_sector": {
+  "kind": "9slice",
+  "state": null,
+  "nine_px_1x": [
+   32,
+   32,
+   40,
+   40
+  ],
+  "size_1x": [
+   345,
+   110
+  ],
+  "content_px_1x": [
+   17,
+   18,
+   18,
+   18
+  ]
+ },
+ "flap_4": {
+  "kind": "sprite",
+  "state": null,
+  "nine_px_1x": null,
+  "size_1x": [
+   110,
+   140
+  ],
+  "content_px_1x": [
+   18,
+   18,
+   18,
+   18
+  ]
+ },
+ "flap_7_mid": {
+  "kind": "sprite",
+  "state": null,
+  "nine_px_1x": null,
+  "size_1x": [
+   110,
+   140
+  ],
+  "content_px_1x": [
+   18,
+   18,
+   18,
+   18
+  ]
+ },
+ "btn_normal": {
+  "kind": "sprite",
+  "state": "normal",
+  "nine_px_1x": null,
+  "size_1x": [
+   115,
+   115
+  ],
+  "content_px_1x": [
+   16,
+   17,
+   17,
+   16
+  ]
+ },
+ "btn_hover": {
+  "kind": "sprite",
+  "state": "hover",
+  "nine_px_1x": null,
+  "size_1x": [
+   115,
+   115
+  ],
+  "content_px_1x": [
+   17,
+   16,
+   17,
+   16
+  ]
+ },
+ "btn_pressed": {
+  "kind": "sprite",
+  "state": "pressed",
+  "nine_px_1x": null,
+  "size_1x": [
+   115,
+   115
+  ],
+  "content_px_1x": [
+   17,
+   17,
+   17,
+   16
+  ]
+ },
+ "btn_disabled": {
+  "kind": "sprite",
+  "state": "disabled",
+  "nine_px_1x": null,
+  "size_1x": [
+   115,
+   115
+  ],
+  "content_px_1x": [
+   16,
+   17,
+   17,
+   16
+  ]
+ },
+ "toggle_off": {
+  "kind": "sprite",
+  "state": "off",
+  "nine_px_1x": null,
+  "size_1x": [
+   110,
+   150
+  ],
+  "content_px_1x": [
+   20,
+   20,
+   20,
+   20
+  ]
+ },
+ "toggle_on": {
+  "kind": "sprite",
+  "state": "on",
+  "nine_px_1x": null,
+  "size_1x": [
+   110,
+   150
+  ],
+  "content_px_1x": [
+   20,
+   20,
+   20,
+   20
+  ]
+ },
+ "gauge_level": {
+  "kind": "sprite",
+  "state": null,
+  "nine_px_1x": null,
+  "size_1x": [
+   235,
+   235
+  ],
+  "content_px_1x": [
+   15,
+   16,
+   16,
+   16
+  ]
+ },
+ "fader_volume": {
+  "kind": "9slice",
+  "state": null,
+  "nine_px_1x": [
+   40,
+   40,
+   35,
+   35
+  ],
+  "size_1x": [
+   430,
+   80
+  ],
+  "content_px_1x": [
+   15,
+   15,
+   15,
+   15
+  ]
+ },
+ "lamps_level": {
+  "kind": "sprite",
+  "state": null,
+  "nine_px_1x": null,
+  "size_1x": [
+   345,
+   85
+  ],
+  "content_px_1x": [
+   18,
+   17,
+   17,
+   17
+  ]
+ }
+}

@@ -49,6 +49,7 @@ val isMac = System.getProperty("os.name").lowercase().contains("mac")
 
 tasks.named<JavaExec>("run") {
     workingDir = rootDir.resolve("assets")
+    systemProperty("codeworld.root", rootDir.absolutePath)
     if (isMac) {
         jvmArgs("-XstartOnFirstThread")
     }

@@ -1,0 +1,33 @@
+{
+  "comment": "Spec 8A.4: mode profiles and sector themes. Gains in dB relative to the layer's mix level. bpm counts quarter notes; beatQuarters is the beat in quarter notes (6/8: dotted quarter = 1.5), as in tools/audio/music.py. Grid lines (beat, bar, phrase) lie at round(k x unit seconds x sampleRate) inside a loop of loopSamples samples (= round(loopBars x bar seconds x sampleRate), the length rendered by tools/audio/music.render_stems); stingerSamples are the rendered stinger lengths (music.stinger).",
+  "sampleRate": 48000,
+  "stingerSamples": {"correct": 62400, "streak": 86400, "mastery": 172800, "worldstate": 240000},
+  "profiles": [
+    {"id": "FOCUS", "hu": "Fókusz", "en": "Focus",
+     "modes": ["OBSERVE", "PREDICT", "COMPLETE", "QUIZ", "MOCK_EXAM"],
+     "allUnlocked": false, "layers": {"L0": 0, "L1": -3}, "betweenTasks": ["L2"]},
+    {"id": "PRACTICE", "hu": "Gyakorlás", "en": "Practice",
+     "modes": ["EXECUTE", "ENDLESS_PRACTICE", "PRACTICE_YARD"],
+     "allUnlocked": true, "layers": {"L3": -6}, "betweenTasks": []},
+    {"id": "MOMENTUM", "hu": "Lendület", "en": "Momentum",
+     "modes": ["ENDLESS_SHIFT", "WEEKLY_CHALLENGE"],
+     "allUnlocked": true, "layers": {}, "betweenTasks": []},
+    {"id": "MASTERY", "hu": "Mesterpróba", "en": "Mastery trial",
+     "modes": ["MASTERY_TRIAL"],
+     "allUnlocked": false, "layers": {"L0": 0, "L1": -6}, "betweenTasks": []},
+    {"id": "FREE", "hu": "Szabad", "en": "Free",
+     "modes": ["MENU", "SECTOR_MAP", "PHOTO_MODE"],
+     "allUnlocked": true, "layers": {}, "betweenTasks": []}
+  ],
+  "sectors": [
+    {"sector": 1, "key": "D", "scale": "mixolydian", "bpm": 92, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 83.5, "loopBars": 32, "loopSamples": 4006957},
+    {"sector": 2, "key": "A", "scale": "dorian", "bpm": 84, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 91.4, "loopBars": 32, "loopSamples": 4388571},
+    {"sector": 3, "key": "E", "scale": "aeolian", "bpm": 100, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 76.8, "loopBars": 32, "loopSamples": 3686400},
+    {"sector": 4, "key": "G", "scale": "ionian", "bpm": 96, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 80.0, "loopBars": 32, "loopSamples": 3840000},
+    {"sector": 5, "key": "C", "scale": "lydian", "bpm": 72, "meter": "6/8", "beatsPerBar": 2, "beatQuarters": 1.5, "loopSeconds": 80.0, "loopBars": 32, "loopSamples": 3840000},
+    {"sector": 6, "key": "B", "scale": "ionian", "bpm": 66, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 116.4, "loopBars": 32, "loopSamples": 5585455},
+    {"sector": 7, "key": "A", "scale": "ionian", "bpm": 88, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 87.3, "loopBars": 32, "loopSamples": 4189091},
+    {"sector": 8, "key": "C#", "scale": "aeolian", "bpm": 108, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 71.1, "loopBars": 32, "loopSamples": 3413333},
+    {"sector": 9, "key": "D", "scale": "aeolian", "bpm": 80, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 96.0, "loopBars": 32, "loopSamples": 4608000}
+  ]
+}
