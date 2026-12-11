@@ -24,7 +24,7 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-10 | Kvízmodell és kvízbank, T01/T02 szintszövegek | content-author | TODO | |
 | S2-11 | Szintek és tévhitek T04–T09 | content-author | TODO | |
 | S2-20 | Tanítási terv T01–T09 oktatói jóváhagyásra (D2) | content-author | TODO | a végső jóváhagyás a felhasználóé |
-| S2-F1 | Feladatműhely-keret (core codeworld.puzzle), sablonok, puzzleGate | puzzle-designer | IN_PROGRESS | subagent elindítva 12-11 |
+| S2-F1 | Feladatműhely-keret (core codeworld.puzzle), sablonok, puzzleGate | puzzle-designer | DONE | qa PASS, 29 teszt zöld |
 | S2-F2 | P01 Vágányfoglalás (K04), HU/EN, arany adatok | puzzle-designer | TODO | |
 | S2-21 | Web: Wasm GC build, funkciódetektálás (P2) | platform-engineer | TODO | |
 | S2-22 | Android: immerzív mód, insets, haptika (P2) | platform-engineer | TODO | |

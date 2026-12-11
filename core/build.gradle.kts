@@ -62,6 +62,14 @@ tasks.jacocoTestCoverageVerification {
 
 val i18nPython = listOf(".venv-i18n/Scripts/python.exe", ".venv-i18n/bin/python")
     .map { rootDir.resolve(it) }.firstOrNull { it.exists() } ?: rootDir.resolve(".venv-i18n/Scripts/python.exe")
+tasks.register<JavaExec>("puzzleGate") {
+    group = "verification"
+    description = "Puzzle Workshop gate (spec 3.12, 5.9): 10 000 seeds per task, reference == independent, naive >= 10^9 and >= 50x efficient, input <= 64 kB."
+    dependsOn(tasks.named("classes"))
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("codeworld.puzzle.PuzzleGate")
+}
+
 val spellcheckReport = layout.buildDirectory.file("reports/spellcheck.txt")
 
 val spellcheck = tasks.register<Exec>("spellcheck") {
@@ -88,6 +96,7 @@ val spellcheck = tasks.register<Exec>("spellcheck") {
 tasks.check {
     dependsOn(tasks.jacocoTestCoverageVerification)
     dependsOn(spellcheck)
+    dependsOn("puzzleGate")
 }
 
 val sprintNumber = providers.gradleProperty("sprint").orElse("1")
