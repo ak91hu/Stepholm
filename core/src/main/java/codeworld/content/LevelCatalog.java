@@ -1,5 +1,6 @@
 package codeworld.content;
 
+import codeworld.algo.sort.InsertionSort;
 import codeworld.algo.trace.SeededInputs;
 import codeworld.curriculum.Topic;
 import codeworld.game.Mode;
@@ -21,10 +22,14 @@ public final class LevelCatalog {
 
     public static List<Level> all() {
         List<Level> l = new ArrayList<>();
-        l.add(new Level("T03-L1", Topic.T03, new int[] {5, 2, 4, 6, 1, 3}, 0, WATCH_PREDICT));
-        l.add(new Level("T03-L2", Topic.T03, SeededInputs.distinct(8, 1, 8, SEED_L2), SEED_L2, WATCH_PREDICT));
-        l.add(new Level("T03-L3", Topic.T03, SeededInputs.nearlySorted(10, 3, SEED_L3), SEED_L3, WATCH_PREDICT));
+        l.add(array("T03-L1", Topic.T03, InsertionSort.ID, new int[] {5, 2, 4, 6, 1, 3}, 0));
+        l.add(array("T03-L2", Topic.T03, InsertionSort.ID, SeededInputs.distinct(8, 1, 8, SEED_L2), SEED_L2));
+        l.add(array("T03-L3", Topic.T03, InsertionSort.ID, SeededInputs.nearlySorted(10, 3, SEED_L3), SEED_L3));
         return List.copyOf(l);
+    }
+
+    private static Level array(String id, Topic topic, String algorithmId, int[] input, long seed) {
+        return new Level(id, topic, algorithmId, new LevelInput.IntArray(input), seed, WATCH_PREDICT);
     }
 
     public static List<Level> forTopic(Topic topic) {

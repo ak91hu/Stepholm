@@ -1,6 +1,5 @@
 package codeworld.content;
 
-import codeworld.algo.sort.InsertionSort;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
@@ -12,19 +11,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A playable level: topic, fixed input and seed, available modes. Texts come from the i18n keys
- * {@code level.<id>.title} and {@code level.<id>.goal}.
+ * A playable level: topic, algorithm (CLRS identifier, resolved through an {@link AlgorithmRegistry}),
+ * typed input, seed and available modes. Texts come from the i18n keys {@code level.<id>.title} and
+ * {@code level.<id>.goal}.
  */
-public record Level(String id, Topic topic, int[] input, long seed, List<Mode> modes) {
+public record Level(String id, Topic topic, String algorithmId, LevelInput levelInput, long seed, List<Mode> modes) {
 
     public Level {
-        input = input.clone();
         modes = List.copyOf(modes);
     }
 
-    @Override
+    /** Initial main array of the run (empty for inputs that are not a single array). */
     public int[] input() {
-        return input.clone();
+        return levelInput.values();
     }
 
     public String titleKey() {
@@ -40,13 +39,23 @@ public record Level(String id, Topic topic, int[] input, long seed, List<Mode> m
         return seed == 0;
     }
 
+    /** The level's algorithm in the standard registry. */
+    public PlayableAlgorithm algorithm() {
+        return AlgorithmRegistry.standard().get(algorithmId);
+    }
+
     public Trace trace() {
-        return new InsertionSort().run(input, seed);
+        return trace(AlgorithmRegistry.standard());
+    }
+
+    /** Trace of the level's algorithm from {@code registry} on the level input and seed. */
+    public Trace trace(AlgorithmRegistry registry) {
+        return registry.get(algorithmId).run(levelInput, seed);
     }
 
     /**
-     * Predict-mode questions: the key position in every round, plus the first shift-or-stop
-     * question of the round with the most shifts (for the textbook input: 5 + 1 = 6 questions).
+     * Predict-mode questions of INSERTION-SORT: the key position in every round, plus the first
+     * shift-or-stop question of the round with the most shifts (for the textbook input: 5 + 1 = 6 questions).
      */
     public static List<DecisionPoint> questions(Trace trace) {
         List<DecisionPoint> result = new ArrayList<>();
@@ -84,9 +93,14 @@ public record Level(String id, Topic topic, int[] input, long seed, List<Mode> m
         return result;
     }
 
-    /** A new session of this level in {@code mode}. */
+    /** A new session of this level in {@code mode}, with the standard registry. */
     public LevelSession session(Mode mode) {
-        Trace t = trace();
-        return new LevelSession(id, t, mode, questions(t), seed);
+        return session(mode, AlgorithmRegistry.standard());
+    }
+
+    /** A new session of this level in {@code mode}; the algorithm and its question selection come from {@code registry}. */
+    public LevelSession session(Mode mode, AlgorithmRegistry registry) {
+        Trace t = trace(registry);
+        return new LevelSession(id, t, mode, registry.get(algorithmId).questions().select(t), seed);
     }
 }

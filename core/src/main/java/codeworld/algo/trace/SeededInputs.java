@@ -43,6 +43,11 @@ public final class SeededInputs {
         return a;
     }
 
+    /** n fractional keys from [0, 1) in hundredths (0‥99), see {@link Hundredths}. */
+    public static int[] hundredths(int n, long seed) {
+        return randomArray(n, 0, Hundredths.SCALE - 1, seed);
+    }
+
     /** n values drawn from 1..k. */
     public static int[] fewUnique(int n, int k, long seed) {
         return randomArray(n, 1, k, seed);

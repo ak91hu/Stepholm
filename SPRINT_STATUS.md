@@ -5,7 +5,7 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 
 | Story | Cím | Agent | Státusz | Megjegyzés |
 |-------|-----|-------|---------|------------|
-| S2-13 | Trace-mag bővítése: segédtömbök, edények, hívási keretek, általános szint | algo-engineer | TODO | |
+| S2-13 | Trace-mag bővítése: segédtömbök, edények, hívási keretek, általános szint | algo-engineer | DONE | |
 | S2-25 | Mellékvágány-variáns (L, R, B): plate-ek, slot-sprite-ok | art-pipeline | TODO | hosszú render (≤ 11 h), leválasztott folyamat |
 | S2-26 | Edény-variáns: plate-ek, sprite-ok | art-pipeline | TODO | hosszú render (≤ 8 h), leválasztott folyamat |
 | S2-27 | Dioráma és Főmenü-renderek | art-pipeline | TODO | hosszú render (≤ 7 h), leválasztott folyamat |
