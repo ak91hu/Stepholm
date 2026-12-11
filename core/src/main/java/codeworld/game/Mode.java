@@ -7,7 +7,7 @@ public enum Mode {
     /** Predict: the run stops at decision points. */
     PREDICT(true),
     /** Execute: the player performs every step (Sprint 2). */
-    EXECUTE(false),
+    EXECUTE(true),
     /** Challenge: weighted operation budget (Sprint 3). */
     CHALLENGE(false);
 

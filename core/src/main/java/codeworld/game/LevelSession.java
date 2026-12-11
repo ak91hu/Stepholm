@@ -7,19 +7,27 @@ import codeworld.algo.trace.Metrics;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
+import codeworld.learn.BuggyModel;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /**
  * Rules of one level run, independent of rendering. State machine:
  * {@code PLAYING → AWAITING_PREDICTION → FEEDBACK → PLAYING … → FINISHED}. In WATCH mode the
- * decision points are skipped.
+ * decision points are skipped. In EXECUTE mode the non-executable steps (comparisons, reads, marks,
+ * narration, call frames, pivot picks and the structural or bookkeeping steps) auto-play to the next
+ * executable step and the session waits in {@code AWAITING_ACTION} for {@link #act(PlayerAction)};
+ * only the last executed player step can be taken back with {@link #undo()}.
  */
 public final class LevelSession {
+
+    /** Step types the player performs when the level does not configure its own subset. */
+    public static final Set<Class<? extends Step>> DEFAULT_EXECUTABLE = PlayerAction.executableSteps();
 
     private final String levelId;
     private final Trace trace;
@@ -30,16 +38,39 @@ public final class LevelSession {
     private final Map<Integer, Integer> answers = new HashMap<>();
     private final Map<Integer, PredictionSet> predictionCache = new HashMap<>();
     private final List<Misconception> mistakes = new ArrayList<>();
+    private final Set<Class<? extends Step>> executable;
+    private final List<BuggyModel> buggyModels;
     private int correct;
+    private int executed;
+    private Integer undoPosition;
     private int hints;
     private int position;
     private SessionState state = SessionState.PLAYING;
     private StepJudge.Verdict lastVerdict;
     private int lastDecision = -1;
 
-    /** Session asking every decision kind of the trace. */
+    /** Session asking every decision kind of the trace (PREDICT), or with default executable steps (EXECUTE). */
     public LevelSession(String levelId, Trace trace, Mode mode, long seed) {
-        this(levelId, trace, mode, EnumSet.allOf(DecisionKind.class), seed);
+        if (!mode.isAvailable()) {
+            throw new IllegalArgumentException("Mode not available yet: " + mode);
+        }
+        this.levelId = levelId;
+        this.trace = trace;
+        this.mode = mode;
+        this.seed = seed;
+        this.replayer = new TraceReplayer(trace);
+        if (mode == Mode.EXECUTE) {
+            this.executable = DEFAULT_EXECUTABLE;
+            this.buggyModels = List.of();
+            settleExecute();
+        } else {
+            this.executable = Set.of();
+            this.buggyModels = List.of();
+            if (mode == Mode.PREDICT) {
+                asked.addAll(filter(trace, EnumSet.allOf(DecisionKind.class)));
+            }
+            settle();
+        }
     }
 
     /** Session asking only the given decision kinds. */
@@ -52,6 +83,9 @@ public final class LevelSession {
         if (!mode.isAvailable()) {
             throw new IllegalArgumentException("Mode not available yet: " + mode);
         }
+        if (mode == Mode.EXECUTE) {
+            throw new IllegalArgumentException("EXECUTE sessions need executable step types, not decisions");
+        }
         if (!trace.decisions().containsAll(questions)) {
             throw new IllegalArgumentException("Questions must be decisions of the trace");
         }
@@ -60,10 +94,48 @@ public final class LevelSession {
         this.mode = mode;
         this.seed = seed;
         this.replayer = new TraceReplayer(trace);
+        this.executable = Set.of();
+        this.buggyModels = List.of();
         if (mode == Mode.PREDICT) {
             asked.addAll(questions);
         }
         settle();
+    }
+
+    /** EXECUTE session with the default executable step types and no buggy models. */
+    public LevelSession(String levelId, Trace trace, List<BuggyModel> models, long seed) {
+        this(levelId, trace, DEFAULT_EXECUTABLE, models, seed);
+    }
+
+    /** EXECUTE session with the given executable step types and no buggy models. */
+    public LevelSession(String levelId, Trace trace, Set<Class<? extends Step>> executableTypes, long seed) {
+        this(levelId, trace, executableTypes, List.of(), seed);
+    }
+
+    /**
+     * EXECUTE session with a per-level configured subset of {@link PlayerAction#executableSteps()}.
+     * Every other step auto-plays to the next executable one; {@code models} are the topic's buggy
+     * models, used to explain wrong actions that play a known misconception step.
+     */
+    public LevelSession(String levelId, Trace trace, Set<Class<? extends Step>> executableTypes,
+            List<BuggyModel> models, long seed) {
+        Objects.requireNonNull(executableTypes, "executableTypes");
+        if (executableTypes.isEmpty()) {
+            throw new IllegalArgumentException("At least one executable step type is required");
+        }
+        for (Class<? extends Step> type : executableTypes) {
+            if (!PlayerAction.executableSteps().contains(type)) {
+                throw new IllegalArgumentException("Not a player step type: " + type);
+            }
+        }
+        this.levelId = levelId;
+        this.trace = trace;
+        this.mode = Mode.EXECUTE;
+        this.seed = seed;
+        this.replayer = new TraceReplayer(trace);
+        this.executable = Set.copyOf(executableTypes);
+        this.buggyModels = List.copyOf(Objects.requireNonNull(models, "models"));
+        settleExecute();
     }
 
     private static List<DecisionPoint> filter(Trace trace, Set<DecisionKind> kinds) {
@@ -150,7 +222,8 @@ public final class LevelSession {
 
     /** Applies the next step if nothing blocks; returns true if a step was applied. */
     public boolean advance() {
-        if (state == SessionState.FINISHED || state == SessionState.AWAITING_PREDICTION) {
+        if (state == SessionState.FINISHED || state == SessionState.AWAITING_PREDICTION
+                || state == SessionState.AWAITING_ACTION) {
             return false;
         }
         if (state == SessionState.FEEDBACK) {
@@ -167,6 +240,9 @@ public final class LevelSession {
 
     /** Steps back one step; earlier answers are kept and are not asked again. */
     public void back() {
+        if (mode == Mode.EXECUTE) {
+            throw new IllegalStateException("EXECUTE sessions only take back the last step (undo())");
+        }
         if (position > 0) {
             position--;
         }
@@ -177,6 +253,9 @@ public final class LevelSession {
 
     /** Jumps to step {@code k}; in PREDICT mode not beyond the first unanswered question. */
     public void seek(int k) {
+        if (mode == Mode.EXECUTE) {
+            throw new IllegalStateException("EXECUTE sessions only take back the last step (undo())");
+        }
         int limit = trace.size();
         for (int i = 0; i < asked.size(); i++) {
             if (!answers.containsKey(i)) {
@@ -211,6 +290,52 @@ public final class LevelSession {
         return v;
     }
 
+    /**
+     * Plays {@code action} against the trace's next executable step. A correct action executes (the
+     * state advances over the following auto-played steps to the next executable one); a wrong action
+     * leaves the state unchanged and counts one mistake. Mistakes never end the session.
+     */
+    public StepJudge.Verdict act(PlayerAction action) {
+        if (mode != Mode.EXECUTE) {
+            throw new IllegalStateException("act() needs EXECUTE mode (mode " + mode + ")");
+        }
+        if (state != SessionState.AWAITING_ACTION) {
+            throw new IllegalStateException("No action is expected (state " + state + ")");
+        }
+        Objects.requireNonNull(action, "action");
+        Step expected = trace.step(position);
+        StepJudge.Verdict v = StepJudge.judgeExecute(expected, action, buggyModels, trace.initial());
+        lastVerdict = v;
+        if (v.correct()) {
+            undoPosition = position;
+            executed++;
+            position++;
+            settleExecute();
+        } else {
+            mistakes.add(null);
+        }
+        return v;
+    }
+
+    /**
+     * Takes back the last executed player step (auto-played steps in between come back with it).
+     * Only one step can be taken back: a second undo needs a new executed action first. Mistakes are
+     * kept; only the state moves.
+     */
+    public void undo() {
+        if (mode != Mode.EXECUTE) {
+            throw new IllegalStateException("undo() needs EXECUTE mode (mode " + mode + ")");
+        }
+        if (undoPosition == null) {
+            throw new IllegalStateException("Nothing to undo");
+        }
+        position = undoPosition;
+        undoPosition = null;
+        executed--;
+        lastVerdict = null;
+        state = SessionState.AWAITING_ACTION;
+    }
+
     /** Records a hint; any hint costs the third star. */
     public void useHint() {
         hints++;
@@ -225,13 +350,22 @@ public final class LevelSession {
     }
 
     public int correctAnswers() {
-        return correct;
+        return mode == Mode.EXECUTE ? executed : correct;
+    }
+
+    /** Executed player steps (EXECUTE mode); 0 in the other modes. */
+    public int executedSteps() {
+        return executed;
     }
 
     /** Result; only valid once FINISHED. */
     public LevelResult result() {
         if (state != SessionState.FINISHED) {
             throw new IllegalStateException("Level not finished");
+        }
+        if (mode == Mode.EXECUTE) {
+            return new LevelResult(levelId, mode, Scoring.stars(mode, mistakes.size(), hints),
+                    Scoring.score(executed), executed, executed + mistakes.size(), hints, mistakes);
         }
         return new LevelResult(levelId, mode, Scoring.stars(mode, mistakes.size(), hints),
                 Scoring.score(correct), correct, answers.size(), hints, mistakes);
@@ -254,5 +388,13 @@ public final class LevelSession {
         } else {
             state = SessionState.PLAYING;
         }
+    }
+
+    /** Auto-plays to the next executable step (EXECUTE mode); the state then waits for an action. */
+    private void settleExecute() {
+        while (position < trace.size() && !executable.contains(trace.step(position).getClass())) {
+            position++;
+        }
+        state = position >= trace.size() ? SessionState.FINISHED : SessionState.AWAITING_ACTION;
     }
 }

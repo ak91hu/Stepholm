@@ -15,7 +15,7 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-05 | Gyorsrendezés: PARTITION, RANDOMIZED-QUICKSORT | algo-engineer | DONE | |
 | S2-06 | Leszámláló, számjegyes és edényrendezés | algo-engineer | DONE | |
 | S2-08 | Növekedési verseny core | algo-engineer | IN_PROGRESS | subagent elindítva 12-11 |
-| S2-01 | Végrehajtás mód a core-ban | algo-engineer | IN_PROGRESS | subagent elindítva 12-11 |
+| S2-01 | Végrehajtás mód a core-ban | algo-engineer | DONE | qa PASS, 3208 teszt zöld |
 | S2-14 | Hibás modellek a rendezés-fejezethez (D2) | algo-engineer | TODO | |
 | S2-15 | Feladatgenerátorok T04–T06 | algo-engineer | TODO | |
 | S2-16 | Feladatgenerátorok T07–T09 | algo-engineer | TODO | |

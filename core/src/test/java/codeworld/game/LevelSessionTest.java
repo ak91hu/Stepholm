@@ -239,14 +239,17 @@ class LevelSessionTest {
         DecisionPoint foreign = new DecisionPoint(0, DecisionKind.NEXT_STEP, 0, List.of(0));
         assertThatThrownBy(() -> new LevelSession("L", t, Mode.PREDICT, List.of(foreign), 0))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new LevelSession("L", t, Mode.EXECUTE, 0)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new LevelSession("L", t, Mode.EXECUTE, EnumSet.of(DecisionKind.INSERT_POSITION), 0))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new LevelSession("L", t, Mode.EXECUTE, List.of(t.decisions().get(0)), 0))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void modes() {
         assertThat(Mode.WATCH.isAvailable()).isTrue();
         assertThat(Mode.PREDICT.isAvailable()).isTrue();
-        assertThat(Mode.EXECUTE.isAvailable()).isFalse();
+        assertThat(Mode.EXECUTE.isAvailable()).isTrue();
         assertThat(Mode.CHALLENGE.isAvailable()).isFalse();
     }
 
