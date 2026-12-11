@@ -40,12 +40,15 @@ public final class MusicData {
     private final int sampleRate;
     private final List<Profile> profiles;
     private final List<Theme> themes;
+    private final Theme menuTheme;
     private final Map<String, Long> stingerSamples;
 
-    private MusicData(int sampleRate, List<Profile> profiles, List<Theme> themes, Map<String, Long> stingerSamples) {
+    private MusicData(int sampleRate, List<Profile> profiles, List<Theme> themes, Theme menuTheme,
+            Map<String, Long> stingerSamples) {
         this.sampleRate = sampleRate;
         this.profiles = List.copyOf(profiles);
         this.themes = List.copyOf(themes);
+        this.menuTheme = menuTheme;
         this.stingerSamples = Map.copyOf(stingerSamples);
     }
 
@@ -73,15 +76,19 @@ public final class MusicData {
         }
         List<Theme> ts = new ArrayList<>();
         for (Object o : (List<Object>) root.get("sectors")) {
-            Map<String, Object> t = (Map<String, Object>) o;
-            ts.add(new Theme(((Double) t.get("sector")).intValue(), ((Double) t.get("bpm")).intValue(),
-                    (String) t.get("meter"), ((Double) t.get("beatsPerBar")).intValue(), (Double) t.get("beatQuarters"),
-                    (Double) t.get("loopSeconds"), ((Double) t.get("loopBars")).intValue(),
-                    ((Double) t.get("loopSamples")).longValue()));
+            ts.add(readTheme((Map<String, Object>) o));
         }
+        Theme menu = readTheme((Map<String, Object>) root.get("menu"));
         Map<String, Long> stingers = new LinkedHashMap<>();
         ((Map<String, Object>) root.get("stingerSamples")).forEach((k, v) -> stingers.put(k, ((Double) v).longValue()));
-        return new MusicData(((Double) root.get("sampleRate")).intValue(), ps, ts, stingers);
+        return new MusicData(((Double) root.get("sampleRate")).intValue(), ps, ts, menu, stingers);
+    }
+
+    private static Theme readTheme(Map<String, Object> t) {
+        return new Theme(((Double) t.get("sector")).intValue(), ((Double) t.get("bpm")).intValue(),
+                (String) t.get("meter"), ((Double) t.get("beatsPerBar")).intValue(), (Double) t.get("beatQuarters"),
+                (Double) t.get("loopSeconds"), ((Double) t.get("loopBars")).intValue(),
+                ((Double) t.get("loopSamples")).longValue());
     }
 
     private static int layer(String name) {
@@ -126,6 +133,11 @@ public final class MusicData {
 
     public List<Theme> themes() {
         return themes;
+    }
+
+    /** The menu and sector-map theme (spec 8A.4, Szabad profile): loop length and beat grid. */
+    public Theme menuTheme() {
+        return menuTheme;
     }
 
     /** Rendered length of a stinger in samples. */

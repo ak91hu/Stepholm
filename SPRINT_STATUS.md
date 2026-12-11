@@ -9,13 +9,13 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-25 | Mellékvágány-variáns (L, R, B): plate-ek, slot-sprite-ok | art-pipeline | IN_PROGRESS | hosszú render (≤ 11 h), leválasztott folyamat |
 | S2-26 | Edény-variáns: plate-ek, sprite-ok | art-pipeline | IN_PROGRESS | hosszú render (≤ 8 h), leválasztott folyamat |
 | S2-27 | Dioráma és Főmenü-renderek | art-pipeline | IN_PROGRESS | hosszú render (≤ 7 h), leválasztott folyamat |
-| S2-28 | Menütéma | audio-designer | TODO | |
+| S2-28 | Menütéma | audio-designer | DONE | qa PASS, check zöld |
 | S2-03 | Összefésülő rendezés, rekurziós fa adatai | algo-engineer | DONE | |
 | S2-04 | Kupacrendezés: MAX-HEAPIFY, BUILD-MAX-HEAP, HEAPSORT | algo-engineer | DONE | |
 | S2-05 | Gyorsrendezés: PARTITION, RANDOMIZED-QUICKSORT | algo-engineer | DONE | |
 | S2-06 | Leszámláló, számjegyes és edényrendezés | algo-engineer | DONE | |
-| S2-08 | Növekedési verseny core | algo-engineer | TODO | |
-| S2-01 | Végrehajtás mód a core-ban | algo-engineer | TODO | |
+| S2-08 | Növekedési verseny core | algo-engineer | IN_PROGRESS | subagent elindítva 12-11 |
+| S2-01 | Végrehajtás mód a core-ban | algo-engineer | IN_PROGRESS | subagent elindítva 12-11 |
 | S2-14 | Hibás modellek a rendezés-fejezethez (D2) | algo-engineer | TODO | |
 | S2-15 | Feladatgenerátorok T04–T06 | algo-engineer | TODO | |
 | S2-16 | Feladatgenerátorok T07–T09 | algo-engineer | TODO | |
@@ -24,7 +24,7 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-10 | Kvízmodell és kvízbank, T01/T02 szintszövegek | content-author | TODO | |
 | S2-11 | Szintek és tévhitek T04–T09 | content-author | TODO | |
 | S2-20 | Tanítási terv T01–T09 oktatói jóváhagyásra (D2) | content-author | TODO | a végső jóváhagyás a felhasználóé |
-| S2-F1 | Feladatműhely-keret (core codeworld.puzzle), sablonok, puzzleGate | puzzle-designer | TODO | |
+| S2-F1 | Feladatműhely-keret (core codeworld.puzzle), sablonok, puzzleGate | puzzle-designer | IN_PROGRESS | subagent elindítva 12-11 |
 | S2-F2 | P01 Vágányfoglalás (K04), HU/EN, arany adatok | puzzle-designer | TODO | |
 | S2-21 | Web: Wasm GC build, funkciódetektálás (P2) | platform-engineer | TODO | |
 | S2-22 | Android: immerzív mód, insets, haptika (P2) | platform-engineer | TODO | |

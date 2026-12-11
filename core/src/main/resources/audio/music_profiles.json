@@ -29,5 +29,6 @@
     {"sector": 7, "key": "A", "scale": "ionian", "bpm": 88, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 87.3, "loopBars": 32, "loopSamples": 4189091},
     {"sector": 8, "key": "C#", "scale": "aeolian", "bpm": 108, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 71.1, "loopBars": 32, "loopSamples": 3413333},
     {"sector": 9, "key": "D", "scale": "aeolian", "bpm": 80, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 96.0, "loopBars": 32, "loopSamples": 4608000}
-  ]
+  ],
+  "menu": {"sector": 0, "key": "F", "scale": "ionian", "bpm": 76, "meter": "4/4", "beatsPerBar": 4, "beatQuarters": 1.0, "loopSeconds": 50.526, "loopBars": 16, "loopSamples": 2425263}
 }

@@ -264,6 +264,17 @@ def main(root):
                         extra=dict(sector=sid, sector_name=c['name'], bpm=c['bpm'], mode=c['mode'], root=c['root'], meter='%d×%d' % c['meter']),
                         grid=int(round(s8.bar_s * S.FS)))
         res['sector_themes'].append(rec)
+    # 5b) menütéma (S2-28): 16 ütemes, ütő nélküli hurok a főmenünek és a szektortérképnek
+    mc = M.MENU_MUSIC
+    msc = M.Score(mc, bars=mc['bars'])
+    mst = M.render_stems(msc)
+    mxm = M.state_mix(mst, 5)
+    mxm = mxm * 10 ** ((TARGET['music'][1] - S.loudness(mxm)['I']) / 20)
+    rec = out.write('mus_menu', mxm, 'music', 'music.render_stems(menu, bars=%d)' % mc['bars'], mc['seed'],
+                    loop=True, extra=dict(sector=0, sector_name=mc['name'], bpm=mc['bpm'], mode=mc['mode'],
+                                          root=mc['root'], meter='%d×%d' % mc['meter']),
+                    grid=int(round(msc.bar_s * S.FS)))
+    res['menu_theme'] = rec
     # 6) szimulált játékkeverék: 3. állapot zenéje + ambiens + diegetikus események + jelzések, duckolással
     T = 60.0; n = int(T * S.FS)
     mus = np.tile(M.state_mix(stems, 3) * g, (2, 1))[:n]
