@@ -16,16 +16,16 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-06 | Leszámláló, számjegyes és edényrendezés | algo-engineer | DONE | |
 | S2-08 | Növekedési verseny core | algo-engineer | DONE | qa PASS (2. kör), 238 growth-teszt zöld |
 | S2-01 | Végrehajtás mód a core-ban | algo-engineer | DONE | qa PASS, 3208 teszt zöld |
-| S2-14 | Hibás modellek a rendezés-fejezethez (D2) | algo-engineer | TODO | |
+| S2-14 | Hibás modellek a rendezés-fejezethez (D2) | algo-engineer | DONE | qa PASS, 0014 döntés |
 | S2-15 | Feladatgenerátorok T04–T06 | algo-engineer | TODO | |
 | S2-16 | Feladatgenerátorok T07–T09 | algo-engineer | TODO | |
-| S2-17 | Feladatgenerátorok T01–T02 | algo-engineer | TODO | |
+| S2-17 | Feladatgenerátorok T01–T02 | algo-engineer | DONE | qa PASS, 10k seed zöld |
 | S2-18 | Adaptív motor, Gyakorlópálya-session, adaptív szimuláció (D2) | algo-engineer | TODO | |
-| S2-10 | Kvízmodell és kvízbank, T01/T02 szintszövegek | content-author | TODO | |
+| S2-10 | Kvízmodell és kvízbank, T01/T02 szintszövegek | content-author | DONE | qa PASS, 27+27 kérdés |
 | S2-11 | Szintek és tévhitek T04–T09 | content-author | TODO | |
 | S2-20 | Tanítási terv T01–T09 oktatói jóváhagyásra (D2) | content-author | TODO | a végső jóváhagyás a felhasználóé |
 | S2-F1 | Feladatműhely-keret (core codeworld.puzzle), sablonok, puzzleGate | puzzle-designer | DONE | qa PASS, 29 teszt zöld |
-| S2-F2 | P01 Vágányfoglalás (K04), HU/EN, arany adatok | puzzle-designer | TODO | |
+| S2-F2 | P01 Vágányfoglalás (K04), HU/EN, arany adatok | puzzle-designer | DONE | qa PASS, puzzleGate 1 puzzle |
 | S2-21 | Web: Wasm GC build, funkciódetektálás (P2) | platform-engineer | TODO | |
 | S2-22 | Android: immerzív mód, insets, haptika (P2) | platform-engineer | TODO | |
 | S2-23 | Zenemotor asztalon és weben, MP3-kalibráció (P2) | platform-engineer | TODO | |
