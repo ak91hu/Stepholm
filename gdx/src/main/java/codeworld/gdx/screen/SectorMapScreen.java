@@ -6,6 +6,7 @@ import codeworld.curriculum.Sector;
 import codeworld.curriculum.Topic;
 import codeworld.game.Mode;
 import codeworld.gdx.CodeWorldGame;
+import codeworld.gdx.SafeArea;
 import codeworld.gdx.level.Rect;
 import codeworld.gdx.level.ValueMapping;
 import codeworld.gdx.ui.Palette;
@@ -61,10 +62,15 @@ public final class SectorMapScreen extends BaseScreen {
         return s == Sector.RAIL_YARD;
     }
 
-    private static Rect card(int i) {
+    /** Left margin of the card grid, shifted into the safe area (cutout, system insets). */
+    private float gridX() {
+        return SafeArea.shiftX(40, 3 * CARD_W + 40, safeL() + 16, safeR());
+    }
+
+    private Rect card(int i) {
         int c = i % 3;
         int r = i / 3;
-        return new Rect(40 + c * (CARD_W + 20), 760 - CARD_H - r * (CARD_H + 20), CARD_W, CARD_H);
+        return new Rect(gridX() + c * (CARD_W + 20), 760 - CARD_H - r * (CARD_H + 20), CARD_W, CARD_H);
     }
 
     private int topics(Sector s) {

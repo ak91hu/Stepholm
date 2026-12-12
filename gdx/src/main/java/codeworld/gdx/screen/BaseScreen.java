@@ -1,6 +1,7 @@
 package codeworld.gdx.screen;
 
 import codeworld.gdx.CodeWorldGame;
+import codeworld.gdx.SafeArea;
 import codeworld.gdx.Services;
 import codeworld.gdx.level.ValueMapping;
 import codeworld.gdx.ui.Draw;
@@ -55,6 +56,39 @@ public abstract class BaseScreen extends ScreenAdapter {
 
     protected float visibleWidth() {
         return viewport.getWorldWidth();
+    }
+
+    /** Safe-area bounds in design units: the visible world minus the platform insets. */
+    protected float safeL() {
+        return left() + SafeArea.pxToU(services.display().left(), visibleWidth(), screenW());
+    }
+
+    protected float safeR() {
+        return left() + visibleWidth() - SafeArea.pxToU(services.display().right(), visibleWidth(), screenW());
+    }
+
+    protected float safeB() {
+        return SafeArea.pxToU(services.display().bottom(), H, screenH());
+    }
+
+    protected float safeT() {
+        return H - SafeArea.pxToU(services.display().top(), H, screenH());
+    }
+
+    private static int screenW() {
+        try {
+            return Gdx.graphics.getWidth();
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
+    private static int screenH() {
+        try {
+            return Gdx.graphics.getHeight();
+        } catch (RuntimeException e) {
+            return 0;
+        }
     }
 
     /** Seconds since the screen was shown (for ambient animation). */

@@ -1,6 +1,8 @@
 package codeworld.web;
 
+import codeworld.audio.music.MusicData;
 import codeworld.gdx.CodeWorldGame;
+import codeworld.web.audio.WebAudioMusicEngine;
 import com.github.xpenatan.gdx.teavm.backends.web.WebApplication;
 import com.github.xpenatan.gdx.teavm.backends.web.WebApplicationConfiguration;
 
@@ -17,6 +19,8 @@ public final class WebLauncher {
         config.height = 0;
         config.usePhysicalPixels = true;
         config.storagePrefix = "codeworld";
-        new WebApplication(new CodeWorldGame(), config);
+        CodeWorldGame game = new CodeWorldGame();
+        game.setMusicEngine(new WebAudioMusicEngine(MusicData.load()));
+        new WebApplication(game, config);
     }
 }

@@ -33,7 +33,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web/build/dist/js/release/webapp
+          path: web/build/dist/webapp
 
   deploy:
     needs: build

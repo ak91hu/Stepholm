@@ -38,7 +38,8 @@
 <script>
 (function () {
   "use strict";
-  // Loader (spec 4.6, S01): WebGL 2 check, JS build download with real byte count,
+  // Loader (spec 4.6, 9.6 S01): WebGL 2 check, backend selection (Wasm GC with
+  // feature detection, JavaScript fallback), download with real byte count,
   // slow-connection hint after 8 s, offline / failed download with retry, build hash.
   var TEXT = {
     hu: {
@@ -48,6 +49,8 @@
       offline: "Az első indításhoz internet kell.",
       failed: "A letöltés nem sikerült.",
       retry: "Újra",
+      js: "JavaScript",
+      wasm: "Wasm GC",
       noWebgl: "Ez a böngésző nem támogatja a WebGL 2-t, ezért a játék itt nem fut. Próbáld meg egy friss Chrome, Edge, Firefox vagy Safari böngészővel."
     },
     en: {
@@ -57,6 +60,8 @@
       offline: "You need an internet connection the first time you start the game.",
       failed: "The download did not finish.",
       retry: "Try again",
+      js: "JavaScript",
+      wasm: "Wasm GC",
       noWebgl: "This browser does not support WebGL 2, so the game cannot run here. Try a recent version of Chrome, Edge, Firefox or Safari."
     }
   };
@@ -72,25 +77,66 @@
   var retry = document.getElementById("retry");
   retry.textContent = t.retry;
 
+  // Minimal module using GC (struct type) and reference types (ref.null extern):
+  // accepted only where both proposals are available (Chrome/Edge 119+, Firefox 120+).
+  var GC_PROBE = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 6, 2, 96, 0, 0, 95, 0,
+    3, 2, 1, 0, 10, 7, 1, 5, 0, 208, 112, 26, 11]);
+
+  function backendOverride() {
+    try {
+      var m = /[?&]backend=([^&]*)/.exec(location.search || "");
+      var b = m ? decodeURIComponent(m[1]) : null;
+      return b === "js" || b === "wasm" ? b : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function supportsWasmGC() {
+    try {
+      if (typeof WebAssembly !== "object" || typeof WebAssembly.validate !== "function") {
+        return false;
+      }
+      return WebAssembly.validate(GC_PROBE);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function withBackendParam(value) {
+    var search = location.search || "";
+    if (/([?&])backend=[^&]*/.test(search)) {
+      search = search.replace(/([?&])backend=[^&]*/, "$1backend=" + value);
+    } else {
+      search += (search.indexOf("?") === -1 ? "?" : "&") + "backend=" + value;
+    }
+    return location.pathname + search + location.hash;
+  }
+
+  function fallBackToJs(error) {
+    console.error("[loader] Wasm backend failed, falling back to the JavaScript build:", error);
+    location.replace(withBackendParam("js"));
+  }
+
   function kb(n) { return Math.round(n / 1024).toLocaleString(lang === "hu" ? "hu-HU" : "en-GB") + " KB"; }
-  function progress(done, total) {
+  function progress(done, total, backendLabel) {
     var p = total > 0 ? Math.min(100, Math.round(done * 100 / total)) : 0;
     fill.style.width = (total > 0 ? p : 100) + "%";
     bar.setAttribute("aria-valuenow", String(p));
-    status.textContent = t.loading + " — " + kb(done) + (total > 0 ? " / " + kb(total) : "");
+    status.textContent = t.loading + " (" + backendLabel + ") — " + kb(done) + (total > 0 ? " / " + kb(total) : "");
   }
 
   function hasWebGL2() {
     try { return !!document.createElement("canvas").getContext("webgl2"); } catch (e) { return false; }
   }
 
-  async function download(url) {
+  async function download(url, backendLabel) {
     var res = await fetch(url, { cache: "no-cache" });
     if (!res.ok) { throw new Error("HTTP " + res.status); }
     var total = Number(res.headers.get("Content-Length")) || 0;
     if (!res.body || !res.body.getReader) {
       var whole = await res.blob();
-      progress(whole.size, whole.size);
+      progress(whole.size, whole.size, backendLabel);
       return whole;
     }
     var reader = res.body.getReader();
@@ -101,9 +147,47 @@
       if (step.done) { break; }
       chunks.push(step.value);
       done += step.value.length;
-      progress(done, total);
+      progress(done, total, backendLabel);
     }
     return new Blob(chunks, { type: "text/javascript" });
+  }
+
+  async function downloadBytes(url, backendLabel) {
+    var res = await fetch(url, { cache: "no-cache" });
+    if (!res.ok) { throw new Error("HTTP " + res.status); }
+    var total = Number(res.headers.get("Content-Length")) || 0;
+    if (!res.body || !res.body.getReader) {
+      var whole = await res.arrayBuffer();
+      progress(whole.byteLength, whole.byteLength, backendLabel);
+      return whole;
+    }
+    var reader = res.body.getReader();
+    var chunks = [];
+    var done = 0;
+    for (;;) {
+      var step = await reader.read();
+      if (step.done) { break; }
+      chunks.push(step.value);
+      done += step.value.length;
+      progress(done, total, backendLabel);
+    }
+    var out = new Uint8Array(done);
+    var at = 0;
+    for (var i = 0; i < chunks.length; i++) {
+      out.set(chunks[i], at);
+      at += chunks[i].length;
+    }
+    return out.buffer;
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error("script " + src)); };
+      document.body.appendChild(s);
+    });
   }
 
   function run(blob) {
@@ -116,6 +200,63 @@
     });
   }
 
+  function failed() {
+    status.textContent = navigator.onLine === false ? t.offline : t.failed;
+    hint.textContent = "";
+    retry.style.display = "inline-block";
+    retry.focus();
+  }
+
+  async function startJs() {
+    progress(0, 0, t.js);
+    var slow = setTimeout(function () { hint.textContent = t.slow; }, 8000);
+    try {
+      await run(await download("js/app.js", t.js));
+    } catch (e) {
+      clearTimeout(slow);
+      console.error("[loader] JavaScript backend failed:", e);
+      failed();
+      return;
+    }
+    clearTimeout(slow);
+    status.textContent = t.starting + " (" + t.js + ")";
+    loader.className = "done";
+    document.getElementById("canvas").focus();
+    main();
+  }
+
+  async function startWasm() {
+    progress(0, 0, t.wasm);
+    var slow = setTimeout(function () { hint.textContent = t.slow; }, 8000);
+    var teavm;
+    try {
+      await loadScript("wasm/app.wasm-runtime.js");
+      if (typeof TeaVM === "undefined" || !TeaVM.wasmGC) {
+        throw new Error("TeaVM.wasmGC runtime missing");
+      }
+      var bytes = await downloadBytes("wasm/app.wasm", t.wasm);
+      teavm = await TeaVM.wasmGC.load(new Uint8Array(bytes));
+    } catch (e) {
+      clearTimeout(slow);
+      fallBackToJs(e);
+      return;
+    }
+    clearTimeout(slow);
+    status.textContent = t.starting + " (" + t.wasm + ")";
+    loader.className = "done";
+    document.getElementById("canvas").focus();
+    var started;
+    try {
+      started = teavm.exports.main([]);
+    } catch (e) {
+      fallBackToJs(e);
+      return;
+    }
+    if (started && typeof started.catch === "function") {
+      started.catch(function (e) { fallBackToJs(e); });
+    }
+  }
+
   async function start() {
     retry.style.display = "none";
     hint.textContent = "";
@@ -124,23 +265,13 @@
       status.textContent = t.noWebgl;
       return;
     }
-    progress(0, 0);
-    var slow = setTimeout(function () { hint.textContent = t.slow; }, 8000);
-    try {
-      await run(await download("app.js"));
-    } catch (e) {
-      clearTimeout(slow);
-      status.textContent = navigator.onLine === false ? t.offline : t.failed;
-      hint.textContent = "";
-      retry.style.display = "inline-block";
-      retry.focus();
-      return;
+    var backend = backendOverride() || (supportsWasmGC() ? "wasm" : "js");
+    console.info("[loader] backend: " + backend);
+    if (backend === "wasm") {
+      await startWasm();
+    } else {
+      await startJs();
     }
-    clearTimeout(slow);
-    status.textContent = t.starting;
-    loader.className = "done";
-    document.getElementById("canvas").focus();
-    main();
   }
 
   retry.addEventListener("click", start);

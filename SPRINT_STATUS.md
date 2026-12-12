@@ -26,9 +26,9 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-20 | Tanítási terv T01–T09 oktatói jóváhagyásra (D2) | content-author | DONE | Jóváhagyásra vár (csak a felhasználó hagyhatja jóvá); D1: 7 EFF/ASY buggy-kulcs szövege hiányzik → pótlás HU/EN + teszt; D2: T03-L1…L3 EXECUTE hiányzik → T03-L1 EXECUTE vagy értelmezés-rögzítés; D3: kvíz+tévhit reviewer placeholderek → anyanyelvi átnézés |
 | S2-F1 | Feladatműhely-keret (core codeworld.puzzle), sablonok, puzzleGate | puzzle-designer | DONE | qa PASS, 29 teszt zöld |
 | S2-F2 | P01 Vágányfoglalás (K04), HU/EN, arany adatok | puzzle-designer | DONE | qa PASS, puzzleGate 1 puzzle |
-| S2-21 | Web: Wasm GC build, funkciódetektálás (P2) | platform-engineer | TODO | |
-| S2-22 | Android: immerzív mód, insets, haptika (P2) | platform-engineer | TODO | |
-| S2-23 | Zenemotor asztalon és weben, MP3-kalibráció (P2) | platform-engineer | TODO | |
+| S2-21 | Web: Wasm GC build, funkciódetektálás (P2) | platform-engineer | DONE | check zöld; webDist js+wasm egy index.html-lel; 0019-web-wasm-gc döntés, méretek: js 5.3MB wasm 4.5MB |
+| S2-22 | Android: immerzív mód, insets, haptika (P2) | platform-engineer | DONE | check zöld; bundleRelease zöld; 0019-android döntés; emulátor nincs, review jelzi |
+| S2-23 | Zenemotor asztalon és weben, MP3-kalibráció (P2) | platform-engineer | DONE | check zöld; audioProvenance OK; 0019-music döntés; Chrome 0 / Firefox 576 minta eltolás |
 | S2-24 | Android zenemotor: AudioTrackMusicEngine (P2) | platform-engineer | TODO | |
 | S2-07 | Fa- és rekurziónézet, segédtömbök és edények | gdx-engineer | TODO | |
 | S2-02 | Végrehajtás interakciók a képernyőn | gdx-engineer | TODO | |

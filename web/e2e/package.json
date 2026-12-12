@@ -1,0 +1,12 @@
+{
+  "name": "codeworld-web-e2e",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Playwright checks for the web build (story S2-23: MP3 decoder calibration).",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

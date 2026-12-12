@@ -13,6 +13,7 @@ import codeworld.game.PredictionSet;
 import codeworld.game.SessionState;
 import codeworld.game.StepJudge;
 import codeworld.gdx.CodeWorldGame;
+import codeworld.gdx.Haptics;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.ui.Palette;
 import codeworld.gdx.ui.Surfaces;
@@ -53,6 +54,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private final Vector2 tmp = new Vector2();
     private int focusOption;
     private int hintLevel;
+    /** Pause menu (back gesture, spec S02/S06): the trace freezes while it is open. */
+    private boolean paused;
+    private int pauseFocus;
+    /** Pause dialog panel, centered; rows: 0 = resume, 1 = quit to the sector map. */
+    public static final Rect PAUSE_PANEL = new Rect(520, 250, 560, 400);
+    private static final float PAUSE_ROW_H = 96;
     private float errorTime = -1;
     private int errorCell = -1;
     private LevelResult result;
@@ -106,6 +113,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         snap();
     }
 
+    /** Pause dialog rows in design units: 0 = resume, 1 = quit to the sector map. */
+    public static Rect pauseRow(int i) {
+        return new Rect(PAUSE_PANEL.x() + 40, PAUSE_PANEL.top() - 116 - i * (PAUSE_ROW_H + 12),
+                PAUSE_PANEL.w() - 80, PAUSE_ROW_H);
+    }
+
     @Override
     public void show() {
         Gdx.input.setInputProcessor(new InputAdapter() {
@@ -117,6 +130,9 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             @Override
             public boolean touchDown(int sx, int sy, int pointer, int button) {
                 viewport.unproject(tmp.set(sx, sy));
+                if (paused) {
+                    return pauseTouch(tmp.x, tmp.y);
+                }
                 for (int i = 0; i < optionRects.size(); i++) {
                     Rect r = optionRects.get(i);
                     if (tmp.x >= r.x() && tmp.x <= r.right() && tmp.y >= r.y() && tmp.y <= r.top()) {
@@ -135,6 +151,9 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     }
 
     private boolean key(int keycode) {
+        if (paused) {
+            return pauseKey(keycode);
+        }
         LevelSession s = session();
         if (s.state() == SessionState.AWAITING_PREDICTION && (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN)) {
             int n = s.prediction().options().size();
@@ -167,7 +186,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 break;
             case EXIT:
                 services.play("ui_back");
-                game.showSectorMap(true);
+                paused = true;
+                pauseFocus = 0;
                 break;
             case CONFIRM:
                 if (s.state() == SessionState.AWAITING_PREDICTION) {
@@ -198,6 +218,50 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         return true;
     }
 
+    /**
+     * Keys while the pause menu is open: up/down moves, Enter activates,
+     * Esc/back-gesture resumes. Everything else is swallowed so the trace cannot move.
+     */
+    private boolean pauseKey(int keycode) {
+        if (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN) {
+            pauseFocus = 1 - pauseFocus;
+            services.play("ui_hover");
+        } else if (keycode == Input.Keys.ENTER || keycode == Input.Keys.NUMPAD_ENTER || keycode == Input.Keys.SPACE) {
+            if (pauseFocus == 0) {
+                services.play("ui_click");
+                paused = false;
+            } else {
+                services.play("ui_back");
+                game.showSectorMap(true);
+            }
+        } else if (keycode == Input.Keys.ESCAPE || keycode == Input.Keys.BACK) {
+            services.play("ui_click");
+            paused = false;
+        } else {
+            return true;
+        }
+        return true;
+    }
+
+    /** Taps while the pause menu is open: only the two rows act, the rest is ignored. */
+    private boolean pauseTouch(float x, float y) {
+        for (int i = 0; i < 2; i++) {
+            Rect r = pauseRow(i);
+            if (x >= r.x() && x <= r.right() && y >= r.y() && y <= r.top()) {
+                pauseFocus = i;
+                if (i == 0) {
+                    services.play("ui_click");
+                    paused = false;
+                } else {
+                    services.play("ui_back");
+                    game.showSectorMap(true);
+                }
+                return true;
+            }
+        }
+        return true;
+    }
+
     @Override
     public void stepStarted(Step step, boolean forward) {
         if (step instanceof Step.CompareValue) {
@@ -214,8 +278,10 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         answers.put(session().position(), verdict.correct());
         if (verdict.correct()) {
             services.play("predict_ok");
+            services.buzz(Haptics.Effect.CORRECT);
         } else {
             services.play("predict_fail");
+            services.buzz(Haptics.Effect.WRONG);
             errorTime = 0;
             errorCell = player.view().examined();
         }
@@ -234,6 +300,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             services.mastery(topic).watchCompleted();
         } else {
             services.mastery(topic).predictFinished(result.correct(), result.asked());
+            if (result.stars() >= 3) {
+                services.buzz(Haptics.Effect.STARS);
+            } else if (result.stars() >= 1) {
+                services.buzz(Haptics.Effect.STAR);
+            }
         }
         services.save();
         services.play("level_complete");
@@ -241,8 +312,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     @Override
     public void render(float delta) {
-        tick(delta);
-        player.update(delta);
+        float dt = paused ? 0 : delta;
+        tick(dt);
+        if (!paused) {
+            player.update(delta);
+        }
         LevelSession s = session();
         ArrayView v = player.view();
         Motion motion = player.motion();
@@ -254,7 +328,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         examinedFade = Math.min(1f, examinedFade + delta / Math.max(0.05f, services.tokens().stepSeconds() / player.speed()));
         float shake = 0;
         if (errorTime >= 0) {
-            errorTime += delta;
+            errorTime += dt;
             if (errorTime < 0.45f) {
                 shake = (float) Math.sin(errorTime / 0.45f * Math.PI * 6) * 6f * (1 - errorTime / 0.45f);
             }
@@ -296,6 +370,9 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             question(s);
         } else {
             narration(s);
+        }
+        if (paused) {
+            drawPause();
         }
         draw.batch.end();
     }
@@ -342,7 +419,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         float qh;
         float markY = 0;
         if (confirmed) {
-            String fb = msg().format(s.lastVerdict().explanationKey(), Narration.feedbackArgs(set.decision(), st));
+            String fb = msg().format(s.lastVerdict().explanationKey(),
+                    Narration.feedbackArgs(set.decision(), st, s.lastVerdict().explanationKey()));
             float tw = r.w() - 68 - CONFIRM_INDENT;
             BitmapFont f = draw.height(services.heading, fb, tw) <= 90 ? services.heading : services.body;
             markY = r.top() - 58 - f.getCapHeight() / 2;
@@ -456,8 +534,36 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         draw.endShapes();
         draw.batch.begin();
         y = rowTop - 26 - Math.max(hc, hr) - 18;
-        String explain = msg().format(v.explanationKey(), Narration.feedbackArgs(set.decision(), st));
+        String explain = msg().format(v.explanationKey(), Narration.feedbackArgs(set.decision(), st, v.explanationKey()));
         draw.boxText(services.small, explain, x, y, tw, y - r.y() - 40, p.ink, Align.left);
+    }
+
+    /** S06 pause menu: resume or quit to the sector map; the batch is running. */
+    private void drawPause() {
+        Rect p = PAUSE_PANEL;
+        Palette palette = services.palette;
+        draw.batch.end();
+        draw.beginShapes();
+        draw.shapes.setColor(0.02f, 0.03f, 0.04f, 0.62f);
+        draw.shapes.rect(left(), 0, visibleWidth(), H);
+        draw.endShapes();
+        draw.batch.begin();
+        surfaces.glass(draw.batch, p.x(), p.y(), p.w(), p.h(), true, 1f);
+        draw.text(services.heading, msg().get("hud.paused"), p.x() + 40, p.top() - 40, p.w() - 80,
+                palette.text, Align.left);
+        for (int i = 0; i < 2; i++) {
+            Rect r = pauseRow(i);
+            surfaces.button(draw.batch, r.x() + 8 + r.h() / 2, r.cy(), r.h(), i == pauseFocus ? "hover" : "normal", 1f);
+            String label = msg().get(i == 0 ? "menu.play" : "map.title");
+            draw.text(services.body, label, r.x() + 24 + r.h(), r.cy() + 13, r.w() - 40 - r.h(),
+                    i == pauseFocus ? palette.text : palette.textSecondary, Align.left);
+        }
+        draw.batch.end();
+        draw.beginShapes();
+        Rect r = pauseRow(pauseFocus);
+        draw.ring(r.x() + 8 + r.h() / 2, r.cy(), Surfaces.bezelRadius(r.h()) + 5, 3, palette.signal);
+        draw.endShapes();
+        draw.batch.begin();
     }
 
     /** End of the run: stars and counts (spec S10, short form). */

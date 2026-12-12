@@ -48,11 +48,26 @@ public final class Services implements Disposable {
     private Lang lang;
     private float volume;
     private Progress progress;
+    /** Haptic channel (platform implementation) with a Settings switch independent of the volume. */
+    private final Haptics haptics;
+    private boolean hapticsEnabled;
+    /** Platform-reported system-bar and cutout insets, in screen pixels. */
+    private final DisplayState display;
     /** The save as loaded; fields this layer does not edit yet (streak, skills, items) are written back unchanged. */
     private final SaveGame loaded;
     private final Map<String, MasteryTracker> mastery = new LinkedHashMap<>();
 
     public Services(LaunchOptions options) {
+        this(options, new LibGdxHaptics(), new DisplayState());
+    }
+
+    /** Test and platform entry: a shared haptic channel and inset holder can be injected. */
+    public Services(LaunchOptions options, Haptics haptics) {
+        this(options, haptics, new DisplayState());
+    }
+
+    /** Full entry: everything the Android launcher shares with the game. */
+    public Services(LaunchOptions options, Haptics haptics, DisplayState display) {
         small = font("inter-20");
         body = font("inter-26");
         heading = font("inter-34");
@@ -79,6 +94,9 @@ public final class Services implements Disposable {
             lang = Lang.fromCode(prefs.getString("lang", ""), system);
         }
         volume = options.probing() ? 0f : prefs.getFloat("volume", 0.8f);
+        this.haptics = haptics == null ? new LibGdxHaptics() : haptics;
+        this.hapticsEnabled = options.probing() ? false : prefs.getBoolean("haptics", true);
+        this.display = display == null ? new DisplayState() : display;
         Map<String, String> stored = new HashMap<>();
         if (!options.probing()) {
             for (Map.Entry<String, ?> e : prefs.get().entrySet()) {
@@ -143,6 +161,38 @@ public final class Services implements Disposable {
         volume = Math.max(0f, Math.min(1f, v));
         prefs.putFloat("volume", volume);
         prefs.flush();
+    }
+
+    /** Whether the haptic channel is switched on (Settings; independent of the sound volume). */
+    public boolean hapticsEnabled() {
+        return hapticsEnabled;
+    }
+
+    public void setHapticsEnabled(boolean enabled) {
+        hapticsEnabled = enabled;
+        prefs.putBoolean("haptics", enabled);
+        prefs.flush();
+    }
+
+    /** The platform haptic channel (Android vibration, web navigator.vibrate, desktop no-op). */
+    public Haptics haptics() {
+        return haptics;
+    }
+
+    /** System-bar and cutout insets of the platform, in screen pixels. */
+    public DisplayState display() {
+        return display;
+    }
+
+    /** Plays a haptic pattern unless the player switched vibration off in the Settings. */
+    public void buzz(Haptics.Effect effect) {
+        if (hapticsEnabled && effect != null) {
+            try {
+                haptics.play(effect);
+            } catch (RuntimeException ignored) {
+                // Vibration is best-effort; the visual cue always remains.
+            }
+        }
     }
 
     public void play(String id) {

@@ -3,20 +3,31 @@ package codeworld.gdx.screen;
 import codeworld.gdx.CodeWorldGame;
 import codeworld.gdx.level.ArrayView;
 import codeworld.gdx.level.LayeredCompositor;
+import codeworld.gdx.level.Rect;
 import codeworld.gdx.level.ValueMapping;
+import codeworld.gdx.ui.Surfaces;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.utils.Align;
 
 /**
  * S02 main menu: the Marshalling Yard of the current world state with a sorted train and the
  * crane at work behind a dark left gradient; title, subtitle and the brass-button menu
  * (Play, Settings, Language, Quit); keyboard up/down/Enter/Esc. The language switches at once.
+ * The Android back gesture asks for confirmation before quitting (spec S02): the first
+ * back press opens the dialog, a second one cancels it (Esc = cancel), Enter confirms.
  */
 public final class MainMenuScreen extends MenuScreen {
+
+    /** Confirm-quit dialog panel, centered, inside the safe area on every layout class. */
+    public static final Rect CONFIRM_PANEL = new Rect(560, 310, 480, 280);
+    private static final float CONFIRM_ROW_H = 80;
 
     private final ArrayView train = new ArrayView(new int[] {1, 2, 3, 4, 5, 6}, -1, true, 7, -1, 6, 0, false, 0, 0);
 
     private final LayeredCompositor compositor;
+    private boolean confirming;
+    private int confirmFocus;
 
     public MainMenuScreen(CodeWorldGame game) {
         super(game);
@@ -30,7 +41,62 @@ public final class MainMenuScreen extends MenuScreen {
 
     @Override
     protected void back() {
-        Gdx.app.exit();
+        // Esc on the dialog cancels it (spec 9.5); the first press opens it.
+        confirming = !confirming;
+        confirmFocus = 0;
+    }
+
+    /** Dialog rows in design units: 0 = confirm quit, 1 = cancel. */
+    public static Rect confirmRow(int i) {
+        return new Rect(CONFIRM_PANEL.x() + 40, CONFIRM_PANEL.top() - 96 - i * (CONFIRM_ROW_H + 12),
+                CONFIRM_PANEL.w() - 80, CONFIRM_ROW_H);
+    }
+
+    @Override
+    protected boolean key(int keycode) {
+        if (!confirming) {
+            return super.key(keycode);
+        }
+        if (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN) {
+            confirmFocus = 1 - confirmFocus;
+            services.play("ui_hover");
+        } else if (keycode == Input.Keys.ENTER || keycode == Input.Keys.NUMPAD_ENTER || keycode == Input.Keys.SPACE) {
+            if (confirmFocus == 0) {
+                services.play("ui_click");
+                Gdx.app.exit();
+            } else {
+                services.play("ui_back");
+                confirming = false;
+            }
+        } else if (keycode == Input.Keys.ESCAPE || keycode == Input.Keys.BACK) {
+            services.play("ui_back");
+            confirming = false;
+        } else {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    protected boolean touchDownAt(float x, float y) {
+        if (!confirming) {
+            return super.touchDownAt(x, y);
+        }
+        for (int i = 0; i < 2; i++) {
+            Rect r = confirmRow(i);
+            if (x >= r.x() && x <= r.right() && y >= r.y() && y <= r.top()) {
+                confirmFocus = i;
+                if (i == 0) {
+                    services.play("ui_click");
+                    Gdx.app.exit();
+                } else {
+                    services.play("ui_back");
+                    confirming = false;
+                }
+                return true;
+            }
+        }
+        return true;
     }
 
     @Override
@@ -45,11 +111,41 @@ public final class MainMenuScreen extends MenuScreen {
         leftShade(0.9f, 0.6f);
         vignette(0.35f);
         draw.batch.begin();
-        draw.text(services.title, msg().get("app.title"), panelX - 4, 846, services.palette.signal);
-        draw.text(services.heading, msg().get("app.subtitle"), panelX, 694, services.palette.text);
+        draw.text(services.title, msg().get("app.title"), menuX() - 4, 846, services.palette.text);
+        draw.text(services.heading, msg().get("app.subtitle"), menuX(), 694, services.palette.text);
         drawMenu(delta);
-        draw.text(services.small, msg().get("menu.hint"), panelX, 112, 0, services.palette.textSecondary, Align.left);
+        draw.text(services.small, msg().get("menu.hint"), menuX(), 112, 0, services.palette.textSecondary, Align.left);
+        if (confirming) {
+            drawConfirm();
+        }
         draw.batch.end();
+    }
+
+    /** Modal quit confirmation; the batch is running. */
+    private void drawConfirm() {
+        Rect p = CONFIRM_PANEL;
+        draw.batch.end();
+        draw.beginShapes();
+        draw.shapes.setColor(0.02f, 0.03f, 0.04f, 0.62f);
+        draw.shapes.rect(left(), 0, visibleWidth(), H);
+        draw.endShapes();
+        draw.batch.begin();
+        surfaces.glass(draw.batch, p.x(), p.y(), p.w(), p.h(), true, 1f);
+        draw.text(services.heading, msg().get("menu.quit"), p.x() + 40, p.top() - 26, p.w() - 80, services.palette.text,
+                Align.left);
+        for (int i = 0; i < 2; i++) {
+            Rect r = confirmRow(i);
+            surfaces.button(draw.batch, r.x() + 8 + r.h() / 2, r.cy(), r.h(), i == confirmFocus ? "hover" : "normal", 1f);
+            String label = msg().get(i == 0 ? "menu.quit" : "settings.back");
+            draw.text(services.body, label, r.x() + 24 + r.h(), r.cy() + 13, r.w() - 40 - r.h(),
+                    i == confirmFocus ? services.palette.text : services.palette.textSecondary, Align.left);
+        }
+        draw.batch.end();
+        draw.beginShapes();
+        Rect r = confirmRow(confirmFocus);
+        draw.ring(r.x() + 8 + r.h() / 2, r.cy(), Surfaces.bezelRadius(r.h()) + 5, 3, services.palette.signal);
+        draw.endShapes();
+        draw.batch.begin();
     }
 
     @Override

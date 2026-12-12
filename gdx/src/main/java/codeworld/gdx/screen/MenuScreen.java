@@ -1,6 +1,7 @@
 package codeworld.gdx.screen;
 
 import codeworld.gdx.CodeWorldGame;
+import codeworld.gdx.SafeArea;
 import codeworld.gdx.ui.Surfaces;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -45,6 +46,19 @@ abstract class MenuScreen extends BaseScreen {
     protected float rowH = 96;
     private final Vector2 tmp = new Vector2();
 
+    /**
+     * Left edge of the menu column in design units, shifted into the safe area
+     * (display cutout and system insets). Zero insets keep the designed coordinate.
+     */
+    protected float menuX() {
+        return SafeArea.shiftX(panelX, panelW, safeL() + 24, safeR());
+    }
+
+    /** Menu column width, clamped so the column stays inside the safe area. */
+    protected float menuW() {
+        return Math.min(panelW, Math.max(0, safeR() - menuX() - 16));
+    }
+
     MenuScreen(CodeWorldGame game) {
         super(game);
     }
@@ -73,9 +87,11 @@ abstract class MenuScreen extends BaseScreen {
     }
 
     private int rowAt(float x, float y) {
+        float mx = menuX();
+        float mw = menuW();
         for (int i = 0; i < items.size(); i++) {
             float top = rowTop(i);
-            if (x >= panelX && x <= panelX + panelW && y <= top && y > top - rowH) {
+            if (x >= mx && x <= mx + mw && y <= top && y > top - rowH) {
                 return i;
             }
         }
@@ -105,15 +121,20 @@ abstract class MenuScreen extends BaseScreen {
             @Override
             public boolean touchDown(int sx, int sy, int pointer, int button) {
                 viewport.unproject(tmp.set(sx, sy));
-                int r = rowAt(tmp.x, tmp.y);
-                if (r >= 0) {
-                    focus = r;
-                    activate(r);
-                    return true;
-                }
-                return click(tmp.x, tmp.y);
+                return touchDownAt(tmp.x, tmp.y);
             }
         });
+    }
+
+    /** Touch in design units; subclasses may overlay dialogs in front of the menu. */
+    protected boolean touchDownAt(float x, float y) {
+        int r = rowAt(x, y);
+        if (r >= 0) {
+            focus = r;
+            activate(r);
+            return true;
+        }
+        return click(x, y);
     }
 
     /** Clicks outside the menu column; return true if consumed. */
@@ -158,19 +179,21 @@ abstract class MenuScreen extends BaseScreen {
     /** Draws the glass panel with the button rows; the batch must be running. */
     protected void drawMenu(float delta) {
         pressTime -= delta;
+        float mx = menuX();
+        float mw = menuW();
         float ph = panelH();
-        surfaces.glass(draw.batch, panelX, panelY, panelW, ph, false, 1f);
+        surfaces.glass(draw.batch, mx, panelY, mw, ph, false, 1f);
         float btn = 92;
         for (int i = 0; i < items.size(); i++) {
             float top = rowTop(i);
             float cy = top - rowH / 2;
             String state = i == pressed && pressTime > 0 ? "pressed" : i == focus ? "hover" : "normal";
-            surfaces.button(draw.batch, panelX + 30 + btn / 2, cy, btn, state, 1f);
+            surfaces.button(draw.batch, mx + 30 + btn / 2, cy, btn, state, 1f);
             Item it = items.get(i);
             String label = it.label.get();
             String detail = it.detail.get();
-            float tx = panelX + 30 + btn + 14;
-            float tw = panelW - (tx - panelX) - 28;
+            float tx = mx + 30 + btn + 14;
+            float tw = mw - (tx - mx) - 28;
             boolean f = i == focus;
             if (detail == null && it.left == null) {
                 draw.text(services.heading, label, tx, cy + 21, tw, f ? services.palette.text : services.palette.textSecondary, Align.left);
@@ -184,7 +207,7 @@ abstract class MenuScreen extends BaseScreen {
         draw.batch.end();
         draw.beginShapes();
         float cy = rowTop(focus) - rowH / 2;
-        draw.ring(panelX + 30 + btn / 2, cy, Surfaces.bezelRadius(btn) + 5, 3, services.palette.signal);
+        draw.ring(menuX() + 30 + btn / 2, cy, Surfaces.bezelRadius(btn) + 5, 3, services.palette.signal);
         draw.endShapes();
         draw.batch.begin();
     }

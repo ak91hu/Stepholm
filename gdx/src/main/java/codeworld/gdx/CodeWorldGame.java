@@ -5,8 +5,14 @@ import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
 import codeworld.curriculum.Sector;
 import codeworld.curriculum.Topic;
+import codeworld.audio.music.MusicData;
+import codeworld.game.LevelSession;
 import codeworld.game.Mode;
 import codeworld.game.SessionState;
+import codeworld.gdx.audio.GdxAudioDeviceMusicEngine;
+import codeworld.gdx.audio.MusicEngine;
+import codeworld.gdx.audio.MusicWiring;
+import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.screen.MainMenuScreen;
 import codeworld.gdx.screen.SectorMapScreen;
@@ -33,6 +39,8 @@ import java.util.List;
 public class CodeWorldGame extends ApplicationAdapter {
 
     private final LaunchOptions options;
+    private final Haptics haptics;
+    private final DisplayState display;
     private Services services;
     private UiKit kit;
     private Skin skin;
@@ -41,18 +49,43 @@ public class CodeWorldGame extends ApplicationAdapter {
     private Surfaces surfaces;
     private Screen screen;
     private int frames;
+    private MusicEngine music = new SilentMusicEngine();
+    private boolean musicInstalled;
+    private final MusicWiring.MusicTracker musicTracker = new MusicWiring.MusicTracker();
+    private Level musicLevel;
+    private Mode musicMode;
 
     public CodeWorldGame() {
         this(LaunchOptions.none());
     }
 
     public CodeWorldGame(LaunchOptions options) {
+        this(options, new LibGdxHaptics(), new DisplayState());
+    }
+
+    /** Platform entry: the launcher passes its haptic channel. */
+    public CodeWorldGame(Haptics haptics) {
+        this(LaunchOptions.none(), haptics, new DisplayState());
+    }
+
+    /** Full platform entry: haptics plus the shared system-inset holder. */
+    public CodeWorldGame(Haptics haptics, DisplayState display) {
+        this(LaunchOptions.none(), haptics, display);
+    }
+
+    public CodeWorldGame(LaunchOptions options, Haptics haptics, DisplayState display) {
         this.options = options;
+        this.haptics = haptics == null ? new LibGdxHaptics() : haptics;
+        this.display = display == null ? new DisplayState() : display;
     }
 
     @Override
     public void create() {
-        services = new Services(options);
+        services = new Services(options, haptics, display);
+        if (!musicInstalled && !options.probing()) {
+            music = GdxAudioDeviceMusicEngine.create(MusicData.load());
+        }
+        music.setMusicVolume(services.volume());
         kit = new UiKit(UiKit.density(Gdx.graphics.getBackBufferHeight()));
         skin = SkinFactory.create(services, kit);
         draw = new Draw();
@@ -150,6 +183,23 @@ public class CodeWorldGame extends ApplicationAdapter {
         return WorldState.of(Sector.RAIL_YARD, levels).state();
     }
 
+    /** The platform music engine (silent in the VisualProbe and before the web unlock). */
+    public MusicEngine music() {
+        return music;
+    }
+
+    /** Platform entry (web): installs the Web Audio engine before the first frame. */
+    public void setMusicEngine(MusicEngine engine) {
+        if (engine != null) {
+            music.dispose();
+            music = engine;
+            musicInstalled = true;
+            if (services != null) {
+                music.setMusicVolume(services.volume());
+            }
+        }
+    }
+
     public void showMenu() {
         show(new MainMenuScreen(this));
     }
@@ -163,7 +213,23 @@ public class CodeWorldGame extends ApplicationAdapter {
     }
 
     public void showLevel(Level level, Mode mode) {
+        musicLevel = level;
+        musicMode = mode;
         show(new ArrayLevelScreen(this, level, mode, false));
+    }
+
+    /** Drives the music engine from the visible screen (story S2-23); silent in probes. */
+    private void pollMusic() {
+        MusicWiring.SceneInfo info;
+        if (screen instanceof ArrayLevelScreen als && musicLevel != null && musicMode != null) {
+            LevelSession s = als.session();
+            boolean correct = s.state() == SessionState.FEEDBACK && s.lastVerdict() != null
+                    && s.lastVerdict().correct();
+            info = new MusicWiring.SceneInfo(musicLevel, musicMode, s.state(), correct);
+        } else {
+            info = MusicWiring.SceneInfo.menu();
+        }
+        musicTracker.track(music, services.volume(), worldState(), screen, info);
     }
 
     /** Replaces the current screen and disposes the old one. */
@@ -182,6 +248,8 @@ public class CodeWorldGame extends ApplicationAdapter {
     public void render() {
         float delta = Math.min(Gdx.graphics.getDeltaTime(), 0.1f);
         if (!options.probing()) {
+            music.update(delta);
+            pollMusic();
             if (screen != null) {
                 screen.render(delta);
             }
@@ -265,11 +333,22 @@ public class CodeWorldGame extends ApplicationAdapter {
     }
 
     @Override
+    public void pause() {
+        music.pause();
+    }
+
+    @Override
+    public void resume() {
+        music.resume();
+    }
+
+    @Override
     public void dispose() {
         if (screen != null) {
             screen.hide();
             screen.dispose();
         }
+        music.dispose();
         for (com.badlogic.gdx.utils.Disposable d : new com.badlogic.gdx.utils.Disposable[] {skin, kit, backdrop, draw, services}) {
             if (d != null) {
                 d.dispose();
