@@ -20,10 +20,10 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-15 | Feladatgenerátorok T04–T06 | algo-engineer | DONE | qa PASS, 3x10k seed, T04 7.1s/T05 4.5s/T06 5.0s, fallback 0 |
 | S2-16 | Feladatgenerátorok T07–T09 | algo-engineer | DONE | qa PASS, 3x10k seed, T07 11.1s/T08 10.0s/T09 6.1s |
 | S2-17 | Feladatgenerátorok T01–T02 | algo-engineer | DONE | qa PASS, 10k seed zöld |
-| S2-18 | Adaptív motor, Gyakorlópálya-session, adaptív szimuláció (D2) | algo-engineer | TODO | |
+| S2-18 | Adaptív motor, Gyakorlópálya-session, adaptív szimuláció (D2) | algo-engineer | DONE | qa PASS, P 0.7455/0.7534/0.8185, θ-hiba ≤0.39 |
 | S2-10 | Kvízmodell és kvízbank, T01/T02 szintszövegek | content-author | DONE | qa PASS, 27+27 kérdés |
 | S2-11 | Szintek és tévhitek T04–T09 | content-author | DONE | qa PASS, 0017 döntés |
-| S2-20 | Tanítási terv T01–T09 oktatói jóváhagyásra (D2) | content-author | TODO | a végső jóváhagyás a felhasználóé |
+| S2-20 | Tanítási terv T01–T09 oktatói jóváhagyásra (D2) | content-author | DONE | Jóváhagyásra vár (csak a felhasználó hagyhatja jóvá); D1: 7 EFF/ASY buggy-kulcs szövege hiányzik → pótlás HU/EN + teszt; D2: T03-L1…L3 EXECUTE hiányzik → T03-L1 EXECUTE vagy értelmezés-rögzítés; D3: kvíz+tévhit reviewer placeholderek → anyanyelvi átnézés |
 | S2-F1 | Feladatműhely-keret (core codeworld.puzzle), sablonok, puzzleGate | puzzle-designer | DONE | qa PASS, 29 teszt zöld |
 | S2-F2 | P01 Vágányfoglalás (K04), HU/EN, arany adatok | puzzle-designer | DONE | qa PASS, puzzleGate 1 puzzle |
 | S2-21 | Web: Wasm GC build, funkciódetektálás (P2) | platform-engineer | TODO | |
