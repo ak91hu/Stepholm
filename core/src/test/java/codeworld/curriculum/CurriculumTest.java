@@ -88,10 +88,12 @@ class CurriculumTest {
                 Topic.T07, "CountingSort", Topic.T08, "RadixSort", Topic.T09, "BucketSort");
         for (Map.Entry<Topic, String> e : engines.entrySet()) {
             Evidence ev = r.entry(e.getKey()).evidence();
-            assertThat(r.level(e.getKey())).isEqualTo(CoverageLevel.ENGINE);
+            assertThat(r.level(e.getKey())).isEqualTo(CoverageLevel.PLAYABLE);
             assertThat(ev.algorithmClass()).isEqualTo("codeworld.algo.sort." + e.getValue());
-            assertThat(ev.testClasses()).contains("codeworld.algo.sort." + e.getValue() + "Test");
-            assertThat(ev.levelIds()).isEmpty();
+            assertThat(ev.testClasses()).contains("codeworld.algo.sort." + e.getValue() + "Test",
+                    "codeworld.learn.SortingBuggyModelsTest", "codeworld.content.LevelCatalogTest");
+            assertThat(ev.levelIds()).containsExactly(e.getKey().name() + "-L1", e.getKey().name() + "-L2",
+                    e.getKey().name() + "-L3");
         }
         for (Topic t : Topic.values()) {
             if (t != Topic.T03 && t != Topic.T01 && t != Topic.T02 && !engines.containsKey(t)) {
@@ -120,7 +122,10 @@ class CurriculumTest {
         assertThat(md).contains("| T02 | Aszimptotikus függvényosztályok | Rendezőpályaudvar | ENGINE |");
         assertThat(md).contains("`GrowthRace`").contains("szintek: T01-L1, T01-L2, T01-L3");
         assertThat(md).contains("`AsymptoticOrder`").contains("szintek: T02-L1, T02-L2, T02-L3");
-        assertThat(md).contains("| T47 |").contains("- NONE: 38").contains("- ENGINE: 8").contains("- PLAYABLE: 1");
+        assertThat(md).contains("| T04 | Összefésülő rendezés | Rendezőpályaudvar | PLAYABLE |");
+        assertThat(md).contains("szintek: T04-L1, T04-L2, T04-L3");
+        assertThat(md).contains("szintek: T09-L1, T09-L2, T09-L3");
+        assertThat(md).contains("| T47 |").contains("- NONE: 38").contains("- ENGINE: 2").contains("- PLAYABLE: 7");
         Path out = dir.resolve("sub/coverage.md");
         WriteCoverageReport.main(new String[] {out.toString()});
         assertThat(Files.readString(out, StandardCharsets.UTF_8)).isEqualTo(md);

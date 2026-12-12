@@ -1,13 +1,20 @@
 package codeworld.content;
 
+import codeworld.algo.sort.BucketSort;
+import codeworld.algo.sort.CountingSort;
+import codeworld.algo.sort.HeapSort;
 import codeworld.algo.sort.InsertionSort;
 import codeworld.algo.sort.MergeSort;
+import codeworld.algo.sort.QuickSort;
+import codeworld.algo.sort.RadixSort;
 import codeworld.algo.trace.SeededInputs;
+import codeworld.algo.trace.Step;
 import codeworld.curriculum.Topic;
 import codeworld.game.Mode;
 import codeworld.growth.GrowthQuestions;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /** All levels of the game. */
 public final class LevelCatalog {
@@ -20,10 +27,46 @@ public final class LevelCatalog {
     public static final long SEED_T01_3 = 7_081L;
     /** Fixed seed of the random T02 prediction level. */
     public static final long SEED_T02_3 = 4_712L;
+    /** Fixed seed of T04-L2. */
+    public static final long SEED_T04_2 = 41_002L;
+    /** Fixed seed of T04-L3 (odd input with duplicates: the mandatory uneven-split case). */
+    public static final long SEED_T04_3 = 41_003L;
+    /** Fixed seed of T05-L2. */
+    public static final long SEED_T05_2 = 51_002L;
+    /** Fixed seed of T05-L3 (even input with equal keys: one-child node and duplicates). */
+    public static final long SEED_T05_3 = 51_003L;
+    /** Fixed seed of T06-L2 (values 1–3: the mandatory pivot-equal case). */
+    public static final long SEED_T06_2 = 61_002L;
+    /** Fixed seed of T06-L3 (reversed input: the mandatory all-greater case with imbalance). */
+    public static final long SEED_T06_3 = 61_003L;
+    /** Fixed seed of T07-L2. */
+    public static final long SEED_T07_2 = 71_002L;
+    /** Fixed seed of T07-L3 (duplicates with missing values: stability and empty counters). */
+    public static final long SEED_T07_3 = 71_003L;
+    /** Fixed seed of T08-L2 (three digits). */
+    public static final long SEED_T08_2 = 81_002L;
+    /** Fixed seed of T08-L3 (two digits with shared ones: stability decides). */
+    public static final long SEED_T08_3 = 81_003L;
+    /** Fixed seed of T09-L2. */
+    public static final long SEED_T09_2 = 91_002L;
+    /** Fixed seed of T09-L3 (crowded buckets). */
+    public static final long SEED_T09_3 = 91_003L;
 
     private static final List<Mode> WATCH_PREDICT = List.of(Mode.WATCH, Mode.PREDICT);
+    private static final List<Mode> ALL_PLAY = List.of(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE);
     private static final List<Mode> WATCH = List.of(Mode.WATCH);
     private static final List<Mode> PREDICT = List.of(Mode.PREDICT);
+
+    /** EXECUTE steps of MERGE-SORT: every placement between the lanes and the main array. */
+    private static final Set<Class<? extends Step>> MERGE_STEPS = Set.of(Step.Copy.class);
+    /** EXECUTE steps of HEAPSORT and QUICKSORT: the exchanges. */
+    private static final Set<Class<? extends Step>> SWAP_STEPS = Set.of(Step.Swap.class);
+    /** EXECUTE steps of COUNTING-SORT and RADIX-SORT: counting, counter writes and placements. */
+    private static final Set<Class<? extends Step>> COUNTING_STEPS =
+            Set.of(Step.Count.class, Step.WriteAt.class, Step.Copy.class);
+    /** EXECUTE steps of BUCKET-SORT: drops, bucket sorting and joining. */
+    private static final Set<Class<? extends Step>> BUCKET_STEPS = Set.of(Step.BucketAppend.class,
+            Step.LoadAt.class, Step.StoreAt.class, Step.WriteAt.class, Step.Copy.class);
 
     private LevelCatalog() {
     }
@@ -48,6 +91,56 @@ public final class LevelCatalog {
         l.add(new Level("T02-L3", Topic.T02, GrowthQuestions.ORDER_CLASS_RACE,
                 new LevelInput.GrowthRace(LevelInput.Family.RANDOM, 8, 8, List.of(InsertionSort.ID)),
                 SEED_T02_3, PREDICT));
+        l.add(new Level("T04-L1", Topic.T04, MergeSort.ID,
+                new LevelInput.IntArray(new int[] {5, 2, 4, 6, 1, 3}), 0, ALL_PLAY, MERGE_STEPS));
+        l.add(new Level("T04-L2", Topic.T04, MergeSort.ID,
+                new LevelInput.IntArray(SeededInputs.randomArray(8, 1, 4, SEED_T04_2)), SEED_T04_2, ALL_PLAY,
+                MERGE_STEPS));
+        l.add(new Level("T04-L3", Topic.T04, MergeSort.ID,
+                new LevelInput.IntArray(SeededInputs.randomArray(11, 1, 4, SEED_T04_3)), SEED_T04_3, ALL_PLAY,
+                MERGE_STEPS));
+        l.add(new Level("T05-L1", Topic.T05, HeapSort.ID,
+                new LevelInput.IntArray(new int[] {16, 4, 10, 14, 7, 9, 3, 2, 8, 1}), 0, ALL_PLAY, SWAP_STEPS));
+        l.add(new Level("T05-L2", Topic.T05, HeapSort.ID,
+                new LevelInput.IntArray(SeededInputs.randomArray(9, 1, 9, SEED_T05_2)), SEED_T05_2, ALL_PLAY,
+                SWAP_STEPS));
+        l.add(new Level("T05-L3", Topic.T05, HeapSort.ID,
+                new LevelInput.IntArray(SeededInputs.fewUnique(10, 5, SEED_T05_3)), SEED_T05_3, ALL_PLAY,
+                SWAP_STEPS));
+        l.add(new Level("T06-L1", Topic.T06, QuickSort.ID,
+                new LevelInput.IntArray(new int[] {2, 8, 7, 1, 3, 5, 6, 4}), 0, ALL_PLAY, SWAP_STEPS));
+        l.add(new Level("T06-L2", Topic.T06, QuickSort.ID,
+                new LevelInput.IntArray(SeededInputs.randomArray(9, 1, 3, SEED_T06_2)), SEED_T06_2, ALL_PLAY,
+                SWAP_STEPS));
+        l.add(new Level("T06-L3", Topic.T06, QuickSort.ID,
+                new LevelInput.IntArray(SeededInputs.reversed(9)), SEED_T06_3, ALL_PLAY,
+                SWAP_STEPS));
+        l.add(new Level("T07-L1", Topic.T07, CountingSort.ID,
+                new LevelInput.IntArray(new int[] {2, 5, 3, 0, 2, 3, 0, 3}), 0, ALL_PLAY, COUNTING_STEPS));
+        l.add(new Level("T07-L2", Topic.T07, CountingSort.ID,
+                new LevelInput.IntArray(SeededInputs.fewUnique(10, 6, SEED_T07_2)), SEED_T07_2, ALL_PLAY,
+                COUNTING_STEPS));
+        l.add(new Level("T07-L3", Topic.T07, CountingSort.ID,
+                new LevelInput.IntArray(SeededInputs.fewUnique(12, 4, SEED_T07_3)), SEED_T07_3, ALL_PLAY,
+                COUNTING_STEPS));
+        l.add(new Level("T08-L1", Topic.T08, RadixSort.ID,
+                new LevelInput.IntArray(new int[] {329, 457, 657, 839, 436, 720, 355}), 0, ALL_PLAY,
+                COUNTING_STEPS));
+        l.add(new Level("T08-L2", Topic.T08, RadixSort.ID,
+                new LevelInput.IntArray(SeededInputs.randomArray(8, 0, 999, SEED_T08_2)), SEED_T08_2, ALL_PLAY,
+                COUNTING_STEPS));
+        l.add(new Level("T08-L3", Topic.T08, RadixSort.ID,
+                new LevelInput.IntArray(SeededInputs.randomArray(8, 0, 99, SEED_T08_3)), SEED_T08_3, ALL_PLAY,
+                COUNTING_STEPS));
+        l.add(new Level("T09-L1", Topic.T09, BucketSort.ID,
+                new LevelInput.Fractions(new int[] {78, 17, 39, 26, 72, 94, 21, 12, 23, 68}), 0, ALL_PLAY,
+                BUCKET_STEPS));
+        l.add(new Level("T09-L2", Topic.T09, BucketSort.ID,
+                new LevelInput.Fractions(SeededInputs.hundredths(8, SEED_T09_2)), SEED_T09_2, ALL_PLAY,
+                BUCKET_STEPS));
+        l.add(new Level("T09-L3", Topic.T09, BucketSort.ID,
+                new LevelInput.Fractions(SeededInputs.hundredths(12, SEED_T09_3)), SEED_T09_3, ALL_PLAY,
+                BUCKET_STEPS));
         return List.copyOf(l);
     }
 

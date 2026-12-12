@@ -4,6 +4,7 @@ import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -94,6 +95,37 @@ public final class PredictionSet {
         while (list.size() > 4) {
             list.remove(list.size() - 1);
         }
+        shuffle(list, d, seed);
+        return new PredictionSet(d, list);
+    }
+
+    /**
+     * Builds the options for a T04–T09 decision from the decoys of the topic's buggy models
+     * (spec 3.6, story S2-11): the correct answer plus every decoy answer a model really takes,
+     * each carrying that model's misconception. Only candidate answers are kept, at most four
+     * options; the order is shuffled deterministically from {@code seed}.
+     */
+    public static PredictionSet of(DecisionPoint d, long seed, Map<Integer, Misconception> decoys) {
+        Map<Integer, Option> byAnswer = new LinkedHashMap<>();
+        byAnswer.put(d.correctAnswer(), new Option(d.correctAnswer(), null));
+        List<Integer> wrong = new ArrayList<>(decoys.keySet());
+        Collections.sort(wrong);
+        for (int answer : wrong) {
+            Misconception m = decoys.get(answer);
+            if (answer != d.correctAnswer() && m != null && d.candidates().contains(answer)
+                    && !byAnswer.containsKey(answer)) {
+                byAnswer.put(answer, new Option(answer, m));
+            }
+        }
+        List<Option> list = new ArrayList<>(byAnswer.values());
+        while (list.size() > 4) {
+            list.remove(list.size() - 1);
+        }
+        shuffle(list, d, seed);
+        return new PredictionSet(d, list);
+    }
+
+    private static void shuffle(List<Option> list, DecisionPoint d, long seed) {
         SplittableRandom r = new SplittableRandom(seed * 31 + d.stepIndex() * 7L + d.kind().ordinal());
         for (int i = list.size() - 1; i > 0; i--) {
             int k = r.nextInt(i + 1);
@@ -101,7 +133,6 @@ public final class PredictionSet {
             list.set(i, list.get(k));
             list.set(k, t);
         }
-        return new PredictionSet(d, list);
     }
 
     private static void addWrong(Map<Integer, Option> map, DecisionPoint d, int answer, Misconception m) {

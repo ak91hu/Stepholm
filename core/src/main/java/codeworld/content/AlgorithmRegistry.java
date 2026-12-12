@@ -10,6 +10,7 @@ import codeworld.algo.sort.RadixSort;
 import codeworld.algo.sort.RandomizedQuickSort;
 import codeworld.algo.trace.Trace;
 import codeworld.growth.GrowthQuestions;
+import codeworld.learn.SortingBuggyModels;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,13 +20,20 @@ public final class AlgorithmRegistry {
 
     private static final AlgorithmRegistry STANDARD = new AlgorithmRegistry(List.of(
             PlayableAlgorithm.ofArray(new InsertionSort(), LevelInput.IntArray.class, Level::questions),
-            PlayableAlgorithm.ofArray(new MergeSort(), LevelInput.IntArray.class, QuestionSelector.all()),
-            PlayableAlgorithm.ofArray(new HeapSort(), LevelInput.IntArray.class, QuestionSelector.all()),
-            PlayableAlgorithm.ofArray(new QuickSort(), LevelInput.IntArray.class, QuestionSelector.all()),
-            PlayableAlgorithm.ofArray(new RandomizedQuickSort(), LevelInput.IntArray.class, QuestionSelector.all()),
-            PlayableAlgorithm.ofArray(new CountingSort(), LevelInput.IntArray.class, QuestionSelector.all()),
-            PlayableAlgorithm.ofArray(new RadixSort(), LevelInput.IntArray.class, QuestionSelector.all()),
-            PlayableAlgorithm.ofArray(new BucketSort(), LevelInput.Fractions.class, QuestionSelector.all()),
+            PlayableAlgorithm.ofArray(new MergeSort(), LevelInput.IntArray.class,
+                    QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T04"))),
+            PlayableAlgorithm.ofArray(new HeapSort(), LevelInput.IntArray.class,
+                    QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T05"))),
+            PlayableAlgorithm.ofArray(new QuickSort(), LevelInput.IntArray.class,
+                    QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T06"))),
+            PlayableAlgorithm.ofArray(new RandomizedQuickSort(), LevelInput.IntArray.class,
+                    QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T06"))),
+            PlayableAlgorithm.ofArray(new CountingSort(), LevelInput.IntArray.class,
+                    QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T07"))),
+            PlayableAlgorithm.ofArray(new RadixSort(), LevelInput.IntArray.class,
+                    QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T08"))),
+            PlayableAlgorithm.ofArray(new BucketSort(), LevelInput.Fractions.class,
+                    QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T09"))),
             stepCountRace(), orderClassRace()));
 
     private final Map<String, PlayableAlgorithm> byId;

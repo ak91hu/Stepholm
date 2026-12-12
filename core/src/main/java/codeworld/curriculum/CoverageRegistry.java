@@ -42,13 +42,21 @@ public final class CoverageRegistry {
                         "codeworld.learn.InsertionSortGeneratorTest",
                         "codeworld.content.LevelCatalogTest"),
                 List.of("T03-L1", "T03-L2", "T03-L3"))));
-        map.put(Topic.T04, engine("MergeSort", "MergeSortTest"));
-        map.put(Topic.T05, engine("HeapSort", "HeapSortTest"));
-        map.put(Topic.T06, engine("QuickSort", "QuickSortTest", "RandomizedQuickSortTest"));
-        map.put(Topic.T07, engine("CountingSort", "CountingSortTest"));
-        map.put(Topic.T08, engine("RadixSort", "RadixSortTest"));
-        map.put(Topic.T09, engine("BucketSort", "BucketSortTest"));
+        map.put(Topic.T04, playable("MergeSort", "MergeSortTest", "T04"));
+        map.put(Topic.T05, playable("HeapSort", "HeapSortTest", "T05"));
+        map.put(Topic.T06, playable("QuickSort", "QuickSortTest", "T06"));
+        map.put(Topic.T07, playable("CountingSort", "CountingSortTest", "T07"));
+        map.put(Topic.T08, playable("RadixSort", "RadixSortTest", "T08"));
+        map.put(Topic.T09, playable("BucketSort", "BucketSortTest", "T09"));
         return new CoverageRegistry(map);
+    }
+
+    /** PLAYABLE entry of a sorting topic: engine tests plus the level and Predict/Execute tests. */
+    private static Entry playable(String algorithm, String algoTest, String topic) {
+        return new Entry(CoverageLevel.PLAYABLE, new Evidence(SORT + algorithm,
+                List.of(SORT + algoTest, "codeworld.learn.SortingBuggyModelsTest",
+                        "codeworld.content.LevelCatalogTest", "codeworld.content.SortingLevelsTest"),
+                List.of(topic + "-L1", topic + "-L2", topic + "-L3")));
     }
 
     /** ENGINE entry of an algorithm of {@code codeworld.algo.sort} with its test classes, no levels yet. */

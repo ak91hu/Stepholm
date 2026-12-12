@@ -8,3 +8,4 @@ prefixfüggvény  # szakszó a magyar kiadásból (terms_hu)
 te              # személyes névmás (tegező szöveg: „a te válaszod”)
 sorok           # „elsőbbségi sorok”
 konténeren      # „32 fordított konténeren” (a ragozott alakot a spylls nem bontja)
+pivot           # a magyar kiadás szóhasználata (a spec 12. fejezete is így használja: „a pivot rangja”)

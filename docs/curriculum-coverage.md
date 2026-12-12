@@ -4,15 +4,15 @@ Generálva: `codeworld.curriculum.WriteCoverageReport`. Ne szerkeszd kézzel.
 
 | Téma | Cím | Szektor | Szint | Bizonyíték |
 |------|-----|---------|-------|------------|
-| T01 | Algoritmusok hatékonysága | Rendezőpályaudvar | NONE | – |
-| T02 | Aszimptotikus függvényosztályok | Rendezőpályaudvar | NONE | – |
+| T01 | Algoritmusok hatékonysága | Rendezőpályaudvar | ENGINE | `GrowthRace`, `GrowthRaceTest`, `GrowthQuestionsTest`; szintek: T01-L1, T01-L2, T01-L3 |
+| T02 | Aszimptotikus függvényosztályok | Rendezőpályaudvar | ENGINE | `AsymptoticOrder`, `GrowthOrderTest`, `RatioTest`; szintek: T02-L1, T02-L2, T02-L3 |
 | T03 | Beszúró rendezés | Rendezőpályaudvar | PLAYABLE | `InsertionSort`, `InsertionSortTest`, `LevelSessionTest`, `InsertionSortGeneratorTest`, `LevelCatalogTest`; szintek: T03-L1, T03-L2, T03-L3 |
-| T04 | Összefésülő rendezés | Rendezőpályaudvar | NONE | – |
-| T05 | Kupacrendezés | Rendezőpályaudvar | NONE | – |
-| T06 | Gyorsrendezés | Rendezőpályaudvar | NONE | – |
-| T07 | Leszámláló rendezés | Rendezőpályaudvar | NONE | – |
-| T08 | Számjegyes rendezés | Rendezőpályaudvar | NONE | – |
-| T09 | Edényrendezés | Rendezőpályaudvar | NONE | – |
+| T04 | Összefésülő rendezés | Rendezőpályaudvar | PLAYABLE | `MergeSort`, `MergeSortTest`, `SortingBuggyModelsTest`, `LevelCatalogTest`, `SortingLevelsTest`; szintek: T04-L1, T04-L2, T04-L3 |
+| T05 | Kupacrendezés | Rendezőpályaudvar | PLAYABLE | `HeapSort`, `HeapSortTest`, `SortingBuggyModelsTest`, `LevelCatalogTest`, `SortingLevelsTest`; szintek: T05-L1, T05-L2, T05-L3 |
+| T06 | Gyorsrendezés | Rendezőpályaudvar | PLAYABLE | `QuickSort`, `QuickSortTest`, `SortingBuggyModelsTest`, `LevelCatalogTest`, `SortingLevelsTest`; szintek: T06-L1, T06-L2, T06-L3 |
+| T07 | Leszámláló rendezés | Rendezőpályaudvar | PLAYABLE | `CountingSort`, `CountingSortTest`, `SortingBuggyModelsTest`, `LevelCatalogTest`, `SortingLevelsTest`; szintek: T07-L1, T07-L2, T07-L3 |
+| T08 | Számjegyes rendezés | Rendezőpályaudvar | PLAYABLE | `RadixSort`, `RadixSortTest`, `SortingBuggyModelsTest`, `LevelCatalogTest`, `SortingLevelsTest`; szintek: T08-L1, T08-L2, T08-L3 |
+| T09 | Edényrendezés | Rendezőpályaudvar | PLAYABLE | `BucketSort`, `BucketSortTest`, `SortingBuggyModelsTest`, `LevelCatalogTest`, `SortingLevelsTest`; szintek: T09-L1, T09-L2, T09-L3 |
 | T10 | Elsőbbségi sorok megvalósítása kupacokkal | Diszpécserközpont | NONE | – |
 | T11 | Mediánok és rendezett minták | Diszpécserközpont | NONE | – |
 | T12 | Kiválasztás átlagosan lineáris időben | Diszpécserközpont | NONE | – |
@@ -52,7 +52,7 @@ Generálva: `codeworld.curriculum.WriteCoverageReport`. Ne szerkeszd kézzel.
 | T46 | A Rivest-Shamir-Adleman nyilvános kulcsú titkosírás | Trezor | NONE | – |
 | T47 | Az RSA számelméleti alapjai | Trezor | NONE | – |
 
-- NONE: 46
-- ENGINE: 0
-- PLAYABLE: 1
+- NONE: 38
+- ENGINE: 2
+- PLAYABLE: 7
 - COMPLETE: 0

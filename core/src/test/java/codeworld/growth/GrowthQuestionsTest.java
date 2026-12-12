@@ -3,6 +3,7 @@ package codeworld.growth;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.InsertionSort;
 import codeworld.algo.sort.MergeSort;
 import codeworld.algo.sort.QuickSort;
@@ -17,6 +18,7 @@ import codeworld.content.Narration;
 import codeworld.curriculum.Topic;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
+import codeworld.game.PlayerAction;
 import codeworld.game.PredictionSet;
 import codeworld.game.SessionState;
 import codeworld.game.StepJudge;
@@ -151,7 +153,7 @@ class GrowthQuestionsTest {
                 .containsExactly("T01-L1", "T01-L2", "T01-L3");
         assertThat(LevelCatalog.forTopic(Topic.T02)).extracting(Level::id)
                 .containsExactly("T02-L1", "T02-L2", "T02-L3");
-        assertThat(LevelCatalog.all()).hasSize(9);
+        assertThat(LevelCatalog.all()).hasSize(27);
         assertThat(LevelCatalog.byId("T01-L1").topic()).isEqualTo(Topic.T01);
         assertThat(LevelCatalog.byId("T02-L3").topic()).isEqualTo(Topic.T02);
         assertThat(LevelCatalog.byId("T01-L1").modes()).containsExactly(Mode.WATCH);
@@ -178,6 +180,10 @@ class GrowthQuestionsTest {
             if (level.levelInput() instanceof LevelInput.GrowthRace) {
                 assertThat(level.input()).isEmpty();
                 assertThat(level.trace().finalValues()).isSorted();
+            } else if (level.algorithmId().equals(CountingSort.ID)) {
+                int[] sorted = level.input().clone();
+                Arrays.sort(sorted);
+                assertThat(level.trace().finalState().array(CountingSort.B)).containsExactly(sorted);
             } else {
                 int[] sorted = level.input().clone();
                 Arrays.sort(sorted);
@@ -195,6 +201,8 @@ class GrowthQuestionsTest {
                 while (session.state() != SessionState.FINISHED && guard++ < 20_000) {
                     if (session.state() == SessionState.AWAITING_PREDICTION) {
                         session.answer(session.prediction().correctIndex());
+                    } else if (session.state() == SessionState.AWAITING_ACTION) {
+                        assertThat(session.act(PlayerAction.from(session.nextStep())).correct()).isTrue();
                     } else {
                         session.advance();
                     }

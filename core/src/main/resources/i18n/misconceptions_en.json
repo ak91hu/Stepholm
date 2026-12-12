@@ -49,6 +49,104 @@
       "explain": "The loop test is i > 0, so the very first element is examined too. If it is also larger than the key, the key goes into place {first}.",
       "author": "content-author",
       "reviewer": "pending"
+    },
+    {
+      "key": "buggy.MERGE_TIE_RIGHT",
+      "title": "Taking from the right on a tie",
+      "explain": "Line {line} takes from the left lane on equal elements (≤). Taking from the right flips equal elements, so the sort stops being stable.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.MERGE_NOSENTINEL",
+      "title": "Stopping when a lane runs out",
+      "explain": "Without the ∞ sentinels of lines {line} and {line2}, the lanes fit their halves exactly. When one runs out there is nothing to compare, so the merge stops halfway.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.HEAP_SMALLCHILD",
+      "title": "Swapping with the smaller child",
+      "explain": "Before the exchange on line {line}, line {line2} picks the largest child. Swapping with the smaller one leaves the larger on top, so the heap property breaks.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.HEAP_NOREC",
+      "title": "Stopping after a single exchange",
+      "explain": "Line {line} calls itself again after the exchange, so the element sinks as far as needed. If you stop after one exchange, the heap below stays unordered.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.HEAP_BUILDUP",
+      "title": "Building the heap top-down",
+      "explain": "Line {line} walks from the top down, but the children are not heaps yet. Only bottom-up (from the last inner node) makes every branch a heap.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PART_PIVOTSIDE",
+      "title": "Keeping equal elements high",
+      "explain": "Line {line} also sends equal elements to the low side (≤). If only smaller ones join, equals pile up high and the split comes out wrong.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PART_IFIRST",
+      "title": "Starting the low side too early",
+      "explain": "Line {line} starts the end of the low side at p − 1. Starting at p misplaces the first exchange, and the pivot lands elsewhere too.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PART_NOFINALSWAP",
+      "title": "Skipping the final exchange",
+      "explain": "The exchange on line {line} puts the pivot between the two sides. Skipping it strands the pivot at the right end instead of its place inside.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.COUNT_FORWARD",
+      "title": "Writing B front to back",
+      "explain": "Line {line} writes B from the back, so equal keys keep their original order. Writing forwards turns the last into the first, so the sort is not stable.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.COUNT_NOCUMUL",
+      "title": "Placing by raw counts",
+      "explain": "After the cumulative pass of line {line}, C[i] already points at a place. Placing by raw counts sends elements to the wrong places.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.RADIX_MSD",
+      "title": "Starting with the top digit",
+      "explain": "Line {line} starts with the least significant digit, and every pass is stable. Starting at the top lets the last pass decide, so the lower digits lose their say.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.RADIX_UNSTABLE",
+      "title": "An unstable digit pass",
+      "explain": "The digit pass also writes from the back (line {line} of the counting pass), which keeps it stable. Writing forwards flips equal digits.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BUCKET_NOSORT",
+      "title": "Joining unsorted buckets",
+      "explain": "Line {line} sorts each bucket before joining them. Without sorting, every bucket stays a mess inside.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BUCKET_FIXEDINDEX",
+      "title": "The wrong bucket formula",
+      "explain": "Line {line} spreads keys over as many buckets as elements. Dividing by ten only works for ten buckets: otherwise elements land in the wrong bucket.",
+      "author": "content-author",
+      "reviewer": "pending"
     }
   ]
 }

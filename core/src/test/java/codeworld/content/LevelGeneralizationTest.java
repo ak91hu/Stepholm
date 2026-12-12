@@ -99,7 +99,8 @@ class LevelGeneralizationTest {
             Trace t = r.get(id).run(new LevelInput.IntArray(whole), 3);
             assertThat(t.algorithmId()).isEqualTo(id);
             assertThat(t.finalValues()).as(id).containsExactly(sorted);
-            assertThat(r.get(id).questions().select(t)).isEqualTo(t.decisions());
+            // Predict asks the decoy-backed subset of the decisions (stories S2-11/S2-14).
+            assertThat(t.decisions()).containsAll(r.get(id).questions().select(t));
         }
         Trace counting = r.get(CountingSort.ID).run(new LevelInput.IntArray(new int[] {2, 5, 3, 0, 2, 3, 0, 3}), 0);
         assertThat(counting.finalState().array(CountingSort.B)).containsExactly(0, 0, 2, 2, 3, 3, 3, 5);

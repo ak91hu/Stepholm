@@ -7,18 +7,29 @@ import codeworld.algo.trace.Trace;
 import codeworld.curriculum.Topic;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
+import codeworld.game.PlayerAction;
+import codeworld.learn.BuggyModel;
+import codeworld.learn.SortingBuggyModels;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * A playable level: topic, algorithm (CLRS identifier, resolved through an {@link AlgorithmRegistry}),
- * typed input, seed and available modes. Texts come from the i18n keys {@code level.<id>.title} and
- * {@code level.<id>.goal}.
+ * typed input, seed, available modes and the step types the player performs in EXECUTE mode.
+ * Texts come from the i18n keys {@code level.<id>.title} and {@code level.<id>.goal}.
  */
-public record Level(String id, Topic topic, String algorithmId, LevelInput levelInput, long seed, List<Mode> modes) {
+public record Level(String id, Topic topic, String algorithmId, LevelInput levelInput, long seed, List<Mode> modes,
+        Set<Class<? extends Step>> executable) {
 
     public Level {
         modes = List.copyOf(modes);
+        executable = Set.copyOf(executable);
+    }
+
+    /** Level without a per-level EXECUTE configuration (the player performs every step type). */
+    public Level(String id, Topic topic, String algorithmId, LevelInput levelInput, long seed, List<Mode> modes) {
+        this(id, topic, algorithmId, levelInput, seed, modes, PlayerAction.executableSteps());
     }
 
     /** Initial main array of the run (empty for inputs that are not a single array). */
@@ -93,6 +104,14 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         return result;
     }
 
+    /** Buggy models behind the Predict decoys and the EXECUTE judging of T04–T09 (empty elsewhere). */
+    public static List<BuggyModel> predictModels(Topic topic) {
+        if (topic.ordinal() < Topic.T04.ordinal() || topic.ordinal() > Topic.T09.ordinal()) {
+            return List.of();
+        }
+        return SortingBuggyModels.forTopic(topic.name());
+    }
+
     /** A new session of this level in {@code mode}, with the standard registry. */
     public LevelSession session(Mode mode) {
         return session(mode, AlgorithmRegistry.standard());
@@ -101,6 +120,10 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
     /** A new session of this level in {@code mode}; the algorithm and its question selection come from {@code registry}. */
     public LevelSession session(Mode mode, AlgorithmRegistry registry) {
         Trace t = trace(registry);
-        return new LevelSession(id, t, mode, registry.get(algorithmId).questions().select(t), seed);
+        if (mode == Mode.EXECUTE) {
+            return new LevelSession(id, t, executable, predictModels(topic), seed);
+        }
+        return new LevelSession(id, t, mode, registry.get(algorithmId).questions().select(t), seed,
+                predictModels(topic));
     }
 }

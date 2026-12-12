@@ -49,6 +49,104 @@
       "explain": "A ciklus feltétele i > 0, tehát a sor legelső elemét is megvizsgáljuk. Ha az is nagyobb a kulcsnál, a kulcs {first, hu:art} {first}. helyre kerül.",
       "author": "content-author",
       "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.MERGE_TIE_RIGHT",
+      "title": "Döntetlennél a jobb vágány",
+      "explain": "Egyenlő elemeknél {line, hu:art} {line}. sor a bal vágányt választja (≤). Ha a jobbról veszel, az egyenlők sorrendje felborul: a rendezés nem lesz stabil.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.MERGE_NOSENTINEL",
+      "title": "Megállás kiürült vágánynál",
+      "explain": "A(z) {line}. és {line2}. sor ∞ őrszeme nélkül a vágányok pontosan akkorák, mint a felek. Ha az egyik kiürül, nincs mit hasonlítani: az összefésülés félbemarad.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.HEAP_SMALLCHILD",
+      "title": "Csere a kisebb gyerekkel",
+      "explain": "A(z) {line}. sor cseréje előtt {line2}. sor dönti el, melyik gyerek a legnagyobb. Ha a kisebbel cserélsz, a nagyobbik felül marad: sérül a kupactulajdonság.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.HEAP_NOREC",
+      "title": "Egyszeri csere lesüllyesztés nélkül",
+      "explain": "A(z) {line}. sor a csere után ugyanoda hív újra: a lesüllyesztés addig megy, amíg tart. Ha nem folytatod, a kupac lent rendezetlen marad.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.HEAP_BUILDUP",
+      "title": "Kupacépítés felülről",
+      "explain": "A(z) {line}. sor fentről lefelé halad: a gyerekei még nem kupacok. Csak lentről felfelé, az utolsó belső csúcstól lesz minden részfa kupac.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.PART_PIVOTSIDE",
+      "title": "Egyenlő elem fent marad",
+      "explain": "A(z) {line}. sor az egyenlő elemet is az alsó oldalra teszi (≤). Ha csak a kisebb lép be, az egyenlők fent gyűlnek, és a felezés elcsúszik.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.PART_IFIRST",
+      "title": "Az alsó oldal túl korán kezdődik",
+      "explain": "A(z) {line}. sor az alsó oldal végét p − 1 értékről indítja. Ha eggyel később kezded, az első csere rossz helyre tesz, és a pivot is máshova kerül.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.PART_NOFINALSWAP",
+      "title": "Elmaradó zárócsere",
+      "explain": "A(z) {line}. sor cseréje a két oldal közé teszi. Ha elmarad, a pivot a jobb szélen ragad, pedig a helye beljebb lenne.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.COUNT_FORWARD",
+      "title": "Előrefelé írás B-be",
+      "explain": "A(z) {line}. sor visszafelé ír a kimeneti tömbbe: így az egyenlő kulcsok eredeti sorrendje megmarad. Előrefelé írva az utolsóból lesz az első: a rendezés nem stabil.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.COUNT_NOCUMUL",
+      "title": "Kumulálás nélküli helyezés",
+      "explain": "A(z) {line}. sor kumulálása után C[i] már helyet mutat. Nyers darabszámokkal helyezve az elemek rossz helyre kerülnek.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.RADIX_MSD",
+      "title": "A legnagyobb jeggyel kezdve",
+      "explain": "A(z) {line}. sor a legkisebb jeggyel kezd, és minden menet stabil. Ha a legnagyobbal kezdesz, az utolsó menet dönti el a sorrendet: a kisebb jegyek elvesznek.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.RADIX_UNSTABLE",
+      "title": "Instabil jegy-menet",
+      "explain": "A jegy szerinti menet is visszafelé ír (a leszámláló {line}. sora), ezért stabil. Előrefelé írva az egyenlő jegyek sorrendje felborul.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BUCKET_NOSORT",
+      "title": "Rendezetlen edények összefűzése",
+      "explain": "A(z) {line}. sor minden edényt külön rendez, csak utána fűz össze. Rendezés nélkül az edényeken belül káosz marad.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BUCKET_FIXEDINDEX",
+      "title": "Rossz edényképlet",
+      "explain": "A(z) {line}. sor az edények számával szoroz: az értékből az edény sorszáma jön ki. Tízes osztással csak tíz edénynél jó: máskor az elemek rossz edénybe kerülnek.",
+      "author": "content-author",
+      "reviewer": "függőben"
     }
   ]
 }

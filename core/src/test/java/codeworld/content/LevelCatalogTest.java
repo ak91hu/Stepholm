@@ -2,14 +2,17 @@ package codeworld.content;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import codeworld.algo.sort.CountingSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
+import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
 import codeworld.curriculum.Topic;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
+import codeworld.game.PlayerAction;
 import codeworld.game.PredictionSet;
 import codeworld.game.SessionState;
 import codeworld.i18n.Lang;
@@ -23,33 +26,64 @@ class LevelCatalogTest {
     @Test
     void threeInsertionSortLevels() {
         assertThat(LevelCatalog.all()).extracting(Level::id).containsExactly("T03-L1", "T03-L2", "T03-L3",
-                "T01-L1", "T01-L2", "T01-L3", "T02-L1", "T02-L2", "T02-L3");
+                "T01-L1", "T01-L2", "T01-L3", "T02-L1", "T02-L2", "T02-L3", "T04-L1", "T04-L2", "T04-L3",
+                "T05-L1", "T05-L2", "T05-L3", "T06-L1", "T06-L2", "T06-L3", "T07-L1", "T07-L2", "T07-L3",
+                "T08-L1", "T08-L2", "T08-L3", "T09-L1", "T09-L2", "T09-L3");
         assertThat(LevelCatalog.forTopic(Topic.T03)).hasSize(3);
         assertThat(LevelCatalog.forTopic(Topic.T01)).extracting(Level::id)
                 .containsExactly("T01-L1", "T01-L2", "T01-L3");
         assertThat(LevelCatalog.forTopic(Topic.T02)).extracting(Level::id)
                 .containsExactly("T02-L1", "T02-L2", "T02-L3");
-        assertThat(LevelCatalog.forTopic(Topic.T04)).isEmpty();
+        assertThat(LevelCatalog.forTopic(Topic.T04)).extracting(Level::id)
+                .containsExactly("T04-L1", "T04-L2", "T04-L3");
+        assertThat(LevelCatalog.forTopic(Topic.T09)).extracting(Level::id)
+                .containsExactly("T09-L1", "T09-L2", "T09-L3");
         Level l1 = LevelCatalog.byId("T03-L1");
         assertThat(l1.input()).containsExactly(5, 2, 4, 6, 1, 3);
         assertThat(l1.textbook()).isTrue();
         assertThat(LevelCatalog.byId("T03-L2").input()).hasSize(8);
         assertThat(LevelCatalog.byId("T03-L2").textbook()).isFalse();
         assertThat(LevelCatalog.byId("T03-L3").input()).hasSize(10);
+        assertThat(LevelCatalog.byId("T04-L1").input()).containsExactly(5, 2, 4, 6, 1, 3);
+        assertThat(LevelCatalog.byId("T04-L1").textbook()).isTrue();
+        assertThat(LevelCatalog.byId("T05-L1").input()).containsExactly(16, 4, 10, 14, 7, 9, 3, 2, 8, 1);
+        assertThat(LevelCatalog.byId("T06-L1").input()).containsExactly(2, 8, 7, 1, 3, 5, 6, 4);
+        assertThat(LevelCatalog.byId("T07-L1").input()).containsExactly(2, 5, 3, 0, 2, 3, 0, 3);
+        assertThat(LevelCatalog.byId("T08-L1").input()).containsExactly(329, 457, 657, 839, 436, 720, 355);
+        assertThat(LevelCatalog.byId("T09-L1").input())
+                .containsExactly(78, 17, 39, 26, 72, 94, 21, 12, 23, 68);
+        for (Topic t : List.of(Topic.T04, Topic.T05, Topic.T06, Topic.T07, Topic.T08, Topic.T09)) {
+            assertThat(LevelCatalog.forTopic(t)).hasSize(3);
+            int n = 1;
+            for (Level l : LevelCatalog.forTopic(t)) {
+                assertThat(l.id()).isEqualTo(t.name() + "-L" + n++);
+                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE);
+                assertThat(l.executable()).isNotEmpty();
+                if (l.textbook()) {
+                    assertThat(l.seed()).isZero();
+                }
+            }
+        }
         assertThat(LevelCatalog.byId("nope")).isNull();
         assertThat(LevelCatalog.exists("T03-L3")).isTrue();
         assertThat(LevelCatalog.exists("T02-L1")).isTrue();
         for (Level l : LevelCatalog.all()) {
             if (l.topic() == Topic.T03) {
                 assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT);
-            } else {
+            } else if (l.topic() == Topic.T01 || l.topic() == Topic.T02) {
                 assertThat(l.modes()).isNotEmpty().isSubsetOf(List.of(Mode.WATCH, Mode.PREDICT));
+            } else {
+                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE);
             }
             assertThat(l.titleKey()).isEqualTo("level." + l.id() + ".title");
             assertThat(l.goalKey()).isEqualTo("level." + l.id() + ".goal");
             if (l.levelInput() instanceof LevelInput.GrowthRace) {
                 assertThat(l.input()).isEmpty();
                 assertThat(l.trace().finalValues()).isSorted();
+            } else if (l.algorithmId().equals(CountingSort.ID)) {
+                int[] sorted = l.input();
+                Arrays.sort(sorted);
+                assertThat(l.trace().finalState().array(CountingSort.B)).containsExactly(sorted);
             } else {
                 int[] sorted = l.input();
                 Arrays.sort(sorted);
@@ -69,9 +103,11 @@ class LevelCatalogTest {
             for (Mode m : l.modes()) {
                 LevelSession s = l.session(m);
                 int guard = 0;
-                while (s.state() != SessionState.FINISHED && guard++ < 1000) {
+                while (s.state() != SessionState.FINISHED && guard++ < 100_000) {
                     if (s.state() == SessionState.AWAITING_PREDICTION) {
                         s.answer(s.prediction().correctIndex());
+                    } else if (s.state() == SessionState.AWAITING_ACTION) {
+                        assertThat(s.act(PlayerAction.from(s.nextStep())).correct()).isTrue();
                     } else {
                         s.advance();
                     }
@@ -112,6 +148,8 @@ class LevelCatalogTest {
                             }
                             assertThat(msg.format("feedback.correct." + p.decision().kind(), Narration.feedbackArgs(p.decision(), st))).isNotBlank();
                             s.answer(p.correctIndex());
+                        } else if (s.state() == SessionState.AWAITING_ACTION) {
+                            assertThat(s.act(PlayerAction.from(s.nextStep())).correct()).isTrue();
                         } else {
                             s.advance();
                         }
@@ -120,7 +158,7 @@ class LevelCatalogTest {
                 }
             }
         }
-        assertThat(Narration.of(new Step.Swap(0, 1), new ArrayState(new int[] {1, 2})).key()).isEqualTo("narr.start");
+        assertThat(Narration.of(new Step.Mark(0, MarkKind.PLACED), new ArrayState(new int[] {1, 2})).key()).isEqualTo("narr.start");
         assertThat(Narration.shifts(LevelCatalog.byId("T03-L1").trace(), 31)).isEqualTo(9);
     }
 
