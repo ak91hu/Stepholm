@@ -609,7 +609,7 @@ public final class GrowthLabScreen extends BaseScreen {
             draw.text(services.small, msg().number(tick), x - 30, GRAPH.y() + 12, 60, p.textSecondary, Align.center);
         }
         draw.text(services.small, "n", plot.right() - 30, GRAPH.y() + 12, 30, p.textSecondary, Align.center);
-        draw.text(services.small, msg().get("hud.compares"), GRAPH.x() + 8, GRAPH.top() - 8, 300, p.textSecondary,
+        draw.text(services.small, msg().get("hud.compares"), GRAPH.x() + 76, GRAPH.top() - 8, 232, p.textSecondary,
                 Align.left);
         draw.text(services.body, msg().number(496), GrowthLabModel.graphX(plot, 32) + 22,
                 GrowthLabModel.graphY(plot, 496, max) + 14, 60, p.signal, Align.left);

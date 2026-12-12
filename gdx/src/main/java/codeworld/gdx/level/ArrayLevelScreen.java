@@ -1228,34 +1228,66 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private float drawTabs(Rect r, boolean compact) {
         Palette p = services.palette;
         List<Mode> modes = tabs();
-        int count = tabCount();
+        int extras = compact ? 0 : (hasPracticeTab() ? 1 : 0) + (hasWorkshopTab() ? 1 : 0);
+        int modeCount = modes.size();
         tabRects.clear();
         float tabH = 64;
         float tabY = r.top() - 14 - tabH;
-        float tabW = (r.w() - 68 - (count - 1) * 8) / count;
-        for (int i = 0; i < count; i++) {
+        float tabY2 = tabY - (extras > 0 ? tabH + 8 : 0);
+        float modeW;
+        float extraW;
+        if (compact) {
+            int count = modeCount + (hasPracticeTab() ? 1 : 0) + (hasWorkshopTab() ? 1 : 0);
+            modeW = (r.w() - 68 - (count - 1) * 8) / count;
+            extraW = modeW;
+        } else {
+            modeW = (r.w() - 68 - (modeCount - 1) * 8) / modeCount;
+            extraW = extras > 0 ? (r.w() - 68 - (extras - 1) * 8) / extras : 0;
+        }
+        List<Rect> locked = new ArrayList<>();
+        int extraSeen = 0;
+        int tabIndex = 0;
+        for (int i = 0; i < tabCount(); i++) {
             boolean practiceTab = isPracticeTab(i);
             boolean workshopTab = isWorkshopTab(i);
             Mode m = !practiceTab && !workshopTab ? modes.get(i) : null;
-            Rect t = new Rect(r.x() + 34 + i * (tabW + 8), tabY, tabW, tabH);
+            Rect t;
+            if (compact) {
+                t = new Rect(r.x() + 34 + tabIndex * (modeW + 8), tabY, modeW, tabH);
+                tabIndex++;
+            } else if (m != null) {
+                t = new Rect(r.x() + 34 + modes.indexOf(m) * (modeW + 8), tabY, modeW, tabH);
+            } else {
+                t = new Rect(r.x() + 34 + extraSeen * (extraW + 8), tabY2, extraW, tabH);
+                extraSeen++;
+            }
             tabRects.add(t);
-            boolean locked = practiceTab ? !practiceUnlocked()
+            boolean lockedTab = practiceTab ? !practiceUnlocked()
                     : workshopTab ? false : m == Mode.EXECUTE && !executeUnlocked();
+            if (lockedTab) {
+                locked.add(new Rect(t.x() + 24 - 10, t.cy() - 10, 20, 20));
+            }
             surfaces.button(draw.batch, t.x() + 24, t.cy(), 40,
-                    !practiceTab && !workshopTab && m == mode ? "hover" : locked ? "disabled" : "normal", 1f);
+                    !practiceTab && !workshopTab && m == mode ? "hover" : lockedTab ? "disabled" : "normal", 1f);
             String label = practiceTab ? msg().get("hud.lab.practice")
                     : workshopTab ? msg().get("hud.lab.workshop") : msg().get("mode." + m.name() + ".name");
-            if (locked) {
-                label = label + " · " + msg().get("mode.locked");
-            }
             draw.boxText(services.small, label, t.x() + 52, t.top() - 6, t.w() - 60, t.h() - 12,
                     !practiceTab && !workshopTab && m == mode ? p.text : p.textSecondary, Align.left);
+        }
+        if (!locked.isEmpty()) {
+            draw.batch.end();
+            draw.beginShapes();
+            for (Rect l : locked) {
+                draw.lock(l.x(), l.y(), l.w(), p.ink);
+            }
+            draw.endShapes();
+            draw.batch.begin();
         }
         if (tabsFlash > 0) {
             tabFocus = Math.max(0, tabFocus);
         }
         if (compact) {
-            return tabY - 8;
+            return (extras > 0 ? tabY2 : tabY) - 8;
         }
         boolean shownPractice = tabsFlash > 0 && isPracticeTab(tabFocus);
         String desc;
@@ -1270,9 +1302,9 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             desc = msg().get("mode." + shown.name() + ".desc")
                     + (shownLocked ? " · " + msg().get("mode.locked") : "");
         }
-        draw.boxText(services.small, desc, r.x() + 34, tabY - 10, r.w() - 68, 40, p.textSecondary,
-                Align.left);
-        return tabY - 56;
+        draw.boxText(services.small, desc, r.x() + 34, (extras > 0 ? tabY2 : tabY) - 10, r.w() - 68, 40,
+                p.textSecondary, Align.left);
+        return (extras > 0 ? tabY2 : tabY) - 56;
     }
 
     /** The practice yard is unlocked when every prerequisite reached mastery level 3. */
@@ -1503,9 +1535,17 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             float digitY = badge == services.heading ? o.cy() + 17
                     : o.cy() + badge.getCapHeight() / 2 + 3;
             float digitW = Math.min(40, btn - 4);
-            Color digit = dim ? p.text : (i == focusOption ? p.ink : p.text);
+            // Dark inset disc behind the digit (digit-pad pattern): the brass shades vary,
+            // the disc keeps the digit readable on every button state.
+            Color disc = new Color(0.05f, 0.06f, 0.08f, 0.92f);
+            draw.batch.end();
+            draw.beginShapes();
+            draw.shapes.setColor(disc.r, disc.g, disc.b, disc.a);
+            draw.shapes.circle(bx, o.cy(), Math.max(15, btn * 0.32f), 24);
+            draw.endShapes();
+            draw.batch.begin();
             draw.text(badge, Integer.toString(i + 1), bx - digitW / 2, digitY, digitW,
-                    digit, Align.center);
+                    dim ? p.textSecondary : p.text, Align.center);
             Narration.Line ol = Narration.option(opts.get(i), set.decision().kind(), st, next);
             String text = msg().format(ol.key(), ol.args());
             float tx = o.x() + 16 + btn;

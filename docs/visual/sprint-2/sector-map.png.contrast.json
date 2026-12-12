@@ -1,0 +1,28 @@
+{
+ "runs": [
+  {"text": "1. Rendezőpályaudvar", "ratio": 16.83, "required": 4.5},
+  {"text": "2. Diszpécserközpont", "ratio": 9.12, "required": 4.5},
+  {"text": "3. Raktárváros", "ratio": 9.05, "required": 4.5},
+  {"text": "4. Postahivatal", "ratio": 9.17, "required": 4.5},
+  {"text": "5. Erdő", "ratio": 8.92, "required": 4.5},
+  {"text": "6. Archívum", "ratio": 9.04, "required": 4.5},
+  {"text": "7. Tervezőiroda", "ratio": 8.89, "required": 4.5},
+  {"text": "8. Jeltorony", "ratio": 8.99, "required": 4.5},
+  {"text": "9. Trezor", "ratio": 9.18, "required": 4.5},
+  {"text": "Szektortérkép", "ratio": 11.94, "required": 3.0},
+  {"text": "0 / 195 csillag", "ratio": 11.10, "required": 4.5},
+  {"text": "SZEKTORTÉRKÉP · 1", "ratio": 9.34, "required": 4.5},
+  {"text": "Rendezőpályaudvar", "ratio": 15.19, "required": 3.0},
+  {"text": "Konténerek és szerelvények: itt tanulod meg a rendezéseket.", "ratio": 7.74, "required": 4.5},
+  {"text": "9 téma · 0 / 81 csillag", "ratio": 6.84, "required": 4.5},
+  {"text": "SZINTEK", "ratio": 5.42, "required": 4.5},
+  {"text": "Tankönyvi szerelvény", "ratio": 9.50, "required": 4.5},
+  {"text": "Nyolc konténer, vegyes sorrend", "ratio": 5.26, "required": 4.5},
+  {"text": "Majdnem rendezett vonat", "ratio": 6.15, "required": 4.5},
+  {"text": "Megfigyelés", "ratio": 10.18, "required": 4.5},
+  {"text": "Jóslás", "ratio": 6.20, "required": 4.5},
+  {"text": "Labor", "ratio": 9.63, "required": 4.5},
+  {"text": "Fel/le: szint · Bal/jobb: mód · Enter: indítás · Esc: vissza · L: labor", "ratio": 8.98, "required": 4.5}
+ ],
+ "failures": 0
+}
