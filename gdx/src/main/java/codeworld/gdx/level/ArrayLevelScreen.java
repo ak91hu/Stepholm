@@ -1,5 +1,6 @@
 package codeworld.gdx.level;
 
+import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.HeapSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
@@ -103,6 +104,15 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private Rect cardCloseRect;
 
     public ArrayLevelScreen(CodeWorldGame game, Level level, Mode mode, boolean probe) {
+        this(game, level, level.session(mode), mode, probe);
+    }
+
+    /**
+     * Probe-only: plays a prebuilt session (the S3-07 T10–T12 levels are not in the catalog yet,
+     * so the pq-view probe brings its own generator-trace session).
+     */
+    public ArrayLevelScreen(CodeWorldGame game, Level level, LevelSession session, Mode mode,
+            boolean probe) {
         super(game);
         this.level = level;
         this.mode = mode;
@@ -113,7 +123,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         slots = new SlotView(services, draw);
         hud = new Hud(services, draw, surfaces);
         mapping = new ValueMapping(level.input());
-        player = new TracePlayer(level.session(mode), services.tokens().stepSeconds(),
+        player = new TracePlayer(session, services.tokens().stepSeconds(),
                 !probe && mode != Mode.EXECUTE, this);
         execute = mode == Mode.EXECUTE;
         String topic = level.topic().name();
@@ -121,6 +131,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             recursion = RecursionTree.of(player.session().trace(), "MERGE-SORT");
         } else if ("T06".equals(topic)) {
             recursion = RecursionTree.of(player.session().trace(), "QUICKSORT");
+        } else if ("T12".equals(topic)) {
+            recursion = RecursionTree.of(player.session().trace(), RandomizedSelect.ID);
         } else {
             recursion = null;
         }
@@ -1004,15 +1016,17 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     }
 
     /**
-     * Abstract sorting views of the T04–T09 chapters (S2-07): the heap tree, the recursion
-     * tree, the L/R/C/B lanes and the ten buckets — every one refreshed from the trace
-     * state, never from the scene. Plus schematic state decals on the siding and bucket
-     * anchors while the variant plates (S2-25, S2-26) are rendering.
+     * Abstract sorting views of the T04–T12 chapters (S2-07, S3-05): the heap tree, the recursion
+     * tree, the L/R/C/B lanes, the ten buckets and the dispatcher call tree with the rank
+     * display — every one refreshed from the trace state, never from the scene. Plus schematic
+     * state decals on the siding and bucket anchors while the variant plates (S2-25, S2-26)
+     * are rendering.
      */
     private void extraViews(LevelSession s) {
         String topic = level.topic().name();
         boolean sorting = "T04".equals(topic) || "T05".equals(topic) || "T06".equals(topic)
-                || "T07".equals(topic) || "T08".equals(topic) || "T09".equals(topic);
+                || "T07".equals(topic) || "T08".equals(topic) || "T09".equals(topic)
+                || "T10".equals(topic) || "T11".equals(topic) || "T12".equals(topic);
         if (!sorting) {
             return;
         }
@@ -1065,6 +1079,21 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 }
                 BucketStripView.draw(services, draw, Hud.EXTRA, pads, focus.bucket());
                 bucketMarker(focus);
+                break;
+            case "T10":
+                hud.panel(Hud.EXTRA);
+                DispatcherView.drawHeap(services, draw, Hud.EXTRA, st, player.view().examined(), swapA,
+                        swapB, s.state() == SessionState.FINISHED);
+                break;
+            case "T11":
+                hud.panel(Hud.EXTRA);
+                DispatcherView.drawPairs(services, draw, Hud.EXTRA, s.trace(), k);
+                break;
+            case "T12":
+                hud.panel(Hud.EXTRA_TREE);
+                hud.panel(Hud.EXTRA_AUX);
+                DispatcherView.drawSelect(services, draw, Hud.EXTRA_TREE, Hud.EXTRA_AUX, recursion,
+                        s.trace(), st, k);
                 break;
         }
     }

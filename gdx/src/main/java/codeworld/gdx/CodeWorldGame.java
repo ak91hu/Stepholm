@@ -1,8 +1,13 @@
 package codeworld.gdx;
 
 import codeworld.algo.trace.DecisionKind;
+import codeworld.algo.select.RandomizedSelect;
+import codeworld.algo.sort.QuickSort;
+import codeworld.algo.trace.Step;
+import codeworld.algo.trace.Trace;
 import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
+import codeworld.content.LevelInput;
 import codeworld.curriculum.Sector;
 import codeworld.curriculum.Topic;
 import codeworld.audio.music.MusicData;
@@ -11,6 +16,10 @@ import codeworld.game.Mode;
 import codeworld.game.SessionState;
 import codeworld.gdx.audio.GdxAudioDeviceMusicEngine;
 import codeworld.gdx.audio.MusicEngine;
+import codeworld.learn.CaseId;
+import codeworld.learn.Difficulty;
+import codeworld.learn.SelectGenerator;
+import codeworld.learn.Task;
 import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
@@ -37,6 +46,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /** Application entry shared by all platforms; owns the current screen. */
 public class CodeWorldGame extends ApplicationAdapter {
@@ -182,6 +192,26 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(s);
                 break;
             }
+            case "pq-view": {
+                Level t12 = LevelCatalog.byId("T12-L1");
+                if (t12 != null) {
+                    ArrayLevelScreen s = new ArrayLevelScreen(this, t12, Mode.WATCH, true);
+                    advanceSelect(s);
+                    show(s);
+                    break;
+                }
+                Task task = new SelectGenerator().generate(PQ_VIEW_SEED,
+                        new Difficulty(10, 20, 8, false), Set.of(new CaseId("T12", "MULTIPLE_RIGHT")));
+                int[] values = ((SelectGenerator.Input) task.input()).values();
+                Level probeLevel = new Level("T12-L1", Topic.T12, RandomizedSelect.ID,
+                        new LevelInput.IntArray(values), PQ_VIEW_SEED, List.of(Mode.WATCH));
+                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
+                        new LevelSession("T12-L1", task.reference(), Mode.WATCH, PQ_VIEW_SEED),
+                        Mode.WATCH, true);
+                advanceSelect(s);
+                show(s);
+                break;
+            }
             case "growth-race": {
                 show(new GrowthLabScreen(this));
                 break;
@@ -217,6 +247,31 @@ public class CodeWorldGame extends ApplicationAdapter {
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }
+    }
+
+    /** Fixed seed of the pq-view probe (a T12 generator task with repeated right moves). */
+    private static final long PQ_VIEW_SEED = 20261212L;
+
+    /**
+     * S3-05 probe set-up: mid-run of a RANDOMIZED-SELECT trace, just after the second completed
+     * partition, so the active call carries its k = q − p + 1 marker; runs with a single
+     * partition stop after the first one.
+     */
+    private static void advanceSelect(ArrayLevelScreen s) {
+        Trace trace = s.session().trace();
+        List<Integer> parts = new ArrayList<>();
+        for (int k = 0; k < trace.size(); k++) {
+            Step step = trace.step(k);
+            if (step instanceof Step.Return) {
+                Step.Return ret = (Step.Return) step;
+                if (ret.proc().equals(QuickSort.PARTITION)) {
+                    parts.add(k);
+                }
+            }
+        }
+        int target = parts.size() >= 2 ? parts.get(1) + 1
+                : parts.isEmpty() ? trace.size() / 2 : parts.get(0) + 1;
+        s.fastForward(ss -> ss.position() >= target);
     }
 
     public Services services() {
