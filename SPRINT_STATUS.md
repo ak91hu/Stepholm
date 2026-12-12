@@ -29,7 +29,7 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-21 | Web: Wasm GC build, funkciódetektálás (P2) | platform-engineer | DONE | check zöld; webDist js+wasm egy index.html-lel; 0019-web-wasm-gc döntés, méretek: js 5.3MB wasm 4.5MB |
 | S2-22 | Android: immerzív mód, insets, haptika (P2) | platform-engineer | DONE | check zöld; bundleRelease zöld; 0019-android döntés; emulátor nincs, review jelzi |
 | S2-23 | Zenemotor asztalon és weben, MP3-kalibráció (P2) | platform-engineer | DONE | check zöld; audioProvenance OK; 0019-music döntés; Chrome 0 / Firefox 576 minta eltolás |
-| S2-24 | Android zenemotor: AudioTrackMusicEngine (P2) | platform-engineer | TODO | |
+| S2-24 | Android zenemotor: AudioTrackMusicEngine (P2) | platform-engineer | DONE | check zöld; bundleRelease zöld; 0020 döntés; eszköz nincs, review jelzi |
 | S2-07 | Fa- és rekurziónézet, segédtömbök és edények | gdx-engineer | TODO | |
 | S2-02 | Végrehajtás interakciók a képernyőn | gdx-engineer | TODO | |
 | S2-09 | Növekedési verseny képernyő | gdx-engineer | TODO | |

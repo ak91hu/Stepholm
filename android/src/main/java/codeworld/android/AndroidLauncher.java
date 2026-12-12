@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
+import codeworld.audio.music.MusicData;
 import codeworld.gdx.CodeWorldGame;
 import codeworld.gdx.DisplayState;
 import com.badlogic.gdx.backends.android.AndroidApplication;
@@ -31,6 +32,9 @@ public class AndroidLauncher extends AndroidApplication {
         config.useAccelerometer = false;
         config.useCompass = false;
         CodeWorldGame game = new CodeWorldGame(new AndroidHaptics(this), display);
+        // Sample-accurate adaptive music on the device speakers (spec 8A.6, S2-24):
+        // five streamed OGG stems mixed on the engine's own sample clock.
+        game.setMusicEngine(new AudioTrackMusicEngine(this, MusicData.load()));
         applyEdgeToEdge();
         initialize(game, config);
         watchInsets();
