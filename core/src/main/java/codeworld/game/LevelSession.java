@@ -41,6 +41,7 @@ public final class LevelSession {
     private final Set<Class<? extends Step>> executable;
     private final List<BuggyModel> buggyModels;
     private final List<BuggyModel> predictModels;
+    private final Object modelInput;
     private int correct;
     private int executed;
     private Integer undoPosition;
@@ -64,11 +65,13 @@ public final class LevelSession {
             this.executable = DEFAULT_EXECUTABLE;
             this.buggyModels = List.of();
             this.predictModels = List.of();
+            this.modelInput = trace.initial();
             settleExecute();
         } else {
             this.executable = Set.of();
             this.buggyModels = List.of();
             this.predictModels = List.of();
+            this.modelInput = trace.initial();
             if (mode == Mode.PREDICT) {
                 asked.addAll(filter(trace, EnumSet.allOf(DecisionKind.class)));
             }
@@ -86,13 +89,20 @@ public final class LevelSession {
         this(levelId, trace, mode, questions, seed, List.of());
     }
 
-    /**
-     * Session asking exactly {@code questions}, with the topic's buggy models behind the wrong
-     * options: every decoy is a real step of one of these models (T04–T09, stories S2-11/S2-14).
-     * An empty model list keeps the hand-mapped T03/growth options.
-     */
+    /** Session asking exactly {@code questions} with the default model input (the initial array). */
     public LevelSession(String levelId, Trace trace, Mode mode, List<DecisionPoint> questions, long seed,
             List<BuggyModel> models) {
+        this(levelId, trace, mode, questions, seed, models, trace.initial());
+    }
+
+    /**
+     * Session asking exactly {@code questions}, with the topic's buggy models behind the wrong
+     * options: every decoy is a real step of one of these models (T04–T12, stories S2-11/S2-14
+     * and S3-07). An empty model list keeps the hand-mapped T03/growth options. The models replay
+     * on {@code modelInput} (T10 scenarios, T12 queries); plain arrays replay as they are.
+     */
+    public LevelSession(String levelId, Trace trace, Mode mode, List<DecisionPoint> questions, long seed,
+            List<BuggyModel> models, Object modelInput) {
         if (!mode.isAvailable()) {
             throw new IllegalArgumentException("Mode not available yet: " + mode);
         }
@@ -110,6 +120,7 @@ public final class LevelSession {
         this.executable = Set.of();
         this.buggyModels = List.of();
         this.predictModels = List.copyOf(Objects.requireNonNull(models, "models"));
+        this.modelInput = Objects.requireNonNull(modelInput, "modelInput");
         if (mode == Mode.PREDICT) {
             asked.addAll(questions);
         }
@@ -133,6 +144,15 @@ public final class LevelSession {
      */
     public LevelSession(String levelId, Trace trace, Set<Class<? extends Step>> executableTypes,
             List<BuggyModel> models, long seed) {
+        this(levelId, trace, executableTypes, models, seed, trace.initial());
+    }
+
+    /**
+     * EXECUTE session whose buggy models replay on {@code modelInput} instead of the trace's
+     * initial array (levels whose input is not a plain array: T10 scenarios, T12 queries).
+     */
+    public LevelSession(String levelId, Trace trace, Set<Class<? extends Step>> executableTypes,
+            List<BuggyModel> models, long seed, Object modelInput) {
         Objects.requireNonNull(executableTypes, "executableTypes");
         if (executableTypes.isEmpty()) {
             throw new IllegalArgumentException("At least one executable step type is required");
@@ -150,6 +170,7 @@ public final class LevelSession {
         this.executable = Set.copyOf(executableTypes);
         this.buggyModels = List.copyOf(Objects.requireNonNull(models, "models"));
         this.predictModels = List.of();
+        this.modelInput = Objects.requireNonNull(modelInput, "modelInput");
         settleExecute();
     }
 
@@ -221,7 +242,7 @@ public final class LevelSession {
         return predictionCache.computeIfAbsent(idx, i -> {
             DecisionPoint d = asked.get(i);
             if (!predictModels.isEmpty()) {
-                return PredictionSet.of(d, seed, BuggyDecoys.decoys(d, trace, predictModels));
+                return PredictionSet.of(d, seed, BuggyDecoys.decoys(d, trace, predictModels, modelInput));
             }
             Step next = nextStep();
             int examined = next instanceof Step.CompareValue ? ((Step.CompareValue) next).i() : -1;
@@ -323,7 +344,7 @@ public final class LevelSession {
         }
         Objects.requireNonNull(action, "action");
         Step expected = trace.step(position);
-        StepJudge.Verdict v = StepJudge.judgeExecute(expected, action, buggyModels, trace.initial());
+        StepJudge.Verdict v = StepJudge.judgeExecute(expected, action, buggyModels, modelInput);
         lastVerdict = v;
         if (v.correct()) {
             undoPosition = position;

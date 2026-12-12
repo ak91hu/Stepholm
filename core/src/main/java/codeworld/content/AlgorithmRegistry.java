@@ -1,5 +1,8 @@
 package codeworld.content;
 
+import codeworld.algo.heap.PriorityQueue;
+import codeworld.algo.select.MinMax;
+import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
@@ -10,6 +13,10 @@ import codeworld.algo.sort.RadixSort;
 import codeworld.algo.sort.RandomizedQuickSort;
 import codeworld.algo.trace.Trace;
 import codeworld.growth.GrowthQuestions;
+import codeworld.learn.MinMaxBuggyModels;
+import codeworld.learn.PriorityQueueBuggyModels;
+import codeworld.learn.SelectBuggyModels;
+import codeworld.learn.SelectGenerator;
 import codeworld.learn.SortingBuggyModels;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -19,7 +26,8 @@ import java.util.Map;
 public final class AlgorithmRegistry {
 
     private static final AlgorithmRegistry STANDARD = new AlgorithmRegistry(List.of(
-            PlayableAlgorithm.ofArray(new InsertionSort(), LevelInput.IntArray.class, Level::questions),
+            PlayableAlgorithm.ofArray(new InsertionSort(), LevelInput.IntArray.class,
+                    (input, trace) -> Level.questions(trace)),
             PlayableAlgorithm.ofArray(new MergeSort(), LevelInput.IntArray.class,
                     QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T04"))),
             PlayableAlgorithm.ofArray(new HeapSort(), LevelInput.IntArray.class,
@@ -34,6 +42,7 @@ public final class AlgorithmRegistry {
                     QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T08"))),
             PlayableAlgorithm.ofArray(new BucketSort(), LevelInput.Fractions.class,
                     QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T09"))),
+            priorityQueue(), minMax(), randomizedSelect(),
             stepCountRace(), orderClassRace()));
 
     private final Map<String, PlayableAlgorithm> byId;
@@ -72,12 +81,36 @@ public final class AlgorithmRegistry {
         return List.copyOf(byId.keySet());
     }
 
+    /** Priority queue runner (T10): the heap and the ops come from the level input. */
+    private static PlayableAlgorithm priorityQueue() {
+        return new PlayableAlgorithm(PriorityQueue.ID, LevelInput.HeapOps.class,
+                (input, seed) -> new PriorityQueue().run(((LevelInput.HeapOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(PriorityQueueBuggyModels.all(),
+                        (input, trace) -> ((LevelInput.HeapOps) input).scenario()));
+    }
+
+    /** Simultaneous minimum-maximum runner (T11) on an integer array. */
+    private static PlayableAlgorithm minMax() {
+        return PlayableAlgorithm.ofArray(new MinMax(), LevelInput.IntArray.class,
+                QuestionSelector.decoyBacked(MinMaxBuggyModels.all()));
+    }
+
+    /** Randomized select runner (T12): the array and the rank come from the input, pivots from the seed. */
+    private static PlayableAlgorithm randomizedSelect() {
+        return new PlayableAlgorithm(RandomizedSelect.ID, LevelInput.SelectQuery.class, (input, seed) -> {
+            LevelInput.SelectQuery query = (LevelInput.SelectQuery) input;
+            return new RandomizedSelect().select(query.values(), query.rank(), seed);
+        }, QuestionSelector.decoyBacked(SelectBuggyModels.all(),
+                (input, trace) -> new SelectGenerator.Input(((LevelInput.SelectQuery) input).values(),
+                        ((LevelInput.SelectQuery) input).rank(), trace.seed())));
+    }
+
     /** Race runner asking the measured step count: one race run plus a STEP_COUNT question. */
     private static PlayableAlgorithm stepCountRace() {
         return new PlayableAlgorithm(GrowthQuestions.STEP_COUNT_RACE, LevelInput.GrowthRace.class,
                 (input, seed) -> GrowthQuestions
                         .withStepCount(raceTrace((LevelInput.GrowthRace) input, seed)),
-                GrowthQuestions::predictionQuestions);
+                (input, trace) -> GrowthQuestions.predictionQuestions(trace));
     }
 
     /** Race runner asking the growth class: one race run plus a GROWTH_ORDER question. */
@@ -86,7 +119,7 @@ public final class AlgorithmRegistry {
                 (input, seed) -> {
                     LevelInput.GrowthRace race = (LevelInput.GrowthRace) input;
                     return GrowthQuestions.withOrderClass(raceTrace(race, seed), orderClass(race));
-                }, GrowthQuestions::predictionQuestions);
+                }, (input, trace) -> GrowthQuestions.predictionQuestions(trace));
     }
 
     /**

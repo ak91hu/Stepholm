@@ -9,3 +9,6 @@ te              # személyes névmás (tegező szöveg: „a te válaszod”)
 sorok           # „elsőbbségi sorok”
 konténeren      # „32 fordított konténeren” (a ragozott alakot a spylls nem bontja)
 pivot           # a magyar kiadás szóhasználata (a spec 12. fejezete is így használja: „a pivot rangja”)
+párok           # a „pár” többes száma (a ragozott alakot a spylls nem bontja)
+párokban        # „Tíz szám, párokban” (a ragozott alakot a spylls nem bontja)
+tagjai          # „a pár tagjai” (a ragozott alakot a spylls nem bontja)

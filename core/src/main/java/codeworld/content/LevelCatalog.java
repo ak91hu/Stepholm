@@ -1,5 +1,8 @@
 package codeworld.content;
 
+import codeworld.algo.heap.PriorityQueue;
+import codeworld.algo.select.MinMax;
+import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
@@ -51,8 +54,23 @@ public final class LevelCatalog {
     public static final long SEED_T09_2 = 91_002L;
     /** Fixed seed of T09-L3 (crowded buckets). */
     public static final long SEED_T09_3 = 91_003L;
+    /** Fixed seed of T10-L2 (an increase that stays in place). */
+    public static final long SEED_T10_2 = 101_002L;
+    /** Fixed seed of T10-L3 (six extracts down to the last element). */
+    public static final long SEED_T10_3 = 101_003L;
+    /** Fixed seed of T11-L2 (odd input: the minimum-maximum starts from a single element). */
+    public static final long SEED_T11_2 = 111_002L;
+    /** Fixed seed of T11-L3 (even input). */
+    public static final long SEED_T11_3 = 111_003L;
+    /** Fixed seed of T12-L2: the pivot seed of the run that hits the sought rank at once. */
+    public static final long SEED_T12_2 = 121_006L;
+    /** Fixed seed of T12-L3: the pivot seed of the run that moves right twice. */
+    public static final long SEED_T12_3 = 121_004L;
 
     private static final List<Mode> ALL_PLAY = List.of(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE);
+    /** T10–T12 levels additionally offer the S3-03 challenge with the level's frame. */
+    private static final List<Mode> ALL_PLAY_CHALLENGE =
+            List.of(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE, Mode.CHALLENGE);
     private static final List<Mode> WATCH = List.of(Mode.WATCH);
     private static final List<Mode> PREDICT = List.of(Mode.PREDICT);
 
@@ -66,6 +84,12 @@ public final class LevelCatalog {
     /** EXECUTE steps of BUCKET-SORT: drops, bucket sorting and joining. */
     private static final Set<Class<? extends Step>> BUCKET_STEPS = Set.of(Step.BucketAppend.class,
             Step.LoadAt.class, Step.StoreAt.class, Step.WriteAt.class, Step.Copy.class);
+    /** EXECUTE steps of the priority queue (T10): moves and float-up/sift-down exchanges. */
+    private static final Set<Class<? extends Step>> PQ_STEPS = Set.of(Step.Swap.class, Step.Write.class);
+    /** EXECUTE steps of MINIMUM-AND-MAXIMUM (T11): lifting the candidates into the registers. */
+    private static final Set<Class<? extends Step>> MINMAX_STEPS = Set.of(Step.Load.class);
+    /** EXECUTE steps of RANDOMIZED-SELECT (T12): the partition exchanges. */
+    private static final Set<Class<? extends Step>> SELECT_STEPS = Set.of(Step.Swap.class);
 
     private LevelCatalog() {
     }
@@ -140,6 +164,40 @@ public final class LevelCatalog {
         l.add(new Level("T09-L3", Topic.T09, BucketSort.ID,
                 new LevelInput.Fractions(SeededInputs.hundredths(12, SEED_T09_3)), SEED_T09_3, ALL_PLAY,
                 BUCKET_STEPS));
+        l.add(new Level("T10-L1", Topic.T10, PriorityQueue.ID,
+                new LevelInput.HeapOps(new int[] {16, 14, 10, 8, 7, 9, 3, 2, 4, 1},
+                        List.of(new PriorityQueue.Op.Maximum(), new PriorityQueue.Op.IncreaseKey(8, 20),
+                                new PriorityQueue.Op.ExtractMax())),
+                0, ALL_PLAY_CHALLENGE, PQ_STEPS));
+        l.add(new Level("T10-L2", Topic.T10, PriorityQueue.ID,
+                new LevelInput.HeapOps(new int[] {15, 10, 12, 8, 9, 11, 7, 5, 6},
+                        List.of(new PriorityQueue.Op.Maximum(), new PriorityQueue.Op.IncreaseKey(4, 10),
+                                new PriorityQueue.Op.ExtractMax())),
+                SEED_T10_2, ALL_PLAY_CHALLENGE, PQ_STEPS));
+        l.add(new Level("T10-L3", Topic.T10, PriorityQueue.ID,
+                new LevelInput.HeapOps(new int[] {7, 6, 5, 4, 3, 2, 1},
+                        List.of(new PriorityQueue.Op.ExtractMax(), new PriorityQueue.Op.ExtractMax(),
+                                new PriorityQueue.Op.ExtractMax(), new PriorityQueue.Op.ExtractMax(),
+                                new PriorityQueue.Op.ExtractMax(), new PriorityQueue.Op.ExtractMax())),
+                SEED_T10_3, ALL_PLAY_CHALLENGE, PQ_STEPS));
+        l.add(new Level("T11-L1", Topic.T11, MinMax.ID,
+                new LevelInput.IntArray(new int[] {7, 2, 9, 4, 1, 8, 5, 3, 6, 10}), 0, ALL_PLAY_CHALLENGE,
+                MINMAX_STEPS));
+        l.add(new Level("T11-L2", Topic.T11, MinMax.ID,
+                new LevelInput.IntArray(SeededInputs.randomArray(9, 1, 20, SEED_T11_2)), SEED_T11_2,
+                ALL_PLAY_CHALLENGE, MINMAX_STEPS));
+        l.add(new Level("T11-L3", Topic.T11, MinMax.ID,
+                new LevelInput.IntArray(SeededInputs.randomArray(12, 1, 20, SEED_T11_3)), SEED_T11_3,
+                ALL_PLAY_CHALLENGE, MINMAX_STEPS));
+        l.add(new Level("T12-L1", Topic.T12, RandomizedSelect.ID,
+                new LevelInput.SelectQuery(new int[] {3, 8, 2, 9, 1, 7, 5, 10, 4, 6}, 7), 0, ALL_PLAY_CHALLENGE,
+                SELECT_STEPS));
+        l.add(new Level("T12-L2", Topic.T12, RandomizedSelect.ID,
+                new LevelInput.SelectQuery(new int[] {22, 23, 2, 30, 19, 17, 18, 11, 15, 1}, 4), SEED_T12_2,
+                ALL_PLAY_CHALLENGE, SELECT_STEPS));
+        l.add(new Level("T12-L3", Topic.T12, RandomizedSelect.ID,
+                new LevelInput.SelectQuery(new int[] {23, 6, 13, 7, 11, 26, 17, 24, 30, 28, 25, 15}, 12),
+                SEED_T12_3, ALL_PLAY_CHALLENGE, SELECT_STEPS));
         return List.copyOf(l);
     }
 

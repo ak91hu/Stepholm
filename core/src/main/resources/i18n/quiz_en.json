@@ -459,6 +459,159 @@
       "hint": "When does every bucket get roughly the same number of elements?",
       "author": "content-author",
       "reviewer": "pending"
+    },
+    {
+      "id": "T10-Q1",
+      "topic": "T10",
+      "chapter": "Chapter 6",
+      "stem": "The priority queue works on the heap ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩. What does HEAP-MAXIMUM return?",
+      "options": [
+        {"text": "16", "why": ""},
+        {"text": "14", "why": "14 is the second largest: the maximum sits at the root."},
+        {"text": "10", "why": "10 roots the right half: the left side holds a larger element."},
+        {"text": "1", "why": "1 hides at the last position: it is the smallest."}
+      ],
+      "correct": 0,
+      "explanation": "The maximum sits at the root, with value 16: the query moves nothing.",
+      "hint": "Where does the largest element sit in the heap?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T10-Q2",
+      "topic": "T10",
+      "chapter": "Chapter 6",
+      "stem": "You extract the maximum from the same heap. Which element ends up at the root once the sinking finishes?",
+      "options": [
+        {"text": "16", "why": "16 already left the heap: the extraction removes exactly that."},
+        {"text": "14", "why": ""},
+        {"text": "10", "why": "10 loses the sinking contest: a larger element moves above it."},
+        {"text": "1", "why": "1 only stands at the root briefly: it sinks down to its place."}
+      ],
+      "correct": 1,
+      "explanation": "The last element sinks to its place, and 14, the largest of the rest, rises to the root.",
+      "hint": "Follow the last element down: it swaps with the larger child each time.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T10-Q3",
+      "topic": "T10",
+      "chapter": "Chapter 6",
+      "stem": "In the heap ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩ you raise the last element until it beats every parent. Where does it float?",
+      "options": [
+        {"text": "to the first position, the root", "why": ""},
+        {"text": "to the second position", "why": "It would stop there if one parent beat it: here none does."},
+        {"text": "to the third position", "why": "It would swap only once if the grandparent beat it: here all are smaller."},
+        {"text": "nowhere: it stays in place", "why": "It would stay put only if its parent matched it: here the parent is smaller."}
+      ],
+      "correct": 0,
+      "explanation": "The raised key beats every parent on its way up: it floats all the way to the root, the first position.",
+      "hint": "Compare the raised key with its parents going upwards.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T11-Q1",
+      "topic": "T11",
+      "chapter": "Chapter 9",
+      "stem": "MINIMUM-AND-MAXIMUM runs on ⟨7, 2, 9, 4, 1, 8, 5, 3, 6, 10⟩. How many comparisons does it make?",
+      "options": [
+        {"text": "13 comparisons", "why": ""},
+        {"text": "10 comparisons", "why": "10 is the element count: one pair alone can take three comparisons."},
+        {"text": "20 comparisons", "why": "That overshoots: three per pair is the ceiling, not four."},
+        {"text": "30 comparisons", "why": "30 doubles the naive pair count: ordering inside a pair costs less."}
+      ],
+      "correct": 0,
+      "explanation": "The first pair takes one comparison, the other four take three each: 1 + 4·3 = 13 comparisons in total.",
+      "hint": "Count them up: the first pair takes one, every other pair takes three.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T11-Q2",
+      "topic": "T11",
+      "chapter": "Chapter 9",
+      "stem": "The same procedure runs on 9 elements. How many comparisons does it make?",
+      "options": [
+        {"text": "12 comparisons", "why": ""},
+        {"text": "13 comparisons", "why": "With an odd count the first element takes no comparison: that is one less, not one more."},
+        {"text": "18 comparisons", "why": "That already tops the even frame of ten: nine elements need fewer."},
+        {"text": "9 comparisons", "why": "9 is the element count: one pair alone can take three comparisons."}
+      ],
+      "correct": 0,
+      "explanation": "With an odd count the first element covers both candidates, then four pairs follow: 4·3 = 12 comparisons in total.",
+      "hint": "After the first element, how many pairs stay for nine elements, and what does each take?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T11-Q3",
+      "topic": "T11",
+      "chapter": "Chapter 9",
+      "stem": "In one pair (a, b) you hold the larger one. Which candidate do you compare it against?",
+      "options": [
+        {"text": "the maximum", "why": ""},
+        {"text": "the minimum", "why": "The smaller one belongs to the minimum: the larger one has a different candidate."},
+        {"text": "both of them", "why": "One comparison is enough: the order inside the pair is settled."},
+        {"text": "neither", "why": "You must test against one candidate: otherwise the pair result is lost."}
+      ],
+      "correct": 0,
+      "explanation": "The larger of the pair only heads toward the maximum: it never meets the minimum.",
+      "hint": "The smaller of the pair only meets the minimum, the larger only the maximum.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T12-Q1",
+      "topic": "T12",
+      "chapter": "Chapter 9",
+      "stem": "RANDOMIZED-SELECT looks for the 7th smallest in ⟨3, 8, 2, 9, 1, 7, 5, 10, 4, 6⟩. What does it return?",
+      "options": [
+        {"text": "7", "why": ""},
+        {"text": "5", "why": "5 is only the fifth smallest: the sought rank sits two places further."},
+        {"text": "8", "why": "8 is already the eighth: you overshot the sought rank by one."},
+        {"text": "10", "why": "10 is the largest element: the sought rank sits below it."}
+      ],
+      "correct": 0,
+      "explanation": "The 7th smallest of 1 to 10 is 7: the run returns exactly that value.",
+      "hint": "Order the array in your head from small to large and count the ranks.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T12-Q2",
+      "topic": "T12",
+      "chapter": "Chapter 9",
+      "stem": "The partition puts the pivot at q in a segment between p and r. How many elements stand on the left side with the pivot?",
+      "options": [
+        {"text": "q − p + 1", "why": ""},
+        {"text": "q − p", "why": "Count the pivot too: without it you end up one short."},
+        {"text": "r − q + 1", "why": "That would be the right side with the pivot: not the left one."},
+        {"text": "r − p + 1", "why": "That is the whole segment: the left side is smaller."}
+      ],
+      "correct": 0,
+      "explanation": "The left side runs between p and q with the pivot: q − p + 1 elements.",
+      "hint": "Count the positions between p and q with both ends.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T12-Q3",
+      "topic": "T12",
+      "chapter": "Chapter 9",
+      "stem": "You step right, and you need the new rank for the new segment. How do you get it?",
+      "options": [
+        {"text": "you subtract the value of k from the old rank", "why": ""},
+        {"text": "you keep the old rank", "why": "That is the rule of the left side: stepping right must drop the skipped elements."},
+        {"text": "you subtract the value of q from the rank", "why": "You do not subtract the pivot position, but the k elements of the left side."},
+        {"text": "you reset the rank to zero", "why": "The new rank is not zero: it comes from the old rank by subtraction."}
+      ],
+      "correct": 0,
+      "explanation": "On the right side the new rank is i − k: you skip the k elements of the left side.",
+      "hint": "How many elements do you leave behind on the left when you step right?",
+      "author": "content-author",
+      "reviewer": "pending"
     }
   ]
 }

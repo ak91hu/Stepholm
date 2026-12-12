@@ -147,6 +147,62 @@
       "explain": "Line {line} spreads keys over as many buckets as elements. Dividing by ten only works for ten buckets: otherwise elements land in the wrong bucket.",
       "author": "content-author",
       "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PQ_NO_SIFT",
+      "title": "Extracting without sinking",
+      "explain": "Line {line} sinks the last element placed at the root: it swaps with the larger child while it lasts. If you skip the sinking, the small element stuck at the root breaks the heap.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PQ_SMALL_CHILD",
+      "title": "Swapping with the smaller child",
+      "explain": "Before the sinking of line {line} you decide which child is the largest. Swapping with the smaller one leaves the larger on top, so the heap property breaks.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PQ_RISE_THROUGH",
+      "title": "Floating past the stopping point",
+      "explain": "The test on line {line} decides whether the key keeps rising: only past a smaller parent. Swapping past a larger parent as well wrecks the heap.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.MINMAX_EAGER",
+      "title": "Every pair overwrites the candidates",
+      "explain": "Line {line} only compares the smaller of the pair against the minimum and the larger against the maximum. Loading every pair without the test throws away what earlier pairs found.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.MINMAX_REVERSED",
+      "title": "Minimum and maximum swapped",
+      "explain": "Line {line} sends the smaller of the pair toward the minimum and the larger toward the maximum. Loading them the other way round leaves the largest element in the minimum and the smallest in the maximum.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SELECT_NO_UPDATE",
+      "title": "Forgetting to update i on a right move",
+      "explain": "Line {line} subtracts k on a right move: the new i is the rank inside the new segment. Without the subtraction you chase the wrong rank.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SELECT_OFF_BY_ONE",
+      "title": "Counting k one short",
+      "explain": "Line {line} gives k = q − p + 1: the left side holds that many elements with the pivot. Skipping one sends the split to the wrong side.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SELECT_MISSES_FOUND",
+      "title": "Searching on after finding the pivot",
+      "explain": "Line {line} says that when i equals k, the pivot is the answer: you stop. Heading left instead searches on for no reason.",
+      "author": "content-author",
+      "reviewer": "pending"
     }
   ]
 }

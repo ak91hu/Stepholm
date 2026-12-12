@@ -58,18 +58,22 @@ public final class AdaptiveEngine {
 
     /**
      * Mandatory cases in canonical order (spec 12, "Kötelező esetek", plus the enforceable
-     * cases of spec 4.7; see docs/decisions/0018-adaptive.md).
+     * cases of spec 4.7; see docs/decisions/0018-adaptive.md). T10–T12 come from the chapter-12
+     * rows of story S3-07 (S3-01/S3-02 registered the generators).
      */
-    private static final Map<String, List<String>> MANDATORY = Map.of(
-            "T01", List.of("AVERAGE", "BEST", "WORST"),
-            "T02", List.of("LOG_BASE", "NLOGN_VS_N1_01", "SAME_CLASS_OTHER_FORM"),
-            "T03", List.of("ELEMENT_STAYS", "EQUAL_KEYS", "KEY_TO_FRONT", "REVERSED", "SORTED_PREFIX"),
-            "T04", List.of("DUPLICATES", "ODD_N", "ONE_SIDE_EMPTY_EARLY"),
-            "T05", List.of("EQUAL_KEYS", "MULTI_LEVEL_SIFT", "ONE_CHILD_NODE"),
-            "T06", List.of("ALL_GT_PIVOT", "ALL_LE_PIVOT", "EQUAL_TO_PIVOT", "SORTED_INPUT"),
-            "T07", List.of("EQUAL_KEYS_ORDER", "ZERO_COUNT"),
-            "T08", List.of("EQUAL_DIGIT_STABILITY"),
-            "T09", List.of("CROWDED_BUCKET", "EMPTY_BUCKET"));
+    private static final Map<String, List<String>> MANDATORY = Map.ofEntries(
+            Map.entry("T01", List.of("AVERAGE", "BEST", "WORST")),
+            Map.entry("T02", List.of("LOG_BASE", "NLOGN_VS_N1_01", "SAME_CLASS_OTHER_FORM")),
+            Map.entry("T03", List.of("ELEMENT_STAYS", "EQUAL_KEYS", "KEY_TO_FRONT", "REVERSED", "SORTED_PREFIX")),
+            Map.entry("T04", List.of("DUPLICATES", "ODD_N", "ONE_SIDE_EMPTY_EARLY")),
+            Map.entry("T05", List.of("EQUAL_KEYS", "MULTI_LEVEL_SIFT", "ONE_CHILD_NODE")),
+            Map.entry("T06", List.of("ALL_GT_PIVOT", "ALL_LE_PIVOT", "EQUAL_TO_PIVOT", "SORTED_INPUT")),
+            Map.entry("T07", List.of("EQUAL_KEYS_ORDER", "ZERO_COUNT")),
+            Map.entry("T08", List.of("EQUAL_DIGIT_STABILITY")),
+            Map.entry("T09", List.of("CROWDED_BUCKET", "EMPTY_BUCKET")),
+            Map.entry("T10", List.of("EXTRACT_LAST", "FLOAT_TO_ROOT", "KEY_STAYS")),
+            Map.entry("T11", List.of("EVEN_N", "ODD_N")),
+            Map.entry("T12", List.of("IMMEDIATE_HIT", "MULTIPLE_RIGHT")));
 
     /** Input-size range and value-range parameter per topic (spec 4.7, 12). */
     private static final Map<String, Ladder> LADDERS = Map.of(

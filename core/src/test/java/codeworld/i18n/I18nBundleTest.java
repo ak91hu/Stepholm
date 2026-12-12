@@ -67,13 +67,26 @@ class I18nBundleTest {
             needed.add(b.explanationKey());
             needed.add("buggy." + b.misconceptionId() + ".title");
         }
+        for (BuggyModel b : codeworld.learn.PriorityQueueBuggyModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
+        for (BuggyModel b : codeworld.learn.MinMaxBuggyModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
+        for (BuggyModel b : codeworld.learn.SelectBuggyModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
         for (Level l : LevelCatalog.all()) {
             needed.add(l.titleKey());
             needed.add(l.goalKey());
         }
         for (String kind : List.of("INSERT_POSITION", "SHIFT_OR_STOP", "NEXT_STEP", "STEP_COUNT",
                 "GROWTH_ORDER", "MERGE_SOURCE", "MERGE_SPLIT", "HEAP_LARGEST", "HEAP_BUILD_NEXT", "PIVOT_SIDE",
-                "PARTITION_RESULT", "COUNT_CUMULATIVE", "COUNT_POSITION", "RADIX_POSITION", "BUCKET_INDEX")) {
+                "PARTITION_RESULT", "COUNT_CUMULATIVE", "COUNT_POSITION", "RADIX_POSITION", "BUCKET_INDEX",
+                "MINMAX_PAIR", "SELECT_SIDE")) {
             needed.add("q." + kind);
             needed.add("feedback.correct." + kind);
         }
@@ -84,7 +97,9 @@ class I18nBundleTest {
                 Map.entry("MAX-HEAPIFY", 10), Map.entry("BUILD-MAX-HEAP", 3), Map.entry("HEAPSORT", 5),
                 Map.entry("PARTITION", 8), Map.entry("QUICKSORT", 4), Map.entry("RANDOMIZED-PARTITION", 3),
                 Map.entry("RANDOMIZED-QUICKSORT", 4), Map.entry("COUNTING-SORT", 11), Map.entry("RADIX-SORT", 2),
-                Map.entry("BUCKET-SORT", 6));
+                Map.entry("BUCKET-SORT", 6), Map.entry("HEAP-MAXIMUM", 1), Map.entry("HEAP-EXTRACT-MAX", 7),
+                Map.entry("HEAP-INCREASE-KEY", 6), Map.entry("MAX-HEAP-INSERT", 3),
+                Map.entry("MINIMUM-AND-MAXIMUM", 3), Map.entry("RANDOMIZED-SELECT", 6));
         for (Map.Entry<String, Integer> e : procedures.entrySet()) {
             for (int i = 1; i <= e.getValue(); i++) {
                 needed.add("code." + e.getKey() + "." + i);
@@ -160,7 +175,7 @@ class I18nBundleTest {
         for (String lang : List.of("hu", "en")) {
             @SuppressWarnings("unchecked")
             List<Object> items = (List<Object>) codeworld.util.Json.object(Resources.text("i18n/misconceptions_" + lang + ".json")).get("items");
-            assertThat(items).hasSize(21);
+            assertThat(items).hasSize(29);
             for (Object o : items) {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> item = (Map<String, Object>) o;
@@ -233,7 +248,7 @@ class I18nBundleTest {
         Map<String, Object> args = new java.util.HashMap<>();
         for (String name : List.of("key", "value", "j", "to", "pos", "n", "k", "total", "count", "stars", "max", "correct",
                 "asked", "compares", "shifts", "speed", "pct", "level", "topic", "title", "name", "testLine", "shiftLine", "first",
-                "line", "line2", "formula")) {
+                "line", "line2", "formula", "a", "b")) {
             args.put(name, 5);
         }
         for (Msg m : List.of(hu, en, new Msg(Lang.EN, Pseudo.localize(Map.of("x", en.pattern("narr.end")))))) {

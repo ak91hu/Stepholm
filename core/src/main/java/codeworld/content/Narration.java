@@ -1,5 +1,6 @@
 package codeworld.content;
 
+import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
@@ -212,9 +213,11 @@ public final class Narration {
     /** Question text of an open decision. */
     public static Line question(PredictionSet set, ArrayState state, Step next) {
         DecisionPoint d = set.decision();
-        if (d.kind() == DecisionKind.SHIFT_OR_STOP && next instanceof Step.CompareValue) {
-            int key = state.register(0);
-            return line("q.SHIFT_OR_STOP", "key", key, "value", state.value(((Step.CompareValue) next).i()));
+        if (d.kind() == DecisionKind.SHIFT_OR_STOP) {
+            Line rise = shiftOrStopQuestion(state, next);
+            if (rise != null) {
+                return rise;
+            }
         }
         switch (d.kind()) {
             case MERGE_SOURCE:
@@ -237,9 +240,26 @@ public final class Narration {
                 return line("q.RADIX_POSITION", "pos", state.register(1), "value", placedValue(state, next));
             case BUCKET_INDEX:
                 return bucketIndexQuestion(next);
+            case MINMAX_PAIR:
+                return minmaxPairQuestion(state, next);
+            case SELECT_SIDE:
+                return selectSideQuestion(state);
             default:
                 return line("q." + d.kind().name(), "key", state.register(0));
         }
+    }
+
+    /** Float-up question: the key meets its parent (insertion compares against a register). */
+    private static Line shiftOrStopQuestion(ArrayState state, Step next) {
+        if (next instanceof Step.CompareValue cv && cv.i() >= 0 && cv.i() < state.size()) {
+            int key = state.register(0);
+            return line("q.SHIFT_OR_STOP", "key", key, "value", state.value(cv.i()));
+        }
+        if (next instanceof Step.Compare c && c.i() >= 0 && c.j() >= 0 && c.i() < state.size()
+                && c.j() < state.size()) {
+            return line("q.SHIFT_OR_STOP", "key", state.value(c.j()), "value", state.value(c.i()));
+        }
+        return null;
     }
 
     private static Line mergeQuestion(ArrayState state, Step next) {
@@ -329,11 +349,37 @@ public final class Narration {
         return line("q.BUCKET_INDEX", "value", 0);
     }
 
+    /** Which member of the compared pair goes toward the minimum (the next step compares them). */
+    private static Line minmaxPairQuestion(ArrayState state, Step next) {
+        if (next instanceof Step.Compare c && c.i() >= 0 && c.j() >= 0 && c.i() < state.size()
+                && c.j() < state.size()) {
+            return line("q.MINMAX_PAIR", "a", state.value(c.i()), "b", state.value(c.j()));
+        }
+        return line("q.MINMAX_PAIR", "a", 0, "b", 0);
+    }
+
+    /** Which side the select continues on (the call frame carries p and r, the register carries i). */
+    private static Line selectSideQuestion(ArrayState state) {
+        for (int i = state.callStack().size() - 1; i >= 0; i--) {
+            Frame f = state.callStack().get(i);
+            if (RandomizedSelect.ID.equals(f.proc())) {
+                return line("q.SELECT_SIDE", "pos", state.register(RandomizedSelect.RANK), "j", f.p() + 1,
+                        "to", f.r() + 1);
+            }
+        }
+        return line("q.SELECT_SIDE", "pos", 1, "j", 1, "to", 1);
+    }
+
     /** Label of one option. */
     public static Line option(PredictionSet.Option o, DecisionKind kind, ArrayState state, Step next) {
         if (kind == DecisionKind.SHIFT_OR_STOP && next instanceof Step.CompareValue) {
             int i = ((Step.CompareValue) next).i();
             return o.answer() == 1 ? line("opt.shift", "value", state.value(i)) : line("opt.stop", "pos", i + 2);
+        }
+        if (kind == DecisionKind.SHIFT_OR_STOP && next instanceof Step.Compare c && c.i() >= 0
+                && c.j() >= 0 && c.i() < state.size() && c.j() < state.size()) {
+            return o.answer() == 1 ? line("opt.shift", "value", state.value(c.i()))
+                    : line("opt.stop", "pos", c.j() + 1);
         }
         switch (kind) {
             case MERGE_SOURCE:
@@ -352,6 +398,11 @@ public final class Narration {
                 return line("opt.count", "count", o.answer());
             case BUCKET_INDEX:
                 return line("opt.bucket", "pos", o.answer());
+            case MINMAX_PAIR:
+                return new Line(o.answer() == 1 ? "opt.minmaxFirst" : "opt.minmaxSecond", Map.of());
+            case SELECT_SIDE:
+                return new Line(o.answer() == 0 ? "opt.selectLeft"
+                        : o.answer() == 1 ? "opt.selectFound" : "opt.selectRight", Map.of());
             default:
                 break;
         }

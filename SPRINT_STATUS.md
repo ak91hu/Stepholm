@@ -11,7 +11,7 @@ Aktuális sprint: 3 – "Diszpécserközpont: elsőbbségi sor, rendezett mintá
 | S3-04 | Kihívás mód képernyő | gdx-engineer | TODO | függ: S3-03, S3-07 |
 | S3-05 | Diszpécser-nézet: hívásfa + rangsor | gdx-engineer | DONE | pq-view probe-kapu zöld (kontraszt 82/0, stretch 8/0); T12-szintekig generator-fallback |
 | S3-06 | Ismétlés-ütemező: hibázott témák a Napi gyakorlásban | algo-engineer | TODO | függ: S2-18 |
-| S3-07 | Szintek, tévhitek, kvíz T10-T12 | content-author | IN_PROGRESS | subagent ses_d941d4 |
+| S3-07 | Szintek, tévhitek, kvíz T10-T12 | content-author | DONE | T10–T12 COMPLETE (9+9 kvíz, 8+8 tévhit); provizórikus modellek adoptálva; MANDATORY+pályák S3-01/02-vel összhangban |
 | S3-F1 | P08 Fénypanel (K09 állapotter-BFS bitmaszkkal, K10 egyenletrendszer-modell), HU/EN; Technikatér K09-K10 | puzzle-designer | IN_PROGRESS | subagent ses_d93b21c |
 | S3-08 | Probe-képek, lefedettségi riport | gdx-engineer | TODO | kapu: challenge, pq-view; T10–T12 COMPLETE |
 

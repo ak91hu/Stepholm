@@ -3,6 +3,10 @@ package codeworld.content.quiz;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import codeworld.algo.heap.PriorityQueue;
+import codeworld.algo.heap.PriorityQueue.Op;
+import codeworld.algo.select.MinMax;
+import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
 import codeworld.algo.sort.InsertionSort;
@@ -17,6 +21,7 @@ import codeworld.algo.trace.SeededInputs;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
+import codeworld.content.LevelCatalog;
 import codeworld.content.Narration;
 import codeworld.curriculum.Topic;
 import codeworld.growth.AsymptoticOrder;
@@ -25,6 +30,7 @@ import codeworld.growth.GrowthRace;
 import codeworld.i18n.Lang;
 import codeworld.i18n.Numerals;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
@@ -43,7 +49,7 @@ class QuizBankTest {
     private static final QuizBank HU = QuizBank.load(Lang.HU);
     private static final QuizBank EN = QuizBank.load(Lang.EN);
 
-    private static final Pattern ID = Pattern.compile("T0([1-9])-Q([1-9])");
+    private static final Pattern ID = Pattern.compile("T(\\d\\d)-Q([1-9])");
     private static final Pattern ARRAY = Pattern.compile("⟨([^⟩]*)⟩");
     private static final Pattern HAND_WRITTEN_HU = Pattern.compile("\\d+(\\.|-[a-záéíóöőúüű]+)(\\s|$)");
     private static final Pattern ARTICLE_BEFORE_NUMBER_EN = Pattern.compile("\\b[Aa]n? \\d");
@@ -52,14 +58,13 @@ class QuizBankTest {
 
     @Test
     void threeQuestionsPerTopicInBothLanguages() {
-        assertThat(HU.questions()).hasSize(27);
-        assertThat(EN.questions()).hasSize(27);
-        for (int t = 1; t <= 9; t++) {
-            Topic topic = Topic.valueOf("T0" + t);
+        assertThat(HU.questions()).hasSize(36);
+        assertThat(EN.questions()).hasSize(36);
+        for (int t = 1; t <= 12; t++) {
+            Topic topic = Topic.valueOf(String.format("T%02d", t));
             assertThat(HU.count(topic)).as("hu " + topic).isGreaterThanOrEqualTo(3);
             assertThat(EN.count(topic)).as("en " + topic).isGreaterThanOrEqualTo(3);
         }
-        assertThat(HU.count(Topic.T10)).isZero();
     }
 
     @Test
@@ -81,7 +86,8 @@ class QuizBankTest {
             for (QuizQuestion q : bank.questions()) {
                 Matcher id = ID.matcher(q.id());
                 assertThat(id.matches()).as(q.id()).isTrue();
-                assertThat(q.topic()).isEqualTo(Topic.valueOf("T0" + id.group(1)));
+                assertThat(Integer.parseInt(id.group(1))).isBetween(1, 12);
+                assertThat(q.topic()).isEqualTo(Topic.valueOf("T" + id.group(1)));
                 assertThat(q.options()).hasSize(4);
                 assertThat(q.answer().misconception()).isBlank();
                 for (int i = 0; i < 4; i++) {
@@ -373,6 +379,66 @@ class QuizBankTest {
         assertThat(used).doesNotContain(0);
         assertThat(used).contains(1, 2, 7);
         checkNumber("T09-Q2", "B[0]", "B[0]");
+    }
+
+    @Test
+    void priorityQueueMaximumIsMeasured() {
+        int[] heap = intsIn(HU.byId("T10-Q1").stem());
+        Trace t = new PriorityQueue().run(new PriorityQueue.Scenario(heap, List.of(new Op.Maximum())), 0);
+        assertThat(t.steps()).contains(new Step.Note(PriorityQueue.MAXIMUM_NOTE, 16));
+        checkNumber("T10-Q1", "16", "16");
+    }
+
+    @Test
+    void priorityQueueExtractRootIsMeasured() {
+        int[] heap = intsIn(HU.byId("T10-Q1").stem());
+        Trace t =
+                new PriorityQueue().run(new PriorityQueue.Scenario(heap, List.of(new Op.ExtractMax())), 0);
+        assertThat(t.finalState().register(PriorityQueue.HEAP_SIZE)).isEqualTo(heap.length - 1);
+        assertThat(t.finalState().value(0)).isEqualTo(14);
+        checkNumber("T10-Q2", "14", "14");
+    }
+
+    @Test
+    void priorityQueueRiseReachesTheRoot() {
+        int[] heap = intsIn(HU.byId("T10-Q3").stem());
+        Trace t = new PriorityQueue().run(
+                new PriorityQueue.Scenario(heap, List.of(new Op.IncreaseKey(heap.length - 1, 20))), 0);
+        assertThat(t.finalState().value(0)).isEqualTo(20);
+        checkNumber("T10-Q3", "első", "first position");
+    }
+
+    @Test
+    void minmaxComparisonsAreMeasured() {
+        int[] even = intsIn(HU.byId("T11-Q1").stem());
+        assertThat(new MinMax().run(even, 0).metrics().compares())
+                .isEqualTo(MinMax.expectedComparisons(even.length));
+        assertThat(MinMax.expectedComparisons(10)).isEqualTo(13);
+        checkNumber("T11-Q1", "13", "13");
+        int[] odd = LevelCatalog.byId("T11-L2").input();
+        assertThat(new MinMax().run(odd, 0).metrics().compares())
+                .isEqualTo(MinMax.expectedComparisons(odd.length));
+        assertThat(MinMax.expectedComparisons(9)).isEqualTo(12);
+        checkNumber("T11-Q2", "12", "12");
+    }
+
+    @Test
+    void minmaxRegistersHoldTheExtremes() {
+        int[] input = LevelCatalog.byId("T11-L1").input();
+        Trace t = new MinMax().run(input, 0);
+        int[] sorted = input.clone();
+        Arrays.sort(sorted);
+        assertThat(t.finalState().register(MinMax.MIN)).isEqualTo(sorted[0]);
+        assertThat(t.finalState().register(MinMax.MAX)).isEqualTo(sorted[sorted.length - 1]);
+        checkNumber("T11-Q3", "maximummal", "maximum");
+    }
+
+    @Test
+    void selectAnswerIsMeasured() {
+        int[] input = intsIn(HU.byId("T12-Q1").stem());
+        Trace t = new RandomizedSelect().select(input, 7, 0);
+        assertThat(RandomizedSelect.answer(t)).isEqualTo(7);
+        checkNumber("T12-Q1", "7", "7");
     }
 
     // Language gates -------------------------------------------------------------

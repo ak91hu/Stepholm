@@ -58,26 +58,36 @@ public final class CoverageRegistry {
         map.put(Topic.T07, complete("CountingSort", "CountingSortTest", "T07", "CountingSort"));
         map.put(Topic.T08, complete("RadixSort", "RadixSortTest", "T08", "RadixSort"));
         map.put(Topic.T09, complete("BucketSort", "BucketSortTest", "T09", "BucketSort"));
-        map.put(Topic.T10, new Entry(CoverageLevel.ENGINE, new Evidence(
+        map.put(Topic.T10, new Entry(CoverageLevel.COMPLETE, new Evidence(
                 "codeworld.algo.heap.PriorityQueue",
                 List.of("codeworld.algo.heap.PriorityQueueTest",
+                        "codeworld.learn.PrioritySelectBuggyModelsTest",
+                        "codeworld.content.LevelCatalogTest",
+                        "codeworld.content.PrioritySelectLevelsTest",
                         "codeworld.learn.PriorityQueueGeneratorTest"),
-                List.of(),
+                List.of("T10-L1", "T10-L2", "T10-L3"),
                 "codeworld.learn.PriorityQueueGenerator", "codeworld.learn.PriorityQueueGeneratorTest",
-                List.of())));
-        map.put(Topic.T11, new Entry(CoverageLevel.ENGINE, new Evidence(
+                List.of("T10-L1", "T10-L2", "T10-L3"))));
+        map.put(Topic.T11, new Entry(CoverageLevel.COMPLETE, new Evidence(
                 "codeworld.algo.select.MinMax",
-                List.of("codeworld.algo.select.MinMaxTest", "codeworld.learn.MinMaxGeneratorTest"),
-                List.of(),
+                List.of("codeworld.algo.select.MinMaxTest",
+                        "codeworld.learn.PrioritySelectBuggyModelsTest",
+                        "codeworld.content.LevelCatalogTest",
+                        "codeworld.content.PrioritySelectLevelsTest",
+                        "codeworld.learn.MinMaxGeneratorTest"),
+                List.of("T11-L1", "T11-L2", "T11-L3"),
                 "codeworld.learn.MinMaxGenerator", "codeworld.learn.MinMaxGeneratorTest",
-                List.of())));
-        map.put(Topic.T12, new Entry(CoverageLevel.ENGINE, new Evidence(
+                List.of("T11-L1", "T11-L2", "T11-L3"))));
+        map.put(Topic.T12, new Entry(CoverageLevel.COMPLETE, new Evidence(
                 "codeworld.algo.select.RandomizedSelect",
                 List.of("codeworld.algo.select.RandomizedSelectTest",
+                        "codeworld.learn.PrioritySelectBuggyModelsTest",
+                        "codeworld.content.LevelCatalogTest",
+                        "codeworld.content.PrioritySelectLevelsTest",
                         "codeworld.learn.SelectGeneratorTest"),
-                List.of(),
+                List.of("T12-L1", "T12-L2", "T12-L3"),
                 "codeworld.learn.SelectGenerator", "codeworld.learn.SelectGeneratorTest",
-                List.of())));
+                List.of("T12-L1", "T12-L2", "T12-L3"))));
         return new CoverageRegistry(map);
     }
 

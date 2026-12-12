@@ -459,6 +459,159 @@
       "hint": "Mikor jut minden edénybe körülbelül ugyanannyi elem?",
       "author": "content-author",
       "reviewer": "függőben"
+    },
+    {
+      "id": "T10-Q1",
+      "topic": "T10",
+      "chapter": "6. fejezet",
+      "stem": "Az elsőbbségi sor a ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩ kupacon dolgozik. Mit ad vissza a Kupac-maximuma?",
+      "options": [
+        {"text": "16", "why": ""},
+        {"text": "14", "why": "A 14 a második legnagyobb: a maximum a gyökérben ül."},
+        {"text": "10", "why": "A 10 a jobb részfa gyökere: a bal oldalon nagyobb elem is van."},
+        {"text": "1", "why": "Az 1 a legkisebb: az utolsó helyen bújik meg."}
+      ],
+      "correct": 0,
+      "explanation": "A maximum a gyökérben ül, értéke 16: a lekérdezés semmit sem mozdít.",
+      "hint": "Hol ül a legnagyobb elem a kupacban?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T10-Q2",
+      "topic": "T10",
+      "chapter": "6. fejezet",
+      "stem": "Ugyanebből a kupacból kiveszed a maximumot. Melyik elem kerül a gyökérbe a süllyesztés végén?",
+      "options": [
+        {"text": "16", "why": "A 16 már kikerült: a kivétel pont azt távolítja el."},
+        {"text": "14", "why": ""},
+        {"text": "10", "why": "A 10 a süllyesztés vesztese marad: fölé nagyobb elem kerül."},
+        {"text": "1", "why": "Az 1 csak átmenetileg áll a gyökérben: lesüllyed a helyére."}
+      ],
+      "correct": 1,
+      "explanation": "Az utolsó elem lesüllyed a helyére, és a 14, a többi közül a legnagyobb, feljön a gyökérbe.",
+      "hint": "Kövesd az utolsó elemet lefelé: mindig a nagyobbik gyerekkel cserél.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T10-Q3",
+      "topic": "T10",
+      "chapter": "6. fejezet",
+      "stem": "A ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩ kupac utolsó helyén álló elemet akkorára növeled, hogy minden szülőjénél nagyobb legyen. Hova úszik fel?",
+      "options": [
+        {"text": "az első helyre, a gyökérbe", "why": ""},
+        {"text": "a második helyre", "why": "A második helyen megállna, ha az egyik szülő nagyobb lenne nála: itt egyik sem az."},
+        {"text": "a harmadik helyre", "why": "Csak egy cserét végezne, ha a nagyszülő már nagyobb lenne: itt végig kisebb."},
+        {"text": "sehol: marad a helyén", "why": "Helyben csak akkor maradna, ha a szülője is legalább akkora lenne: itt kisebb."}
+      ],
+      "correct": 0,
+      "explanation": "A megnövelt kulcs minden szülőjénél nagyobb: egészen a gyökérig úszik, az első helyre.",
+      "hint": "Hasonlítsd a megnövelt kulcsot a szülőkkel felfelé haladva.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T11-Q1",
+      "topic": "T11",
+      "chapter": "9. fejezet",
+      "stem": "A Minimum és maximum egyszerre a ⟨7, 2, 9, 4, 1, 8, 5, 3, 6, 10⟩ tömbön fut. Hány összehasonlítást végez?",
+      "options": [
+        {"text": "13 összehasonlítás", "why": ""},
+        {"text": "10 összehasonlítás", "why": "A 10 az elemek száma: egy pár önmagában három összehasonlítást is kérhet."},
+        {"text": "20 összehasonlítás", "why": "Túlszaladtál: páranként három a plafon, nem négy."},
+        {"text": "30 összehasonlítás", "why": "A 30 a páronkénti naiv számolás duplája: a párok belső rendezése olcsóbb."}
+      ],
+      "correct": 0,
+      "explanation": "Összesen 1 + 4·3 = 13 összehasonlítás jön ki: az első pár egy, a többi négy pár három.",
+      "hint": "Számold össze: az első pár egyet, a többi pár hármat kér.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T11-Q2",
+      "topic": "T11",
+      "chapter": "9. fejezet",
+      "stem": "Ugyanez az eljárás 9 elemre fut. Hány összehasonlítást végez?",
+      "options": [
+        {"text": "12 összehasonlítás", "why": ""},
+        {"text": "13 összehasonlítás", "why": "Páratlan elemszámnál az első elem nem kér összehasonlítást: az nem plusz egy, hanem mínusz egy."},
+        {"text": "18 összehasonlítás", "why": "Ennyi már a páros tíz elem kerete fölött van: kilenc elemre kevesebb is elég."},
+        {"text": "9 összehasonlítás", "why": "A 9 az elemek száma: egy pár önmagában három összehasonlítást is kérhet."}
+      ],
+      "correct": 0,
+      "explanation": "Páratlan sok elemnél az első mindkét jelölt, utána négy pár jön: összesen 4·3 = 12 összehasonlítás.",
+      "hint": "Az első elem után hány pár marad kilenc elemre, és páronként mennyi kell?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T11-Q3",
+      "topic": "T11",
+      "chapter": "9. fejezet",
+      "stem": "Egy (a, b) párban a nagyobbat fogod. Melyik jelölttel hasonlítod össze?",
+      "options": [
+        {"text": "a maximummal", "why": ""},
+        {"text": "a minimummal", "why": "A kisebbik tartozik a minimumhoz: a nagyobbiknak másik jelölt jár."},
+        {"text": "mindkettővel", "why": "Az egyik összehasonlítás elég: a pár belső sorrendje már eldőlt."},
+        {"text": "egyikkel sem", "why": "Valamelyik jelölttel össze kell vetni: különben a pár eredménye elvész."}
+      ],
+      "correct": 0,
+      "explanation": "A pár nagyobbikja csak a maximum felé indul: a minimummal sosem találkozik.",
+      "hint": "A párban a kisebbet csak a minimummal, a nagyobbat csak a maximummal veted össze.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T12-Q1",
+      "topic": "T12",
+      "chapter": "9. fejezet",
+      "stem": "A Véletlen-kiválasztás a ⟨3, 8, 2, 9, 1, 7, 5, 10, 4, 6⟩ tömbön a hetedik legkisebbet keresi. Mit ad vissza?",
+      "options": [
+        {"text": "7", "why": ""},
+        {"text": "5", "why": "Az 5 csak az ötödik legkisebb: két hellyel előrébb van a keresett."},
+        {"text": "8", "why": "A 8 már a nyolcadik: eggyel túlmentél a keresett sorszámon."},
+        {"text": "10", "why": "A 10 a legnagyobb elem: a keresett sorszám kisebb nála."}
+      ],
+      "correct": 0,
+      "explanation": "Egytől tízig a hetedik legkisebb a 7: a futás pontosan ezt az értéket adja vissza.",
+      "hint": "Rendezd a tömböt fejben növekvőre, és számold meg a sorszámokat.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T12-Q2",
+      "topic": "T12",
+      "chapter": "9. fejezet",
+      "stem": "A felosztás a q helyre teszi a pivot elemet egy szakaszon p és r között. Hány elem van a bal oldalon a pivot elemmel együtt?",
+      "options": [
+        {"text": "q − p + 1", "why": ""},
+        {"text": "q − p", "why": "A pivot elemet is számolni kell: nélküle eggyel kevesebb jönne ki."},
+        {"text": "r − q + 1", "why": "Ez a jobb oldal mérete lenne a pivot elemmel együtt: nem a bal oldalé."},
+        {"text": "r − p + 1", "why": "Ez az egész szakasz mérete: a bal oldal ennél kisebb."}
+      ],
+      "correct": 0,
+      "explanation": "A bal oldal p és q között van a pivot elemmel együtt: ez q − p + 1 elem.",
+      "hint": "Számold meg a p és q közötti helyeket a két véggel együtt.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T12-Q3",
+      "topic": "T12",
+      "chapter": "9. fejezet",
+      "stem": "Jobbra lépsz, és az új szakaszon az új sorszámot keresed. Hogyan kapod meg?",
+      "options": [
+        {"text": "levonod k értékét a régi sorszámból", "why": ""},
+        {"text": "megtartod a régi sorszámot", "why": "Ez a bal oldal szabálya: jobbra lépve a kihagyott elemeket le kell vonni."},
+        {"text": "levonod q értékét a sorszámból", "why": "Nem a pivot helyét vonod le, hanem a bal oldal k elemét."},
+        {"text": "lenullázod a sorszámot", "why": "Az új sorszám nem nulla: a régi sorszámból jön ki levonással."}
+      ],
+      "correct": 0,
+      "explanation": "Jobb oldalon az új sorszám az i − k különbség: a bal oldal k elemét kihagyod.",
+      "hint": "Hány elemet hagysz ki balról, amikor jobbra lépsz?",
+      "author": "content-author",
+      "reviewer": "függőben"
     }
   ]
 }

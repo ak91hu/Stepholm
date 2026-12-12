@@ -1,16 +1,12 @@
 package codeworld.learn;
 
 import codeworld.algo.select.RandomizedSelect;
-import codeworld.algo.sort.QuickSort;
-import codeworld.algo.sort.RandomizedQuickSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
-import codeworld.algo.trace.TraceRecorder;
 import codeworld.algo.trace.TraceReplayer;
-import codeworld.algo.trace.TracedIntArray;
 import codeworld.util.SeededRandom;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,10 +20,8 @@ import java.util.TreeMap;
  * T12 task generator: inputs of n = 8–15 distinct whole numbers with a sought rank i and a pivot
  * seed; varying the pivot seed varies the number of partitions, so the immediate hit and the
  * repeated right moves (spec 12, T12) both occur. Every decoy is the first diverging step of a
- * buggy model (SELECT_NO_UPDATE, SELECT_OFF_BY_ONE, SELECT_MISSES_FOUND) on the same input.
- *
- * <p>The provisional decoy models below are runnable wrong variants of the reference; S3-07 owns
- * the final misconception catalog and may adopt or replace them under the same ids.
+ * buggy model ({@link SelectBuggyModels}: SELECT_NO_UPDATE, SELECT_OFF_BY_ONE,
+ * SELECT_MISSES_FOUND) on the same input.
  */
 public final class SelectGenerator implements TaskGenerator {
 
@@ -65,8 +59,7 @@ public final class SelectGenerator implements TaskGenerator {
         new Input(new int[] {9, 3, 7, 1, 8, 2, 6, 5, 4}, 9, 3),
     };
 
-    private final List<BuggyModel> models =
-            List.of(new NoUpdate(), new OffByOne(), new MissesFound());
+    private final List<BuggyModel> models = SelectBuggyModels.all();
     private final RandomizedSelect reference = new RandomizedSelect();
     private int fallbackUses;
 
@@ -272,120 +265,5 @@ public final class SelectGenerator implements TaskGenerator {
     /** The golden textbook array never appears in the generated stream. */
     static boolean isTextbook(int[] a) {
         return Arrays.equals(a, TEXTBOOK);
-    }
-
-    /** The buggy rank rules the three models apply. */
-    private enum Variant {
-        NO_UPDATE, OFF_BY_ONE, MISSES_FOUND
-    }
-
-    /** Runs the select skeleton with a buggy rank rule; records no decisions. */
-    private static Trace runVariant(Input in, String id, Variant v) {
-        TraceRecorder rec = new TraceRecorder();
-        TracedIntArray a = new TracedIntArray(in.values(), rec);
-        variant(a, new SeededRandom(in.pivotSeed()), 0, in.values().length - 1, in.rank(), v);
-        return rec.finish(id, 0, in.values());
-    }
-
-    private static void variant(TracedIntArray a, SeededRandom random, int p, int r, int i, Variant v) {
-        a.call(RandomizedSelect.ID, p, r);
-        a.setRegister(RandomizedSelect.RANK, i);
-        if (p > r) {
-            a.ret(RandomizedSelect.ID, p, r);
-            return;
-        }
-        if (p == r) {
-            a.get(p);
-            a.ret(RandomizedSelect.ID, p, r);
-            return;
-        }
-        a.call(RandomizedQuickSort.RANDOMIZED_PARTITION, p, r);
-        int pivot = a.randomIndex(random, p, r);
-        a.swap(r, pivot);
-        int q = mirrorPartition(a, p, r);
-        a.ret(RandomizedQuickSort.RANDOMIZED_PARTITION, p, r);
-        int k = q - p + 1 - (v == Variant.OFF_BY_ONE ? 1 : 0);
-        if (i == k && v != Variant.MISSES_FOUND) {
-            a.get(q);
-        } else if (i <= k) {
-            variant(a, random, p, q - 1, i, v);
-        } else {
-            variant(a, random, q + 1, r, v == Variant.NO_UPDATE ? i : i - k, v);
-        }
-        a.ret(RandomizedSelect.ID, p, r);
-    }
-
-    /** PARTITION with the step shape of the reference but no decisions. */
-    private static int mirrorPartition(TracedIntArray a, int p, int r) {
-        a.call(QuickSort.PARTITION, p, r);
-        int x = a.load(QuickSort.PIVOT, r);
-        int i = p - 1;
-        a.setRegister(QuickSort.I, i);
-        for (int j = p; j < r; j++) {
-            a.setRegister(QuickSort.J, j);
-            if (a.compareWith(j, QuickSort.PIVOT) <= 0) {
-                i++;
-                a.setRegister(QuickSort.I, i);
-                a.swap(i, j);
-            }
-        }
-        a.setRegister(QuickSort.J, r);
-        a.swap(i + 1, r);
-        a.ret(QuickSort.PARTITION, p, r);
-        return i + 1;
-    }
-
-    /** SELECT_NO_UPDATE: on the right side keeps i instead of i − k. */
-    static final class NoUpdate implements BuggyModel {
-        @Override
-        public String misconceptionId() {
-            return "SELECT_NO_UPDATE";
-        }
-
-        @Override
-        public String topic() {
-            return "T12";
-        }
-
-        @Override
-        public Trace run(Object input) {
-            return runVariant((Input) input, misconceptionId(), Variant.NO_UPDATE);
-        }
-    }
-
-    /** SELECT_OFF_BY_ONE: uses k = q − p instead of q − p + 1. */
-    static final class OffByOne implements BuggyModel {
-        @Override
-        public String misconceptionId() {
-            return "SELECT_OFF_BY_ONE";
-        }
-
-        @Override
-        public String topic() {
-            return "T12";
-        }
-
-        @Override
-        public Trace run(Object input) {
-            return runVariant((Input) input, misconceptionId(), Variant.OFF_BY_ONE);
-        }
-    }
-
-    /** SELECT_MISSES_FOUND: on i == k keeps searching on the left instead of stopping. */
-    static final class MissesFound implements BuggyModel {
-        @Override
-        public String misconceptionId() {
-            return "SELECT_MISSES_FOUND";
-        }
-
-        @Override
-        public String topic() {
-            return "T12";
-        }
-
-        @Override
-        public Trace run(Object input) {
-            return runVariant((Input) input, misconceptionId(), Variant.MISSES_FOUND);
-        }
     }
 }

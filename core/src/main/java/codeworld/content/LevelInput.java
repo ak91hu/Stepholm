@@ -1,12 +1,14 @@
 package codeworld.content;
 
+import codeworld.algo.heap.PriorityQueue;
 import codeworld.algo.trace.Hundredths;
 import codeworld.algo.trace.SeededInputs;
 import java.util.Arrays;
 import java.util.List;
 
 /** Typed input of a level; the level's algorithm declares which kind it accepts. */
-public sealed interface LevelInput permits LevelInput.IntArray, LevelInput.Fractions, LevelInput.GrowthRace {
+public sealed interface LevelInput permits LevelInput.IntArray, LevelInput.Fractions, LevelInput.GrowthRace,
+        LevelInput.HeapOps, LevelInput.SelectQuery {
 
     /** Initial main array {@code A} of the run; empty for inputs that are not a single array. */
     int[] values();
@@ -111,6 +113,69 @@ public sealed interface LevelInput permits LevelInput.IntArray, LevelInput.Fract
                 return SeededInputs.reversed(n);
             }
             return SeededInputs.randomArray(n, 1, 99, seed);
+        }
+    }
+
+    /** Priority-queue level input (T10): a valid max-heap plus the operation sequence on it. */
+    record HeapOps(int[] heap, List<PriorityQueue.Op> ops) implements LevelInput {
+        public HeapOps {
+            heap = heap.clone();
+            ops = List.copyOf(ops);
+        }
+
+        @Override
+        public int[] values() {
+            return heap.clone();
+        }
+
+        /** The scenario the level runs. */
+        public PriorityQueue.Scenario scenario() {
+            return new PriorityQueue.Scenario(heap.clone(), ops);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            return o instanceof HeapOps h && Arrays.equals(heap, h.heap) && ops.equals(h.ops);
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * Arrays.hashCode(heap) + ops.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "HeapOps" + Arrays.toString(heap) + ops;
+        }
+    }
+
+    /** Select level input (T12): the array plus the sought rank (1-based). */
+    record SelectQuery(int[] values, int rank) implements LevelInput {
+        public SelectQuery {
+            values = values.clone();
+            if (rank < 1 || rank > values.length) {
+                throw new IllegalArgumentException("need 1 ≤ rank ≤ n");
+            }
+        }
+
+        @Override
+        public int[] values() {
+            return values.clone();
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            return o instanceof SelectQuery q && Arrays.equals(values, q.values) && rank == q.rank;
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * Arrays.hashCode(values) + rank;
+        }
+
+        @Override
+        public String toString() {
+            return "SelectQuery" + Arrays.toString(values) + "#" + rank;
         }
     }
 }

@@ -147,6 +147,62 @@
       "explain": "A(z) {line}. sor az edények számával szoroz: az értékből az edény sorszáma jön ki. Tízes osztással csak tíz edénynél jó: máskor az elemek rossz edénybe kerülnek.",
       "author": "content-author",
       "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.PQ_NO_SIFT",
+      "title": "Kivétel süllyesztés nélkül",
+      "explain": "A(z) {line}. sor a gyökérbe tett utolsó elemet süllyeszti le: a nagyobbik gyerekkel cserél, amíg tart. Ha nem süllyesztesz, a gyökérben maradó kis elem sérti a kupacot.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.PQ_SMALL_CHILD",
+      "title": "Csere a kisebb gyerekkel",
+      "explain": "A(z) {line}. sor süllyesztése előtt dől el, melyik gyerek a legnagyobb. Ha a kisebbel cserélsz, a nagyobbik felül marad: sérül a kupactulajdonság.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.PQ_RISE_THROUGH",
+      "title": "Felúszás a megállás után is",
+      "explain": "A(z) {line}. sor feltétele dönti el, úszik-e tovább a kulcs: csak kisebb szülő mellett. Ha nagyobb szülő mellett is cserélsz, a kupac felborul.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.MINMAX_EAGER",
+      "title": "Minden pár felülírja a jelölteket",
+      "explain": "A(z) {line}. sor csak a pár kisebbikjét veti össze a minimummal, a nagyobbikat a maximummal. Ha minden párt feltétel nélkül betöltesz, a korábbi párok eredménye elvész.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.MINMAX_REVERSED",
+      "title": "Felcserélt minimum és maximum",
+      "explain": "A(z) {line}. sor a pár kisebbikjét a minimum, a nagyobbikat a maximum felé indítja. Ha fordítva töltöd be, a végén a minimumban a legnagyobb, a maximumban a legkisebb elem áll.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.SELECT_NO_UPDATE",
+      "title": "Az i frissítése elmarad jobbra lépve",
+      "explain": "A(z) {line}. sor jobbra lépve levonja k-t: az új i az új szakasz sorszáma. Ha nem vonsz le, rossz sorszámú elemet keresel tovább.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.SELECT_OFF_BY_ONE",
+      "title": "Eggyel kisebb k számolása",
+      "explain": "A(z) {line}. sor szerint k értéke q − p + 1: a bal oldal a pivot elemmel együtt ennyi elem. Ha egyet kihagysz, a keresés rossz oldalra visz.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.SELECT_MISSES_FOUND",
+      "title": "Továbbkeresés a megtalált pivot után",
+      "explain": "A(z) {line}. sor szerint ha i egyenlő k értékével, a pivot a válasz: vége. Ha ilyenkor balra indulsz, feleslegesen keresel tovább.",
+      "author": "content-author",
+      "reviewer": "függőben"
     }
   ]
 }

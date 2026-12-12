@@ -102,30 +102,35 @@ class CurriculumTest {
             assertThat(ev.generatorClass()).isEqualTo("codeworld.learn." + e.getValue() + "Generator");
         }
         Evidence t10 = r.entry(Topic.T10).evidence();
-        assertThat(r.level(Topic.T10)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T10)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t10.algorithmClass()).isEqualTo("codeworld.algo.heap.PriorityQueue");
-        assertThat(t10.testClasses()).containsExactlyInAnyOrder("codeworld.algo.heap.PriorityQueueTest",
-                "codeworld.learn.PriorityQueueGeneratorTest");
-        assertThat(t10.levelIds()).isEmpty();
+        assertThat(t10.testClasses()).contains("codeworld.algo.heap.PriorityQueueTest",
+                "codeworld.learn.PrioritySelectBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.PrioritySelectLevelsTest", "codeworld.learn.PriorityQueueGeneratorTest");
+        assertThat(t10.levelIds()).containsExactly("T10-L1", "T10-L2", "T10-L3");
         assertThat(t10.generatorClass()).isEqualTo("codeworld.learn.PriorityQueueGenerator");
         assertThat(t10.generatorTestClass()).isEqualTo("codeworld.learn.PriorityQueueGeneratorTest");
-        assertThat(t10.executeLevelIds()).isEmpty();
+        assertThat(t10.executeLevelIds()).containsExactly("T10-L1", "T10-L2", "T10-L3");
         Evidence t11 = r.entry(Topic.T11).evidence();
-        assertThat(r.level(Topic.T11)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T11)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t11.algorithmClass()).isEqualTo("codeworld.algo.select.MinMax");
-        assertThat(t11.testClasses()).containsExactlyInAnyOrder("codeworld.algo.select.MinMaxTest",
-                "codeworld.learn.MinMaxGeneratorTest");
+        assertThat(t11.testClasses()).contains("codeworld.algo.select.MinMaxTest",
+                "codeworld.learn.PrioritySelectBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.PrioritySelectLevelsTest", "codeworld.learn.MinMaxGeneratorTest");
+        assertThat(t11.levelIds()).containsExactly("T11-L1", "T11-L2", "T11-L3");
         assertThat(t11.generatorClass()).isEqualTo("codeworld.learn.MinMaxGenerator");
         assertThat(t11.generatorTestClass()).isEqualTo("codeworld.learn.MinMaxGeneratorTest");
-        assertThat(t11.executeLevelIds()).isEmpty();
+        assertThat(t11.executeLevelIds()).containsExactly("T11-L1", "T11-L2", "T11-L3");
         Evidence t12 = r.entry(Topic.T12).evidence();
-        assertThat(r.level(Topic.T12)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T12)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t12.algorithmClass()).isEqualTo("codeworld.algo.select.RandomizedSelect");
-        assertThat(t12.testClasses()).containsExactlyInAnyOrder(
-                "codeworld.algo.select.RandomizedSelectTest", "codeworld.learn.SelectGeneratorTest");
+        assertThat(t12.testClasses()).contains("codeworld.algo.select.RandomizedSelectTest",
+                "codeworld.learn.PrioritySelectBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.PrioritySelectLevelsTest", "codeworld.learn.SelectGeneratorTest");
+        assertThat(t12.levelIds()).containsExactly("T12-L1", "T12-L2", "T12-L3");
         assertThat(t12.generatorClass()).isEqualTo("codeworld.learn.SelectGenerator");
         assertThat(t12.generatorTestClass()).isEqualTo("codeworld.learn.SelectGeneratorTest");
-        assertThat(t12.executeLevelIds()).isEmpty();
+        assertThat(t12.executeLevelIds()).containsExactly("T12-L1", "T12-L2", "T12-L3");
         for (Topic t : Topic.values()) {
             if (t != Topic.T03 && t != Topic.T01 && t != Topic.T02 && t != Topic.T10 && t != Topic.T11
                     && t != Topic.T12 && !engines.containsKey(t)) {
@@ -158,9 +163,9 @@ class CurriculumTest {
         assertThat(md).contains("| T04 | Összefésülő rendezés | Rendezőpályaudvar | COMPLETE |");
         assertThat(md).contains("szintek: T04-L1, T04-L2, T04-L3");
         assertThat(md).contains("szintek: T09-L1, T09-L2, T09-L3");
-        assertThat(md).contains("| T10 |").contains("ENGINE");
-        assertThat(md).contains("| T47 |").contains("- NONE: 35").contains("- ENGINE: 3")
-                .contains("- COMPLETE: 9");
+        assertThat(md).contains("| T10 |").contains("COMPLETE");
+        assertThat(md).contains("| T47 |").contains("- NONE: 35").contains("- ENGINE: 0")
+                .contains("- COMPLETE: 12");
         Path out = dir.resolve("sub/coverage.md");
         WriteCoverageReport.main(new String[] {out.toString()});
         assertThat(Files.readString(out, StandardCharsets.UTF_8)).isEqualTo(md);

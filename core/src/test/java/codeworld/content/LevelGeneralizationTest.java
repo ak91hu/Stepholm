@@ -4,6 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import codeworld.algo.Algorithm;
+import codeworld.algo.heap.PriorityQueue;
+import codeworld.algo.select.MinMax;
+import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
@@ -91,16 +94,18 @@ class LevelGeneralizationTest {
         AlgorithmRegistry r = AlgorithmRegistry.standard();
         assertThat(r.ids()).containsExactly(InsertionSort.ID, MergeSort.ID, HeapSort.ID, QuickSort.ID,
                 RandomizedQuickSort.ID, CountingSort.ID, RadixSort.ID, BucketSort.ID,
-                GrowthQuestions.STEP_COUNT_RACE, GrowthQuestions.ORDER_CLASS_RACE);
+                PriorityQueue.ID, MinMax.ID, RandomizedSelect.ID, GrowthQuestions.STEP_COUNT_RACE,
+                GrowthQuestions.ORDER_CLASS_RACE);
         int[] whole = {329, 457, 657, 839, 436, 720, 355};
         int[] sorted = whole.clone();
         Arrays.sort(sorted);
         for (String id : List.of(MergeSort.ID, HeapSort.ID, QuickSort.ID, RandomizedQuickSort.ID, RadixSort.ID)) {
-            Trace t = r.get(id).run(new LevelInput.IntArray(whole), 3);
+            LevelInput.IntArray input = new LevelInput.IntArray(whole);
+            Trace t = r.get(id).run(input, 3);
             assertThat(t.algorithmId()).isEqualTo(id);
             assertThat(t.finalValues()).as(id).containsExactly(sorted);
             // Predict asks the decoy-backed subset of the decisions (stories S2-11/S2-14).
-            assertThat(t.decisions()).containsAll(r.get(id).questions().select(t));
+            assertThat(t.decisions()).containsAll(r.get(id).questions().select(input, t));
         }
         Trace counting = r.get(CountingSort.ID).run(new LevelInput.IntArray(new int[] {2, 5, 3, 0, 2, 3, 0, 3}), 0);
         assertThat(counting.finalState().array(CountingSort.B)).containsExactly(0, 0, 2, 2, 3, 3, 3, 5);

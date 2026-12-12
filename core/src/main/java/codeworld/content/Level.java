@@ -1,17 +1,27 @@
 package codeworld.content;
 
+import codeworld.algo.heap.PriorityQueue;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.curriculum.Topic;
+import codeworld.game.ChallengeProfile;
+import codeworld.game.ChallengeSession;
+import codeworld.game.CostTable;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
+import codeworld.game.OpKind;
 import codeworld.game.PlayerAction;
 import codeworld.learn.BuggyModel;
+import codeworld.learn.MinMaxBuggyModels;
+import codeworld.learn.PriorityQueueBuggyModels;
+import codeworld.learn.SelectBuggyModels;
+import codeworld.learn.SelectGenerator;
 import codeworld.learn.SortingBuggyModels;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -104,8 +114,17 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         return result;
     }
 
-    /** Buggy models behind the Predict decoys and the EXECUTE judging of T04–T09 (empty elsewhere). */
+    /** Buggy models behind the Predict decoys and the EXECUTE judging of T04–T12 (empty elsewhere). */
     public static List<BuggyModel> predictModels(Topic topic) {
+        if (topic == Topic.T10) {
+            return PriorityQueueBuggyModels.all();
+        }
+        if (topic == Topic.T11) {
+            return MinMaxBuggyModels.all();
+        }
+        if (topic == Topic.T12) {
+            return SelectBuggyModels.all();
+        }
         if (topic.ordinal() < Topic.T04.ordinal() || topic.ordinal() > Topic.T09.ordinal()) {
             return List.of();
         }
@@ -121,9 +140,38 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
     public LevelSession session(Mode mode, AlgorithmRegistry registry) {
         Trace t = trace(registry);
         if (mode == Mode.EXECUTE) {
-            return new LevelSession(id, t, executable, predictModels(topic), seed);
+            return new LevelSession(id, t, executable, predictModels(topic), seed, modelInput(seed));
         }
-        return new LevelSession(id, t, mode, registry.get(algorithmId).questions().select(t), seed,
-                predictModels(topic));
+        return new LevelSession(id, t, mode, registry.get(algorithmId).questions().select(levelInput, t),
+                seed, predictModels(topic), modelInput(seed));
+    }
+
+    /**
+     * Challenge session of this level (spec 9.6 S09, story S3-03): the player replays the
+     * reference operation sequence within the textbook frame
+     * ({@link ChallengeProfile#frameFor(Trace)} with multiplier 1.0, so the textbook sequence
+     * itself exactly fits) at unit costs, with aggregated feedback only at the end. T10-L3's
+     * frame is the 6-operation sequence of the mastery run; T12 frames match the textbook
+     * partition counts of the run.
+     */
+    public ChallengeSession challenge() {
+        Trace t = trace();
+        Map<OpKind, Integer> frame = new ChallengeProfile(seed, 1.0).frameFor(t);
+        return new ChallengeSession(id, t, executable, frame, CostTable.unit(), predictModels(topic),
+                modelInput(seed));
+    }
+
+    /**
+     * The input the EXECUTE judging replays the buggy models on: scenarios carry their own
+     * operations and select queries their own rank and pivot seed, plain arrays replay as they are.
+     */
+    private Object modelInput(long seed) {
+        if (levelInput instanceof LevelInput.HeapOps ops) {
+            return new PriorityQueue.Scenario(ops.heap(), ops.ops());
+        }
+        if (levelInput instanceof LevelInput.SelectQuery query) {
+            return new SelectGenerator.Input(query.values(), query.rank(), seed);
+        }
+        return levelInput.values();
     }
 }

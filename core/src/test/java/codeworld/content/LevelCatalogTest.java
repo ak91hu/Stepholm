@@ -2,6 +2,7 @@ package codeworld.content;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import codeworld.algo.heap.PriorityQueue;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
@@ -28,7 +29,8 @@ class LevelCatalogTest {
         assertThat(LevelCatalog.all()).extracting(Level::id).containsExactly("T03-L1", "T03-L2", "T03-L3",
                 "T01-L1", "T01-L2", "T01-L3", "T02-L1", "T02-L2", "T02-L3", "T04-L1", "T04-L2", "T04-L3",
                 "T05-L1", "T05-L2", "T05-L3", "T06-L1", "T06-L2", "T06-L3", "T07-L1", "T07-L2", "T07-L3",
-                "T08-L1", "T08-L2", "T08-L3", "T09-L1", "T09-L2", "T09-L3");
+                "T08-L1", "T08-L2", "T08-L3", "T09-L1", "T09-L2", "T09-L3", "T10-L1", "T10-L2", "T10-L3",
+                "T11-L1", "T11-L2", "T11-L3", "T12-L1", "T12-L2", "T12-L3");
         assertThat(LevelCatalog.forTopic(Topic.T03)).hasSize(3);
         assertThat(LevelCatalog.forTopic(Topic.T01)).extracting(Level::id)
                 .containsExactly("T01-L1", "T01-L2", "T01-L3");
@@ -64,12 +66,29 @@ class LevelCatalogTest {
                 }
             }
         }
+        for (Topic t : List.of(Topic.T10, Topic.T11, Topic.T12)) {
+            assertThat(LevelCatalog.forTopic(t)).hasSize(3);
+            int n = 1;
+            for (Level l : LevelCatalog.forTopic(t)) {
+                assertThat(l.id()).isEqualTo(t.name() + "-L" + n++);
+                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE,
+                        Mode.CHALLENGE);
+                assertThat(l.executable()).isNotEmpty();
+                if (l.textbook()) {
+                    assertThat(l.seed()).isZero();
+                }
+            }
+        }
         assertThat(LevelCatalog.byId("nope")).isNull();
         assertThat(LevelCatalog.exists("T03-L3")).isTrue();
         assertThat(LevelCatalog.exists("T02-L1")).isTrue();
         for (Level l : LevelCatalog.all()) {
             if (l.topic() == Topic.T01 || l.topic() == Topic.T02) {
                 assertThat(l.modes()).isNotEmpty().isSubsetOf(List.of(Mode.WATCH, Mode.PREDICT));
+            } else if (l.topic() == Topic.T10 || l.topic() == Topic.T11 || l.topic() == Topic.T12) {
+                // S3-07: T10–T12 additionally offer the S3-03 challenge with the level's frame.
+                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE,
+                        Mode.CHALLENGE);
             } else {
                 // S2-02: EXECUTE from T03 (insertion key traffic) through T09.
                 assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE);
@@ -83,6 +102,14 @@ class LevelCatalogTest {
                 int[] sorted = l.input();
                 Arrays.sort(sorted);
                 assertThat(l.trace().finalState().array(CountingSort.B)).containsExactly(sorted);
+            } else if (l.topic() == Topic.T10) {
+                assertPriorityQueueTrace(l);
+            } else if (l.topic() == Topic.T11) {
+                assertThat(l.trace().finalValues()).containsExactly(l.input());
+            } else if (l.topic() == Topic.T12) {
+                int[] sorted = l.input();
+                Arrays.sort(sorted);
+                assertThat(l.trace().finalValues()).containsExactlyInAnyOrder(sorted);
             } else {
                 int[] sorted = l.input();
                 Arrays.sort(sorted);
@@ -90,6 +117,14 @@ class LevelCatalogTest {
             }
             assertThat(l.trace().steps()).isEqualTo(l.trace().steps());
         }
+    }
+
+    /** The heap prefix below the heap-size register is a max-heap after every level run. */
+    private static void assertPriorityQueueTrace(Level l) {
+        Trace t = l.trace();
+        int size = t.finalState().register(PriorityQueue.HEAP_SIZE);
+        int[] values = t.finalState().values();
+        assertThat(PriorityQueue.isMaxHeap(Arrays.copyOf(values, size), size)).isTrue();
     }
 
     @Test

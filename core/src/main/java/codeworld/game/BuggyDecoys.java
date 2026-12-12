@@ -1,5 +1,7 @@
 package codeworld.game;
 
+import codeworld.algo.select.MinMax;
+import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
@@ -16,6 +18,7 @@ import codeworld.algo.trace.TraceReplayer;
 import codeworld.learn.BuggyModel;
 import codeworld.learn.SortingBuggyModels;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,7 +52,15 @@ public final class BuggyDecoys {
             Map.entry("RADIX_MSD", new int[] {1, 1}),
             Map.entry("RADIX_UNSTABLE", new int[] {9, 9}),
             Map.entry("BUCKET_NOSORT", new int[] {5, 5}),
-            Map.entry("BUCKET_FIXEDINDEX", new int[] {3, 3}));
+            Map.entry("BUCKET_FIXEDINDEX", new int[] {3, 3}),
+            Map.entry("PQ_NO_SIFT", new int[] {6, 6}),
+            Map.entry("PQ_SMALL_CHILD", new int[] {6, 6}),
+            Map.entry("PQ_RISE_THROUGH", new int[] {4, 4}),
+            Map.entry("MINMAX_EAGER", new int[] {3, 3}),
+            Map.entry("MINMAX_REVERSED", new int[] {3, 3}),
+            Map.entry("SELECT_NO_UPDATE", new int[] {6, 6}),
+            Map.entry("SELECT_OFF_BY_ONE", new int[] {3, 3}),
+            Map.entry("SELECT_MISSES_FOUND", new int[] {4, 4}));
 
     private BuggyDecoys() {
     }
@@ -66,9 +77,19 @@ public final class BuggyDecoys {
     /**
      * Wrong answers for {@code decision} of the reference run {@code ref}: answer to the
      * misconception behind it. Only answers among the decision's candidates and different from the
-     * correct one are returned; empty when no model diverges into a usable decoy here.
+     * correct one are returned; empty when no model diverges into a usable decoy here. The models
+     * replay on the reference run's initial array.
      */
     public static Map<Integer, Misconception> decoys(DecisionPoint d, Trace ref, List<BuggyModel> models) {
+        return decoys(d, ref, models, ref.initial());
+    }
+
+    /**
+     * Wrong answers for {@code decision} of the reference run {@code ref}, where the models replay
+     * on {@code modelInput} instead of the initial array (T10 scenarios, T12 queries).
+     */
+    public static Map<Integer, Misconception> decoys(DecisionPoint d, Trace ref, List<BuggyModel> models,
+            Object modelInput) {
         Map<Integer, Misconception> out = new LinkedHashMap<>();
         int s = d.stepIndex();
         if (s < 0 || s > ref.size()) {
@@ -76,7 +97,7 @@ public final class BuggyDecoys {
         }
         ArrayState pre = new TraceReplayer(ref).stateAt(s);
         for (BuggyModel m : models) {
-            Trace buggy = m.run(ref.initial());
+            Trace buggy = m.run(modelInput);
             int diff = SortingBuggyModels.firstDifference(ref, buggy);
             if (diff < 0) {
                 continue;
@@ -110,6 +131,12 @@ public final class BuggyDecoys {
                 return copyPlace(ref, buggy, s, 1);
             case BUCKET_INDEX:
                 return bucketIndex(d, ref, buggy, s);
+            case MINMAX_PAIR:
+                return minmaxPair(ref, buggy, pre, s, d);
+            case SELECT_SIDE:
+                return selectSide(ref, buggy, s, d);
+            case SHIFT_OR_STOP:
+                return shiftOrStop(ref, buggy, pre, s, d);
             default:
                 return null;
         }
@@ -436,5 +463,122 @@ public final class BuggyDecoys {
             return null;
         }
         return drops.get(j).bucket();
+    }
+
+    /**
+     * MINMAX_PAIR: the buggy run's candidate loads after the pair comparison imply the mirror of
+     * the correct order (the MINMAX_REVERSED signature: the smaller is kept as the maximum
+     * candidate and the larger as the minimum), so the flipped answer is the usable decoy.
+     */
+    private static Integer minmaxPair(Trace ref, Trace buggy, ArrayState pre, int s, DecisionPoint d) {
+        if (!sameQuestion(buggy, pre, s)) {
+            return null;
+        }
+        if (s >= buggy.size() || !(buggy.step(s) instanceof Step.Compare c)) {
+            return null;
+        }
+        int smaller = c.result() <= 0 ? c.i() : c.j();
+        int larger = c.i() + c.j() - smaller;
+        Integer minFrom = null;
+        Integer maxFrom = null;
+        for (int k = s + 1; k < buggy.size() && k <= s + 8; k++) {
+            Step step = buggy.step(k);
+            if (step instanceof Step.Call || step instanceof Step.Return) {
+                break;
+            }
+            if (step instanceof Step.Load l) {
+                if (l.register() == MinMax.MIN && minFrom == null) {
+                    minFrom = l.fromIndex();
+                } else if (l.register() == MinMax.MAX && maxFrom == null) {
+                    maxFrom = l.fromIndex();
+                }
+            }
+        }
+        if (minFrom != null && maxFrom != null && minFrom == larger && maxFrom == smaller) {
+            int flipped = 1 - d.correctAnswer();
+            return d.candidates().contains(flipped) ? flipped : null;
+        }
+        return null;
+    }
+
+    /**
+     * SELECT_SIDE: the side the buggy run takes next. States are compared without the rank
+     * register (the T12 models change exactly how {@code i} travels), so the array and the call
+     * stack must match; the pivot position {@code q} comes from the current frame's
+     * PARTITION_RESULT decision of the reference run.
+     */
+    private static Integer selectSide(Trace ref, Trace buggy, int s, DecisionPoint d) {
+        if (s >= ref.size() || s >= buggy.size()) {
+            return null;
+        }
+        ArrayState pre = stateAt(ref, s);
+        if (!sameShape(buggy, pre, s)) {
+            return null;
+        }
+        Step t = ref.step(s);
+        Step b = buggy.step(s);
+        if (t.equals(b)) {
+            return null;
+        }
+        int buggySide;
+        if (b instanceof Step.Read) {
+            buggySide = RandomizedSelect.FOUND;
+        } else if (b instanceof Step.Call c && RandomizedSelect.ID.equals(c.proc())) {
+            Integer q = pivotOf(ref, s);
+            if (q == null) {
+                return null;
+            }
+            if (c.r() < q) {
+                buggySide = RandomizedSelect.LEFT;
+            } else if (c.p() > q) {
+                buggySide = RandomizedSelect.RIGHT;
+            } else {
+                return null;
+            }
+        } else {
+            return null;
+        }
+        if (buggySide == d.correctAnswer() || !d.candidates().contains(buggySide)) {
+            return null;
+        }
+        return buggySide;
+    }
+
+    /** True when the buggy run answers the same question: array and call stack match. */
+    private static boolean sameShape(Trace buggy, ArrayState pre, int s) {
+        ArrayState at = stateAt(buggy, s);
+        return Arrays.equals(at.values(), pre.values()) && at.callStack().equals(pre.callStack());
+    }
+
+    /** Pivot position of the current frame: the last PARTITION_RESULT answer before {@code s}. */
+    private static Integer pivotOf(Trace ref, int s) {
+        Integer q = null;
+        for (DecisionPoint o : ref.decisions()) {
+            if (o.stepIndex() >= s) {
+                break;
+            }
+            if (o.kind() == DecisionKind.PARTITION_RESULT) {
+                q = o.correctAnswer();
+            }
+        }
+        return q;
+    }
+
+    /**
+     * SHIFT_OR_STOP of a float-up: the reference stops (answer 0) but the buggy run swaps before
+     * its frame returns (the PQ_RISE_THROUGH signature: the key floats past a parent that is not
+     * smaller), so the rising answer is the usable decoy.
+     */
+    private static Integer shiftOrStop(Trace ref, Trace buggy, ArrayState pre, int s, DecisionPoint d) {
+        if (d.correctAnswer() != 0 || !sameQuestion(buggy, pre, s)) {
+            return null;
+        }
+        if (s >= ref.size() || s >= buggy.size()) {
+            return null;
+        }
+        if (firstSwapOrEnd(ref, s) != null || firstSwapOrEnd(buggy, s) == null) {
+            return null;
+        }
+        return d.candidates().contains(1) ? 1 : null;
     }
 }

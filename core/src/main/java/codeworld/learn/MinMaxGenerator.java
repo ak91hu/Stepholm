@@ -6,9 +6,7 @@ import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
-import codeworld.algo.trace.TraceRecorder;
 import codeworld.algo.trace.TraceReplayer;
-import codeworld.algo.trace.TracedIntArray;
 import codeworld.util.SeededRandom;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,10 +19,7 @@ import java.util.TreeMap;
 /**
  * T11 task generator: inputs of n = 6–15 distinct whole numbers, even and odd side by side, so
  * the two starting moves (spec 12, T11) both occur. Every decoy is the first diverging step of a
- * buggy model (MINMAX_EAGER, MINMAX_REVERSED) on the same input.
- *
- * <p>The provisional decoy models below are runnable wrong variants of the reference; S3-07 owns
- * the final misconception catalog and may adopt or replace them under the same ids.
+ * buggy model ({@link MinMaxBuggyModels}: MINMAX_EAGER, MINMAX_REVERSED) on the same input.
  */
 public final class MinMaxGenerator implements TaskGenerator {
 
@@ -49,7 +44,7 @@ public final class MinMaxGenerator implements TaskGenerator {
         {3, 9, 1, 8, 2, 7},
     };
 
-    private final List<BuggyModel> models = List.of(new EagerMinMax(), new ReversedMinMax());
+    private final List<BuggyModel> models = MinMaxBuggyModels.all();
     private final MinMax reference = new MinMax();
     private int fallbackUses;
 
@@ -216,91 +211,5 @@ public final class MinMaxGenerator implements TaskGenerator {
     /** The golden textbook input never appears in the generated stream. */
     static boolean isTextbook(int[] a) {
         return Arrays.equals(a, TEXTBOOK);
-    }
-
-    /** MINMAX_EAGER: every pair's extremes are loaded as the new candidates without comparing. */
-    static final class EagerMinMax implements BuggyModel {
-        @Override
-        public String misconceptionId() {
-            return "MINMAX_EAGER";
-        }
-
-        @Override
-        public String topic() {
-            return "T11";
-        }
-
-        @Override
-        public Trace run(Object input) {
-            int[] in = (int[]) input;
-            TraceRecorder rec = new TraceRecorder();
-            TracedIntArray a = new TracedIntArray(in, rec);
-            a.call(MinMax.ID, 0, in.length - 1);
-            int first;
-            if (in.length % 2 == 1) {
-                a.load(MinMax.MIN, 0);
-                a.load(MinMax.MAX, 0);
-                first = 1;
-            } else {
-                int order = Integer.compare(in[0], in[1]);
-                int smaller = order <= 0 ? 0 : 1;
-                a.compare(0, 1);
-                a.load(MinMax.MIN, smaller);
-                a.load(MinMax.MAX, 1 - smaller);
-                first = 2;
-            }
-            for (int f = first; f + 1 < in.length; f += 2) {
-                int order = Integer.compare(in[f], in[f + 1]);
-                int smaller = order <= 0 ? f : f + 1;
-                a.compare(f, f + 1);
-                a.load(MinMax.MIN, smaller);
-                a.load(MinMax.MAX, f + f + 1 - smaller);
-            }
-            a.ret(MinMax.ID, 0, in.length - 1);
-            return rec.finish(misconceptionId(), 0, in);
-        }
-    }
-
-    /** MINMAX_REVERSED: the smaller is kept as the maximum candidate and the larger as the minimum. */
-    static final class ReversedMinMax implements BuggyModel {
-        @Override
-        public String misconceptionId() {
-            return "MINMAX_REVERSED";
-        }
-
-        @Override
-        public String topic() {
-            return "T11";
-        }
-
-        @Override
-        public Trace run(Object input) {
-            int[] in = (int[]) input;
-            TraceRecorder rec = new TraceRecorder();
-            TracedIntArray a = new TracedIntArray(in, rec);
-            a.call(MinMax.ID, 0, in.length - 1);
-            int first;
-            if (in.length % 2 == 1) {
-                a.load(MinMax.MIN, 0);
-                a.load(MinMax.MAX, 0);
-                first = 1;
-            } else {
-                int order = Integer.compare(in[0], in[1]);
-                int smaller = order <= 0 ? 0 : 1;
-                a.compare(0, 1);
-                a.load(MinMax.MIN, 1 - smaller);
-                a.load(MinMax.MAX, smaller);
-                first = 2;
-            }
-            for (int f = first; f + 1 < in.length; f += 2) {
-                int order = Integer.compare(in[f], in[f + 1]);
-                int smaller = order <= 0 ? f : f + 1;
-                a.compare(f, f + 1);
-                a.load(MinMax.MAX, smaller);
-                a.load(MinMax.MIN, f + f + 1 - smaller);
-            }
-            a.ret(MinMax.ID, 0, in.length - 1);
-            return rec.finish(misconceptionId(), 0, in);
-        }
     }
 }

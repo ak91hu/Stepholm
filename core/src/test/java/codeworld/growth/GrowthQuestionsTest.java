@@ -3,6 +3,7 @@ package codeworld.growth;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import codeworld.algo.heap.PriorityQueue;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.InsertionSort;
 import codeworld.algo.sort.MergeSort;
@@ -153,7 +154,7 @@ class GrowthQuestionsTest {
                 .containsExactly("T01-L1", "T01-L2", "T01-L3");
         assertThat(LevelCatalog.forTopic(Topic.T02)).extracting(Level::id)
                 .containsExactly("T02-L1", "T02-L2", "T02-L3");
-        assertThat(LevelCatalog.all()).hasSize(27);
+        assertThat(LevelCatalog.all()).hasSize(36);
         assertThat(LevelCatalog.byId("T01-L1").topic()).isEqualTo(Topic.T01);
         assertThat(LevelCatalog.byId("T02-L3").topic()).isEqualTo(Topic.T02);
         assertThat(LevelCatalog.byId("T01-L1").modes()).containsExactly(Mode.WATCH);
@@ -184,6 +185,16 @@ class GrowthQuestionsTest {
                 int[] sorted = level.input().clone();
                 Arrays.sort(sorted);
                 assertThat(level.trace().finalState().array(CountingSort.B)).containsExactly(sorted);
+            } else if (level.topic() == Topic.T10) {
+                int size = level.trace().finalState().register(PriorityQueue.HEAP_SIZE);
+                int[] values = level.trace().finalState().values();
+                assertThat(PriorityQueue.isMaxHeap(Arrays.copyOf(values, size), size)).isTrue();
+            } else if (level.topic() == Topic.T11) {
+                assertThat(level.trace().finalValues()).containsExactly(level.input());
+            } else if (level.topic() == Topic.T12) {
+                int[] sorted = level.input().clone();
+                Arrays.sort(sorted);
+                assertThat(level.trace().finalValues()).containsExactlyInAnyOrder(sorted);
             } else {
                 int[] sorted = level.input().clone();
                 Arrays.sort(sorted);
