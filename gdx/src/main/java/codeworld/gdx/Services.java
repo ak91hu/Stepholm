@@ -51,6 +51,8 @@ public final class Services implements Disposable {
     /** Haptic channel (platform implementation) with a Settings switch independent of the volume. */
     private final Haptics haptics;
     private boolean hapticsEnabled;
+    /** Reduced motion (Settings): ambient light changes and dome flights stay static. */
+    private boolean reducedMotion;
     /** Platform-reported system-bar and cutout insets, in screen pixels. */
     private final DisplayState display;
     /** The save as loaded; practice answers replace it wholesale (see {@link #adoptSave}). */
@@ -96,6 +98,7 @@ public final class Services implements Disposable {
         volume = options.probing() ? 0f : prefs.getFloat("volume", 0.8f);
         this.haptics = haptics == null ? new LibGdxHaptics() : haptics;
         this.hapticsEnabled = options.probing() ? false : prefs.getBoolean("haptics", true);
+        this.reducedMotion = prefs.getBoolean("reducedMotion", false);
         this.display = display == null ? new DisplayState() : display;
         Map<String, String> stored = new HashMap<>();
         if (!options.probing()) {
@@ -171,6 +174,17 @@ public final class Services implements Disposable {
     public void setHapticsEnabled(boolean enabled) {
         hapticsEnabled = enabled;
         prefs.putBoolean("haptics", enabled);
+        prefs.flush();
+    }
+
+    /** Whether ambient motion is reduced (Settings; static menu light, no flights). */
+    public boolean reducedMotion() {
+        return reducedMotion;
+    }
+
+    public void setReducedMotion(boolean reduced) {
+        reducedMotion = reduced;
+        prefs.putBoolean("reducedMotion", reduced);
         prefs.flush();
     }
 

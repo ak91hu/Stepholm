@@ -24,10 +24,18 @@ public final class SettingsScreen extends MenuScreen {
                 () -> changeVolume(-0.1f), () -> changeVolume(0.1f));
         item(() -> msg().get("settings.haptics", "pct", services.hapticsEnabled() ? 1 : 0), () -> null,
                 () -> services.setHapticsEnabled(!services.hapticsEnabled()));
+        item(() -> msg().get("settings.motion", "pct", services.reducedMotion() ? 0 : 1), () -> null,
+                () -> services.setReducedMotion(!services.reducedMotion()));
         item(() -> msg().get("settings.language"), () -> null, () -> services.setLang(services.lang().other()));
         item(() -> msg().get("settings.back"), () -> null, game::showMenu);
-        panelY = 250;
-        rowH = 124;
+        panelY = 230;
+        rowH = 96;
+    }
+
+    /** Five rows no longer fit a glass nine-patch (2.0 stretch gate): the smoke band. */
+    @Override
+    protected boolean frostedPanel() {
+        return false;
     }
 
     private void changeVolume(float d) {

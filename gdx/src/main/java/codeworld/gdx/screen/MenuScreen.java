@@ -76,6 +76,11 @@ abstract class MenuScreen extends BaseScreen {
         return i;
     }
 
+    /** Frosted glass panel (false: a wide smoke band with no nine-patch stretch limit). */
+    protected boolean frostedPanel() {
+        return true;
+    }
+
     protected abstract void back();
 
     protected float panelH() {
@@ -182,7 +187,11 @@ abstract class MenuScreen extends BaseScreen {
         float mx = menuX();
         float mw = menuW();
         float ph = panelH();
-        surfaces.glass(draw.batch, mx, panelY, mw, ph, false, 1f);
+        if (frostedPanel()) {
+            surfaces.glass(draw.batch, mx, panelY, mw, ph, false, 1f);
+        } else {
+            surfaces.band(draw.batch, mx, panelY, mw, ph, 1f);
+        }
         float btn = 92;
         for (int i = 0; i < items.size(); i++) {
             float top = rowTop(i);

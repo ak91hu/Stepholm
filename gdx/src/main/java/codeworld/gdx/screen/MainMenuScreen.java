@@ -1,21 +1,20 @@
 package codeworld.gdx.screen;
 
 import codeworld.gdx.CodeWorldGame;
-import codeworld.gdx.level.ArrayView;
-import codeworld.gdx.level.LayeredCompositor;
 import codeworld.gdx.level.Rect;
-import codeworld.gdx.level.ValueMapping;
 import codeworld.gdx.ui.Surfaces;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.Align;
 
 /**
- * S02 main menu: the Marshalling Yard of the current world state with a sorted train and the
- * crane at work behind a dark left gradient; title, subtitle and the brass-button menu
- * (Play, Settings, Language, Quit); keyboard up/down/Enter/Esc. The language switches at once.
- * The Android back gesture asks for confirmation before quitting (spec S02): the first
- * back press opens the dialog, a second one cancels it (Esc = cancel), Enter confirms.
+ * S02 main menu: the station's own menu view ({@code rail_menu_w<state>}), slowly shifting light
+ * (a crossfade to the neighbouring state every 30 s; static with reduced motion), title, subtitle
+ * and the brass-button menu (Play, Settings, Language, Quit); keyboard up/down/Enter/Esc.
+ * The language switches at once. The Android back gesture asks for confirmation before quitting
+ * (spec S02): the first back press opens the dialog, a second one cancels it (Esc = cancel),
+ * Enter confirms.
  */
 public final class MainMenuScreen extends MenuScreen {
 
@@ -23,16 +22,13 @@ public final class MainMenuScreen extends MenuScreen {
     public static final Rect CONFIRM_PANEL = new Rect(560, 310, 480, 280);
     private static final float CONFIRM_ROW_H = 80;
 
-    private final ArrayView train = new ArrayView(new int[] {1, 2, 3, 4, 5, 6}, -1, true, 7, -1, 6, 0, false, 0, 0);
-
-    private final LayeredCompositor compositor;
+    private final int world;
     private boolean confirming;
     private int confirmFocus;
 
     public MainMenuScreen(CodeWorldGame game) {
         super(game);
-        compositor = new LayeredCompositor(services, game.worldState(),
-                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()), services.tokens().ease());
+        this.world = game.worldState();
         item(() -> msg().get("menu.play"), () -> msg().get("menu.newPlayer"), () -> game.showSectorMap(false));
         item(() -> msg().get("menu.settings"), () -> null, game::showSettings);
         item(() -> msg().get("menu.language"), () -> null, () -> services.setLang(services.lang().other()));
@@ -102,13 +98,18 @@ public final class MainMenuScreen extends MenuScreen {
     @Override
     public void render(float delta) {
         tick(delta);
+        MenuLightState.Blend blend = MenuLightState.at(time(), world, services.reducedMotion());
+        Texture from = services.texture(menuPath(blend.from()));
+        Texture to = blend.fade() > 0 ? services.texture(menuPath(blend.to())) : null;
         renderWorld(() -> {
-            compositor.drawPlate(draw.batch, W, H);
-            compositor.drawContainers(draw.batch, train, null, 1f, -1, 0);
+            drawPlateAlpha(from, 1f);
+            if (to != null && to != from) {
+                drawPlateAlpha(to, blend.fade());
+            }
         });
         presentWorld();
         draw.batch.end();
-        leftShade(0.9f, 0.6f);
+        leftShade(0.95f, 0.7f);
         vignette(0.35f);
         draw.batch.begin();
         draw.text(services.title, msg().get("app.title"), menuX() - 4, 846, services.palette.text);
@@ -150,6 +151,22 @@ public final class MainMenuScreen extends MenuScreen {
 
     @Override
     public void dispose() {
-        compositor.dispose();
+    }
+
+    /** Menu plate of one light state at the tier matching the screen height. */
+    private String menuPath(int state) {
+        return "plates/rail/rail_menu_w" + state + "_"
+                + codeworld.gdx.level.ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()) + ".jpg";
+    }
+
+    /** Draws a 20:9 menu plate with an alpha step of the light crossfade. */
+    private void drawPlateAlpha(Texture plate, float alpha) {
+        if (plate == null) {
+            return;
+        }
+        float w = H * plate.getWidth() / plate.getHeight();
+        draw.batch.setColor(1, 1, 1, alpha);
+        draw.batch.draw(plate, (W - w) / 2, 0, w, H);
+        draw.batch.setColor(1, 1, 1, 1);
     }
 }
