@@ -30,7 +30,7 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-22 | Android: immerzív mód, insets, haptika (P2) | platform-engineer | DONE | check zöld; bundleRelease zöld; 0019-android döntés; emulátor nincs, review jelzi |
 | S2-23 | Zenemotor asztalon és weben, MP3-kalibráció (P2) | platform-engineer | DONE | check zöld; audioProvenance OK; 0019-music döntés; Chrome 0 / Firefox 576 minta eltolás |
 | S2-24 | Android zenemotor: AudioTrackMusicEngine (P2) | platform-engineer | DONE | check zöld; bundleRelease zöld; 0020 döntés; eszköz nincs, review jelzi |
-| S2-07 | Fa- és rekurziónézet, segédtömbök és edények | gdx-engineer | TODO | |
+| S2-07 | Fa- és rekurziónézet, segédtömbök és edények | gdx-engineer | DONE | check zöld; heap-view + merge-view kapu zöld; variáns-plate fallback (S2-25/26 renderel), 0021 döntés |
 | S2-02 | Végrehajtás interakciók a képernyőn | gdx-engineer | TODO | |
 | S2-09 | Növekedési verseny képernyő | gdx-engineer | TODO | |
 | S2-19 | Gyakorlópálya képernyő | gdx-engineer | TODO | |

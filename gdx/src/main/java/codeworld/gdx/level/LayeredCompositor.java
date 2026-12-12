@@ -40,10 +40,25 @@ public final class LayeredCompositor implements Disposable {
     private TextureRegion steel;
 
     public LayeredCompositor(Services services, int world, String tier, Ease ease) {
+        this(services, "rail_game", world, tier, ease);
+    }
+
+    /**
+     * Themed compositor (S2-07): T04/T07 use the sidings plate, T08/T09 the buckets plate;
+     * while the variant plates (S2-25, S2-26) are rendering, the themed paths are missing
+     * and the game plate is used instead (the abstract views always work).
+     */
+    public LayeredCompositor(Services services, String prefix, int world, String tier, Ease ease) {
         this.services = services;
         this.ease = ease;
-        this.plate = services.texture("plates/rail/rail_game_w" + world + "_" + tier + ".jpg");
-        this.layout = PlateLayout.parse(services.text("plates/rail/rail_game_w" + world + ".anchors.json"));
+        String jpg = "plates/rail/" + prefix + "_w" + world + "_" + tier + ".jpg";
+        String anchors = "plates/rail/" + prefix + "_w" + world + ".anchors.json";
+        if (services.texture(jpg) == null || services.text(anchors) == null) {
+            jpg = "plates/rail/rail_game_w" + world + "_" + tier + ".jpg";
+            anchors = "plates/rail/rail_game_w" + world + ".anchors.json";
+        }
+        this.plate = services.texture(jpg);
+        this.layout = PlateLayout.parse(services.text(anchors));
     }
 
     public PlateLayout layout() {

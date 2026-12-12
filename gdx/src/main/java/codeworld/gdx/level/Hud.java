@@ -35,8 +35,18 @@ public final class Hud {
     public static final Rect STRIP = new Rect(24, 18, 600, 156);
     public static final Rect WATCH = new Rect(636, 18, 250, 156);
     public static final Rect TIMELINE = new Rect(898, 18, 678, 156);
+    /** Abstract sorting views (S2-07): full-width band above the wagon labels (heap, buckets). */
+    public static final Rect EXTRA = new Rect(24, 250, 1552, 206);
+    /** Tree half of the band (merge / quick recursion, heap on T05 uses EXTRA). */
+    public static final Rect EXTRA_TREE = new Rect(24, 250, 960, 206);
+    /** Auxiliary half of the band (L/R lanes of merge, C/B of counting). */
+    public static final Rect EXTRA_AUX = new Rect(996, 250, 580, 206);
 
     private static final int CODE_LINES = 8;
+
+    /** Hairline frame of the wide sorting band (shapes, not a nine-patch). */
+    private static final com.badlogic.gdx.graphics.Color BAND_FRAME =
+            new com.badlogic.gdx.graphics.Color(1, 1, 1, 0.35f);
 
     private final Services services;
     private final Draw draw;
@@ -76,6 +86,16 @@ public final class Hud {
 
     private void glass(Rect r, boolean light) {
         surfaces.glass(draw.batch, r.x(), r.y(), r.w(), r.h(), light, 1f);
+    }
+
+    /** Wide band for the abstract sorting views (S2-07): blur + smoke, no nine-patch. */
+    public void panel(Rect r) {
+        surfaces.band(draw.batch, r.x(), r.y(), r.w(), r.h(), 1f);
+        draw.batch.end();
+        draw.beginShapes();
+        draw.roundFrame(r.x(), r.y(), r.w(), r.h(), 10, 1.5f, BAND_FRAME);
+        draw.endShapes();
+        draw.batch.begin();
     }
 
     /** Header texts: sector on the enamel plaque, level title and mode. */

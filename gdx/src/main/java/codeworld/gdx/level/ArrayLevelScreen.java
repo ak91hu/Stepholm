@@ -1,8 +1,10 @@
 package codeworld.gdx.level;
 
+import codeworld.algo.sort.HeapSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.MarkKind;
+import codeworld.algo.trace.RecursionTree;
 import codeworld.algo.trace.Step;
 import codeworld.content.Level;
 import codeworld.content.Narration;
@@ -48,6 +50,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private final SlotView slots;
     private final Hud hud;
     private final ValueMapping mapping;
+    private final RecursionTree recursion;
     private TracePlayer player;
     private final Map<Integer, Boolean> answers = new HashMap<>();
     private final List<Rect> optionRects = new ArrayList<>();
@@ -74,12 +77,20 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         this.mode = mode;
         this.probe = probe;
         int world = game.worldState();
-        compositor = new LayeredCompositor(services, world, ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()),
-                services.tokens().ease());
+        compositor = new LayeredCompositor(services, SidingLayout.prefixFor(level.topic().name()), world,
+                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()), services.tokens().ease());
         slots = new SlotView(services, draw);
         hud = new Hud(services, draw, surfaces);
         mapping = new ValueMapping(level.input());
         player = new TracePlayer(level.session(mode), services.tokens().stepSeconds(), !probe, this);
+        String topic = level.topic().name();
+        if ("T04".equals(topic)) {
+            recursion = RecursionTree.of(player.session().trace(), "MERGE-SORT");
+        } else if ("T06".equals(topic)) {
+            recursion = RecursionTree.of(player.session().trace(), "QUICKSORT");
+        } else {
+            recursion = null;
+        }
     }
 
     public LevelSession session() {
@@ -355,6 +366,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         hud.watcher(v);
         hud.strip(v);
+        extraViews(s);
         String hint = msg().get("help.controls");
         if (mode == Mode.PREDICT) {
             hint = s.state() == SessionState.FEEDBACK && !s.lastVerdict().correct() ? msg().get("help.feedback")
@@ -379,6 +391,134 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     private ArrayState state() {
         return session().current();
+    }
+
+    /**
+     * Abstract sorting views of the T04–T09 chapters (S2-07): the heap tree, the recursion
+     * tree, the L/R/C/B lanes and the ten buckets — every one refreshed from the trace
+     * state, never from the scene. Plus schematic state decals on the siding and bucket
+     * anchors while the variant plates (S2-25, S2-26) are rendering.
+     */
+    private void extraViews(LevelSession s) {
+        String topic = level.topic().name();
+        boolean sorting = "T04".equals(topic) || "T05".equals(topic) || "T06".equals(topic)
+                || "T07".equals(topic) || "T08".equals(topic) || "T09".equals(topic);
+        if (!sorting) {
+            return;
+        }
+        ArrayState st = state();
+        int k = s.position();
+        Step last = k > 0 ? s.lastStep() : null;
+        StepFocus.Focus focus = StepFocus.of(last);
+        int swapA = -1;
+        int swapB = -1;
+        if (player.animatedStep() instanceof Step.Swap) {
+            Step.Swap swap = (Step.Swap) player.animatedStep();
+            swapA = swap.i();
+            swapB = swap.j();
+        }
+        switch (topic) {
+            case "T04":
+                hud.panel(Hud.EXTRA_TREE);
+                hud.panel(Hud.EXTRA_AUX);
+                RecursionTreeView.draw(services, draw, Hud.EXTRA_TREE, recursion, k);
+                auxStacked(st, focus, new String[] {"L", "R"});
+                laneMarker(focus);
+                break;
+            case "T05": {
+                hud.panel(Hud.EXTRA);
+                int n = st.size();
+                int hs = st.register(HeapSort.HEAP_SIZE);
+                if (hs <= 0 || hs > n) {
+                    hs = n;
+                }
+                HeapTreeView.draw(services, draw, Hud.EXTRA, st.values(), hs,
+                        player.view().examined(), swapA, swapB,
+                        s.state() == SessionState.FINISHED);
+                break;
+            }
+            case "T06":
+                hud.panel(Hud.EXTRA);
+                RecursionTreeView.draw(services, draw, Hud.EXTRA, recursion, k);
+                break;
+            case "T07":
+            case "T08":
+                hud.panel(Hud.EXTRA);
+                auxSideBySide(st, focus);
+                laneMarker(focus);
+                break;
+            default:
+                hud.panel(Hud.EXTRA);
+                int[][] pads = new int[st.bucketCount()][];
+                for (int b = 0; b < pads.length; b++) {
+                    pads[b] = st.bucket(b);
+                }
+                BucketStripView.draw(services, draw, Hud.EXTRA, pads, focus.bucket());
+                bucketMarker(focus);
+                break;
+        }
+    }
+
+    /** L/R lanes of merge stacked in the aux half-panel (S2-07). */
+    private void auxStacked(ArrayState st, StepFocus.Focus focus, String[] names) {
+        Rect half = new Rect(Hud.EXTRA_AUX.x(), Hud.EXTRA_AUX.y() + Hud.EXTRA_AUX.h() / 2,
+                Hud.EXTRA_AUX.w(), Hud.EXTRA_AUX.h() / 2);
+        for (int i = 0; i < names.length; i++) {
+            if (!st.hasArray(names[i])) {
+                continue;
+            }
+            Rect r = i == 0 ? new Rect(half.x(), half.y(), half.w(), half.h())
+                    : new Rect(Hud.EXTRA_AUX.x(), Hud.EXTRA_AUX.y(), Hud.EXTRA_AUX.w(),
+                            Hud.EXTRA_AUX.h() / 2);
+            int cell = focus.aux() != null && names[i].equals(focus.aux().array()) ? focus.aux().index() : -1;
+            AuxStripView.drawCompact(services, draw, r, names[i], st.array(names[i]), cell);
+        }
+    }
+
+    /** C/B arrays of counting and radix side by side in the full band (S2-07). */
+    private void auxSideBySide(ArrayState st, StepFocus.Focus focus) {
+        String[] names = {"C", "B"};
+        for (int i = 0; i < names.length; i++) {
+            if (!st.hasArray(names[i])) {
+                continue;
+            }
+            Rect r = new Rect(Hud.EXTRA.x() + i * Hud.EXTRA.w() / 2, Hud.EXTRA.y(),
+                    Hud.EXTRA.w() / 2, Hud.EXTRA.h());
+            int cell = focus.aux() != null && names[i].equals(focus.aux().array()) ? focus.aux().index() : -1;
+            AuxStripView.draw(services, draw, r, names[i], st.array(names[i]), cell);
+        }
+    }
+
+    /** Schematic state decal on the siding anchor of the focused lane (S2-07). */
+    private void laneMarker(StepFocus.Focus focus) {
+        if (focus.aux() == null) {
+            return;
+        }
+        String array = focus.aux().array();
+        if (!"L".equals(array) && !"R".equals(array)) {
+            return;
+        }
+        PlateLayout layout = compositor.layout();
+        int slot = Math.max(0, Math.min(layout.slots() - 1, focus.aux().index()));
+        float[] at = SidingLayout.sidingAnchor(layout, "L".equals(array) ? 0 : 1, slot);
+        draw.batch.end();
+        draw.beginShapes();
+        draw.marker(MarkKind.EXAMINED, at[0], at[1], 18, services.palette.mark(MarkKind.EXAMINED));
+        draw.endShapes();
+        draw.batch.begin();
+    }
+
+    /** Schematic state decal on the focused bucket pad (S2-07). */
+    private void bucketMarker(StepFocus.Focus focus) {
+        if (focus.bucket() < 0) {
+            return;
+        }
+        float[] at = SidingLayout.bucketAnchor(compositor.layout(), focus.bucket());
+        draw.batch.end();
+        draw.beginShapes();
+        draw.marker(MarkKind.EXAMINED, at[0], at[1], 18, services.palette.mark(MarkKind.EXAMINED));
+        draw.endShapes();
+        draw.batch.begin();
     }
 
     /** Observe mode side panel: what just happened, from the step template. */

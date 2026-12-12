@@ -137,6 +137,18 @@ public final class Surfaces {
         draw(batch, GLASS, x, y, w, h, alpha);
     }
 
+    /**
+     * Wide frosted band (S2-07): the blurred, smoke-tinted world without the glass
+     * nine-patch, which past 2.0× middle stretch is forbidden on wide panels (spec 9.4).
+     * The batch must be running.
+     */
+    public void band(SpriteBatch batch, float x, float y, float w, float h, float alpha) {
+        tint.set(smokeDark);
+        tint.a = alpha;
+        float in = Math.min(12, Math.min(w, h) / 6);
+        backdrop.drawBlur(batch, x + in, y + in, w - 2 * in, h - 2 * in, vx, vy, vw, vh, tint);
+    }
+
     /** Paper card (misconception card, notes). Text on it is dark ink. */
     public void card(SpriteBatch batch, float x, float y, float w, float h, float alpha) {
         draw(batch, CARD, x, y, w, h, alpha);

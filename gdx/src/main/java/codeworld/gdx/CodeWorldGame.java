@@ -144,6 +144,33 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(s);
                 break;
             }
+            case "heap-view": {
+                Level heap = LevelCatalog.byId("T05-L1");
+                ArrayLevelScreen s = new ArrayLevelScreen(this, heap, Mode.WATCH, true);
+                int target = Math.min(30, s.session().size() - 1);
+                while (s.session().position() < target) {
+                    s.player().next();
+                }
+                s.snap();
+                show(s);
+                break;
+            }
+            case "merge-view": {
+                Level merge = LevelCatalog.byId("T04-L1");
+                ArrayLevelScreen s = new ArrayLevelScreen(this, merge, Mode.WATCH, true);
+                for (int guard = 0; guard < 1000; guard++) {
+                    if (s.session().current().hasArray("L") || s.session().position() >= s.session().size()) {
+                        break;
+                    }
+                    s.player().next();
+                }
+                for (int i = 0; i < 6 && s.session().position() < s.session().size(); i++) {
+                    s.player().next();
+                }
+                s.snap();
+                show(s);
+                break;
+            }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }
