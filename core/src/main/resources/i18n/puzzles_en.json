@@ -47,6 +47,57 @@
       },
       "author": "puzzle-designer",
       "reviewer": "pending"
+    },
+    {
+      "id": "P08",
+      "story": "The dispatch centre light panel holds {n} lamps, and each of its {m} buttons toggles several lamps at once. In part 1 you start from the dark panel and reach the target state with as few presses as you can. Part 2 keeps the same target but starts the panel from a given state. Both parts ask for the exact smallest press count.",
+      "understand": [
+        {
+          "q": "How many lamps are lit in the example target state?",
+          "answer": "3"
+        },
+        {
+          "q": "What is the smallest press count in part 1 of the example?",
+          "answer": "2"
+        },
+        {
+          "q": "What is the smallest press count in part 2 of the example?",
+          "answer": "2"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Breadth-first search over the state space",
+          "explanation": "Every state is one pattern of the {n} lamps, and one press is an XOR move. Breadth-first search meets the target at the shortest distance: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Depth-first search for the shortest path",
+          "explanation": "Depth-first search returns the first path it reaches, not the shortest one. Shortest paths need breadth-first order.",
+          "correct": false
+        },
+        {
+          "label": "Searching without a visited set",
+          "explanation": "Without a visited set you walk the patterns of the {n} lamps again and again, and the search blows up. The set remembers where you have already been.",
+          "correct": false
+        },
+        {
+          "label": "Greedy button pressing",
+          "explanation": "The button that toggles the most right now is not always part of the shortest solution. A greedy pick can lead you into a dead end.",
+          "correct": false
+        },
+        {
+          "label": "Rounding a fractional solution without checking",
+          "explanation": "Rounded fractional coefficients do not always form a valid switching plan. Always check a rounded answer.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Every pattern of the {n} lamps is one state; two states share an edge when a single press moves from one to the other. The shortest path length is the answer.",
+        "strategy": "Part 1 is breadth-first search from the dark panel to the target; part 2 is the same search from the given start. Pressing any button twice is never useful: {fast} steps instead of {naive} orders."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
     }
   ]
 }

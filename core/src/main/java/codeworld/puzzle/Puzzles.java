@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * Production puzzles of the workshop. Every entry is an original task of the game world (spec
- * 3.12); so far only P01 is implemented (story S2-F2).
+ * 3.12); so far P01 and P08 are implemented (stories S2-F2 and S3-F1).
  */
 public final class Puzzles {
 
@@ -13,7 +13,7 @@ public final class Puzzles {
 
     /** All production puzzles in registration order. */
     public static List<PuzzleDefinition> all() {
-        return List.of(p01());
+        return List.of(p01(), p08());
     }
 
     /**
@@ -51,6 +51,46 @@ public final class Puzzles {
             @Override
             public String description() {
                 return "checking every line position against every reservation";
+            }
+        };
+        return new PuzzleDefinition(spec, generator, reference, independent, naive);
+    }
+
+    /**
+     * P08 Fénypanel (K09 state-space BFS over bitmasks, K10 equation-system model, topics: T14):
+     * fewest button presses on a lamp panel. Part 1 starts from the dark panel, part 2 from a
+     * given start pattern; both ask for the shortest XOR path to the same target. The reference
+     * runs breadth-first search from the source, the independent solution searches
+     * bidirectionally (the spec 3.12 control), and the naive model counts every button order.
+     */
+    public static PuzzleDefinition p08() {
+        PuzzleSpec spec = new PuzzleSpec("P08", "Diszpécserközpont", List.of("T14"),
+                List.of("K09", "K10"), "Fewest presses from the dark panel to the target",
+                "Fewest presses from the given start to the same target");
+        InputGenerator generator = (seed, level) -> LightPanel.generate("P08", seed, level);
+        ReferenceSolver reference = (input, ops) -> {
+            LightPanel.Data data = LightPanel.parse(input.text());
+            return new PuzzleAnswer(Integer.toString(LightPanel.part1(data, ops)),
+                    Integer.toString(LightPanel.part2(data, ops)));
+        };
+        IndependentSolver independent = (input, ops) -> {
+            LightPanel.Data data = LightPanel.parse(input.text());
+            return new PuzzleAnswer(
+                    Integer.toString(LightPanel.bidirectional(data.lamps(), data.buttons(), 0,
+                            data.target(), ops)),
+                    Integer.toString(LightPanel.bidirectional(data.lamps(), data.buttons(),
+                            data.start(), data.target(), ops)));
+        };
+        NaiveModel naive = new NaiveModel() {
+            @Override
+            public long naiveOps(PuzzleInput input) {
+                LightPanel.Data data = LightPanel.parse(input.text());
+                return LightPanel.naiveOps(data.buttons().length);
+            }
+
+            @Override
+            public String description() {
+                return "trying every button order depth-first without a visited set";
             }
         };
         return new PuzzleDefinition(spec, generator, reference, independent, naive);

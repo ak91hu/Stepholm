@@ -47,6 +47,57 @@
       },
       "author": "puzzle-designer",
       "reviewer": "függőben"
+    },
+    {
+      "id": "P08",
+      "story": "A diszpécserközpont fénypaneljén {n} lámpa sorakozik, és {m} gomb mindegyike több lámpát is átkapcsol egyszerre. Az 1. részben a sötét panelről indulva érd el a célállapotot a lehető legkevesebb gombnyomással. A 2. rész célja ugyanaz, de a panel egy megadott kezdőállapotból indul. Mindkét részre a pontos legkisebb nyomásszámot add meg.",
+      "understand": [
+        {
+          "q": "Hány lámpa ég a példa célállapotában?",
+          "answer": "3"
+        },
+        {
+          "q": "Hány gombnyomás kell a legkevesebb a példa 1. részében?",
+          "answer": "2"
+        },
+        {
+          "q": "Hány gombnyomás kell a legkevesebb a példa 2. részében?",
+          "answer": "2"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Szélességi keresés az állapottéren",
+          "explanation": "Minden állapot a {n} lámpa egy mintája, egy gombnyomás pedig XOR-átmenet. A szélességi keresés az első elérésekor a legrövidebb utat adja: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Mélységi keresés a legrövidebb úthoz",
+          "explanation": "A mélységi keresés az elsőnek megtalált utat adja vissza, nem a legrövidebbet. A legrövidebb úthoz szélességben kell keresni.",
+          "correct": false
+        },
+        {
+          "label": "Keresés látogatott-halmaz nélkül",
+          "explanation": "Látogatott-halmaz nélkül a {n} lámpa mintáit újra meg újra bejárod, és a keresés felrobban. A halmaz jegyzi meg, hol jártál már.",
+          "correct": false
+        },
+        {
+          "label": "Mohó gombnyomás",
+          "explanation": "A soron legtöbbet kapcsoló gomb nem mindig része a legrövidebb megoldásnak. A mohó választás zsákutcába vihet.",
+          "correct": false
+        },
+        {
+          "label": "Tört-megoldás kerekítése ellenőrzés nélkül",
+          "explanation": "A kerekített tört-együtthatókból nem mindig lesz érvényes kapcsolási terv. A kerekített választ mindig ellenőrizni kell.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "A {n} lámpa minden mintája egy állapot; két állapot között akkor van él, ha egyetlen gombnyomás visz át az egyikből a másikba. A legrövidebb út hossza a válasz.",
+        "strategy": "Az 1. rész szélességi keresés a sötét paneltől a célig, a 2. rész ugyanez a megadott kezdőállapotból. Minden gombot legfeljebb egyszer érdemes megnyomni: {fast} lépés {naive} sorrend helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
     }
   ]
 }

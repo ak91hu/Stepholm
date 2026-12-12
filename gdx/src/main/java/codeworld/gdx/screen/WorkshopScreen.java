@@ -8,10 +8,12 @@ import codeworld.gdx.level.Hud;
 import codeworld.gdx.level.Rect;
 import codeworld.gdx.level.WorkshopExport;
 import codeworld.gdx.level.WorkshopProgress;
+import codeworld.gdx.level.WorkshopTech;
 import codeworld.gdx.ui.Palette;
 import codeworld.gdx.ui.Surfaces;
 import codeworld.learn.TopicMastery;
 import codeworld.puzzle.AnswerCheck;
+import codeworld.puzzle.LightPanel;
 import codeworld.puzzle.OpCounter;
 import codeworld.puzzle.PuzzleAnswer;
 import codeworld.puzzle.PuzzleDefinition;
@@ -32,6 +34,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * The puzzle workshop screen (spec 3.12, 9.6 S21, story S2-31): Pólya steps
@@ -41,7 +44,7 @@ import java.util.Optional;
  */
 public final class WorkshopScreen extends BaseScreen {
 
-    /** Megértés example seed: its computed answers are 6, 5 and 14 (the gold texts). */
+    /** Megértés example seed: its computed answers are the gold texts of each puzzle. */
     public static final long EXAMPLE_SEED = 34L;
 
     private static final Rect STEPS = new Rect(24, 746, 1552, 84);
@@ -183,6 +186,9 @@ public final class WorkshopScreen extends BaseScreen {
             progress.answerPart(2, true);
         }
         openStep = Math.min(stage, progress.maxStep());
+        if (progress.maxStep() >= 1) {
+            noteTechStarted();
+        }
     }
 
     private boolean understandDone() {
@@ -486,6 +492,7 @@ public final class WorkshopScreen extends BaseScreen {
         }
         if (all) {
             toast();
+            noteTechStarted();
             openStep = Math.min(1, progress.maxStep());
         }
         persist();
@@ -524,6 +531,9 @@ public final class WorkshopScreen extends BaseScreen {
     private void advance() {
         if (openStep < progress.maxStep()) {
             openStep++;
+            if (openStep == 1) {
+                noteTechStarted();
+            }
             focused = null;
             services.play("ui_click");
         }
@@ -563,14 +573,36 @@ public final class WorkshopScreen extends BaseScreen {
     }
 
     private Map<String, Object> fmtArgs() {
-        Tracks.Sizes full = Tracks.sizesOf(SizeLevel.FULL);
         Map<String, Object> m = new LinkedHashMap<>();
-        m.put("n", full.reservations());
-        m.put("q", full.queries());
-        m.put("span", full.span());
+        if ("P08".equals(puzzleId)) {
+            m.put("n", LightPanel.FULL_LAMPS);
+            m.put("m", LightPanel.FULL_BUTTONS);
+        } else {
+            Tracks.Sizes full = Tracks.sizesOf(SizeLevel.FULL);
+            m.put("n", full.reservations());
+            m.put("q", full.queries());
+            m.put("span", full.span());
+        }
         m.put("fast", msg().number(fastOps));
         m.put("naive", msg().number(naiveOps));
         return m;
+    }
+
+    private Set<String> startedTech() {
+        return WorkshopTech.startedFromCsv(services.prefString(WorkshopTech.STARTED_KEY, ""));
+    }
+
+    private Map<String, Integer> techLevels() {
+        return WorkshopTech.levelsOf(def, topic -> services.mastery(topic).level());
+    }
+
+    /** Opening the Plan step starts the puzzle's techniques, which can unlock their cards. */
+    private void noteTechStarted() {
+        String before = services.prefString(WorkshopTech.STARTED_KEY, "");
+        String after = WorkshopTech.toCsv(WorkshopTech.markStarted(startedTech(), def));
+        if (!after.equals(before)) {
+            services.putPrefString(WorkshopTech.STARTED_KEY, after);
+        }
     }
 
     // ---- render ----
@@ -714,9 +746,16 @@ public final class WorkshopScreen extends BaseScreen {
         Rect r = MAIN;
         surfaces.band(draw.batch, r.x(), r.y(), r.w(), r.h(), 1f);
         List<PuzzleTexts.PlanOption> opts = texts.plan();
-        float rowH = Math.min(72, (r.h() - 260) / opts.size());
+        List<WorkshopTech.Card> cards =
+                WorkshopTech.cards(def, services.lang().code(), techLevels(), startedTech());
+        float optionsTop = r.top() - 40;
+        if (!cards.isEmpty()) {
+            drawTechCards(cards, r);
+            optionsTop -= 8 + 32 * cards.size();
+        }
+        float rowH = Math.min(72, (optionsTop - (r.y() + 205)) / opts.size() - 8);
         for (int i = 0; i < opts.size(); i++) {
-            Rect o = new Rect(r.x() + 30, r.top() - 40 - (i + 1) * (rowH + 8), r.w() - 60, rowH);
+            Rect o = new Rect(r.x() + 30, optionsTop - (i + 1) * (rowH + 8), r.w() - 60, rowH);
             optionRects.add(o);
             surfaces.button(draw.batch, o.x() + 30, o.cy(), Math.min(56, rowH - 8), planSel == i ? "hover" : "normal",
                     1f);
@@ -734,13 +773,33 @@ public final class WorkshopScreen extends BaseScreen {
         }
     }
 
+    /** Technique cards above the Plan options: code, bilingual name and a lock when still locked. */
+    private void drawTechCards(List<WorkshopTech.Card> cards, Rect r) {
+        Palette p = services.palette;
+        for (int i = 0; i < cards.size(); i++) {
+            WorkshopTech.Card card = cards.get(i);
+            Rect o = new Rect(r.x() + 30, r.top() - 12 - (i + 1) * 32, r.w() - 60, 28);
+            surfaces.button(draw.batch, o.x() + 22, o.cy(), 36, "normal", 1f);
+            draw.text(services.small, card.code() + " · " + card.name(), o.x() + 52, o.cy() + 6,
+                    o.w() - 110, p.text, Align.left);
+            if (!card.unlocked()) {
+                draw.batch.end();
+                draw.beginShapes();
+                draw.lock(o.right() - 28, o.cy() - 9, 18, p.textSecondary);
+                draw.endShapes();
+                draw.batch.begin();
+            }
+        }
+    }
+
     private void drawSolve(int part) {
         Palette p = services.palette;
         Rect r = MAIN;
         surfaces.band(draw.batch, r.x(), r.y(), r.w(), r.h(), 1f);
         String label = msg().get("hud.lab.part", "n", part);
         draw.text(services.heading, label, r.x() + 30, r.top() - 30, r.w() - 60, p.text, Align.left);
-        String[] names = {"P01_input.txt", "P01_Solve.java", "P01_solve.py"};
+        List<String> templates = WorkshopExport.templateNames(puzzleId);
+        String[] names = {WorkshopExport.inputName(puzzleId), templates.get(0), templates.get(1)};
         for (int i = 0; i < 3; i++) {
             Rect b = new Rect(r.x() + 30 + i * ((r.w() - 60) / 3), r.top() - 110, (r.w() - 60) / 3 - 12, 64);
             downloadRects.add(b);
@@ -781,8 +840,15 @@ public final class WorkshopScreen extends BaseScreen {
         y -= draw.boxText(services.body, msg().get("hud.lab.fast") + ": " + msg().number(fastOps), r.x() + 30, y,
                 r.w() - 60, 44, p.text, Align.left) + 12;
         Tracks.Sizes full = Tracks.sizesOf(SizeLevel.FULL);
-        draw.boxText(services.body, msg().get("hud.lab.part", "n", 2) + ": " + msg().number(full.span()), r.x() + 30, y,
-                r.w() - 60, 44, p.text, Align.left);
+        if ("P08".equals(puzzleId)) {
+            draw.boxText(services.body,
+                    msg().get("hud.lab.part", "n", 2) + ": " + msg().number(LightPanel.FULL_BUTTONS),
+                    r.x() + 30, y, r.w() - 60, 44, p.text, Align.left);
+        } else {
+            draw.boxText(services.body,
+                    msg().get("hud.lab.part", "n", 2) + ": " + msg().number(full.span()), r.x() + 30,
+                    y, r.w() - 60, 44, p.text, Align.left);
+        }
         nextRect = new Rect(r.x() + 30, r.y() + 24, 300, 60);
         surfaces.button(draw.batch, nextRect.x() + 32, nextRect.cy(), 52, "hover", 1f);
         draw.text(services.body, msg().get("settings.back"), nextRect.x() + 70, nextRect.cy() + 8,
