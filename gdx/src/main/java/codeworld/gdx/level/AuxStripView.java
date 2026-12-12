@@ -52,38 +52,44 @@ public final class AuxStripView {
         return draw(services, draw, panel, name, values, focus, 34f, 14, true);
     }
 
+    /** Cell rectangle of aux cell {@code c} (used for drawing and tap hit-testing). */
+    public static Rect cellRect(Rect panel, int len, int c, float cellH, float titleH, float gap) {
+        float cell = cellWidth(panel.w(), len);
+        float total = Math.min(panel.w() - 16, cell * len);
+        float x0 = panel.x() + (panel.w() - total) / 2;
+        float y0 = panel.top() - titleH - gap - cellH;
+        return new Rect(x0 + c * cell + 2, y0, cell - 4, cellH);
+    }
+
     private static float draw(Services services, Draw draw, Rect panel, String name, int[] values,
             int focus, float cellH, float titleH, boolean compactFont) {
         Palette p = services.palette;
-        float cell = cellWidth(panel.w(), values.length);
-        float total = Math.min(panel.w() - 16, cell * values.length);
-        float x0 = panel.x() + (panel.w() - total) / 2;
         float titleY = panel.top() - titleH;
         draw.fitText(services.heading, name, panel.x() + 16, titleY, 60, p.text, Align.left);
         float gap = compactFont ? 10 : 14;
-        float y0 = titleY - gap - cellH;
+        float y0 = panel.top() - titleH - gap - cellH;
         float yIdx = y0 - (compactFont ? 22 : 26);
         draw.batch.end();
         draw.beginShapes();
         for (int c = 0; c < values.length; c++) {
-            float x = x0 + c * cell;
+            Rect box = cellRect(panel, values.length, c, cellH, titleH, gap);
             boolean hot = c == focus;
-            draw.roundRect(x + 2, y0, cell - 4, cellH, 7,
+            draw.roundRect(box.x(), box.y(), box.w(), box.h(), 7,
                     hot ? p.mark(MarkKind.EXAMINED) : FILL);
-            draw.roundFrame(x + 2, y0, cell - 4, cellH, 7, hot ? 3f : 1.5f,
+            draw.roundFrame(box.x(), box.y(), box.w(), box.h(), 7, hot ? 3f : 1.5f,
                     hot ? p.mark(MarkKind.EXAMINED) : FRAME);
         }
         draw.endShapes();
         draw.batch.begin();
         for (int c = 0; c < values.length; c++) {
-            float x = x0 + c * cell;
+            Rect box = cellRect(panel, values.length, c, cellH, titleH, gap);
             String v = TracedIntArray.label(values[c]);
             boolean hot = c == focus;
             com.badlogic.gdx.graphics.g2d.BitmapFont vf = compactFont ? services.body : services.heading;
-            draw.text(vf, v, x, y0 + cellH - 10, cell,
+            draw.text(vf, v, box.x() - 2, y0 + cellH - 10, box.w() + 4,
                     hot ? p.mark(MarkKind.EXAMINED) : p.text, Align.center);
-            draw.text(services.small, services.msg().number(c + 1), x, yIdx, cell, p.textSecondary,
-                    Align.center);
+            draw.text(services.small, services.msg().number(c + 1), box.x() - 2, yIdx, box.w() + 4,
+                    p.textSecondary, Align.center);
         }
         return panel.top() - yIdx + 14;
     }

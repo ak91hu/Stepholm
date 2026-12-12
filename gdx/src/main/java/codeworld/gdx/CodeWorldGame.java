@@ -171,6 +171,13 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(s);
                 break;
             }
+            case "level-execute": {
+                Level exec = LevelCatalog.byId("T04-L1");
+                ArrayLevelScreen s = new ArrayLevelScreen(this, exec, Mode.EXECUTE, true);
+                s.snap();
+                show(s);
+                break;
+            }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }

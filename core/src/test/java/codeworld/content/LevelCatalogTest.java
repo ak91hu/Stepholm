@@ -68,11 +68,10 @@ class LevelCatalogTest {
         assertThat(LevelCatalog.exists("T03-L3")).isTrue();
         assertThat(LevelCatalog.exists("T02-L1")).isTrue();
         for (Level l : LevelCatalog.all()) {
-            if (l.topic() == Topic.T03) {
-                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT);
-            } else if (l.topic() == Topic.T01 || l.topic() == Topic.T02) {
+            if (l.topic() == Topic.T01 || l.topic() == Topic.T02) {
                 assertThat(l.modes()).isNotEmpty().isSubsetOf(List.of(Mode.WATCH, Mode.PREDICT));
             } else {
+                // S2-02: EXECUTE from T03 (insertion key traffic) through T09.
                 assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE);
             }
             assertThat(l.titleKey()).isEqualTo("level." + l.id() + ".title");

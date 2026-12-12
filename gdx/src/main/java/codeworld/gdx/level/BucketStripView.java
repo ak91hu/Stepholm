@@ -19,8 +19,34 @@ public final class BucketStripView {
     /** Buckets of BUCKET-SORT. */
     public static final int PADS = 10;
 
+    /** Row height of the bucket lists. */
+    public static final float ROW_H = 26f;
+
     /** Rows shown per pad before the overflow ellipsis. */
     public static final int ROWS = 6;
+
+    /** Top label row of the pads. */
+    public static float headY(Rect panel) {
+        return panel.top() - 20;
+    }
+
+    /**
+     * Pad and key row at design point ({@code x, y}): {@code [bucket, row]}, row 0 is the
+     * newest key; or null when the point is on no pad. Points below the keys still belong
+     * to the pad (row grows past the list end).
+     */
+    public static int[] padHit(Rect panel, float x, float y) {
+        float col = panel.w() / PADS;
+        int b = (int) Math.floor((x - panel.x()) / col);
+        if (b < 0 || b >= PADS) {
+            return null;
+        }
+        int row = (int) Math.floor((headY(panel) - 34 - y) / ROW_H);
+        if (row < 0 || y < panel.y()) {
+            return null;
+        }
+        return new int[] {b, row};
+    }
 
     private static final Color FILL = new Color(1, 1, 1, 0.06f);
     private static final Color FRAME = new Color(1, 1, 1, 0.35f);
@@ -46,28 +72,27 @@ public final class BucketStripView {
         Palette p = services.palette;
         char sep = separator(services);
         float col = panel.w() / PADS;
-        float headY = panel.top() - 20;
-        float rowH = 26;
+        float head = headY(panel);
         for (int b = 0; b < PADS; b++) {
             float x = panel.x() + b * col;
             boolean hot = b == focus;
-            draw.text(services.heading, services.msg().number(b), x, headY, col,
+            draw.text(services.heading, services.msg().number(b), x, head, col,
                     hot ? p.mark(MarkKind.EXAMINED) : p.text, Align.center);
             draw.batch.end();
             draw.beginShapes();
-            draw.roundFrame(x + 3, panel.y() + 8, col - 6, headY - 30 - panel.y(), 7, hot ? 3f : 1.5f,
+            draw.roundFrame(x + 3, panel.y() + 8, col - 6, head - 30 - panel.y(), 7, hot ? 3f : 1.5f,
                     hot ? p.mark(MarkKind.EXAMINED) : FRAME);
             draw.endShapes();
             draw.batch.begin();
             int[] keys = b < buckets.length ? buckets[b] : new int[0];
             int shown = Math.min(keys.length, ROWS);
             for (int r = 0; r < shown; r++) {
-                float y = headY - 34 - r * rowH;
+                float y = head - 34 - r * ROW_H;
                 draw.text(services.small, Hundredths.format(keys[keys.length - 1 - r], sep), x,
                         y, col, p.text, Align.center);
             }
             if (keys.length > ROWS) {
-                draw.text(services.small, "…", x, headY - 34 - ROWS * rowH, col, p.textSecondary,
+                draw.text(services.small, "…", x, head - 34 - ROWS * ROW_H, col, p.textSecondary,
                         Align.center);
             }
         }

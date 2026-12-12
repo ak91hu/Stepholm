@@ -215,6 +215,13 @@ public final class Hud {
         draw.batch.begin();
     }
 
+    /** Cell rectangle of main-array cell {@code c} (used for drawing and tap hit-testing). */
+    public static Rect stripCell(int n, int c) {
+        Rect r = STRIP;
+        float cell = Math.min(72, (r.w() - 120) / n);
+        return new Rect(r.x() + 70 + c * cell + 3, r.y() + 46, cell - 6, 62);
+    }
+
     /** The abstract array (textbook figure): cells with values, hole, marks and 1-based indices. */
     public void strip(ArrayView v) {
         Rect r = STRIP;
@@ -227,21 +234,22 @@ public final class Hud {
         draw.batch.end();
         draw.beginShapes();
         for (int c = 0; c < n; c++) {
-            float x = x0 + c * cell;
+            Rect box = stripCell(n, c);
+            float x = box.x() - 3;
             MarkKind m = v.mark(c);
             boolean hole = v.keyHeld() && c == v.hole();
             Color fill = c < v.sortedUpTo() && !v.finished() ? tmp.set(p.ok.r, p.ok.g, p.ok.b, 0.10f) : tmp.set(1, 1, 1, 0.06f);
             if (!hole) {
-                draw.roundRect(x + 3, y0, cell - 6, ch, 7, fill);
+                draw.roundRect(box.x(), box.y(), box.w(), box.h(), 7, fill);
             }
             if (hole) {
-                draw.dashedRect(x + 3, y0, cell - 6, ch, 2.5f, 7, p.key);
+                draw.dashedRect(box.x(), box.y(), box.w(), box.h(), 2.5f, 7, p.key);
             } else {
                 Color border = m == null ? tmp.set(1, 1, 1, 0.35f) : p.mark(m);
-                draw.roundFrame(x + 3, y0, cell - 6, ch, 7, m == null ? 1.5f : 3f, border);
+                draw.roundFrame(box.x(), box.y(), box.w(), box.h(), 7, m == null ? 1.5f : 3f, border);
             }
             if (m != null) {
-                draw.marker(m, x + cell / 2, y0 + ch + 14, 14, p.mark(m));
+                draw.marker(m, box.cx(), y0 + ch + 14, 14, p.mark(m));
             }
         }
         if (v.sortedUpTo() > 0 && !v.finished()) {
@@ -252,7 +260,8 @@ public final class Hud {
         draw.endShapes();
         draw.batch.begin();
         for (int c = 0; c < n; c++) {
-            float x = x0 + c * cell;
+            Rect box = stripCell(n, c);
+            float x = box.x() - 3;
             boolean hole = v.keyHeld() && c == v.hole();
             if (!hole) {
                 MarkKind m = v.mark(c);

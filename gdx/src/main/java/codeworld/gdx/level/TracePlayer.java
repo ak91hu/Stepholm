@@ -267,4 +267,17 @@ public final class TracePlayer {
         motion = null;
         animStep = null;
     }
+
+    /**
+     * Animates an already-applied step without touching the session (a correct EXECUTE
+     * action advances the session first, then plays). Fires the step sound via the listener.
+     */
+    public void playStep(Step step, boolean forward) {
+        anim = 1f;
+        motion = null;
+        animStep = null;
+        if (step != null) {
+            start(step, forward);
+        }
+    }
 }

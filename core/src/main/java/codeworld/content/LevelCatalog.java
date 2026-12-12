@@ -52,7 +52,6 @@ public final class LevelCatalog {
     /** Fixed seed of T09-L3 (crowded buckets). */
     public static final long SEED_T09_3 = 91_003L;
 
-    private static final List<Mode> WATCH_PREDICT = List.of(Mode.WATCH, Mode.PREDICT);
     private static final List<Mode> ALL_PLAY = List.of(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE);
     private static final List<Mode> WATCH = List.of(Mode.WATCH);
     private static final List<Mode> PREDICT = List.of(Mode.PREDICT);
@@ -145,7 +144,7 @@ public final class LevelCatalog {
     }
 
     private static Level array(String id, Topic topic, String algorithmId, int[] input, long seed) {
-        return new Level(id, topic, algorithmId, new LevelInput.IntArray(input), seed, WATCH_PREDICT);
+        return new Level(id, topic, algorithmId, new LevelInput.IntArray(input), seed, ALL_PLAY);
     }
 
     public static List<Level> forTopic(Topic topic) {
