@@ -55,7 +55,7 @@ public final class StepJudge {
      * {@code execute.wrong.<action type>} when no model plays it. Errors never end the session.
      */
     public static Verdict judgeExecute(Step expected, PlayerAction action, List<BuggyModel> models,
-            int[] input) {
+            Object input) {
         Objects.requireNonNull(expected, "expected");
         Objects.requireNonNull(action, "action");
         if (action.matches(expected)) {

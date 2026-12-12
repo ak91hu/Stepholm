@@ -8,8 +8,8 @@ public enum Mode {
     PREDICT(true),
     /** Execute: the player performs every step (Sprint 2). */
     EXECUTE(true),
-    /** Challenge: weighted operation budget (Sprint 3). */
-    CHALLENGE(false);
+    /** Challenge: weighted operation budget (Sprint 3); offered only by the levels S3-07 marks. */
+    CHALLENGE(true);
 
     private final boolean available;
 

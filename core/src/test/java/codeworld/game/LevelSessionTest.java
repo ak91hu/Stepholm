@@ -250,7 +250,7 @@ class LevelSessionTest {
         assertThat(Mode.WATCH.isAvailable()).isTrue();
         assertThat(Mode.PREDICT.isAvailable()).isTrue();
         assertThat(Mode.EXECUTE.isAvailable()).isTrue();
-        assertThat(Mode.CHALLENGE.isAvailable()).isFalse();
+        assertThat(Mode.CHALLENGE.isAvailable()).isTrue();
     }
 
     @Test
