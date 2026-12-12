@@ -31,6 +31,8 @@ public final class SectorMapScreen extends BaseScreen {
     private static final float CARD_W = 300;
     private static final float CARD_H = 186;
     private static final Rect DETAIL = new Rect(1030, 330, 540, 440);
+    /** Growth-lab button under the detail panel (same size as the plaques above it). */
+    private static final Rect LAB = new Rect(1270, 210, 300, 100);
     private static final Mode[] MODES = {Mode.WATCH, Mode.PREDICT};
     private static final float ROW = 48;
     private static final float MODE_BTN = 56;
@@ -143,12 +145,22 @@ public final class SectorMapScreen extends BaseScreen {
                         return true;
                     }
                 }
+                if (tmp.x >= LAB.x() && tmp.x <= LAB.right() && tmp.y >= LAB.y() && tmp.y <= LAB.top()) {
+                    services.play("ui_click");
+                    game.showLab();
+                    return true;
+                }
                 return false;
             }
         });
     }
 
     private boolean key(int keycode) {
+        if (keycode == Input.Keys.L) {
+            services.play("ui_click");
+            game.showLab();
+            return true;
+        }
         if (levelsOpen) {
             switch (keycode) {
                 case Input.Keys.UP:
@@ -256,6 +268,10 @@ public final class SectorMapScreen extends BaseScreen {
         }
         layout(Sector.values()[focus]);
         detail(Sector.values()[focus]);
+        surfaces.glass(draw.batch, LAB.x(), LAB.y(), LAB.w(), LAB.h(), true, 1f);
+        draw.text(services.body, msg().get("hud.lab.title"), LAB.x() + 70, LAB.cy() + 11, LAB.w() - 90, p.text,
+                Align.left);
+        surfaces.button(draw.batch, LAB.x() + 40, LAB.cy(), 60, "normal", 1f);
         draw.text(services.small, msg().get(levelsOpen ? "map.levelHint" : "map.hint"), 40, 120, 960, p.textSecondary, Align.left);
         draw.batch.end();
         draw.beginShapes();

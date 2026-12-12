@@ -14,6 +14,7 @@ import codeworld.gdx.audio.MusicEngine;
 import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
+import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
 import codeworld.gdx.screen.SectorMapScreen;
 import codeworld.gdx.screen.SettingsScreen;
@@ -178,6 +179,30 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(s);
                 break;
             }
+            case "growth-race": {
+                show(new GrowthLabScreen(this));
+                break;
+            }
+            case "growth-order": {
+                GrowthLabScreen lab = new GrowthLabScreen(this);
+                lab.openTab(1);
+                show(lab);
+                break;
+            }
+            case "growth-claims": {
+                GrowthLabScreen lab = new GrowthLabScreen(this);
+                lab.openTab(2);
+                show(lab);
+                break;
+            }
+            case "growth-t01": {
+                Level race = LevelCatalog.byId("T01-L3");
+                ArrayLevelScreen s = new ArrayLevelScreen(this, race, Mode.PREDICT, true);
+                s.fastForward(ss -> ss.state() == SessionState.AWAITING_PREDICTION);
+                s.snap();
+                show(s);
+                break;
+            }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }
@@ -250,6 +275,13 @@ public class CodeWorldGame extends ApplicationAdapter {
         musicLevel = level;
         musicMode = mode;
         show(new ArrayLevelScreen(this, level, mode, false));
+    }
+
+    /** The growth laboratory (S2-09): practice screen outside the sectors. */
+    public void showLab() {
+        musicLevel = null;
+        musicMode = null;
+        show(new GrowthLabScreen(this));
     }
 
     /** Drives the music engine from the visible screen (story S2-23); silent in probes. */
