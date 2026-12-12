@@ -8,7 +8,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 import java.util.stream.LongStream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -77,8 +77,8 @@ class TraceMemoryTest {
     }
 
     static Trace randomRun(long seed, List<Model> expected) {
-        SplittableRandom r = new SplittableRandom(seed);
-        SplittableRandom pivots = new SplittableRandom(seed ^ 0x5DEECE66DL);
+        SeededRandom r = new SeededRandom(seed);
+        SeededRandom pivots = new SeededRandom(seed ^ 0x5DEECE66DL);
         int n = 1 + r.nextInt(10);
         int[] initial = SeededInputs.randomArray(n, -9, 30, seed);
         TraceRecorder rec = new TraceRecorder();
@@ -109,7 +109,7 @@ class TraceMemoryTest {
         return rec.finish("RANDOM-OPS", seed, initial);
     }
 
-    private static int value(SplittableRandom r) {
+    private static int value(SeededRandom r) {
         return r.nextInt(8) == 0 ? TracedIntArray.SENTINEL : r.nextInt(-9, 31);
     }
 
@@ -117,7 +117,7 @@ class TraceMemoryTest {
         return name.startsWith("B[") ? a.bucket(ArrayState.bucketIndex(name)) : views.get(name);
     }
 
-    private static void perform(SplittableRandom r, SplittableRandom pivots, TracedIntArray a, Model m,
+    private static void perform(SeededRandom r, SeededRandom pivots, TracedIntArray a, Model m,
                                 Map<String, TracedAuxArray> views) {
         int n = m.a.length;
         int i = r.nextInt(n);
@@ -336,7 +336,7 @@ class TraceMemoryTest {
         c.store(2, 1);
         a.setRegister(2, 3);
         a.call("MERGE-SORT", 0, 2);
-        assertThat(a.randomIndex(new SplittableRandom(1), 0, 2)).isBetween(0, 2);
+        assertThat(a.randomIndex(new SeededRandom(1), 0, 2)).isBetween(0, 2);
         a.ret("MERGE-SORT", 0, 2);
         a.free("C");
         Trace t = rec.finish("X", 1, new int[] {7, 3, 5});

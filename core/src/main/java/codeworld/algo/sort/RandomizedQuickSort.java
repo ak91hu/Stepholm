@@ -4,7 +4,7 @@ import codeworld.algo.Algorithm;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceRecorder;
 import codeworld.algo.trace.TracedIntArray;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /**
  * CLRS (2nd ed.) RANDOMIZED-QUICKSORT (Véletlen-gyorsrendezés) with RANDOMIZED-PARTITION (Véletlen-feloszt):
@@ -20,7 +20,7 @@ import java.util.SplittableRandom;
  * 3        RANDOMIZED-QUICKSORT(A, p, q − 1)
  * 4        RANDOMIZED-QUICKSORT(A, q + 1, r)
  * </pre>
- * RANDOM comes from {@code SplittableRandom(seed)} and is recorded as a {@code RandomPick} step, so the
+ * RANDOM comes from {@code SeededRandom(seed)} and is recorded as a {@code RandomPick} step, so the
  * same seed always gives the same pivots. PARTITION, its registers and decisions are those of {@link QuickSort}.
  */
 public final class RandomizedQuickSort implements Algorithm<int[]> {
@@ -38,7 +38,7 @@ public final class RandomizedQuickSort implements Algorithm<int[]> {
     @Override
     public Trace run(int[] input, long seed) {
         TraceRecorder rec = new TraceRecorder();
-        QuickSort.sort(new TracedIntArray(input, rec), rec, input.clone(), new SplittableRandom(seed), 0,
+        QuickSort.sort(new TracedIntArray(input, rec), rec, input.clone(), new SeededRandom(seed), 0,
                 input.length - 1);
         return rec.finish(ID, seed, input);
     }

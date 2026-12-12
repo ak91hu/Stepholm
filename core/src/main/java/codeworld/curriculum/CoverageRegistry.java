@@ -27,28 +27,50 @@ public final class CoverageRegistry {
         for (Topic t : Topic.values()) {
             map.put(t, new Entry(CoverageLevel.NONE, Evidence.none()));
         }
-        map.put(Topic.T01, new Entry(CoverageLevel.ENGINE,
+        // T01/T02 have no executable algorithm (decision 0008/7): no EXECUTE levels declared,
+        // and the catalog offers WATCH/PREDICT races only (the gate checks both sides).
+        map.put(Topic.T01, new Entry(CoverageLevel.COMPLETE,
                 new Evidence("codeworld.growth.GrowthRace",
-                        List.of("codeworld.growth.GrowthRaceTest", "codeworld.growth.GrowthQuestionsTest"),
-                        List.of("T01-L1", "T01-L2", "T01-L3"))));
-        map.put(Topic.T02, new Entry(CoverageLevel.ENGINE,
+                        List.of("codeworld.growth.GrowthRaceTest", "codeworld.growth.GrowthQuestionsTest",
+                                "codeworld.learn.EfficiencyGeneratorTest"),
+                        List.of("T01-L1", "T01-L2", "T01-L3"),
+                        "codeworld.learn.EfficiencyGenerator", "codeworld.learn.EfficiencyGeneratorTest",
+                        List.of())));
+        map.put(Topic.T02, new Entry(CoverageLevel.COMPLETE,
                 new Evidence("codeworld.growth.AsymptoticOrder",
-                        List.of("codeworld.growth.GrowthOrderTest", "codeworld.growth.RatioTest"),
-                        List.of("T02-L1", "T02-L2", "T02-L3"))));
-        map.put(Topic.T03, new Entry(CoverageLevel.PLAYABLE, new Evidence(
+                        List.of("codeworld.growth.GrowthOrderTest", "codeworld.growth.RatioTest",
+                                "codeworld.learn.AsymptoticGeneratorTest"),
+                        List.of("T02-L1", "T02-L2", "T02-L3"),
+                        "codeworld.learn.AsymptoticGenerator", "codeworld.learn.AsymptoticGeneratorTest",
+                        List.of())));
+        map.put(Topic.T03, new Entry(CoverageLevel.COMPLETE, new Evidence(
                 "codeworld.algo.sort.InsertionSort",
                 List.of("codeworld.algo.sort.InsertionSortTest",
                         "codeworld.game.LevelSessionTest",
                         "codeworld.learn.InsertionSortGeneratorTest",
                         "codeworld.content.LevelCatalogTest"),
+                List.of("T03-L1", "T03-L2", "T03-L3"),
+                "codeworld.learn.InsertionSortGenerator", "codeworld.learn.InsertionSortGeneratorTest",
                 List.of("T03-L1", "T03-L2", "T03-L3"))));
-        map.put(Topic.T04, playable("MergeSort", "MergeSortTest", "T04"));
-        map.put(Topic.T05, playable("HeapSort", "HeapSortTest", "T05"));
-        map.put(Topic.T06, playable("QuickSort", "QuickSortTest", "T06"));
-        map.put(Topic.T07, playable("CountingSort", "CountingSortTest", "T07"));
-        map.put(Topic.T08, playable("RadixSort", "RadixSortTest", "T08"));
-        map.put(Topic.T09, playable("BucketSort", "BucketSortTest", "T09"));
+        map.put(Topic.T04, complete("MergeSort", "MergeSortTest", "T04", "MergeSort"));
+        map.put(Topic.T05, complete("HeapSort", "HeapSortTest", "T05", "HeapSort"));
+        map.put(Topic.T06, complete("QuickSort", "QuickSortTest", "T06", "QuickSort"));
+        map.put(Topic.T07, complete("CountingSort", "CountingSortTest", "T07", "CountingSort"));
+        map.put(Topic.T08, complete("RadixSort", "RadixSortTest", "T08", "RadixSort"));
+        map.put(Topic.T09, complete("BucketSort", "BucketSortTest", "T09", "BucketSort"));
         return new CoverageRegistry(map);
+    }
+
+    /** COMPLETE entry of a sorting topic: engine tests, the Predict/Execute tests, the generator. */
+    private static Entry complete(String algorithm, String algoTest, String topic, String generator) {
+        return new Entry(CoverageLevel.COMPLETE, new Evidence(SORT + algorithm,
+                List.of(SORT + algoTest, "codeworld.learn.SortingBuggyModelsTest",
+                        "codeworld.content.LevelCatalogTest", "codeworld.content.SortingLevelsTest",
+                        "codeworld.learn." + generator + "GeneratorTest"),
+                List.of(topic + "-L1", topic + "-L2", topic + "-L3"),
+                "codeworld.learn." + generator + "Generator",
+                "codeworld.learn." + generator + "GeneratorTest",
+                List.of(topic + "-L1", topic + "-L2", topic + "-L3")));
     }
 
     /** PLAYABLE entry of a sorting topic: engine tests plus the level and Predict/Execute tests. */
@@ -56,16 +78,7 @@ public final class CoverageRegistry {
         return new Entry(CoverageLevel.PLAYABLE, new Evidence(SORT + algorithm,
                 List.of(SORT + algoTest, "codeworld.learn.SortingBuggyModelsTest",
                         "codeworld.content.LevelCatalogTest", "codeworld.content.SortingLevelsTest"),
-                List.of(topic + "-L1", topic + "-L2", topic + "-L3")));
-    }
-
-    /** ENGINE entry of an algorithm of {@code codeworld.algo.sort} with its test classes, no levels yet. */
-    private static Entry engine(String algorithm, String... tests) {
-        List<String> testClasses = new ArrayList<>();
-        for (String t : tests) {
-            testClasses.add(SORT + t);
-        }
-        return new Entry(CoverageLevel.ENGINE, new Evidence(SORT + algorithm, testClasses, List.of()));
+                List.of(topic + "-L1", topic + "-L2", topic + "-L3"), "", "", List.of()));
     }
 
     /** Registry built from explicit entries (missing topics are NONE); used by tests. */

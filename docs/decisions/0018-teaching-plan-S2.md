@@ -1,6 +1,6 @@
 # 0018 – Tanítási terv T01–T09 oktatói jóváhagyásra (S2-20)
 
-Dátum: 2026-12-12 · Story: S2-20 (content-author) · Állapot: Jóváhagyásra vár
+Dátum: 2026-12-12 · Story: S2-20 (content-author) · Állapot: Jóváhagyva (felhasználó, 2026-12-12)
 
 ## Kontextus
 

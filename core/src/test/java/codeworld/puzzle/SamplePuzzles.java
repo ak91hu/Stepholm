@@ -2,7 +2,7 @@ package codeworld.puzzle;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /**
  * Test-only sample tasks (never registered in production): counting box groups whose numbers add
@@ -50,7 +50,7 @@ final class SamplePuzzles {
     static InputGenerator generator(Config c) {
         return (seed, level) -> {
             int n = level == SizeLevel.EXAMPLE ? c.exampleN() : c.fullN();
-            SplittableRandom r = new SplittableRandom(seed);
+            SeededRandom r = new SeededRandom(seed);
             StringBuilder sb = new StringBuilder();
             sb.append(n).append('\n');
             for (int i = 0; i < n; i++) {

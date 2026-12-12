@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /**
  * Integer array whose every access is recorded as a {@link Step}. Algorithms never touch the
@@ -185,7 +185,7 @@ public final class TracedIntArray {
     }
 
     /** RANDOM(p, r) from the run's seeded generator, recorded as {@link Step.RandomPick}. */
-    public int randomIndex(SplittableRandom random, int p, int r) {
+    public int randomIndex(SeededRandom random, int p, int r) {
         int index = p + random.nextInt(r - p + 1);
         recorder.record(new Step.RandomPick(p, r, index));
         return index;

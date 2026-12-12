@@ -4,7 +4,7 @@
  *
  * <p>Only the JDK and {@code codeworld.util} (JSON reader, resource loading) are used; in
  * particular there is no dependency on the game, content or rendering packages. All randomness
- * comes from {@link java.util.SplittableRandom} (spec 4.4), so the same (puzzle, seed, level)
+ * comes from {@link codeworld.util.SeededRandom} (spec 4.4, SplittableRandom-compatible), so the same (puzzle, seed, level)
  * always yields byte-identical input and answers.
  */
 package codeworld.puzzle;

@@ -23,7 +23,7 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-18 | Adaptív motor, Gyakorlópálya-session, adaptív szimuláció (D2) | algo-engineer | DONE | qa PASS, P 0.7455/0.7534/0.8185, θ-hiba ≤0.39 |
 | S2-10 | Kvízmodell és kvízbank, T01/T02 szintszövegek | content-author | DONE | qa PASS, 27+27 kérdés |
 | S2-11 | Szintek és tévhitek T04–T09 | content-author | DONE | qa PASS, 0017 döntés |
-| S2-20 | Tanítási terv T01–T09 oktatói jóváhagyásra (D2) | content-author | DONE | Jóváhagyásra vár (csak a felhasználó hagyhatja jóvá); D1: 7 EFF/ASY buggy-kulcs szövege hiányzik → pótlás HU/EN + teszt; D2: T03-L1…L3 EXECUTE hiányzik → T03-L1 EXECUTE vagy értelmezés-rögzítés; D3: kvíz+tévhit reviewer placeholderek → anyanyelvi átnézés |
+| S2-20 | Tanítási terv T01–T09 oktatói jóváhagyásra (D2) | content-author | DONE | Jóváhagyva (felhasználó, 2026-12-12). Követett megjegyzések: D1: 7 EFF/ASY buggy-kulcs szövege hiányzik → pótlás HU/EN + teszt; D3: kvíz+tévhit reviewer placeholderek → anyanyelvi átnézés. D2 megoldva (T03 EXECUTE kész, S2-02). |
 | S2-F1 | Feladatműhely-keret (core codeworld.puzzle), sablonok, puzzleGate | puzzle-designer | DONE | qa PASS, 29 teszt zöld |
 | S2-F2 | P01 Vágányfoglalás (K04), HU/EN, arany adatok | puzzle-designer | DONE | qa PASS, puzzleGate 1 puzzle |
 | S2-21 | Web: Wasm GC build, funkciódetektálás (P2) | platform-engineer | DONE | check zöld; webDist js+wasm egy index.html-lel; 0019-web-wasm-gc döntés, méretek: js 5.3MB wasm 4.5MB |
@@ -36,8 +36,8 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-19 | Gyakorlópálya képernyő | gdx-engineer | DONE | check zöld; practice-yard probe-kapu zöld; 0024 döntés |
 | S2-31 | Feladatműhely képernyő (S21), Saját kód | gdx-engineer | DONE | check zöld; workshop-plan HU+EN probe-kapu zöld; 0025 döntés |
 | S2-29 | Főmenü és szektortérkép az új renderekkel, menütéma | gdx-engineer | DONE | check zöld; menu/sector-map/settings probe-kapu zöld; 0026 döntés |
-| S2-30 | Sprint 2 kapu: COMPLETE-bizonyíték, terv-jóváhagyás, szimuláció | build-engineer | TODO | |
-| S2-12 | Probe-képek, lefedettségi riport | gdx-engineer | TODO | |
+| S2-30 | Sprint 2 kapu: COMPLETE-bizonyíték, terv-jóváhagyás, szimuláció | build-engineer | DONE | kapu zöld a tanítási terv jóváhagyásáig (megadva: kapu OK S2); SeededRandom a webes buildhez; 0027 döntés |
+| S2-12 | Probe-képek, lefedettségi riport | gdx-engineer | DONE | 8 S2-kép + 11 S1-kép újragenerálva, kapuval; gate-S2.md; README; coverage COMPLETE; 0027 döntés |
 
 Státuszok: TODO, IN_PROGRESS, DONE, BLOCKED (ok a megjegyzésben). A story-k a táblázat sorrendjében (függőségi sorrend) készülnek.
 

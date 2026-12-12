@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -71,7 +71,7 @@ class SortingBuggyModelsTest {
 
     /** Chapter-12 input for one seed: ranges from the T04–T09 rows of the teaching plan. */
     static int[] inputFor(String topic, long seed) {
-        SplittableRandom r = new SplittableRandom(seed * 0x9E3779B97F4A7C15L + topic.hashCode());
+        SeededRandom r = new SeededRandom(seed * 0x9E3779B97F4A7C15L + topic.hashCode());
         if ("T04".equals(topic)) {
             return randomArray(r, 6 + r.nextInt(11), 1, 4);
         }
@@ -96,7 +96,7 @@ class SortingBuggyModelsTest {
         return randomArray(r, sizes[(int) (seed % sizes.length)], 0, 99);
     }
 
-    private static int[] randomArray(SplittableRandom r, int n, int min, int max) {
+    private static int[] randomArray(SeededRandom r, int n, int min, int max) {
         int[] a = new int[n];
         for (int i = 0; i < n; i++) {
             a[i] = min + r.nextInt(max - min + 1);

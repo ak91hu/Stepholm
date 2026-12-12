@@ -13,7 +13,7 @@ import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /**
  * T02 task generator: order of a function pair (LESS/THETA/GREATER as 0/1/2) plus the truth of one
@@ -74,7 +74,7 @@ public final class AsymptoticGenerator implements TaskGenerator {
             must.add(Case.valueOf(c.name()));
         }
         for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-            SplittableRandom r = new SplittableRandom(seed * 0x9E3779B97F4A7C15L + attempt * 1_000_003L + version());
+            SeededRandom r = new SeededRandom(seed * 0x9E3779B97F4A7C15L + attempt * 1_000_003L + version());
             GrowthFunction[] pair = draw(r, must);
             if (pair == null) {
                 continue;
@@ -108,7 +108,7 @@ public final class AsymptoticGenerator implements TaskGenerator {
         }
         List<DecisionPoint> decisions = new ArrayList<>();
         List<List<Choice>> choices = new ArrayList<>();
-        SplittableRandom order = new SplittableRandom(seed ^ 0x5DEECE66DL);
+        SeededRandom order = new SeededRandom(seed ^ 0x5DEECE66DL);
         int decoys = 0;
         for (int p = 0; p < ref.size(); p++) {
             DecisionKind kind = p == 0 ? DecisionKind.ASY_ORDER : DecisionKind.ASY_CLAIM;
@@ -169,7 +169,7 @@ public final class AsymptoticGenerator implements TaskGenerator {
     }
 
     /** Draws a pair for the forced case, or a seeded family when nothing is forced; null if torn. */
-    static GrowthFunction[] draw(SplittableRandom r, Set<Case> must) {
+    static GrowthFunction[] draw(SeededRandom r, Set<Case> must) {
         if (must.size() > 1) {
             return null;
         }
@@ -181,7 +181,7 @@ public final class AsymptoticGenerator implements TaskGenerator {
         };
     }
 
-    private static GrowthFunction[] logPair(SplittableRandom r) {
+    private static GrowthFunction[] logPair(SeededRandom r) {
         int[] bases = {2, 3, 10};
         int a = bases[r.nextInt(bases.length)];
         int b = bases[r.nextInt(bases.length)];
@@ -196,11 +196,11 @@ public final class AsymptoticGenerator implements TaskGenerator {
         return new GrowthFunction[] {g, f};
     }
 
-    private static GrowthFunction scaledLog(SplittableRandom r, int base) {
+    private static GrowthFunction scaledLog(SeededRandom r, int base) {
         return GrowthFunction.product(GrowthFunction.constant(2 + r.nextInt(3)), GrowthFunction.log(base));
     }
 
-    private static GrowthFunction[] nlogPair(SplittableRandom r) {
+    private static GrowthFunction[] nlogPair(SeededRandom r) {
         GrowthFunction nlogn = GrowthFunction.product(GrowthFunction.n(), GrowthFunction.lg());
         GrowthFunction near = GrowthFunction.power(101, 100);
         if (r.nextBoolean()) {
@@ -209,7 +209,7 @@ public final class AsymptoticGenerator implements TaskGenerator {
         return new GrowthFunction[] {near, nlogn};
     }
 
-    private static GrowthFunction[] sameClass(SplittableRandom r) {
+    private static GrowthFunction[] sameClass(SeededRandom r) {
         GrowthFunction[][] options = {
             {
                 GrowthFunction.sum(GrowthFunction.product(GrowthFunction.constant(3), GrowthFunction.power(2)),
@@ -237,7 +237,7 @@ public final class AsymptoticGenerator implements TaskGenerator {
     }
 
     /** One claim kind, two when the difficulty asks for at least three decisions. */
-    static List<Claim.Kind> pickKinds(SplittableRandom r, Difficulty d) {
+    static List<Claim.Kind> pickKinds(SeededRandom r, Difficulty d) {
         Claim.Kind first = Claim.Kind.values()[r.nextInt(Claim.Kind.values().length)];
         if (claimCount(d) < 2) {
             return List.of(first);

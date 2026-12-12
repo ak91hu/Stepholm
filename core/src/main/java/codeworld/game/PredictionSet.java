@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /** The 2–4 options shown at one decision point: the correct one plus misconception-based wrong ones. */
 public final class PredictionSet {
@@ -126,7 +126,7 @@ public final class PredictionSet {
     }
 
     private static void shuffle(List<Option> list, DecisionPoint d, long seed) {
-        SplittableRandom r = new SplittableRandom(seed * 31 + d.stepIndex() * 7L + d.kind().ordinal());
+        SeededRandom r = new SeededRandom(seed * 31 + d.stepIndex() * 7L + d.kind().ordinal());
         for (int i = list.size() - 1; i > 0; i--) {
             int k = r.nextInt(i + 1);
             Option t = list.get(i);

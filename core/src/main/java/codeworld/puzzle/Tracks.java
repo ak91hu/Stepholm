@@ -5,14 +5,14 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /**
  * P01 Vágányfoglalás (spec 3.12, K04): occupied track sections and axle counters. Part 1 counts
  * how many counters fall on an occupied section; part 2 asks for the longest free stretch of a
  * huge line, which only interval arithmetic can answer.
  *
- * <p>The generator uses {@link SplittableRandom} (spec 4.4) with the same input format and size
+ * <p>The generator uses {@link SeededRandom} (spec 4.4) with the same input format and size
  * levels as the {@code tools/puzzles/workshop.py} prototype. The prototype's Python
  * {@code random} stream is deliberately not replicated (see {@code docs/decisions/0013-*}); its
  * example and full inputs are kept as gold fixtures instead.
@@ -93,7 +93,7 @@ public final class Tracks {
         Objects.requireNonNull(puzzleId, "puzzleId");
         Sizes sizes = sizesOf(level);
         double[] lens = level == SizeLevel.EXAMPLE ? EXAMPLE_LENS : FULL_LENS;
-        SplittableRandom rng = new SplittableRandom(seed);
+        SeededRandom rng = new SeededRandom(seed);
         StringBuilder out = new StringBuilder();
         for (int i = 0; i < sizes.reservations(); i++) {
             long a = rng.nextLong(sizes.span());

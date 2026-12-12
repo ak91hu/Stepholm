@@ -13,7 +13,7 @@ import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 import java.util.TreeMap;
 
 /**
@@ -75,7 +75,7 @@ public final class QuickSortGenerator implements TaskGenerator {
             must.add(Case.valueOf(c.name()));
         }
         for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-            SplittableRandom r = new SplittableRandom(seed * 0x9E3779B97F4A7C15L + attempt * 1_000_003L + version());
+            SeededRandom r = new SeededRandom(seed * 0x9E3779B97F4A7C15L + attempt * 1_000_003L + version());
             int[] input = draw(r, d, must);
             Task t = tryBuild(input, seed, d, must);
             if (t != null) {
@@ -112,7 +112,7 @@ public final class QuickSortGenerator implements TaskGenerator {
         List<DecisionPoint> decisions = new ArrayList<>();
         List<List<Choice>> choices = new ArrayList<>();
         int decoys = 0;
-        SplittableRandom order = new SplittableRandom(seed ^ 0x5DEECE66DL);
+        SeededRandom order = new SeededRandom(seed ^ 0x5DEECE66DL);
         for (var e : byStep.entrySet()) {
             int k = e.getKey();
             ArrayState pre = replayer.stateAt(k);
@@ -182,7 +182,7 @@ public final class QuickSortGenerator implements TaskGenerator {
         return c;
     }
 
-    static int[] draw(SplittableRandom r, Difficulty d, Set<Case> must) {
+    static int[] draw(SeededRandom r, Difficulty d, Set<Case> must) {
         int n = Math.max(7, Math.min(12, d.n()));
         int[] a = new int[n];
         if (must.contains(Case.SORTED_INPUT)) {

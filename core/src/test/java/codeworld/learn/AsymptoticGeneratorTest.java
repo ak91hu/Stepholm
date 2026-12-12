@@ -17,7 +17,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
@@ -285,7 +285,7 @@ class AsymptoticGeneratorTest {
         assertThat(AsymptoticGenerator.claimCount(new Difficulty(6, 99, 2, false))).isEqualTo(1);
         assertThat(AsymptoticGenerator.claimCount(new Difficulty(6, 99, 3, false))).isEqualTo(2);
         assertThat(AsymptoticGenerator.claimCount(new Difficulty(6, 99, 9, false))).isEqualTo(2);
-        java.util.SplittableRandom scratch = new SplittableRandom(42);
+        codeworld.util.SeededRandom scratch = new SeededRandom(42);
         for (int i = 0; i < 20; i++) {
             List<Claim.Kind> kinds = AsymptoticGenerator.pickKinds(scratch, new Difficulty(6, 99, 3, false));
             assertThat(kinds).hasSize(2).doesNotHaveDuplicates();

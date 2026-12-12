@@ -2,7 +2,8 @@ package codeworld.puzzle;
 
 /**
  * Generates the textual input of a puzzle from a seed. The same (seed, level) must always yield
- * the same bytes; randomness comes from {@link java.util.SplittableRandom} only (spec 4.4).
+ * the same bytes; randomness comes from {@link codeworld.util.SeededRandom} only (spec 4.4,
+ * SplittableRandom-compatible stream).
  */
 public interface InputGenerator {
 

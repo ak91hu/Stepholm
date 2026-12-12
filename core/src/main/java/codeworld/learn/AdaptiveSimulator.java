@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /**
  * Seeded simulation of adaptive practice (spec 5.6): simulated learners with a known
@@ -38,7 +38,7 @@ public final class AdaptiveSimulator {
     public static Result run(GeneratorRegistry registry, String topic, Learner learner, long seed,
             int days, int tasksPerDay, Instant start) {
         AdaptiveEngine engine = new AdaptiveEngine(registry, seed);
-        SplittableRandom answers = new SplittableRandom(seed ^ 0x5DEECE66DL);
+        SeededRandom answers = new SeededRandom(seed ^ 0x5DEECE66DL);
         TaskGenerator generator = registry.forTopic(topic);
         Map<String, SkillState> skills = new HashMap<>();
         Set<CaseId> covered = new HashSet<>();

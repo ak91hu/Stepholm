@@ -6,7 +6,7 @@ import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceRecorder;
 import codeworld.algo.trace.TracedIntArray;
 import java.util.List;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /**
  * CLRS (2nd ed.) QUICKSORT (Gyorsrendezés) with the textbook PARTITION (Feloszt), 0-based in the code:
@@ -75,7 +75,7 @@ public final class QuickSort implements Algorithm<int[]> {
      * QUICKSORT, or RANDOMIZED-QUICKSORT when {@code random} is given: then every partition is preceded by
      * RANDOM(p, r) and the exchange A[r] ↔ A[i] inside a RANDOMIZED-PARTITION frame.
      */
-    static void sort(TracedIntArray a, TraceRecorder rec, int[] shadow, SplittableRandom random, int p, int r) {
+    static void sort(TracedIntArray a, TraceRecorder rec, int[] shadow, SeededRandom random, int p, int r) {
         String proc = random == null ? ID : RandomizedQuickSort.ID;
         a.call(proc, p, r);
         if (p < r) {

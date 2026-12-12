@@ -14,7 +14,7 @@ import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 import java.util.TreeMap;
 
 /**
@@ -69,7 +69,7 @@ public final class BucketSortGenerator implements TaskGenerator {
             must.add(Case.valueOf(c.name()));
         }
         for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-            SplittableRandom r = new SplittableRandom(seed * 0x9E3779B97F4A7C15L + attempt * 1_000_003L + version());
+            SeededRandom r = new SeededRandom(seed * 0x9E3779B97F4A7C15L + attempt * 1_000_003L + version());
             int[] input = draw(r, d, must);
             Task t = tryBuild(input, seed, d, must);
             if (t != null) {
@@ -114,7 +114,7 @@ public final class BucketSortGenerator implements TaskGenerator {
         List<DecisionPoint> decisions = new ArrayList<>();
         List<List<Choice>> choices = new ArrayList<>();
         int decoys = 0;
-        SplittableRandom order = new SplittableRandom(seed ^ 0x5DEECE66DL);
+        SeededRandom order = new SeededRandom(seed ^ 0x5DEECE66DL);
         for (var e : byStep.entrySet()) {
             int k = e.getKey();
             ArrayState pre = replayer.stateAt(k);
@@ -185,7 +185,7 @@ public final class BucketSortGenerator implements TaskGenerator {
         return c;
     }
 
-    static int[] draw(SplittableRandom r, Difficulty d, Set<Case> must) {
+    static int[] draw(SeededRandom r, Difficulty d, Set<Case> must) {
         int n = Math.max(8, Math.min(12, d.n()));
         if (n == 10) {
             n = r.nextBoolean() ? 9 : 11;
@@ -199,7 +199,7 @@ public final class BucketSortGenerator implements TaskGenerator {
         return a;
     }
 
-    private static int[] uniform(SplittableRandom r, int n) {
+    private static int[] uniform(SeededRandom r, int n) {
         int[] a = new int[n];
         for (int i = 0; i < n; i++) {
             a[i] = r.nextInt(Hundredths.SCALE);
@@ -212,7 +212,7 @@ public final class BucketSortGenerator implements TaskGenerator {
      * clamping). The window spans at most 3 buckets, so some bucket holds ≥ 3 keys and most
      * buckets stay empty: both cases are covered.
      */
-    private static int[] clustered(SplittableRandom r, int n) {
+    private static int[] clustered(SeededRandom r, int n) {
         int center = 20 + r.nextInt(60);
         int half = 4 + r.nextInt(3);
         int[] a = new int[n];

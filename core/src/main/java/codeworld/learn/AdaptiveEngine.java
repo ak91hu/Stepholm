@@ -10,7 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /**
  * Adaptive task choice (spec 3.5, 4.8 step 2). Among the candidate topics the engine picks
@@ -84,13 +84,13 @@ public final class AdaptiveEngine {
             "T09", new Ladder(8, 12, 0));
 
     private final GeneratorRegistry registry;
-    private final SplittableRandom random;
+    private final SeededRandom random;
     private final Deque<String> recentTopics = new ArrayDeque<>();
     private final Map<InputKey, Instant> recentInputs = new LinkedHashMap<>();
 
     public AdaptiveEngine(GeneratorRegistry registry, long seed) {
         this.registry = registry;
-        this.random = new SplittableRandom(seed);
+        this.random = new SeededRandom(seed);
     }
 
     /**

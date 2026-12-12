@@ -20,7 +20,8 @@ class GateCheckTest {
         0, 0, 0, 10, 0, 0, 0, 5, 8, 6, 0, 0, 0};
 
     private static CoverageRegistry registry(CoverageLevel level, String algo, List<String> tests, List<String> levels) {
-        return CoverageRegistry.of(Map.of(Topic.T03, new CoverageRegistry.Entry(level, new Evidence(algo, tests, levels))));
+        return CoverageRegistry.of(Map.of(Topic.T03, new CoverageRegistry.Entry(level,
+                new Evidence(algo, tests, levels, "", "", List.of()))));
     }
 
     private static void xml(Path root, String cls, String attrs) throws Exception {
@@ -83,5 +84,101 @@ class GateCheckTest {
         probes(root, zero);
         assertThat(g.check(1, false)).hasSize(4).allMatch(f -> f.contains("empty image"));
         assertThat(g.check(1, true)).isEmpty();
+    }
+
+    private static CoverageRegistry completeRegistry(String algo, List<String> tests, List<String> levels,
+            String generator, String generatorTest, List<String> execute) {
+        Map<Topic, CoverageRegistry.Entry> entries = new java.util.EnumMap<>(Topic.class);
+        for (Topic t : List.of(Topic.T01, Topic.T02, Topic.T03, Topic.T04, Topic.T05, Topic.T06, Topic.T07,
+                Topic.T08, Topic.T09)) {
+            entries.put(t, new CoverageRegistry.Entry(CoverageLevel.COMPLETE,
+                    new Evidence(algo, tests, levels, generator, generatorTest, execute)));
+        }
+        return CoverageRegistry.of(entries);
+    }
+
+    private static GateCheck sprint2Gate(Path root, CoverageRegistry registry,
+            java.util.function.Function<Topic, List<String>> executeLevelsOf,
+            QuizCounts quiz) {
+        return new GateCheck(root, registry, id -> true, executeLevelsOf, quiz);
+    }
+
+    private static void simGreen(Path root) throws Exception {
+        xml(root, "codeworld.learn.AdaptiveSimulationTest", "tests=\"1\" failures=\"0\" errors=\"0\"");
+        Path report = root.resolve("core/build/reports/adaptive-sim.json");
+        Files.createDirectories(report.getParent());
+        Files.writeString(report,
+                "{\"days\":60,\"learners\":[{\"meanP\":0.75},{\"meanP\":0.82}],\"bandOk\":true,\"thetaOk\":true}\n");
+    }
+
+    private static void teachingApproved(Path root) throws Exception {
+        Path dir = root.resolve("docs/decisions");
+        Files.createDirectories(dir);
+        Files.writeString(dir.resolve("0018-teaching-plan-S2.md"), "# plan\nÁllapot: Jóváhagyva\n");
+    }
+
+    @Test
+    void completePassesWithFullEvidence(@TempDir Path root) throws Exception {
+        xml(root, "A", "tests=\"3\" failures=\"0\" errors=\"0\"");
+        xml(root, "G", "tests=\"10000\" failures=\"0\" errors=\"0\"");
+        simGreen(root);
+        teachingApproved(root);
+        CoverageRegistry reg = completeRegistry(ALGO, List.of("A"), List.of("L1", "L2", "L3"),
+                "codeworld.learn.MergeSortGenerator", "G", List.of("L1", "L2", "L3"));
+        GateCheck g = sprint2Gate(root, reg, t -> List.of("L1", "L2", "L3"), (t, lang) -> 3);
+        assertThat(g.check(2, true)).isEmpty();
+    }
+
+    @Test
+    void reportsMissingQuizExecuteAndGenerator(@TempDir Path root) throws Exception {
+        xml(root, "A", "tests=\"3\" failures=\"0\" errors=\"0\"");
+        simGreen(root);
+        teachingApproved(root);
+        CoverageRegistry reg = completeRegistry(ALGO, List.of("A"), List.of("L1", "L2", "L3"), "", "", List.of());
+        GateCheck missing = sprint2Gate(root, reg, t -> List.of("L1", "L2", "L3"), (t, lang) -> 2);
+        List<String> fails = missing.check(2, true);
+        assertThat(fails).anyMatch(f -> f.contains("no EXECUTE levels in evidence"));
+        assertThat(fails).anyMatch(f -> f.contains("quiz questions") && f.contains("(hu)"));
+        assertThat(fails).anyMatch(f -> f.contains("quiz questions") && f.contains("(en)"));
+        assertThat(fails).anyMatch(f -> f.contains("no generator class in evidence"));
+        GateCheck undeclared = sprint2Gate(root,
+                completeRegistry(ALGO, List.of("A"), List.of("L1", "L2", "L3"), "codeworld.learn.MergeSortGenerator",
+                        "no.SuchTest", List.of("L1", "ZZ")),
+                t -> List.of("L1", "L2"), (t, lang) -> 5);
+        List<String> fails2 = undeclared.check(2, true);
+        assertThat(fails2).anyMatch(f -> f.contains("ZZ") && f.contains("missing from the level catalog"));
+        assertThat(fails2).anyMatch(f -> f.contains("L2") && f.contains("missing from evidence"));
+        assertThat(fails2).anyMatch(f -> f.contains("generator test") && f.contains("no JUnit XML"));
+        GateCheck phantom = sprint2Gate(root,
+                completeRegistry(ALGO, List.of("A"), List.of("L1", "L2", "L3"), "no.SuchGenerator", "G",
+                        List.of("L1")),
+                t -> List.of(), (t, lang) -> 5);
+        assertThat(phantom.check(2, true))
+                .anyMatch(f -> f.contains("declares EXECUTE levels but the catalog has none"));
+        assertThat(phantom.check(2, true))
+                .anyMatch(f -> f.contains("generator class not loadable"));
+    }
+
+    @Test
+    void reportsUnapprovedPlanAndFailingSimulation(@TempDir Path root) throws Exception {
+        xml(root, "A", "tests=\"3\" failures=\"0\" errors=\"0\"");
+        xml(root, "G", "tests=\"10000\" failures=\"0\" errors=\"0\"");
+        CoverageRegistry reg = completeRegistry(ALGO, List.of("A"), List.of("L1", "L2", "L3"),
+                "codeworld.learn.MergeSortGenerator", "G", List.of());
+        GateCheck g = sprint2Gate(root, reg, t -> List.of(), (t, lang) -> 3);
+        assertThat(g.check(2, true)).contains("teaching plan not approved");
+        assertThat(g.check(2, true)).anyMatch(f -> f.contains("adaptive simulation test")
+                && f.contains("no JUnit XML"));
+        teachingApproved(root);
+        assertThat(g.check(2, true)).anyMatch(f -> f.contains("adaptive simulation test"));
+        xml(root, "codeworld.learn.AdaptiveSimulationTest", "tests=\"3\" failures=\"1\" errors=\"0\"");
+        assertThat(g.check(2, true)).anyMatch(f -> f.contains("failures = 1"));
+        xml(root, "codeworld.learn.AdaptiveSimulationTest", "tests=\"3\" failures=\"0\" errors=\"0\"");
+        Path report = root.resolve("core/build/reports/adaptive-sim.json");
+        Files.createDirectories(report.getParent());
+        Files.writeString(report, "{\"learners\":[{\"meanP\":0.91}],\"bandOk\":true,\"thetaOk\":true}\n");
+        assertThat(g.check(2, true)).anyMatch(f -> f.contains("meanP 0.91"));
+        Files.writeString(report, "{\"learners\":[{\"meanP\":0.75}],\"bandOk\":false,\"thetaOk\":true}\n");
+        assertThat(g.check(2, true)).anyMatch(f -> f.contains("out of band"));
     }
 }
