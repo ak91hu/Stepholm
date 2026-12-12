@@ -31,5 +31,11 @@ public enum DecisionKind {
     /** Growth race (T01): predict the total number of comparisons of the run. */
     STEP_COUNT,
     /** Growth race (T02): predict the Θ-class of the run (index into the canonical class list). */
-    GROWTH_ORDER
+    GROWTH_ORDER,
+    /** Generated T01 task: predict the measured count (comparisons or shifts) of the run. */
+    EFF_COUNT,
+    /** Generated T02 task: order of a function pair (0 = first slower, 1 = same class, 2 = first faster). */
+    ASY_ORDER,
+    /** Generated T02 task: truth of an O/Θ/Ω claim (0 = false, 1 = true). */
+    ASY_CLAIM
 }
