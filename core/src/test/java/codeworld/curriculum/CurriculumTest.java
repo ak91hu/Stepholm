@@ -70,7 +70,7 @@ class CurriculumTest {
     }
 
     @Test
-    void registryDeclaresT01ToT09Complete() {
+    void registryDeclaresT01ToT10Coverage() {
         CoverageRegistry r = CoverageRegistry.current();
         assertThat(r.level(Topic.T03)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(r.entry(Topic.T03).evidence().levelIds()).containsExactly("T03-L1", "T03-L2", "T03-L3");
@@ -101,8 +101,17 @@ class CurriculumTest {
                     e.getKey().name() + "-L3");
             assertThat(ev.generatorClass()).isEqualTo("codeworld.learn." + e.getValue() + "Generator");
         }
+        Evidence t10 = r.entry(Topic.T10).evidence();
+        assertThat(r.level(Topic.T10)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(t10.algorithmClass()).isEqualTo("codeworld.algo.heap.PriorityQueue");
+        assertThat(t10.testClasses()).containsExactlyInAnyOrder("codeworld.algo.heap.PriorityQueueTest",
+                "codeworld.learn.PriorityQueueGeneratorTest");
+        assertThat(t10.levelIds()).isEmpty();
+        assertThat(t10.generatorClass()).isEqualTo("codeworld.learn.PriorityQueueGenerator");
+        assertThat(t10.generatorTestClass()).isEqualTo("codeworld.learn.PriorityQueueGeneratorTest");
+        assertThat(t10.executeLevelIds()).isEmpty();
         for (Topic t : Topic.values()) {
-            if (t != Topic.T03 && t != Topic.T01 && t != Topic.T02 && !engines.containsKey(t)) {
+            if (t != Topic.T03 && t != Topic.T01 && t != Topic.T02 && t != Topic.T10 && !engines.containsKey(t)) {
                 assertThat(r.level(t)).isEqualTo(CoverageLevel.NONE);
             }
         }
@@ -132,7 +141,9 @@ class CurriculumTest {
         assertThat(md).contains("| T04 | Összefésülő rendezés | Rendezőpályaudvar | COMPLETE |");
         assertThat(md).contains("szintek: T04-L1, T04-L2, T04-L3");
         assertThat(md).contains("szintek: T09-L1, T09-L2, T09-L3");
-        assertThat(md).contains("| T47 |").contains("- NONE: 38").contains("- COMPLETE: 9");
+        assertThat(md).contains("| T10 |").contains("ENGINE");
+        assertThat(md).contains("| T47 |").contains("- NONE: 37").contains("- ENGINE: 1")
+                .contains("- COMPLETE: 9");
         Path out = dir.resolve("sub/coverage.md");
         WriteCoverageReport.main(new String[] {out.toString()});
         assertThat(Files.readString(out, StandardCharsets.UTF_8)).isEqualTo(md);

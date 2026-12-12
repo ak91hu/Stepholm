@@ -58,6 +58,13 @@ public final class CoverageRegistry {
         map.put(Topic.T07, complete("CountingSort", "CountingSortTest", "T07", "CountingSort"));
         map.put(Topic.T08, complete("RadixSort", "RadixSortTest", "T08", "RadixSort"));
         map.put(Topic.T09, complete("BucketSort", "BucketSortTest", "T09", "BucketSort"));
+        map.put(Topic.T10, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.heap.PriorityQueue",
+                List.of("codeworld.algo.heap.PriorityQueueTest",
+                        "codeworld.learn.PriorityQueueGeneratorTest"),
+                List.of(),
+                "codeworld.learn.PriorityQueueGenerator", "codeworld.learn.PriorityQueueGeneratorTest",
+                List.of())));
         return new CoverageRegistry(map);
     }
 
