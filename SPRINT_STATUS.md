@@ -6,7 +6,7 @@ Aktuális sprint: 3 – "Diszpécserközpont: elsőbbségi sor, rendezett mintá
 | Story | Cím | Agent | Státusz | Megjegyzés |
 |-------|-----|-------|---------|------------|
 | S3-01 | Elsőbbségi sor: MAX-HEAP-INSERT, HEAP-MAXIMUM, HEAP-EXTRACT-MAX, HEAP-INCREASE-KEY | algo-engineer | DONE | 814 teszt zöld; T10 → ENGINE; CurriculumTest S3-hoz igazítva (indoklás commitban) |
-| S3-02 | Minimum és maximum egyszerre (párokban), RANDOMIZED-SELECT | algo-engineer | IN_PROGRESS | subagent ses_d946ce |
+| S3-02 | Minimum és maximum egyszerre (párokban), RANDOMIZED-SELECT | algo-engineer | DONE | 2022 teszt zöld (n=10: 13 összehasonlítás = 3n/2−2 CLRS szerint, nem 15 – story-pontosítás); T11/T12 → ENGINE; CurriculumTest S3-hoz igazítva |
 | S3-03 | Kihívás mód core: bemenetprofilok, súlyozott költség, költségvetés | algo-engineer | TODO | függ: S2-01 |
 | S3-04 | Kihívás mód képernyő | gdx-engineer | TODO | függ: S3-03, S3-07 |
 | S3-05 | Diszpécser-nézet: hívásfa + rangsor | gdx-engineer | TODO | |

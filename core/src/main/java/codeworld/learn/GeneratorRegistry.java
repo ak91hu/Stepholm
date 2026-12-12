@@ -25,12 +25,13 @@ public final class GeneratorRegistry {
         this.generators = Map.copyOf(m);
     }
 
-    /** Registry with the nine generators of the sorting yard (T01–T09). */
+    /** Registry with the generators of the sorting yard and the dispatcher (T01–T12). */
     public static GeneratorRegistry sortingYard() {
         return new GeneratorRegistry(List.of(new EfficiencyGenerator(), new AsymptoticGenerator(),
                 new InsertionSortGenerator(), new MergeSortGenerator(), new HeapSortGenerator(),
                 new QuickSortGenerator(), new CountingSortGenerator(), new RadixSortGenerator(),
-                new BucketSortGenerator()));
+                new BucketSortGenerator(), new PriorityQueueGenerator(), new MinMaxGenerator(),
+                new SelectGenerator()));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -62,12 +63,15 @@ public final class GeneratorRegistry {
             case "T04":
             case "T05":
             case "T06":
+            case "T10":
+            case "T11":
                 return DecisionType.COMPARE_SHIFT_SWAP;
             case "T02":
                 return DecisionType.CASE_IDENTIFICATION;
             case "T07":
             case "T08":
             case "T09":
+            case "T12":
                 return DecisionType.INDEX_ADDRESS;
             default:
                 throw new IllegalArgumentException("No decision type for topic " + topic);

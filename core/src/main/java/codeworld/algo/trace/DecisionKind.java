@@ -37,5 +37,9 @@ public enum DecisionKind {
     /** Generated T02 task: order of a function pair (0 = first slower, 1 = same class, 2 = first faster). */
     ASY_ORDER,
     /** Generated T02 task: truth of an O/Θ/Ω claim (0 = false, 1 = true). */
-    ASY_CLAIM
+    ASY_CLAIM,
+    /** MIN-MAX: the pair order, 1 = A[a] ≤ A[b] (the first goes toward the minimum), 0 = A[a] &gt; A[b]. */
+    MINMAX_PAIR,
+    /** RANDOMIZED-SELECT: 0 = left (i &lt; k), 1 = found (i == k), 2 = right (i &gt; k). */
+    SELECT_SIDE
 }

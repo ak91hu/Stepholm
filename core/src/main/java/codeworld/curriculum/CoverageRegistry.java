@@ -65,6 +65,19 @@ public final class CoverageRegistry {
                 List.of(),
                 "codeworld.learn.PriorityQueueGenerator", "codeworld.learn.PriorityQueueGeneratorTest",
                 List.of())));
+        map.put(Topic.T11, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.select.MinMax",
+                List.of("codeworld.algo.select.MinMaxTest", "codeworld.learn.MinMaxGeneratorTest"),
+                List.of(),
+                "codeworld.learn.MinMaxGenerator", "codeworld.learn.MinMaxGeneratorTest",
+                List.of())));
+        map.put(Topic.T12, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.select.RandomizedSelect",
+                List.of("codeworld.algo.select.RandomizedSelectTest",
+                        "codeworld.learn.SelectGeneratorTest"),
+                List.of(),
+                "codeworld.learn.SelectGenerator", "codeworld.learn.SelectGeneratorTest",
+                List.of())));
         return new CoverageRegistry(map);
     }
 
