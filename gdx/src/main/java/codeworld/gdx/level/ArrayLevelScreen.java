@@ -18,6 +18,9 @@ import codeworld.game.SessionState;
 import codeworld.game.StepJudge;
 import codeworld.gdx.CodeWorldGame;
 import codeworld.gdx.Haptics;
+import codeworld.learn.AdaptiveEngine;
+import codeworld.learn.GeneratorRegistry;
+import codeworld.learn.TopicMastery;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.ui.Palette;
 import codeworld.gdx.ui.Surfaces;
@@ -31,6 +34,7 @@ import com.badlogic.gdx.utils.Align;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -569,16 +573,23 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     private void cycleMode() {
         List<Mode> modes = tabs();
+        boolean practice = GeneratorRegistry.sortingYard().hasTopic(level.topic().name());
+        int count = modes.size() + (practice ? 1 : 0);
         int i = modes.indexOf(mode);
-        Mode next = modes.get((i + 1) % modes.size());
-        if (next == Mode.EXECUTE && !executeUnlocked()) {
+        int next = (i + 1) % count;
+        if (practice && next == modes.size()) {
+            selectTab(next);
+            return;
+        }
+        Mode m = modes.get(next);
+        if (m == Mode.EXECUTE && !executeUnlocked()) {
             services.play("ui_error");
             tabsFlash = 1.2f;
             tabFocus = modes.indexOf(Mode.EXECUTE);
             return;
         }
         services.play("ui_click");
-        game.showLevel(level, next);
+        game.showLevel(level, m);
     }
 
     /** Taps in EXECUTE: tabs, digit pad, undo, card close, then cells. */
@@ -679,11 +690,22 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     private void selectTab(int i) {
         List<Mode> modes = tabs();
-        if (i < 0 || i >= modes.size()) {
+        boolean practice = GeneratorRegistry.sortingYard().hasTopic(level.topic().name());
+        if (i < 0 || i >= modes.size() + (practice ? 1 : 0)) {
+            return;
+        }
+        tabFocus = i;
+        if (practice && i == modes.size()) {
+            if (!practiceUnlocked()) {
+                services.play("ui_error");
+                tabsFlash = 1.2f;
+                return;
+            }
+            services.play("ui_click");
+            game.showPractice(level.topic().name());
             return;
         }
         Mode next = modes.get(i);
-        tabFocus = i;
         if (next == mode) {
             return;
         }
@@ -1173,28 +1195,33 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     /**
      * Tabs with an optional mode description. The question and the narration use the compact
      * form (the lock condition stays on the tab itself as {@code mode.locked}) so the options
-     * keep a usable row height; the EXECUTE side panel uses the full form.
+     * keep a usable row height; the EXECUTE side panel uses the full form. The last tab is
+     * always the practice yard (S2-19), locked until the topic's prerequisites reach
+     * mastery level 3.
      */
     private float drawTabs(Rect r, boolean compact) {
         Palette p = services.palette;
         List<Mode> modes = tabs();
+        boolean practice = GeneratorRegistry.sortingYard().hasTopic(level.topic().name());
+        int count = modes.size() + (practice ? 1 : 0);
         tabRects.clear();
-        float tabH = 52;
+        float tabH = 64;
         float tabY = r.top() - 14 - tabH;
-        float tabW = (r.w() - 68 - (modes.size() - 1) * 10) / modes.size();
-        for (int i = 0; i < modes.size(); i++) {
-            Mode m = modes.get(i);
-            Rect t = new Rect(r.x() + 34 + i * (tabW + 10), tabY, tabW, tabH);
+        float tabW = (r.w() - 68 - (count - 1) * 8) / count;
+        for (int i = 0; i < count; i++) {
+            boolean practiceTab = practice && i == modes.size();
+            Mode m = practiceTab ? null : modes.get(i);
+            Rect t = new Rect(r.x() + 34 + i * (tabW + 8), tabY, tabW, tabH);
             tabRects.add(t);
-            boolean locked = m == Mode.EXECUTE && !executeUnlocked();
-            surfaces.button(draw.batch, t.x() + 26, t.cy(), 44,
-                    m == mode ? "hover" : locked ? "disabled" : "normal", 1f);
-            String label = msg().get("mode." + m.name() + ".name");
+            boolean locked = practiceTab ? !practiceUnlocked() : m == Mode.EXECUTE && !executeUnlocked();
+            surfaces.button(draw.batch, t.x() + 24, t.cy(), 40,
+                    !practiceTab && m == mode ? "hover" : locked ? "disabled" : "normal", 1f);
+            String label = practiceTab ? msg().get("hud.lab.practice") : msg().get("mode." + m.name() + ".name");
             if (locked) {
                 label = label + " · " + msg().get("mode.locked");
             }
-            draw.text(services.small, label, t.x() + 56, t.cy() + 8, t.w() - 64,
-                    m == mode ? p.text : p.textSecondary, Align.left);
+            draw.boxText(services.small, label, t.x() + 52, t.top() - 6, t.w() - 60, t.h() - 12,
+                    !practiceTab && m == mode ? p.text : p.textSecondary, Align.left);
         }
         if (tabsFlash > 0) {
             tabFocus = Math.max(0, tabFocus);
@@ -1202,13 +1229,31 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         if (compact) {
             return tabY - 8;
         }
-        Mode shown = tabsFlash > 0 && tabFocus < modes.size() ? modes.get(tabFocus) : mode;
-        boolean shownLocked = shown == Mode.EXECUTE && !executeUnlocked();
-        String desc = msg().get("mode." + shown.name() + ".desc")
-                + (shownLocked ? " · " + msg().get("mode.locked") : "");
+        boolean shownPractice = tabsFlash > 0 && practice && tabFocus == modes.size();
+        String desc;
+        if (shownPractice) {
+            desc = msg().get("hud.lab.practiceDesc");
+            if (!practiceUnlocked()) {
+                desc = desc + " · " + msg().get("mode.locked");
+            }
+        } else {
+            Mode shown = tabsFlash > 0 && tabFocus < modes.size() ? modes.get(tabFocus) : mode;
+            boolean shownLocked = shown == Mode.EXECUTE && !executeUnlocked();
+            desc = msg().get("mode." + shown.name() + ".desc")
+                    + (shownLocked ? " · " + msg().get("mode.locked") : "");
+        }
         draw.boxText(services.small, desc, r.x() + 34, tabY - 10, r.w() - 68, 40, p.textSecondary,
                 Align.left);
         return tabY - 56;
+    }
+
+    /** The practice yard is unlocked when every prerequisite reached mastery level 3. */
+    private boolean practiceUnlocked() {
+        Map<String, TopicMastery> mastery = new LinkedHashMap<>();
+        for (String t : GeneratorRegistry.sortingYard().topics()) {
+            mastery.put(t, services.mastery(t).snapshot());
+        }
+        return AdaptiveEngine.unlocked(level.topic().name(), mastery);
     }
 
     /** Mode tabs of the level screen with the lock state (S2-02). */
@@ -1247,14 +1292,22 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         draw.endShapes();
         draw.batch.begin();
         if (needDigits) {
-            String[] keys = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "⌫", "✓"};
+            String[] keys = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "←", "✓"};
             float cw = r.w() / 4;
             float rh = r.h() / 3;
             for (int i = 0; i < 12; i++) {
                 Rect b = new Rect(r.x() + (i % 4) * cw + 2, r.top() - (i / 4 + 1) * rh + 2, cw - 4, rh - 4);
                 digitRects.add(b);
-                surfaces.button(draw.batch, b.cx(), b.cy(), Math.min(cw, rh) - 14, "normal", 1f);
-                draw.text(services.body, keys[i], b.x(), b.cy() + 8, b.w(), p.text, Align.center);
+                float size = Math.min(cw, rh) - 12;
+                surfaces.button(draw.batch, b.cx(), b.cy(), size, "normal", 1f);
+                draw.batch.end();
+                draw.beginShapes();
+                draw.shapes.setColor(0.05f, 0.06f, 0.08f, 0.92f);
+                draw.shapes.circle(b.cx(), b.cy(), size * 0.3f, 20);
+                draw.endShapes();
+                draw.batch.begin();
+                draw.text(services.small, keys[i], b.cx() - size * 0.3f, b.cy() + 8, size * 0.6f, p.text,
+                        Align.center);
             }
         } else {
             Rect b = new Rect(r.x() + 24, r.y() + 34, 96, 88);

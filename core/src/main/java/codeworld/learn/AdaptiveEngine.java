@@ -116,6 +116,15 @@ public final class AdaptiveEngine {
         return true;
     }
 
+    /** Mandatory cases of the topic in canonical order (spec 12). */
+    public static List<CaseId> mandatoryCases(String topic) {
+        List<CaseId> out = new ArrayList<>();
+        for (String name : MANDATORY.getOrDefault(topic, List.of())) {
+            out.add(new CaseId(topic, name));
+        }
+        return out;
+    }
+
     /** Mandatory cases of the topic that {@code covered} does not contain yet, canonical order. */
     public static List<CaseId> uncoveredCases(String topic, Set<CaseId> covered) {
         List<CaseId> out = new ArrayList<>();

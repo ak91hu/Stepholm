@@ -196,4 +196,19 @@ class AdaptiveEngineTest {
                 throw new IllegalArgumentException(topic);
         }
     }
+
+    @Test
+    void mandatoryCasesAreCanonicalAndCoveredByUncovered() {
+        for (String topic : GeneratorRegistry.sortingYard().topics()) {
+            var mandatory = AdaptiveEngine.mandatoryCases(topic);
+            assertThat(mandatory).isNotEmpty();
+            var names = mandatory.stream().map(CaseId::name).toList();
+            assertThat(names).doesNotHaveDuplicates();
+            assertThat(names).isSorted();
+            assertThat(AdaptiveEngine.uncoveredCases(topic, java.util.Set.of()))
+                    .containsExactlyElementsOf(mandatory);
+            var covered = new java.util.HashSet<>(mandatory);
+            assertThat(AdaptiveEngine.uncoveredCases(topic, covered)).isEmpty();
+        }
+    }
 }

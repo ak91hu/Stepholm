@@ -53,8 +53,8 @@ public final class Services implements Disposable {
     private boolean hapticsEnabled;
     /** Platform-reported system-bar and cutout insets, in screen pixels. */
     private final DisplayState display;
-    /** The save as loaded; fields this layer does not edit yet (streak, skills, items) are written back unchanged. */
-    private final SaveGame loaded;
+    /** The save as loaded; practice answers replace it wholesale (see {@link #adoptSave}). */
+    private SaveGame loaded;
     private final Map<String, MasteryTracker> mastery = new LinkedHashMap<>();
 
     public Services(LaunchOptions options) {
@@ -258,12 +258,30 @@ public final class Services implements Disposable {
 
     /** Persists progress and mastery (save schema 4). */
     public void save() {
-        Map<String, TopicMastery> topics = new LinkedHashMap<>();
-        mastery.forEach((k, v) -> topics.put(k, v.snapshot()));
         Map<String, String> all = new LinkedHashMap<>(progress.toMap());
-        all.putAll(new SaveGame(topics, loaded.skills(), loaded.items(), loaded.streak(), Map.of("lang", lang.code())).toMap());
+        all.putAll(saveGame().toMap());
         prefs.put(all);
         prefs.flush();
+    }
+
+    /** Current save content: mastery levels and coverage plus skills, items and streak. */
+    public SaveGame saveGame() {
+        Map<String, TopicMastery> topics = new LinkedHashMap<>();
+        mastery.forEach((k, v) -> topics.put(k, v.snapshot()));
+        return new SaveGame(topics, loaded.skills(), loaded.items(), loaded.streak(),
+                Map.of("lang", lang.code()));
+    }
+
+    /**
+     * Replaces the save with the practice session's result (updated skill, coverage and
+     * streak); call {@link #save()} afterwards to persist it.
+     */
+    public void adoptSave(SaveGame save) {
+        mastery.clear();
+        for (TopicMastery t : save.topics().values()) {
+            mastery.put(t.topic(), new MasteryTracker(t));
+        }
+        loaded = save;
     }
 
     @Override

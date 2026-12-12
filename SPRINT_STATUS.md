@@ -33,7 +33,7 @@ Aktuális sprint: 2 – "Rendezőpályaudvar: a teljes rendezés-fejezet, a Vég
 | S2-07 | Fa- és rekurziónézet, segédtömbök és edények | gdx-engineer | DONE | check zöld; heap-view + merge-view kapu zöld; variáns-plate fallback (S2-25/26 renderel), 0021 döntés |
 | S2-02 | Végrehajtás interakciók a képernyőn | gdx-engineer | DONE | check zöld; level-execute + 7 re-verified probe zöld; 0022 döntés |
 | S2-09 | Növekedési verseny képernyő | gdx-engineer | DONE | check zöld; growth-race/order/claims/t01 probe-kapu zöld; 0023 döntés |
-| S2-19 | Gyakorlópálya képernyő | gdx-engineer | TODO | |
+| S2-19 | Gyakorlópálya képernyő | gdx-engineer | DONE | check zöld; practice-yard probe-kapu zöld; 0024 döntés |
 | S2-31 | Feladatműhely képernyő (S21), Saját kód | gdx-engineer | TODO | |
 | S2-29 | Főmenü és szektortérkép az új renderekkel, menütéma | gdx-engineer | TODO | |
 | S2-30 | Sprint 2 kapu: COMPLETE-bizonyíték, terv-jóváhagyás, szimuláció | build-engineer | TODO | |

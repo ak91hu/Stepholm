@@ -16,6 +16,7 @@ import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
+import codeworld.gdx.screen.PracticeScreen;
 import codeworld.gdx.screen.SectorMapScreen;
 import codeworld.gdx.screen.SettingsScreen;
 import codeworld.gdx.ui.Backdrop;
@@ -203,6 +204,10 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(s);
                 break;
             }
+            case "practice-yard": {
+                show(new PracticeScreen(this, "T01"));
+                break;
+            }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }
@@ -282,6 +287,13 @@ public class CodeWorldGame extends ApplicationAdapter {
         musicLevel = null;
         musicMode = null;
         show(new GrowthLabScreen(this));
+    }
+
+    /** The practice yard of a topic (S2-19): endless adaptive tasks. */
+    public void showPractice(String topic) {
+        musicLevel = null;
+        musicMode = null;
+        show(new PracticeScreen(this, topic));
     }
 
     /** Drives the music engine from the visible screen (story S2-23); silent in probes. */
