@@ -1,0 +1,464 @@
+{
+  "lang": "en",
+  "items": [
+    {
+      "id": "T01-Q1",
+      "topic": "T01",
+      "chapter": "Chapter 2",
+      "stem": "Insertion sort runs on 32 reversed containers. How many comparisons does it make?",
+      "options": [
+        {"text": "160 comparisons", "why": "160 is the merge-sort bound for 32 elements, not the insertion-sort worst case."},
+        {"text": "496 comparisons", "why": ""},
+        {"text": "1024 comparisons", "why": "1024 is two to the tenth: here you count pairs, and every pair comes up at most once."},
+        {"text": "31 comparisons", "why": "31 is the sorted-input best case: one check stops the inner loop in every round."}
+      ],
+      "correct": 1,
+      "explanation": "In reverse order every pair is an inversion: 32·31/2 = 496 comparisons. This is the worst case.",
+      "hint": "Count the pairs among 32 elements.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T01-Q2",
+      "topic": "T01",
+      "chapter": "Chapter 2",
+      "stem": "Merge sort runs on 32 reversed containers. What is the upper bound on its comparisons?",
+      "options": [
+        {"text": "496 comparisons", "why": "496 is the insertion-sort worst case; merge sort measures far fewer."},
+        {"text": "160 comparisons", "why": ""},
+        {"text": "64 comparisons", "why": "One level holds at most 32 comparisons, but 32 elements need 5 levels, not two."},
+        {"text": "32 comparisons", "why": "One level holds at most 32 comparisons, but there are 5 levels."}
+      ],
+      "correct": 1,
+      "explanation": "The n·⌈lg n⌉ bound gives 32·5 = 160 for 32 elements, and the measured count matches.",
+      "hint": "Each level makes at most 32 comparisons, and ⌈lg 32⌉ levels cover 32 elements.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T01-Q3",
+      "topic": "T01",
+      "chapter": "Chapter 2",
+      "stem": "Insertion sort runs on 8 sorted containers. How many comparisons does it make?",
+      "options": [
+        {"text": "7 comparisons", "why": ""},
+        {"text": "8 comparisons", "why": "Every round makes one comparison, but the first element starts no round."},
+        {"text": "28 comparisons", "why": "28 is the reversed-order worst case, not the sorted one."},
+        {"text": "0 comparisons", "why": "Even sorted input needs one look per element: the inner loop checks once."}
+      ],
+      "correct": 0,
+      "explanation": "On sorted input a single comparison stops the inner loop in every round: 7 comparisons in total.",
+      "hint": "How many times does the outer loop start again for eight elements?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T02-Q1",
+      "topic": "T02",
+      "chapter": "Chapter 3",
+      "stem": "Order these from slowest to fastest: lg n, n, n lg n, n². Which order is right?",
+      "options": [
+        {"text": "lg n, n, n lg n, n²", "why": ""},
+        {"text": "n, lg n, n lg n, n²", "why": "The logarithm grows slower than the linear function, so it comes first."},
+        {"text": "lg n, n lg n, n, n²", "why": "n lg n outgrows n: the product comes after its factors."},
+        {"text": "lg n, n, n², n lg n", "why": "n² outgrows n lg n: the quadratic comes after the product."}
+      ],
+      "correct": 0,
+      "explanation": "The logarithm grows slowest, the linear function comes next, then n lg n, and the quadratic grows fastest.",
+      "hint": "Compare neighbours: which one grows faster?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T02-Q2",
+      "topic": "T02",
+      "chapter": "Chapter 3",
+      "stem": "Which statement is true?",
+      "options": [
+        {"text": "2n² + 5n = Θ(n³)", "why": "No cubic term dominates here: the highest degree is two."},
+        {"text": "2n² + 5n = Θ(n)", "why": "The linear term never dominates: the quadratic one grows faster."},
+        {"text": "2n² + 5n = Θ(n²)", "why": ""},
+        {"text": "n³ = Θ(n²)", "why": "The cubic grows faster: the two classes differ."}
+      ],
+      "correct": 2,
+      "explanation": "The dominant term is 2n²: the constant factor and the lower-order term do not count, so the class is Θ(n²).",
+      "hint": "Find the fastest-growing term and drop the rest.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T02-Q3",
+      "topic": "T02",
+      "chapter": "Chapter 3",
+      "stem": "Which statement is true?",
+      "options": [
+        {"text": "n lg n = Ω(n²)", "why": "n lg n never catches up with n² from below: the lower bound fails."},
+        {"text": "n lg n = Θ(n²)", "why": "The classes differ: n lg n grows strictly slower."},
+        {"text": "n² = O(n lg n)", "why": "n² outgrows n lg n: the upper bound fails."},
+        {"text": "n lg n = O(n²)", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "n lg n grows slower than n²: it stays below it eventually, but never above.",
+      "hint": "Which grows faster: n lg n or n²?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T03-Q1",
+      "topic": "T03",
+      "chapter": "Chapter 2",
+      "stem": "Insertion sort runs on the textbook array ⟨5, 2, 4, 6, 1, 3⟩. How many comparisons does it make?",
+      "options": [
+        {"text": "12 comparisons", "why": ""},
+        {"text": "9 comparisons", "why": "9 is the inversion count: three rounds also stop with a comparison."},
+        {"text": "15 comparisons", "why": "That overshoots: count the inversions and add the stopping checks."},
+        {"text": "6 comparisons", "why": "6 is the element count: every round but one compares at least once."}
+      ],
+      "correct": 0,
+      "explanation": "The run measures 12 comparisons: 9 inversions plus 3 stopping checks.",
+      "hint": "Count the inversions, then add the stopping checks.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T03-Q2",
+      "topic": "T03",
+      "chapter": "Chapter 2",
+      "stem": "The same run: how many shifts does it make?",
+      "options": [
+        {"text": "12 shifts", "why": "12 is the comparison count: setting a key down is no shift."},
+        {"text": "5 shifts", "why": "5 is the round count: every inversion shifts, and inversions outnumber rounds."},
+        {"text": "9 shifts", "why": ""},
+        {"text": "6 shifts", "why": "6 is the element count: shifts follow inversions, not elements."}
+      ],
+      "correct": 2,
+      "explanation": "Every inversion is one shift: 9 pairs are out of order, and setting a key down is no shift.",
+      "hint": "The shift count equals the inversion count.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T03-Q3",
+      "topic": "T03",
+      "chapter": "Chapter 2",
+      "stem": "Two equal keys meet. What does insertion sort do?",
+      "options": [
+        {"text": "it carries on, treating equal as larger", "why": "Equal is not larger: A[i] > key is false, so nothing moves."},
+        {"text": "it swaps the two equal elements", "why": "No swap happens here: the key waits on the crane while larger elements shift."},
+        {"text": "it skips both", "why": "Nothing is skipped: the loop stops at the first element that is not larger."},
+        {"text": "it stops, keeping the order", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "A[i] > key is false for equal values, so the loop stops. That is what makes the sort stable.",
+      "hint": "What does A[i] > key give when the two values are equal?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T04-Q1",
+      "topic": "T04",
+      "chapter": "Chapter 2",
+      "stem": "Merge sort runs on 8 reversed containers. How many comparisons does the run measure?",
+      "options": [
+        {"text": "28 comparisons", "why": "28 is the insertion-sort worst case for 8 elements."},
+        {"text": "24 comparisons", "why": ""},
+        {"text": "16 comparisons", "why": "16 is two levels' worth: 8 elements need 3 levels."},
+        {"text": "7 comparisons", "why": "7 is the insertion-sort best case, not a merge-sort count."}
+      ],
+      "correct": 1,
+      "explanation": "Eight elements need three levels with 8 comparisons each: 24 in total.",
+      "hint": "Draw the recursion tree: how many levels, and how many comparisons per level?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T04-Q2",
+      "topic": "T04",
+      "chapter": "Chapter 2",
+      "stem": "Which equation describes the running time of merge sort?",
+      "options": [
+        {"text": "T(n) = 2T(n/2) + Θ(n)", "why": ""},
+        {"text": "T(n) = 2T(n/2) + Θ(1)", "why": "The merge costs linear time, not constant: both halves are processed every level."},
+        {"text": "T(n) = T(n/2) + Θ(n)", "why": "Both halves are solved recursively: a single half is not enough."},
+        {"text": "T(n) = 2T(n−1) + Θ(n)", "why": "The halves shrink by half each time: minus one describes a different algorithm."}
+      ],
+      "correct": 0,
+      "explanation": "Two half-size tasks plus a linear merge give the running time.",
+      "hint": "Into how many parts does the task split, and what does the merge cost?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T04-Q3",
+      "topic": "T04",
+      "chapter": "Chapter 2",
+      "stem": "What closes the L and R helper arrays in the merge step?",
+      "options": [
+        {"text": "the value 0", "why": "0 is a valid key: the guard must beat every possible element."},
+        {"text": "an empty slot", "why": "No slot stays empty: both arrays are full, with a guard at the end."},
+        {"text": "the ∞ sentinel", "why": ""},
+        {"text": "the largest measured element", "why": "The largest element still moves: the guard must be larger than any element."}
+      ],
+      "correct": 2,
+      "explanation": "The ∞ sentinel beats every key, so the merge never takes another element from the empty side.",
+      "hint": "What must be larger than every possible element?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T05-Q1",
+      "topic": "T05",
+      "chapter": "Chapter 6",
+      "stem": "MAX-HEAPIFY stands at the root of ⟨1, 9, 5⟩. Which child does it swap with?",
+      "options": [
+        {"text": "the smaller one", "why": "The smaller child would break the heap: the root must hold the largest element."},
+        {"text": "both at once", "why": "A single swap happens per level: the procedure picks one child."},
+        {"text": "neither, it is a heap", "why": "1 is smaller than both children: the root violates the heap property."},
+        {"text": "the larger one", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "The root must hold the largest element: the left child beats the right one, so it moves up.",
+      "hint": "Compare the two children: which one is larger?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T05-Q2",
+      "topic": "T05",
+      "chapter": "Chapter 6",
+      "stem": "Where does the BUILD-MAX-HEAP loop start?",
+      "options": [
+        {"text": "at the root", "why": "The root comes last: the loop walks backwards to it."},
+        {"text": "at the ⌊n/2⌋ node, the last inner one", "why": ""},
+        {"text": "at the last leaf", "why": "Leaves are already heaps: starting there wastes work."},
+        {"text": "at the first element", "why": "The first element is the root: the loop reaches it at the end."}
+      ],
+      "correct": 1,
+      "explanation": "Leaves are already heaps: the last inner node sits at ⌊n/2⌋, and the loop walks up to the root.",
+      "hint": "Which nodes are already finished when the loop starts?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T05-Q3",
+      "topic": "T05",
+      "chapter": "Chapter 6",
+      "stem": "What does HEAPSORT take out of the heap first?",
+      "options": [
+        {"text": "the maximum", "why": ""},
+        {"text": "the minimum", "why": "The minimum hides at the bottom: the root holds the maximum."},
+        {"text": "the middle element", "why": "Nothing in the middle is special: the extremes live at the root and the leaves."},
+        {"text": "a random element", "why": "Nothing is random here: the root always holds the maximum."}
+      ],
+      "correct": 0,
+      "explanation": "The maximum sits at the root: swap it with the last element and shrink the heap by one.",
+      "hint": "Where does the largest element sit in a max-heap?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T06-Q1",
+      "topic": "T06",
+      "chapter": "Chapter 7",
+      "stem": "PARTITION runs on ⟨2, 8, 7, 1, 3, 5, 6, 4⟩. What is the result?",
+      "options": [
+        {"text": "⟨1, 2, 3, 4, 5, 6, 7, 8⟩", "why": "PARTITION never sorts through: only the last element lands in place, both sides stay unsorted."},
+        {"text": "⟨4, 8, 7, 1, 3, 5, 6, 2⟩", "why": "The last element lands in place, not at the front: smaller elements move ahead of it."},
+        {"text": "⟨2, 1, 3, 4, 7, 5, 6, 8⟩", "why": ""},
+        {"text": "⟨2, 8, 7, 1, 3, 5, 4, 6⟩", "why": "Only the closing element moves home: smaller ones go left, larger ones go right."}
+      ],
+      "correct": 2,
+      "explanation": "The closing element lands fourth: only smaller ones stand before it, only larger ones after it.",
+      "hint": "Follow the i and j markers: which elements move to the front?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T06-Q2",
+      "topic": "T06",
+      "chapter": "Chapter 7",
+      "stem": "Quicksort runs on 8 sorted containers. How many comparisons does it make?",
+      "options": [
+        {"text": "28 comparisons", "why": ""},
+        {"text": "7 comparisons", "why": "7 is the insertion-sort best case on sorted input; quicksort hits its worst case here."},
+        {"text": "24 comparisons", "why": "24 bounds merge sort on 8 elements; sorted input is the quicksort worst case."},
+        {"text": "64 comparisons", "why": "The exact count is n(n−1)/2, not n²: one fewer in every row."}
+      ],
+      "correct": 0,
+      "explanation": "On sorted input every PARTITION peels off one element: 8·7/2 = 28 comparisons, the worst case.",
+      "hint": "How large a slice does PARTITION cut off when the closing element is the largest?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T06-Q3",
+      "topic": "T06",
+      "chapter": "Chapter 7",
+      "stem": "Where do equal elements end up in PARTITION?",
+      "options": [
+        {"text": "right of the closing element", "why": "The test is A[j] ≤ x, not the other way: on equality i grows, so the element goes left."},
+        {"text": "left of the closing element", "why": ""},
+        {"text": "mixed on both sides", "why": "Every equal element takes the same branch: the test decides deterministically."},
+        {"text": "always at the end", "why": "Only the closing element is pinned at the end: the other equals gather left of it."}
+      ],
+      "correct": 1,
+      "explanation": "The test A[j] ≤ x holds on equality too, so equal elements gather on the left.",
+      "hint": "What does the test A[j] ≤ x give when both sides are equal?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T07-Q1",
+      "topic": "T07",
+      "chapter": "Chapter 8",
+      "stem": "COUNTING-SORT works on ⟨2, 5, 3, 0, 2, 3, 0, 3⟩ (k = 5). What is C[3] after accumulation?",
+      "options": [
+        {"text": "C[3] = 3", "why": "Three threes sit in the input, but C[3] counts everything not larger: smaller values count too."},
+        {"text": "C[3] = 5", "why": "5 is the largest key, not the answer: index 0 needs a slot as well."},
+        {"text": "C[3] = 8", "why": "8 counts every element: C[3] only counts values of at most three."},
+        {"text": "C[3] = 7", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "C[3] counts the elements of value at most three: 7 for this input.",
+      "hint": "Count the elements of value at most three.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T07-Q2",
+      "topic": "T07",
+      "chapter": "Chapter 8",
+      "stem": "How many threes does the same input hold?",
+      "options": [
+        {"text": "2 items", "why": "More than two: check the second half of the array too."},
+        {"text": "3 items", "why": ""},
+        {"text": "1 item", "why": "Not one: both the front and the back hold some."},
+        {"text": "4 items", "why": "Four would count one of the twos as well."}
+      ],
+      "correct": 1,
+      "explanation": "The value three appears three times: in third, sixth and eighth place.",
+      "hint": "Read the array left to right and count the threes.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T07-Q3",
+      "topic": "T07",
+      "chapter": "Chapter 8",
+      "stem": "How large is the C array in the same run?",
+      "options": [
+        {"text": "6 slots", "why": ""},
+        {"text": "8 slots", "why": "8 is the input length: C follows the key range, not the input."},
+        {"text": "5 slots", "why": "5 is the largest key, but index 0 needs a slot too."},
+        {"text": "3 slots", "why": "3 is just one key value: C covers every index from zero to five."}
+      ],
+      "correct": 0,
+      "explanation": "The C indices run from 0 to 5: 6 slots in total.",
+      "hint": "Which indices appear in the C array, from smallest to largest?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T08-Q1",
+      "topic": "T08",
+      "chapter": "Chapter 8",
+      "stem": "RADIX-SORT runs on ⟨329, 457, 657, 839, 436, 720, 355⟩. How many passes does it need?",
+      "options": [
+        {"text": "7 passes", "why": "7 is the element count: passes follow the digit count, not the elements."},
+        {"text": "2 passes", "why": "Two passes sort only the lower two digits: the hundreds still sit wrong."},
+        {"text": "3 passes", "why": ""},
+        {"text": "9 passes", "why": "9 is just one digit in the input: passes match the digit count."}
+      ],
+      "correct": 2,
+      "explanation": "Three-digit numbers need 3 passes: one per digit, starting from the least significant.",
+      "hint": "How many digits do the numbers hold? Every digit gets one pass.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T08-Q2",
+      "topic": "T08",
+      "chapter": "Chapter 8",
+      "stem": "What does the array look like after the first pass?",
+      "options": [
+        {"text": "⟨720, 355, 436, 457, 657, 329, 839⟩", "why": ""},
+        {"text": "⟨329, 355, 436, 457, 657, 720, 839⟩", "why": "That is the final result, not the first pass: the first pass sorts by the ones only."},
+        {"text": "⟨720, 329, 436, 839, 355, 457, 657⟩", "why": "That is the second pass: the first pass sorts by the ones only."},
+        {"text": "⟨839, 329, 657, 457, 436, 355, 720⟩", "why": "The first pass sorts stably by the ones: 720 moves first because its one is zero."}
+      ],
+      "correct": 0,
+      "explanation": "The first pass sorts stably by the ones: that order comes out.",
+      "hint": "Look at the ones left to right: which is the smallest?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T08-Q3",
+      "topic": "T08",
+      "chapter": "Chapter 8",
+      "stem": "Why must every pass sort stably?",
+      "options": [
+        {"text": "else the run gets slower", "why": "Stability never slows a pass: counting sort stays linear either way."},
+        {"text": "else the earlier digits lose their order", "why": ""},
+        {"text": "else the array changes length", "why": "No pass changes the length: all n elements move every time."},
+        {"text": "stability matters only in the first pass", "why": "Every pass needs it: an unstable later pass would wreck the earlier digits."}
+      ],
+      "correct": 1,
+      "explanation": "A later pass rewrites the order: only stability keeps the earlier digits sorted.",
+      "hint": "What happens to equal digits in the next pass?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T09-Q1",
+      "topic": "T09",
+      "chapter": "Chapter 8",
+      "stem": "BUCKET-SORT runs on 10 elements. Which bucket takes the value 0.78?",
+      "options": [
+        {"text": "B[7]", "why": ""},
+        {"text": "B[8]", "why": "You rounded up: the bucket index is the floor, not the rounding."},
+        {"text": "B[6]", "why": "One short: multiply by ten and take the floor."},
+        {"text": "B[0]", "why": "The first bucket takes values below 0.10: this value is much larger."}
+      ],
+      "correct": 0,
+      "explanation": "The bucket index is ⌊n·x⌋: ⌊10·0.78⌋ = 7, so it joins bucket B[7].",
+      "hint": "Take the floor of the product n·x.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T09-Q2",
+      "topic": "T09",
+      "chapter": "Chapter 8",
+      "stem": "BUCKET-SORT runs on ⟨78, 17, 39, 26, 72, 94, 21, 12, 23, 68⟩ (10 elements). Which bucket stays empty?",
+      "options": [
+        {"text": "B[1]", "why": "Two smaller values land in this bucket: it never stays empty."},
+        {"text": "B[2]", "why": "Three values land in this bucket: it is one of the fullest."},
+        {"text": "B[7]", "why": "Two larger values land in this bucket: the over-70s gather here."},
+        {"text": "B[0]", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "No input value falls below 10: nothing joins bucket B[0], so it stays empty.",
+      "hint": "Which tens range has no element in the input?",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "id": "T09-Q3",
+      "topic": "T09",
+      "chapter": "Chapter 8",
+      "stem": "When does BUCKET-SORT run in expected linear time?",
+      "options": [
+        {"text": "on reversed input", "why": "Reversed order alone decides nothing about buckets: the spread counts."},
+        {"text": "on clumped input", "why": "Clumping overloads single buckets: the inner sort turns quadratic."},
+        {"text": "on uniform input", "why": ""},
+        {"text": "always, on every input", "why": "The guarantee needs the uniform assumption: no promise holds without it."}
+      ],
+      "correct": 2,
+      "explanation": "On uniform input every bucket holds few elements on average: sorting inside a bucket stays cheap.",
+      "hint": "When does every bucket get roughly the same number of elements?",
+      "author": "content-author",
+      "reviewer": "pending"
+    }
+  ]
+}

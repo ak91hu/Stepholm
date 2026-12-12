@@ -76,7 +76,7 @@ val spellcheck = tasks.register<Exec>("spellcheck") {
     group = "verification"
     description = "Hunspell hu_HU + en_GB with the project word lists over the i18n texts: 0 unknown words (tools/i18n/spellcheck.py)."
     val script = rootDir.resolve("tools/i18n/spellcheck.py")
-    inputs.files(fileTree("src/main/resources/i18n") { include("messages_*.properties", "misconceptions_*.json") })
+    inputs.files(fileTree("src/main/resources/i18n") { include("messages_*.properties", "misconceptions_*.json", "quiz_*.json") })
     inputs.files(script, rootDir.resolve("tools/i18n/project_hu.dic"), rootDir.resolve("tools/i18n/project_en.dic"))
     outputs.file(spellcheckReport)
     executable = i18nPython.absolutePath

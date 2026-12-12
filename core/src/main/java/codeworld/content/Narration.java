@@ -53,6 +53,19 @@ public final class Narration {
         return line("narr.end", "compares", trace.metrics().compares(), "shifts", shifts(trace, trace.size()));
     }
 
+    /** Start line of a growth-race run on {@code n} containers (spec 9.6 S11). */
+    public static Line raceStart(int n) {
+        return line("narr.race.start", "n", n);
+    }
+
+    /**
+     * End line of a growth-race run: the measured comparison counts of insertion sort
+     * and merge sort on the same input (never illustrated, always measured).
+     */
+    public static Line raceEnd(int n, int insertion, int merge) {
+        return line("narr.race.end", "n", n, "count", insertion, "compares", merge);
+    }
+
     /** Number of shifts (Write steps) among the first {@code k} steps. */
     public static int shifts(Trace trace, int k) {
         int n = 0;

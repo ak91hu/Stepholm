@@ -1,0 +1,464 @@
+{
+  "lang": "hu",
+  "items": [
+    {
+      "id": "T01-Q1",
+      "topic": "T01",
+      "chapter": "2. fejezet",
+      "stem": "A beszúró rendezés 32 fordított konténeren fut. Hány összehasonlítást végez?",
+      "options": [
+        {"text": "160 összehasonlítás", "why": "A 160 az összefésülő rendezés felső korlátja 32 elemre, nem a beszúró rendezés legrosszabb esete."},
+        {"text": "496 összehasonlítás", "why": ""},
+        {"text": "1024 összehasonlítás", "why": "Az 1024 kettő tizedik hatványa: itt minden pár legfeljebb egyszer kerül sorra."},
+        {"text": "31 összehasonlítás", "why": "A 31 a rendezett bemenet legjobb esete: minden körben egyetlen ellenőrzés állítja meg a belső ciklust."}
+      ],
+      "correct": 1,
+      "explanation": "Fordított sorrendben minden pár inverzió: 32·31/2 = 496 összehasonlítás. Ez a legrosszabb eset.",
+      "hint": "Számold meg, hány pár van 32 elem között.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T01-Q2",
+      "topic": "T01",
+      "chapter": "2. fejezet",
+      "stem": "Az összefésülő rendezés 32 fordított konténeren fut. Mennyi a felső korlát az összehasonlításokra?",
+      "options": [
+        {"text": "496 összehasonlítás", "why": "A 496 a beszúró rendezés legrosszabb esete: az összefésülő rendezés ennél sokkal kevesebbet mér."},
+        {"text": "160 összehasonlítás", "why": ""},
+        {"text": "64 összehasonlítás", "why": "Egy szinten legfeljebb 32 összehasonlítás van, de 32 elemre nem 2, hanem 5 szint jut."},
+        {"text": "32 összehasonlítás", "why": "Egy szinten legfeljebb 32 összehasonlítás van, de a szintek száma 5, nem egy."}
+      ],
+      "correct": 1,
+      "explanation": "Az n·⌈lg n⌉ korlát 32 elemre 32·5 = 160: a mért érték is pontosan ennyi.",
+      "hint": "Szintenként legfeljebb 32 összehasonlítás, a szintek száma pedig ⌈lg 32⌉.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T01-Q3",
+      "topic": "T01",
+      "chapter": "2. fejezet",
+      "stem": "A beszúró rendezés 8 rendezett konténeren fut. Hány összehasonlítást végez?",
+      "options": [
+        {"text": "7 összehasonlítás", "why": ""},
+        {"text": "8 összehasonlítás", "why": "Minden körben egy összehasonlítás van, de az első elemhez nem tartozik kör."},
+        {"text": "28 összehasonlítás", "why": "A 28 a fordított sorrend legrosszabb esete, nem a rendezett bemeneté."},
+        {"text": "0 összehasonlítás", "why": "Rendezett bemeneten is meg kell nézni minden elemet: a belső ciklus egyszer ellenőriz."}
+      ],
+      "correct": 0,
+      "explanation": "Rendezett bemeneten egyetlen összehasonlítás állítja meg a belső ciklust minden körben: ez 7 összehasonlítás.",
+      "hint": "Hányszor indul újra a külső ciklus nyolc elemre?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T02-Q1",
+      "topic": "T02",
+      "chapter": "3. fejezet",
+      "stem": "Rakd lassútól a gyorsig: lg n, n, n lg n, n². Melyik sorrend helyes?",
+      "options": [
+        {"text": "lg n, n, n lg n, n²", "why": ""},
+        {"text": "n, lg n, n lg n, n²", "why": "A logaritmus lassabb a lineárisnál: az lg n az n elé kerül."},
+        {"text": "lg n, n lg n, n, n²", "why": "Az n lg n gyorsabb az n-nél: a szorzat az összetevői után jön."},
+        {"text": "lg n, n, n², n lg n", "why": "Az n² gyorsabb az n lg n-nél: a négyzetes tag a szorzat után jön."}
+      ],
+      "correct": 0,
+      "explanation": "A logaritmus a leglassabb, utána az n, majd az n lg n jön: a négyzetes nő a leggyorsabban.",
+      "hint": "Hasonlítsd össze a szomszédokat: melyik nő gyorsabban?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T02-Q2",
+      "topic": "T02",
+      "chapter": "3. fejezet",
+      "stem": "Melyik állítás igaz?",
+      "options": [
+        {"text": "2n² + 5n = Θ(n³)", "why": "Köbös tag dominálna, de itt nincs köbös tag: a legmagasabb fokszám kettő."},
+        {"text": "2n² + 5n = Θ(n)", "why": "A lineáris tag nem dominál: a négyzetes tag gyorsabban nő."},
+        {"text": "2n² + 5n = Θ(n²)", "why": ""},
+        {"text": "n³ = Θ(n²)", "why": "A köbös gyorsabban nő: a két osztály nem ugyanaz."}
+      ],
+      "correct": 2,
+      "explanation": "A domináns tag 2n²: a konstans szorzó és az alacsonyabb rendű tag nem számít, az osztály Θ(n²).",
+      "hint": "Keresd a leggyorsabban növő tagot, és hagyd el a többit.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T02-Q3",
+      "topic": "T02",
+      "chapter": "3. fejezet",
+      "stem": "Melyik állítás igaz?",
+      "options": [
+        {"text": "n lg n = Ω(n²)", "why": "Az n lg n sosem éri utol alulról az n²-et: az alsó korlát nem áll."},
+        {"text": "n lg n = Θ(n²)", "why": "A két osztály nem ugyanaz: az n lg n szigorúan lassabb."},
+        {"text": "n² = O(n lg n)", "why": "Az n² lehagyja az n lg n-et: a felső korlát nem áll."},
+        {"text": "n lg n = O(n²)", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "Az n lg n lassabban nő az n²-nél: felülről korlátozza, alulról nem.",
+      "hint": "Melyik nő gyorsabban: n lg n vagy n²?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T03-Q1",
+      "topic": "T03",
+      "chapter": "2. fejezet",
+      "stem": "A beszúró rendezés a tankönyvi ⟨5, 2, 4, 6, 1, 3⟩ tömbön fut. Hány összehasonlítást végez?",
+      "options": [
+        {"text": "12 összehasonlítás", "why": ""},
+        {"text": "9 összehasonlítás", "why": "A 9 az inverziók száma: három kör megáll még egy-egy ellenőrzéssel."},
+        {"text": "15 összehasonlítás", "why": "Túlszaladtál: számold az inverziókat, és add hozzá a megállító ellenőrzéseket."},
+        {"text": "6 összehasonlítás", "why": "A 6 az elemek száma: egy kör kivételével minden kör legalább egyszer összehasonlít."}
+      ],
+      "correct": 0,
+      "explanation": "Kilenc inverzió van, és három kör áll meg összehasonlítással: ez 12 összehasonlítás.",
+      "hint": "Számold az inverziókat, és add hozzá a megállító ellenőrzéseket.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T03-Q2",
+      "topic": "T03",
+      "chapter": "2. fejezet",
+      "stem": "Ugyanez a futás: hány eltolást végez?",
+      "options": [
+        {"text": "12 eltolás", "why": "A 12 az összehasonlítások száma: a kulcs letétele nem eltolás."},
+        {"text": "5 eltolás", "why": "Az 5 a körök száma: minden inverzió eltol, és több az inverzió, mint a kör."},
+        {"text": "9 eltolás", "why": ""},
+        {"text": "6 eltolás", "why": "A 6 az elemek száma: az eltolások az inverziókat követik, nem az elemeket."}
+      ],
+      "correct": 2,
+      "explanation": "Minden inverzió egy eltolás: 9 pár áll rossz sorrendben, a kulcsok letétele nem számít eltolásnak.",
+      "hint": "Az eltolások száma megegyezik az inverziók számával.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T03-Q3",
+      "topic": "T03",
+      "chapter": "2. fejezet",
+      "stem": "Két egyenlő kulcs találkozik. Mit tesz a beszúró rendezés?",
+      "options": [
+        {"text": "továbbmegy, az egyenlőt is nagyobbnak veszi", "why": "Az egyenlő nem nagyobb: A[i] > kulcs hamis, ezért semmi sem mozdul."},
+        {"text": "kicseréli a két egyenlő elemet", "why": "Itt nincs csere: a kulcs a darun vár, amíg a nagyobb elemek eltolódnak."},
+        {"text": "átugorja mindkettőt", "why": "Semmi sem ugrik át: a ciklus az első nem nagyobb elemnél megáll."},
+        {"text": "megáll, a sorrend megmarad", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "A[i] > kulcs egyenlőségre hamis, ezért a ciklus megáll. Ettől stabil a rendezés.",
+      "hint": "Mit ad A[i] > kulcs, ha a két érték egyenlő?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T04-Q1",
+      "topic": "T04",
+      "chapter": "2. fejezet",
+      "stem": "Az összefésülő rendezés 8 fordított konténeren fut. Hány összehasonlítást mér a futás?",
+      "options": [
+        {"text": "28 összehasonlítás", "why": "A 28 a beszúró rendezés legrosszabb esete 8 elemre."},
+        {"text": "24 összehasonlítás", "why": ""},
+        {"text": "16 összehasonlítás", "why": "A 16 két szint termése: 8 elemre 3 szint jut."},
+        {"text": "7 összehasonlítás", "why": "A 7 a beszúró rendezés legjobb esete, nem összefésülési szám."}
+      ],
+      "correct": 1,
+      "explanation": "Nyolc elemre három szint jut, szintenként 8 összehasonlítással: ez 24 összehasonlítás.",
+      "hint": "Rajzold fel a rekurziós fát: hány szint van, és szintenként hány összehasonlítás?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T04-Q2",
+      "topic": "T04",
+      "chapter": "2. fejezet",
+      "stem": "Melyik egyenlet írja le az összefésülő rendezés futási idejét?",
+      "options": [
+        {"text": "T(n) = 2T(n/2) + Θ(n)", "why": ""},
+        {"text": "T(n) = 2T(n/2) + Θ(1)", "why": "Az összefésülés lineáris idejű, nem konstans: mindkét féllel dolgozunk szintenként."},
+        {"text": "T(n) = T(n/2) + Θ(n)", "why": "Mindkét felet külön oldjuk meg: egyetlen fél nem elég."},
+        {"text": "T(n) = 2T(n−1) + Θ(n)", "why": "A felek feleződnek, nem eggyel rövidülnek: az utóbbi más algoritmust írna le."}
+      ],
+      "correct": 0,
+      "explanation": "Két feleakkora részfeladat és egy lineáris összefésülés adja a futási időt.",
+      "hint": "Hány részre bomlik a feladat, és mennyibe kerül az összefésülés?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T04-Q3",
+      "topic": "T04",
+      "chapter": "2. fejezet",
+      "stem": "Mi zárja le az L és az R segédtömböt az összefésülésben?",
+      "options": [
+        {"text": "a 0 érték", "why": "A 0 érvényes kulcs: az őrnek minden lehetséges elemnél nagyobbnak kell lennie."},
+        {"text": "az üres hely", "why": "Nem marad üres hely: mindkét tömb tele van, a végén őrrel."},
+        {"text": "a ∞ őrszem", "why": ""},
+        {"text": "a legnagyobb mért elem", "why": "A legnagyobb elem még mozog: az őrnek minden elemnél nagyobbnak kell lennie."}
+      ],
+      "correct": 2,
+      "explanation": "A ∞ őrszem mindennél nagyobb: a kiürült oldalról nem választ több elemet az összefésülés.",
+      "hint": "Minek kell nagyobbnak lennie minden lehetséges elemnél?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T05-Q1",
+      "topic": "T05",
+      "chapter": "6. fejezet",
+      "stem": "A Maximum-kupacol az ⟨1, 9, 5⟩ gyökerén áll. Melyik gyerekkel cserél?",
+      "options": [
+        {"text": "a kisebbikkel", "why": "A kisebbik gyerekkel sérülne a kupac: a gyökérbe a legnagyobb elem kell."},
+        {"text": "mindkettővel egyszerre", "why": "Szintenként egyetlen csere történik: az eljárás egyetlen gyereket választ."},
+        {"text": "egyikkel sem, mert kupac", "why": "Az 1 kisebb mindkét gyereknél: a gyökér sérti a kupactulajdonságot."},
+        {"text": "a nagyobbikkal", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "A gyökérbe a legnagyobb elem kell: a bal gyerek nagyobb a jobbnál, ezért az jön fel.",
+      "hint": "Hasonlítsd össze a két gyereket: melyik a nagyobb?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T05-Q2",
+      "topic": "T05",
+      "chapter": "6. fejezet",
+      "stem": "Honnan indul a Maximum-kupacot-épít ciklusa?",
+      "options": [
+        {"text": "a gyökértől", "why": "A gyökér az utolsó: a ciklus visszafelé halad felé."},
+        {"text": "az ⌊n/2⌋ csúcstól, az utolsó belsőtől", "why": ""},
+        {"text": "az utolsó levéltől", "why": "A levelek már kupacok: onnan indulni felesleges munka."},
+        {"text": "az első elemtől", "why": "Az első elem a gyökér: a ciklus a végén ér oda."}
+      ],
+      "correct": 1,
+      "explanation": "A levelek már kupacok: az utolsó belső csúcs az ⌊n/2⌋ indexű, innen haladunk a gyökérig.",
+      "hint": "Mely csúcsok már készen vannak az induláskor?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T05-Q3",
+      "topic": "T05",
+      "chapter": "6. fejezet",
+      "stem": "Mit vesz ki először a Kupacrendezés a kupacból?",
+      "options": [
+        {"text": "a maximumot", "why": ""},
+        {"text": "a minimumot", "why": "A minimum a levelek között bújik meg: a gyökérben a maximum ül."},
+        {"text": "a középső elemet", "why": "A közép semmiben sem kitüntetett: a szélsők a gyökérben és a leveleknél laknak."},
+        {"text": "egy véletlen elemet", "why": "Semmi sem véletlen itt: a gyökérben mindig a maximum ül."}
+      ],
+      "correct": 0,
+      "explanation": "A maximum a gyökérben ül: kicseréljük az utolsó elemmel, és a kupac egy hellyel kisebb lesz.",
+      "hint": "Hol ül a legnagyobb elem a kupacban?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T06-Q1",
+      "topic": "T06",
+      "chapter": "7. fejezet",
+      "stem": "A Feloszt a ⟨2, 8, 7, 1, 3, 5, 6, 4⟩ tömbön fut. Mi lesz az eredmény?",
+      "options": [
+        {"text": "⟨1, 2, 3, 4, 5, 6, 7, 8⟩", "why": "A Feloszt nem rendez végig: csak az utolsó elem kerül a helyére, a két oldal rendezetlen marad."},
+        {"text": "⟨4, 8, 7, 1, 3, 5, 6, 2⟩", "why": "Az utolsó elem a helyére kerül, nem az elejére: a nála kisebbek mennek előre."},
+        {"text": "⟨2, 1, 3, 4, 7, 5, 6, 8⟩", "why": ""},
+        {"text": "⟨2, 8, 7, 1, 3, 5, 4, 6⟩", "why": "Csak a záróelem kerül a helyére: a nála kisebbek előre, a nagyobbak hátra rendeződnek."}
+      ],
+      "correct": 2,
+      "explanation": "A záróelem a negyedik helyre kerül: előtte csak kisebbek, utána csak nagyobbak állnak.",
+      "hint": "Kövesd az i és a j indexet: mely elemek kerülnek előre?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T06-Q2",
+      "topic": "T06",
+      "chapter": "7. fejezet",
+      "stem": "A gyorsrendezés 8 rendezett konténeren fut. Hány összehasonlítást végez?",
+      "options": [
+        {"text": "28 összehasonlítás", "why": ""},
+        {"text": "7 összehasonlítás", "why": "A 7 a beszúró rendezés legjobb esete rendezett bemeneten: a gyorsrendezés itt a legrosszabbat hozza."},
+        {"text": "24 összehasonlítás", "why": "A 24 az összefésülő rendezés korlátja 8 elemre: a rendezett bemenet a gyorsrendezés legrosszabb esete."},
+        {"text": "64 összehasonlítás", "why": "A pontos szám n(n−1)/2, nem n²: minden sorban eggyel kevesebb."}
+      ],
+      "correct": 0,
+      "explanation": "Rendezett bemeneten minden Feloszt egyetlen elemet választ le: 8·7/2 = 28 összehasonlítás, ez a legrosszabb eset.",
+      "hint": "Mekkora szeletet választ le a Feloszt, ha a záróelem a legnagyobb?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T06-Q3",
+      "topic": "T06",
+      "chapter": "7. fejezet",
+      "stem": "Hol kötnek ki az egyenlő elemek a felosztáskor?",
+      "options": [
+        {"text": "a záróelem jobb oldalán", "why": "A feltétel A[j] ≤ x, nem fordítva: egyenlőségre az i mutató nő, az elem balra kerül."},
+        {"text": "a záróelem bal oldalán", "why": ""},
+        {"text": "mindkét oldalon vegyesen", "why": "Minden egyenlő elem ugyanarra ágazik: a feltétel egyértelműen dönt."},
+        {"text": "mindig a tömb végén", "why": "Csak a záróelem rögzített a végén: a többi egyenlő tőle balra gyűlik."}
+      ],
+      "correct": 1,
+      "explanation": "Az A[j] ≤ x feltétel egyenlőségre is igaz: az egyenlő elemek a bal oldalra gyűlnek.",
+      "hint": "Mit ad az A[j] ≤ x feltétel, ha a két oldal egyenlő?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T07-Q1",
+      "topic": "T07",
+      "chapter": "8. fejezet",
+      "stem": "A Leszámláló-rendezés a ⟨2, 5, 3, 0, 2, 3, 0, 3⟩ tömbön dolgozik (k = 5). Mennyi C[3] a kumulálás után?",
+      "options": [
+        {"text": "C[3] = 3", "why": "Három darab hármas van, de a C[3] a nála nem nagyobbak száma: a kisebb értékek is beleszámítanak."},
+        {"text": "C[3] = 5", "why": "Az 5 a legnagyobb kulcs, nem a válasz: a 0 indexnek is hely kell mellette."},
+        {"text": "C[3] = 8", "why": "A 8 az összes elem száma: a C[3] csak a legfeljebb három értékű elemeket számolja."},
+        {"text": "C[3] = 7", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "A C[3] azt számolja, hány elem legfeljebb három értékű: ez 7 ennél a bemenetnél.",
+      "hint": "Számold meg, hány elem legfeljebb három értékű.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T07-Q2",
+      "topic": "T07",
+      "chapter": "8. fejezet",
+      "stem": "Ugyanennek a bemenetnek hány eleme hármas értékű?",
+      "options": [
+        {"text": "2 darab", "why": "Kettőnél több helyen szerepel: nézd meg a tömb második felét is."},
+        {"text": "3 darab", "why": ""},
+        {"text": "1 darab", "why": "Nem egy: a tömb elején és a végén is van."},
+        {"text": "4 darab", "why": "Négyet akkor kapnál, ha az egyik kettest is beleszámolnád."}
+      ],
+      "correct": 1,
+      "explanation": "A hármas érték háromszor szerepel: a harmadik, a hatodik és a nyolcadik helyen.",
+      "hint": "Olvasd végig a tömböt balról jobbra, és számold a hármasokat.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T07-Q3",
+      "topic": "T07",
+      "chapter": "8. fejezet",
+      "stem": "Mekkora a C tömb ugyanennél a futásnál?",
+      "options": [
+        {"text": "6 elemű", "why": ""},
+        {"text": "8 elemű", "why": "A 8 a bemenet hossza: a C a kulcstartományhoz igazodik, nem a bemenethez."},
+        {"text": "5 elemű", "why": "Az 5 a legnagyobb kulcs, de a 0 indexnek is hely kell."},
+        {"text": "3 elemű", "why": "A 3 csak egy kulcsérték: a C minden 0 és 5 közötti indexet lefed."}
+      ],
+      "correct": 0,
+      "explanation": "A C indexei nullától ötig futnak: ez 6 hely a 0 index miatt.",
+      "hint": "Mely indexek szerepelnek a C tömbben a legkisebbtől a legnagyobbig?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T08-Q1",
+      "topic": "T08",
+      "chapter": "8. fejezet",
+      "stem": "A Számjegyes-rendezés a ⟨329, 457, 657, 839, 436, 720, 355⟩ tömbön fut. Hány menet kell?",
+      "options": [
+        {"text": "7 menet", "why": "A 7 az elemek száma: a menetek száma a jegyek számától függ, nem az elemekétől."},
+        {"text": "2 menet", "why": "Két menet után csak az alsó két jegy szerint rendezett a tömb: a százasok még nincsenek a helyükön."},
+        {"text": "3 menet", "why": ""},
+        {"text": "9 menet", "why": "A 9 csak egy jegy a bemenetben: a menetek száma a jegyek számával egyezik."}
+      ],
+      "correct": 2,
+      "explanation": "A számok három jegyűek, ezért 3 menet kell: minden jegyhez egy, a legkisebb jeggyel kezdve.",
+      "hint": "Hány jegyűek a számok? Minden jegyhez egy menet tartozik.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T08-Q2",
+      "topic": "T08",
+      "chapter": "8. fejezet",
+      "stem": "Mi a tömb az első menet után?",
+      "options": [
+        {"text": "⟨720, 355, 436, 457, 657, 329, 839⟩", "why": ""},
+        {"text": "⟨329, 355, 436, 457, 657, 720, 839⟩", "why": "Ez a végeredmény, nem az első menet: az első menet csak az egyesek szerint rendez."},
+        {"text": "⟨720, 329, 436, 839, 355, 457, 657⟩", "why": "Ez a második menet eredménye: az első menet még csak az egyesek szerint rendez."},
+        {"text": "⟨839, 329, 657, 457, 436, 355, 720⟩", "why": "Az első menet stabilan rendez az egyesek szerint: a 720 kerül előre, mert az egyese nulla."}
+      ],
+      "correct": 0,
+      "explanation": "Az első menet az egyesek szerint rendez, stabilan: ez a sorrend jön ki.",
+      "hint": "Nézd az egyeseket balról jobbra: melyik a legkisebb?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T08-Q3",
+      "topic": "T08",
+      "chapter": "8. fejezet",
+      "stem": "Miért kell stabil részrendezés minden menetben?",
+      "options": [
+        {"text": "különben a futás lassabb lenne", "why": "A stabilitás nem lassít: a leszámláló rendezés így is, úgy is lineáris marad."},
+        {"text": "különben a korábbi jegyek sorrendje elveszne", "why": ""},
+        {"text": "különben a tömb hossza változna", "why": "Egyik menet sem változtat a hosszon: minden elem továbbmegy mind a 3 menetben."},
+        {"text": "a stabilitás csak az első menetben számít", "why": "Minden menetben kell: egy instabil későbbi menet felborítaná a korábbi jegyek rendjét."}
+      ],
+      "correct": 1,
+      "explanation": "A későbbi menet felülírja a sorrendet: csak a stabilitás őrzi meg a korábbi jegyek rendezettségét.",
+      "hint": "Mi történik az egyenlő jegyű számokkal a következő menetben?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T09-Q1",
+      "topic": "T09",
+      "chapter": "8. fejezet",
+      "stem": "Az Edényrendezés 10 elemre fut. Melyik edénybe kerül a 0,78 érték?",
+      "options": [
+        {"text": "B[7]", "why": ""},
+        {"text": "B[8]", "why": "Felfelé kerekítettél: az edényindex lefelé kerekít, nem felfelé."},
+        {"text": "B[6]", "why": "Egy hellyel alálőttél: szorozd be tízzel, és hagyd el a tört részt."},
+        {"text": "B[0]", "why": "Az első edénybe a 0,10 alatti értékek kerülnek: ez az érték sokkal nagyobb."}
+      ],
+      "correct": 0,
+      "explanation": "Az edényindex ⌊n·x⌋: ⌊10·0,78⌋ = 7, tehát a B[7] edénybe kerül.",
+      "hint": "Az edényindex a szorzat alsó egész értéke.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T09-Q2",
+      "topic": "T09",
+      "chapter": "8. fejezet",
+      "stem": "Az Edényrendezés a ⟨78, 17, 39, 26, 72, 94, 21, 12, 23, 68⟩ tömbön fut (10 elem). Melyik edény marad üresen?",
+      "options": [
+        {"text": "B[1]", "why": "Két kisebb érték is ebbe az edénybe kerül: ez az edény nem marad üres."},
+        {"text": "B[2]", "why": "Három érték is ebbe az edénybe kerül: ez az egyik legtelítettebb."},
+        {"text": "B[7]", "why": "Két nagyobb érték is ebbe az edénybe kerül: a 70 felettiek itt gyűlnek."},
+        {"text": "B[0]", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "A 10 alatti érték hiányzik a bemenetből: egyik elem sem kerül a B[0] edénybe, ez üresen marad.",
+      "hint": "Melyik tízes tartományból nincs elem a bemenetben?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T09-Q3",
+      "topic": "T09",
+      "chapter": "8. fejezet",
+      "stem": "Mikor várható lineáris idejű az Edényrendezés?",
+      "options": [
+        {"text": "fordított sorrendnél", "why": "A fordított sorrend önmagában nem dönt az edényekről: a szétszórtság számít."},
+        {"text": "csomósodó bemenetnél", "why": "Csomósodásnál egy-egy edény túlterhelődik: az edényen belüli rendezés négyzetessé válik."},
+        {"text": "egyenletes eloszlásnál", "why": ""},
+        {"text": "mindig, minden bemeneten", "why": "Ehhez az eloszlási feltevés kell: garancia nélkül nincs lineáris idő."}
+      ],
+      "correct": 2,
+      "explanation": "Egyenletes eloszlásnál minden edénybe várhatóan kevés elem jut: az edényen belüli rendezés olcsó marad.",
+      "hint": "Mikor jut minden edénybe körülbelül ugyanannyi elem?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    }
+  ]
+}
