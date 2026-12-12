@@ -7,11 +7,11 @@ Aktuális sprint: 3 – "Diszpécserközpont: elsőbbségi sor, rendezett mintá
 |-------|-----|-------|---------|------------|
 | S3-01 | Elsőbbségi sor: MAX-HEAP-INSERT, HEAP-MAXIMUM, HEAP-EXTRACT-MAX, HEAP-INCREASE-KEY | algo-engineer | DONE | 814 teszt zöld; T10 → ENGINE; CurriculumTest S3-hoz igazítva (indoklás commitban) |
 | S3-02 | Minimum és maximum egyszerre (párokban), RANDOMIZED-SELECT | algo-engineer | DONE | 2022 teszt zöld (n=10: 13 összehasonlítás = 3n/2−2 CLRS szerint, nem 15 – story-pontosítás); T11/T12 → ENGINE; CurriculumTest S3-hoz igazítva |
-| S3-03 | Kihívás mód core: bemenetprofilok, súlyozott költség, költségvetés | algo-engineer | TODO | függ: S2-01 |
+| S3-03 | Kihívás mód core: bemenetprofilok, súlyozott költség, költségvetés | algo-engineer | IN_PROGRESS | subagent ses_d941ca |
 | S3-04 | Kihívás mód képernyő | gdx-engineer | TODO | függ: S3-03, S3-07 |
-| S3-05 | Diszpécser-nézet: hívásfa + rangsor | gdx-engineer | TODO | |
+| S3-05 | Diszpécser-nézet: hívásfa + rangsor | gdx-engineer | IN_PROGRESS | subagent ses_d941ce |
 | S3-06 | Ismétlés-ütemező: hibázott témák a Napi gyakorlásban | algo-engineer | TODO | függ: S2-18 |
-| S3-07 | Szintek, tévhitek, kvíz T10-T12 | content-author | TODO | |
+| S3-07 | Szintek, tévhitek, kvíz T10-T12 | content-author | IN_PROGRESS | subagent ses_d941d4 |
 | S3-F1 | P08 Fénypanel (K09 állapotter-BFS bitmaszkkal, K10 egyenletrendszer-modell), HU/EN; Technikatér K09-K10 | puzzle-designer | TODO | függ: S2-F2 |
 | S3-08 | Probe-képek, lefedettségi riport | gdx-engineer | TODO | kapu: challenge, pq-view; T10–T12 COMPLETE |
 
