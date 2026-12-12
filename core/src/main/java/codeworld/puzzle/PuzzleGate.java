@@ -45,9 +45,13 @@ public final class PuzzleGate {
         return problems;
     }
 
-    /** Gate entry point: bundled text parity plus every registered production puzzle. */
+    /** Gate entry point: bundled text parity plus every production puzzle. */
     public static void main(String[] args) {
-        System.exit(run(new PuzzleRegistry()));
+        PuzzleRegistry registry = new PuzzleRegistry();
+        for (PuzzleDefinition def : Puzzles.all()) {
+            registry.register(def);
+        }
+        System.exit(run(registry));
     }
 
     /** Runs text parity and the solver checks; 0 means pass. Visible for tests (no exit). */

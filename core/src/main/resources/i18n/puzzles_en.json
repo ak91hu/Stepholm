@@ -1,5 +1,52 @@
 {
   "lang": "en",
   "modeName": "Puzzle Workshop",
-  "puzzles": []
+  "puzzles": [
+    {
+      "id": "P01",
+      "story": "The night closure of the marshalling yard placed {q} axle counters next to {n} occupied sections. In part 1 you tell how many counters fall on an occupied section. In part 2 the line grows to {span, number} positions: now you give the length of the longest continuous free stretch.",
+      "understand": [
+        {
+          "q": "How many occupied sections does the example list?",
+          "answer": "6"
+        },
+        {
+          "q": "How many counters of the example fall on an occupied section?",
+          "answer": "5"
+        },
+        {
+          "q": "How long is the longest free stretch in the example?",
+          "answer": "14"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Sort, merge, search and measure gaps",
+          "explanation": "Sort the {n} sections, merge the overlapping ones, and check the {q} counters with binary search. In part 2 you measure the gaps: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Merging without sorting",
+          "explanation": "Without sorting, overlapping sections that show up later escape the merge, so the answer is wrong. Always sort first.",
+          "correct": false
+        },
+        {
+          "label": "Keeping touching sections apart",
+          "explanation": "If the section ending at 7 and the one starting at 8 stay apart, you judge the counter on the boundary wrongly. Touching sections belong together.",
+          "correct": false
+        },
+        {
+          "label": "Walking the whole line",
+          "explanation": "You would match all {span, number} positions against all {n} sections: {naive} steps, far beyond the time limit.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Sort the sections by their starts and merge the overlapping ones. A counter is covered when it lies between the start and the end of a merged section.",
+        "strategy": "Part 1 is sorting plus binary search; part 2 is the largest gap between the merged sections. Never walk the whole line ({naive} steps)."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
+    }
+  ]
 }

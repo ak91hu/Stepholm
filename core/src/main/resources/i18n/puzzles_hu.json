@@ -1,5 +1,52 @@
 {
   "lang": "hu",
   "modeName": "Feladatműhely",
-  "puzzles": []
+  "puzzles": [
+    {
+      "id": "P01",
+      "story": "A rendezőpályaudvar éjszakai vágányzárában {n} foglalt szakasz mellé {q} tengelyszámlálót telepítettek. Az 1. részben azt kell megmondanod, hány számláló esik foglalt szakaszra. A 2. részben a vonal {span, number} helynyire nő: ekkor a leghosszabb egybefüggő szabad szakasz hosszát kell megmondanod.",
+      "understand": [
+        {
+          "q": "Hány foglalt szakasz szerepel a példában?",
+          "answer": "6"
+        },
+        {
+          "q": "Hány számláló esik foglalt szakaszra a példában?",
+          "answer": "5"
+        },
+        {
+          "q": "Milyen hosszú a leghosszabb szabad szakasz a példában?",
+          "answer": "14"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Rendezés, összevonás, keresés és résmérés",
+          "explanation": "Rendezed {n, hu:art} {n} szakaszt, összevonod az átfedőket, és {q, hu:art} {q} számlálót bináris kereséssel vizsgálod. A 2. részben a réseket méred: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Összevonás rendezés nélkül",
+          "explanation": "Rendezés nélkül a később előkerülő átfedő szakaszok kimaradnak az összevonásból, így a válasz hibás lesz. Mindig rendezz először.",
+          "correct": false
+        },
+        {
+          "label": "Az érintkezők külön tartása",
+          "explanation": "Ha a hetesben végződő és a nyolcasban kezdődő szakasz külön marad, az érintkezési ponton álló számlálót rosszul ítéled meg. Az érintkezők összetartoznak.",
+          "correct": false
+        },
+        {
+          "label": "A teljes vonal bejárása",
+          "explanation": "Mind a {span, number} helyet összevetnéd mind a {n, hu:art} {n} szakasszal: ez {naive} lépés, ebbe a gépidő nem fér bele.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Rendezd a szakaszokat a kezdetük szerint, és vond össze az egymásba érőket. Egy számláló akkor esik szakaszra, ha egy összevont szakasz eleje és vége közé esik.",
+        "strategy": "Az 1. rész rendezés és bináris keresés; a 2. rész a legnagyobb rés az összevont szakaszok között. A teljes vonalat ({naive} lépés) nem kell bejárni."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
+    }
+  ]
 }
