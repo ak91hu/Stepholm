@@ -17,6 +17,7 @@ import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
 import codeworld.gdx.screen.PracticeScreen;
+import codeworld.gdx.screen.WorkshopScreen;
 import codeworld.gdx.screen.SectorMapScreen;
 import codeworld.gdx.screen.SettingsScreen;
 import codeworld.gdx.ui.Backdrop;
@@ -53,6 +54,7 @@ public class CodeWorldGame extends ApplicationAdapter {
     private int frames;
     private MusicEngine music = new SilentMusicEngine();
     private boolean musicInstalled;
+    private FileExport exports = new FileExport.Silent();
     private final MusicWiring.MusicTracker musicTracker = new MusicWiring.MusicTracker();
     private Level musicLevel;
     private Mode musicMode;
@@ -208,6 +210,10 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(new PracticeScreen(this, "T01"));
                 break;
             }
+            case "workshop-plan": {
+                show(new WorkshopScreen(this, "P01"));
+                break;
+            }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }
@@ -264,6 +270,18 @@ public class CodeWorldGame extends ApplicationAdapter {
         }
     }
 
+    /** The platform file export (silent until a launcher installs the real one). */
+    public FileExport exports() {
+        return exports;
+    }
+
+    /** Platform entry: installs the file export before the first use. */
+    public void setFileExport(FileExport fileExport) {
+        if (fileExport != null) {
+            exports = fileExport;
+        }
+    }
+
     public void showMenu() {
         show(new MainMenuScreen(this));
     }
@@ -294,6 +312,13 @@ public class CodeWorldGame extends ApplicationAdapter {
         musicLevel = null;
         musicMode = null;
         show(new PracticeScreen(this, topic));
+    }
+
+    /** The puzzle workshop (S2-31): Pólya steps around the player's own input. */
+    public void showWorkshop(String puzzleId) {
+        musicLevel = null;
+        musicMode = null;
+        show(new WorkshopScreen(this, puzzleId));
     }
 
     /** Drives the music engine from the visible screen (story S2-23); silent in probes. */

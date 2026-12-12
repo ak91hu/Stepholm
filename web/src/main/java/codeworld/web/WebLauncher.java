@@ -21,6 +21,7 @@ public final class WebLauncher {
         config.storagePrefix = "codeworld";
         CodeWorldGame game = new CodeWorldGame();
         game.setMusicEngine(new WebAudioMusicEngine(MusicData.load()));
+        game.setFileExport(new WebFileExport());
         new WebApplication(game, config);
     }
 }

@@ -284,6 +284,42 @@ public final class Services implements Disposable {
         loaded = save;
     }
 
+    /**
+     * Stable per-install puzzle seed (spec 4.7: the player's own input always comes from
+     * the same seed); generated once and then stored.
+     */
+    public long puzzleSeed() {
+        long seed = prefs.getLong("puzzle.seed", Long.MIN_VALUE);
+        if (seed == Long.MIN_VALUE) {
+            seed = (System.currentTimeMillis() ^ 0x9E3779B97F4A7C15L) & Long.MAX_VALUE;
+            prefs.putLong("puzzle.seed", seed);
+            prefs.flush();
+        }
+        return seed;
+    }
+
+    /** An integer preference (workshop progress, per-puzzle keys). */
+    public int prefInt(String key, int def) {
+        return prefs.getInteger(key, def);
+    }
+
+    /** Stores an integer preference immediately. */
+    public void putPrefInt(String key, int value) {
+        prefs.putInteger(key, value);
+        prefs.flush();
+    }
+
+    /** A string preference (workshop answers). */
+    public String prefString(String key, String def) {
+        return prefs.getString(key, def);
+    }
+
+    /** Stores a string preference immediately. */
+    public void putPrefString(String key, String value) {
+        prefs.putString(key, value);
+        prefs.flush();
+    }
+
     @Override
     public void dispose() {
         for (BitmapFont f : new BitmapFont[] {small, body, heading, large, title, mono}) {

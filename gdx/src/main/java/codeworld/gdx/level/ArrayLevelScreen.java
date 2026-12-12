@@ -21,6 +21,8 @@ import codeworld.gdx.Haptics;
 import codeworld.learn.AdaptiveEngine;
 import codeworld.learn.GeneratorRegistry;
 import codeworld.learn.TopicMastery;
+import codeworld.puzzle.PuzzleDefinition;
+import codeworld.puzzle.Puzzles;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.ui.Palette;
 import codeworld.gdx.ui.Surfaces;
@@ -348,6 +350,41 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         return level.modes();
     }
 
+    private boolean hasPracticeTab() {
+        return GeneratorRegistry.sortingYard().hasTopic(level.topic().name());
+    }
+
+    /** Workshop tab on topics with a puzzle (P01 covers T03–T06). */
+    private boolean hasWorkshopTab() {
+        for (PuzzleDefinition d : Puzzles.all()) {
+            if (d.spec().topics().contains(level.topic().name())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int tabCount() {
+        return tabs().size() + (hasPracticeTab() ? 1 : 0) + (hasWorkshopTab() ? 1 : 0);
+    }
+
+    private boolean isPracticeTab(int i) {
+        return hasPracticeTab() && i == tabs().size();
+    }
+
+    private boolean isWorkshopTab(int i) {
+        return hasWorkshopTab() && i == tabCount() - 1;
+    }
+
+    private String workshopPuzzle() {
+        for (PuzzleDefinition d : Puzzles.all()) {
+            if (d.spec().topics().contains(level.topic().name())) {
+                return d.spec().id();
+            }
+        }
+        return "P01";
+    }
+
     private static boolean inside(float x, float y, Rect r) {
         return x >= r.x() && x <= r.right() && y >= r.y() && y <= r.top();
     }
@@ -573,23 +610,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     private void cycleMode() {
         List<Mode> modes = tabs();
-        boolean practice = GeneratorRegistry.sortingYard().hasTopic(level.topic().name());
-        int count = modes.size() + (practice ? 1 : 0);
         int i = modes.indexOf(mode);
-        int next = (i + 1) % count;
-        if (practice && next == modes.size()) {
-            selectTab(next);
-            return;
-        }
-        Mode m = modes.get(next);
-        if (m == Mode.EXECUTE && !executeUnlocked()) {
-            services.play("ui_error");
-            tabsFlash = 1.2f;
-            tabFocus = modes.indexOf(Mode.EXECUTE);
-            return;
-        }
-        services.play("ui_click");
-        game.showLevel(level, m);
+        selectTab((i + 1) % tabCount());
     }
 
     /** Taps in EXECUTE: tabs, digit pad, undo, card close, then cells. */
@@ -690,12 +712,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     private void selectTab(int i) {
         List<Mode> modes = tabs();
-        boolean practice = GeneratorRegistry.sortingYard().hasTopic(level.topic().name());
-        if (i < 0 || i >= modes.size() + (practice ? 1 : 0)) {
+        if (i < 0 || i >= tabCount()) {
             return;
         }
         tabFocus = i;
-        if (practice && i == modes.size()) {
+        if (isPracticeTab(i)) {
             if (!practiceUnlocked()) {
                 services.play("ui_error");
                 tabsFlash = 1.2f;
@@ -703,6 +724,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             }
             services.play("ui_click");
             game.showPractice(level.topic().name());
+            return;
+        }
+        if (isWorkshopTab(i)) {
+            services.play("ui_click");
+            game.showWorkshop(workshopPuzzle());
             return;
         }
         Mode next = modes.get(i);
@@ -1202,26 +1228,28 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private float drawTabs(Rect r, boolean compact) {
         Palette p = services.palette;
         List<Mode> modes = tabs();
-        boolean practice = GeneratorRegistry.sortingYard().hasTopic(level.topic().name());
-        int count = modes.size() + (practice ? 1 : 0);
+        int count = tabCount();
         tabRects.clear();
         float tabH = 64;
         float tabY = r.top() - 14 - tabH;
         float tabW = (r.w() - 68 - (count - 1) * 8) / count;
         for (int i = 0; i < count; i++) {
-            boolean practiceTab = practice && i == modes.size();
-            Mode m = practiceTab ? null : modes.get(i);
+            boolean practiceTab = isPracticeTab(i);
+            boolean workshopTab = isWorkshopTab(i);
+            Mode m = !practiceTab && !workshopTab ? modes.get(i) : null;
             Rect t = new Rect(r.x() + 34 + i * (tabW + 8), tabY, tabW, tabH);
             tabRects.add(t);
-            boolean locked = practiceTab ? !practiceUnlocked() : m == Mode.EXECUTE && !executeUnlocked();
+            boolean locked = practiceTab ? !practiceUnlocked()
+                    : workshopTab ? false : m == Mode.EXECUTE && !executeUnlocked();
             surfaces.button(draw.batch, t.x() + 24, t.cy(), 40,
-                    !practiceTab && m == mode ? "hover" : locked ? "disabled" : "normal", 1f);
-            String label = practiceTab ? msg().get("hud.lab.practice") : msg().get("mode." + m.name() + ".name");
+                    !practiceTab && !workshopTab && m == mode ? "hover" : locked ? "disabled" : "normal", 1f);
+            String label = practiceTab ? msg().get("hud.lab.practice")
+                    : workshopTab ? msg().get("hud.lab.workshop") : msg().get("mode." + m.name() + ".name");
             if (locked) {
                 label = label + " · " + msg().get("mode.locked");
             }
             draw.boxText(services.small, label, t.x() + 52, t.top() - 6, t.w() - 60, t.h() - 12,
-                    !practiceTab && m == mode ? p.text : p.textSecondary, Align.left);
+                    !practiceTab && !workshopTab && m == mode ? p.text : p.textSecondary, Align.left);
         }
         if (tabsFlash > 0) {
             tabFocus = Math.max(0, tabFocus);
@@ -1229,7 +1257,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         if (compact) {
             return tabY - 8;
         }
-        boolean shownPractice = tabsFlash > 0 && practice && tabFocus == modes.size();
+        boolean shownPractice = tabsFlash > 0 && isPracticeTab(tabFocus);
         String desc;
         if (shownPractice) {
             desc = msg().get("hud.lab.practiceDesc");

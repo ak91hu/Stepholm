@@ -35,6 +35,7 @@ public class AndroidLauncher extends AndroidApplication {
         // Sample-accurate adaptive music on the device speakers (spec 8A.6, S2-24):
         // five streamed OGG stems mixed on the engine's own sample clock.
         game.setMusicEngine(new AudioTrackMusicEngine(this, MusicData.load()));
+        game.setFileExport(new AndroidFileExport(this));
         applyEdgeToEdge();
         initialize(game, config);
         watchInsets();
