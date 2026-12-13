@@ -15,16 +15,11 @@ public final class TraceRecorder {
 
     public void record(Step step) {
         steps.add(step);
-        if (step instanceof Step.Compare || step instanceof Step.CompareValue) {
-            compares++;
-        } else if (step instanceof Step.Read || step instanceof Step.Load) {
-            reads++;
-        } else if (step instanceof Step.Store || step instanceof Step.Write) {
-            writes++;
-        } else if (step instanceof Step.Swap) {
-            swaps++;
-            writes += 2;
-        }
+        Metrics c = step.cost();
+        compares += c.compares();
+        reads += c.reads();
+        writes += c.writes();
+        swaps += c.swaps();
     }
 
     /** Marks a decision before the next recorded step. */

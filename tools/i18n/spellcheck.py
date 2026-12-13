@@ -7,7 +7,8 @@ jelölések, a játék neve). A szótárfájlok nem kerülnek verzió alá: els�
 tools/i18n/.dict-cache alá (gitignore).
 
 Ellenőrzött szöveg: core/src/main/resources/i18n/messages_{hu,en}.properties (a pszeudokód, a változónevek, a
-betűminta és a metaadat kivételével) és misconceptions_{hu,en}.json (title, explain). A {helyőrzők}, a
+betűminta és a metaadat kivételével), misconceptions_{hu,en}.json (title, explain) és quiz_{hu,en}.json
+(stem, opciók, tévesztés-magyarázatok, magyarázat, tipp). A {helyőrzők}, a
 pszeudokód-jelölés (A[i], i > 0) és a számok kimaradnak; a plural/select változatok szövege ellenőrzött.
 
 Használat: python tools/i18n/spellcheck.py   → kilépési kód 0 = 0 ismeretlen szó; különben a lista és 1.
@@ -28,6 +29,8 @@ DICTS = {'hu': 'hu', 'en': 'en-GB'}
 SKIP_KEYS = re.compile(r'^(meta|code|var|glyph)\.')
 NOTATION = re.compile(r'[A-Za-z]\[[^\]]*\]|\b[ijn]\b(?=\s*[<>=≤≥←+−-])|(?<=[<>=≤≥←+−-])\s*\b[ijn]\b')
 WORD = re.compile(r"[^\W\d_]+(?:['’\-][^\W\d_]+)*")
+MATH_TOKEN = re.compile(r"[^\s]*[0-9²³₀₁₂Θ∞⌊⌋⌈⌉·×≤≥±−+][^\s]*")
+VAR_SUFFIX = re.compile(r"\bn(-[a-záéíóöőúüű]+)")
 
 
 def fetch(lang):
@@ -104,6 +107,21 @@ def misconceptions(path):
     return items
 
 
+def quiz(path):
+    with open(path, encoding='utf-8') as f:
+        data = json.load(f)
+    items = []
+    for it in data['items']:
+        items.append((it['id'] + '.stem', it['stem']))
+        for i, opt in enumerate(it['options']):
+            items.append(('%s.opt%d' % (it['id'], i), opt['text']))
+            if opt.get('why'):
+                items.append(('%s.why%d' % (it['id'], i), opt['why']))
+        items.append((it['id'] + '.explanation', it['explanation']))
+        items.append((it['id'] + '.hint', it['hint']))
+    return items
+
+
 def project_words(lang):
     words = set()
     with open(os.path.join(HERE, 'project_%s.dic' % lang), encoding='utf-8') as f:
@@ -115,7 +133,13 @@ def project_words(lang):
 
 
 def words_of(text):
-    text = NOTATION.sub(' ', visible(text))
+    text = visible(text)
+    # Formulas (indices, bounds, arrays, suffixed variables) are not spellchecked:
+    # their values are validated by core-function tests instead (QuizBankTest).
+    text = MATH_TOKEN.sub(' ', text)
+    # A suffixed math variable (n-et, n-nél) is notation, not prose.
+    text = VAR_SUFFIX.sub(' ', text)
+    text = NOTATION.sub(' ', text)
     for m in WORD.finditer(text):
         w = m.group(0).replace('’', "'")
         if len(w) > 1:
@@ -125,6 +149,7 @@ def words_of(text):
 def check(lang, dictionary, project):
     texts = properties(os.path.join(I18N, 'messages_%s.properties' % lang))
     texts += misconceptions(os.path.join(I18N, 'misconceptions_%s.json' % lang))
+    texts += quiz(os.path.join(I18N, 'quiz_%s.json' % lang))
     unknown = {}
     cache = {}
     for key, text in texts:

@@ -22,26 +22,67 @@ public final class PlateLayout {
     private final List<float[]> bases = new ArrayList<>();
     private final List<float[]> tops = new ArrayList<>();
     private final List<float[]> labels = new ArrayList<>();
+    private final SceneFrame frame;
 
-    private PlateLayout(float plateW, float plateH) {
+    private PlateLayout(float plateW, float plateH, SceneFrame frame) {
         this.plateW = plateW;
         this.plateH = plateH;
+        this.frame = frame;
     }
 
+    /** Anchors of the plate drawn unframed. */
     public static PlateLayout parse(String anchorsJson) {
+        return parse(anchorsJson, SceneFrame.FULL);
+    }
+
+    /** Main-track anchors of the plate drawn with {@code frame}. */
+    public static PlateLayout parse(String anchorsJson, SceneFrame frame) {
         JsonValue root = new JsonReader().parse(anchorsJson);
-        JsonValue size = root.get("size");
-        PlateLayout p = new PlateLayout(size.getFloat(0), size.getFloat(1));
-        for (JsonValue s = root.get("slots").child; s != null; s = s.next) {
-            p.bases.add(p.point(s.get("base")));
-            p.tops.add(p.point(s.get("top")));
-            p.labels.add(p.point(s.get("index_label")));
+        PlateLayout p = empty(root, frame);
+        p.addSlots(root.get("slots"));
+        return p;
+    }
+
+    /**
+     * The sidings as one track: {@code "L"}, {@code "R"}, or {@code "LR"} for both in a row (the
+     * output array B of counting sort).
+     */
+    public static PlateLayout parseSidings(String anchorsJson, SceneFrame frame, String sides) {
+        JsonValue root = new JsonReader().parse(anchorsJson);
+        PlateLayout p = empty(root, frame);
+        for (int i = 0; i < sides.length(); i++) {
+            p.addSlots(root.get("sidings").get(sides.substring(i, i + 1)));
         }
         return p;
     }
 
+    /** Centre points {@code key} of the anchor list {@code list}, e.g. the opening of every bucket. */
+    public static List<float[]> points(String anchorsJson, SceneFrame frame, String list, String key) {
+        JsonValue root = new JsonReader().parse(anchorsJson);
+        PlateLayout p = empty(root, frame);
+        List<float[]> out = new ArrayList<>();
+        for (JsonValue s = root.get(list).child; s != null; s = s.next) {
+            out.add(p.point(s.get(key)));
+        }
+        return out;
+    }
+
+    private static PlateLayout empty(JsonValue root, SceneFrame frame) {
+        JsonValue size = root.get("size");
+        return new PlateLayout(size.getFloat(0), size.getFloat(1), frame);
+    }
+
+    private void addSlots(JsonValue list) {
+        for (JsonValue s = list.child; s != null; s = s.next) {
+            bases.add(point(s.get("base")));
+            tops.add(point(s.get("top")));
+            labels.add(point(s.get("index_label")));
+        }
+    }
+
     private float[] point(JsonValue v) {
-        return toView(v.getFloat(0), v.getFloat(1), plateW, plateH);
+        float[] u = toView(v.getFloat(0), v.getFloat(1), plateW, plateH);
+        return new float[] {frame.x(u[0]), frame.y(u[1])};
     }
 
     /** Scale from plate pixels (of a plate {@code h} pixels high) to design units. */

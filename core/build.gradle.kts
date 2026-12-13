@@ -62,13 +62,21 @@ tasks.jacocoTestCoverageVerification {
 
 val i18nPython = listOf(".venv-i18n/Scripts/python.exe", ".venv-i18n/bin/python")
     .map { rootDir.resolve(it) }.firstOrNull { it.exists() } ?: rootDir.resolve(".venv-i18n/Scripts/python.exe")
+tasks.register<JavaExec>("puzzleGate") {
+    group = "verification"
+    description = "Puzzle Workshop gate (spec 3.12, 5.9): 10 000 seeds per task, reference == independent, naive >= 10^9 and >= 50x efficient, input <= 64 kB."
+    dependsOn(tasks.named("classes"))
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("codeworld.puzzle.PuzzleGate")
+}
+
 val spellcheckReport = layout.buildDirectory.file("reports/spellcheck.txt")
 
 val spellcheck = tasks.register<Exec>("spellcheck") {
     group = "verification"
     description = "Hunspell hu_HU + en_GB with the project word lists over the i18n texts: 0 unknown words (tools/i18n/spellcheck.py)."
     val script = rootDir.resolve("tools/i18n/spellcheck.py")
-    inputs.files(fileTree("src/main/resources/i18n") { include("messages_*.properties", "misconceptions_*.json") })
+    inputs.files(fileTree("src/main/resources/i18n") { include("messages_*.properties", "misconceptions_*.json", "quiz_*.json") })
     inputs.files(script, rootDir.resolve("tools/i18n/project_hu.dic"), rootDir.resolve("tools/i18n/project_en.dic"))
     outputs.file(spellcheckReport)
     executable = i18nPython.absolutePath
@@ -88,6 +96,7 @@ val spellcheck = tasks.register<Exec>("spellcheck") {
 tasks.check {
     dependsOn(tasks.jacocoTestCoverageVerification)
     dependsOn(spellcheck)
+    dependsOn("puzzleGate")
 }
 
 val sprintNumber = providers.gradleProperty("sprint").orElse("1")

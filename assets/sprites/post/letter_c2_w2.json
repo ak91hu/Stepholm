@@ -1,0 +1,36 @@
+{
+ "file": "letter_c2_w2.png",
+ "offset": [
+  879,
+  716
+ ],
+ "size": [
+  206,
+  181
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "letter_c2",
+ "world": 2,
+ "script_sha256": "aa4ba682d25a3205d11a2f390930834ebc8fa45e91cd586b91c97e220ba9d704",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "letter",
+  "comp": 2
+ },
+ "anchors": {
+  "number": [
+   982.9,
+   804.3
+  ]
+ }
+}

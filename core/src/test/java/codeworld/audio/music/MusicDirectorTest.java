@@ -306,4 +306,35 @@ class MusicDirectorTest {
         }
         assertThat(found).isEqualTo(9);
     }
+
+    @Test
+    void menuThemeMatchesTheSynthesisAndDrivesTheDirector() throws IOException {
+        MusicData.Theme menu = data.menuTheme();
+        assertThat(menu.sector()).isZero();
+        assertThat(menu.bpm()).isEqualTo(76);
+        assertThat(menu.meter()).isEqualTo("4/4");
+        assertThat(menu.beatsPerBar()).isEqualTo(4);
+        assertThat(menu.beatQuarters()).isEqualTo(1.0);
+        assertThat(menu.loopBars()).isEqualTo(16);
+        assertThat(menu.loopSamples()).isEqualTo(Math.round(menu.barSeconds() * menu.loopBars() * data.sampleRate()));
+        assertThat(16 * menu.barSeconds()).isCloseTo(menu.loopSeconds(), within(0.05));
+
+        String py = Files.readString(Path.of("../tools/audio/music.py"), StandardCharsets.UTF_8);
+        Matcher m = Pattern.compile("MENU_MUSIC = dict\\(name='[^']*', root=\\d+, mode='(\\w+)', bpm=(\\d+), meter=\\((\\d+), (\\d+)\\)").matcher(py);
+        assertThat(m.find()).isTrue();
+        assertThat(menu.bpm()).isEqualTo(Integer.parseInt(m.group(2)));
+        assertThat(menu.beatsPerBar()).isEqualTo(Integer.parseInt(m.group(3)));
+        assertThat(menu.beatQuarters()).isEqualTo(Integer.parseInt(m.group(4)) == 3 ? 1.5 : 1.0);
+
+        MusicDirector d = new MusicDirector(data, menu, 5, "FREE");
+        assertThat(d.loopSamples()).isEqualTo(2_425_263L);
+        assertThat(d.beatLine(1)).isEqualTo(Math.round(60.0 / 76 * 48_000));
+        assertThat(d.barLine(1)).isEqualTo(Math.round(60.0 / 76 * 4 * 48_000));
+        assertThat(d.barLine(16)).isEqualTo(2_425_263L);
+        long at = d.beatLine(7) + 1;
+        assertThat(d.stinger("correct", at)).isEqualTo(d.beatLine(8));
+
+        String prov = Files.readString(Path.of("../assets/audio/provenance.json"), StandardCharsets.UTF_8);
+        assertThat(renderedSamples(prov, "mus_menu")).isEqualTo(menu.loopSamples());
+    }
 }

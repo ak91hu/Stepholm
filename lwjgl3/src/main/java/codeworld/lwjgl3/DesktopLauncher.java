@@ -24,7 +24,9 @@ public final class DesktopLauncher {
         config.setForegroundFPS(60);
         config.useVsync(true);
         config.setBackBufferConfig(8, 8, 8, 8, 16, 0, 0);
-        new Lwjgl3Application(new CodeWorldGame(options), config);
+        CodeWorldGame game = new CodeWorldGame(options);
+        game.setFileExport(new DesktopFileExport());
+        new Lwjgl3Application(game, config);
     }
 
     /** Relative probe paths are taken from the project root (the run task works in assets/). */

@@ -48,11 +48,28 @@ public final class Services implements Disposable {
     private Lang lang;
     private float volume;
     private Progress progress;
-    /** The save as loaded; fields this layer does not edit yet (streak, skills, items) are written back unchanged. */
-    private final SaveGame loaded;
+    /** Haptic channel (platform implementation) with a Settings switch independent of the volume. */
+    private final Haptics haptics;
+    private boolean hapticsEnabled;
+    /** Reduced motion (Settings): ambient light changes and dome flights stay static. */
+    private boolean reducedMotion;
+    /** Platform-reported system-bar and cutout insets, in screen pixels. */
+    private final DisplayState display;
+    /** The save as loaded; practice answers replace it wholesale (see {@link #adoptSave}). */
+    private SaveGame loaded;
     private final Map<String, MasteryTracker> mastery = new LinkedHashMap<>();
 
     public Services(LaunchOptions options) {
+        this(options, new LibGdxHaptics(), new DisplayState());
+    }
+
+    /** Test and platform entry: a shared haptic channel and inset holder can be injected. */
+    public Services(LaunchOptions options, Haptics haptics) {
+        this(options, haptics, new DisplayState());
+    }
+
+    /** Full entry: everything the Android launcher shares with the game. */
+    public Services(LaunchOptions options, Haptics haptics, DisplayState display) {
         small = font("inter-20");
         body = font("inter-26");
         heading = font("inter-34");
@@ -79,6 +96,10 @@ public final class Services implements Disposable {
             lang = Lang.fromCode(prefs.getString("lang", ""), system);
         }
         volume = options.probing() ? 0f : prefs.getFloat("volume", 0.8f);
+        this.haptics = haptics == null ? new LibGdxHaptics() : haptics;
+        this.hapticsEnabled = options.probing() ? false : prefs.getBoolean("haptics", true);
+        this.reducedMotion = prefs.getBoolean("reducedMotion", false);
+        this.display = display == null ? new DisplayState() : display;
         Map<String, String> stored = new HashMap<>();
         if (!options.probing()) {
             for (Map.Entry<String, ?> e : prefs.get().entrySet()) {
@@ -145,6 +166,49 @@ public final class Services implements Disposable {
         prefs.flush();
     }
 
+    /** Whether the haptic channel is switched on (Settings; independent of the sound volume). */
+    public boolean hapticsEnabled() {
+        return hapticsEnabled;
+    }
+
+    public void setHapticsEnabled(boolean enabled) {
+        hapticsEnabled = enabled;
+        prefs.putBoolean("haptics", enabled);
+        prefs.flush();
+    }
+
+    /** Whether ambient motion is reduced (Settings; static menu light, no flights). */
+    public boolean reducedMotion() {
+        return reducedMotion;
+    }
+
+    public void setReducedMotion(boolean reduced) {
+        reducedMotion = reduced;
+        prefs.putBoolean("reducedMotion", reduced);
+        prefs.flush();
+    }
+
+    /** The platform haptic channel (Android vibration, web navigator.vibrate, desktop no-op). */
+    public Haptics haptics() {
+        return haptics;
+    }
+
+    /** System-bar and cutout insets of the platform, in screen pixels. */
+    public DisplayState display() {
+        return display;
+    }
+
+    /** Plays a haptic pattern unless the player switched vibration off in the Settings. */
+    public void buzz(Haptics.Effect effect) {
+        if (hapticsEnabled && effect != null) {
+            try {
+                haptics.play(effect);
+            } catch (RuntimeException ignored) {
+                // Vibration is best-effort; the visual cue always remains.
+            }
+        }
+    }
+
     public void play(String id) {
         play(id, 1f);
     }
@@ -206,13 +270,73 @@ public final class Services implements Disposable {
         return mastery.computeIfAbsent(topic, MasteryTracker::new);
     }
 
-    /** Persists progress and mastery (save schema 4). */
+    /** Persists progress and mastery (save schema 4); a probe never touches the player's save. */
     public void save() {
+        if (probing) {
+            return;
+        }
+        Map<String, String> all = new LinkedHashMap<>(progress.toMap());
+        all.putAll(saveGame().toMap());
+        prefs.put(all);
+        prefs.flush();
+    }
+
+    /** Current save content: mastery levels and coverage plus skills, items and streak. */
+    public SaveGame saveGame() {
         Map<String, TopicMastery> topics = new LinkedHashMap<>();
         mastery.forEach((k, v) -> topics.put(k, v.snapshot()));
-        Map<String, String> all = new LinkedHashMap<>(progress.toMap());
-        all.putAll(new SaveGame(topics, loaded.skills(), loaded.items(), loaded.streak(), Map.of("lang", lang.code())).toMap());
-        prefs.put(all);
+        return new SaveGame(topics, loaded.skills(), loaded.items(), loaded.streak(),
+                Map.of("lang", lang.code()));
+    }
+
+    /**
+     * Replaces the save with the practice session's result (updated skill, coverage and
+     * streak); call {@link #save()} afterwards to persist it.
+     */
+    public void adoptSave(SaveGame save) {
+        mastery.clear();
+        for (TopicMastery t : save.topics().values()) {
+            mastery.put(t.topic(), new MasteryTracker(t));
+        }
+        loaded = save;
+    }
+
+    /**
+     * Stable per-install puzzle seed (spec 4.7: the player's own input always comes from
+     * the same seed); generated once and then stored.
+     */
+    public long puzzleSeed() {
+        if (probing) {
+            return 1;
+        }
+        long seed = prefs.getLong("puzzle.seed", Long.MIN_VALUE);
+        if (seed == Long.MIN_VALUE) {
+            seed = (System.currentTimeMillis() ^ 0x9E3779B97F4A7C15L) & Long.MAX_VALUE;
+            prefs.putLong("puzzle.seed", seed);
+            prefs.flush();
+        }
+        return seed;
+    }
+
+    /** An integer preference (workshop progress, per-puzzle keys). */
+    public int prefInt(String key, int def) {
+        return prefs.getInteger(key, def);
+    }
+
+    /** Stores an integer preference immediately. */
+    public void putPrefInt(String key, int value) {
+        prefs.putInteger(key, value);
+        prefs.flush();
+    }
+
+    /** A string preference (workshop answers). */
+    public String prefString(String key, String def) {
+        return prefs.getString(key, def);
+    }
+
+    /** Stores a string preference immediately. */
+    public void putPrefString(String key, String value) {
+        prefs.putString(key, value);
         prefs.flush();
     }
 

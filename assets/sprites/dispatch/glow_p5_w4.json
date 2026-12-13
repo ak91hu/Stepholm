@@ -1,0 +1,30 @@
+{
+ "file": "glow_p5_w4.png",
+ "offset": [
+  1259,
+  562
+ ],
+ "size": [
+  351,
+  307
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": false,
+ "blend": "additive",
+ "fog_transmittance": 1.0,
+ "name": "glow_p5",
+ "world": 4,
+ "script_sha256": "2ef493df93b48e426036545ccb52d60d9381d0200e348382615bc329f7250b40",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "glow",
+  "pos": 5
+ }
+}

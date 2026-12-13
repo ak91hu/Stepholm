@@ -1,0 +1,28 @@
+{
+ "runs": [
+  {"text": "1. Rendezőpályaudvar", "ratio": 16.83, "required": 4.5},
+  {"text": "2. Diszpécserközpont", "ratio": 16.85, "required": 4.5},
+  {"text": "3. Raktárváros", "ratio": 9.05, "required": 4.5},
+  {"text": "4. Postahivatal", "ratio": 9.17, "required": 4.5},
+  {"text": "5. Erdő", "ratio": 8.92, "required": 4.5},
+  {"text": "6. Archívum", "ratio": 8.92, "required": 4.5},
+  {"text": "7. Tervezőiroda", "ratio": 8.89, "required": 4.5},
+  {"text": "8. Jeltorony", "ratio": 8.99, "required": 4.5},
+  {"text": "9. Trezor", "ratio": 9.18, "required": 4.5},
+  {"text": "Szektortérkép", "ratio": 11.94, "required": 3.0},
+  {"text": "0 / 213 csillag", "ratio": 11.10, "required": 4.5},
+  {"text": "9 téma · 0 / 81 csillag", "ratio": 9.34, "required": 4.5},
+  {"text": "Rendezőpályaudvar", "ratio": 15.19, "required": 3.0},
+  {"text": "Konténerek és szerelvények: itt tanulod meg a rendezéseket.", "ratio": 7.74, "required": 4.5},
+  {"text": "T01 · Algoritmusok hatékonysága", "ratio": 7.22, "required": 4.5},
+  {"text": "Fordított sorrend, mérve", "ratio": 9.50, "required": 4.5},
+  {"text": "Az összefésülő válasza", "ratio": 5.26, "required": 4.5},
+  {"text": "Jósold meg a számlálót", "ratio": 6.14, "required": 4.5},
+  {"text": "Megfigyelés", "ratio": 10.18, "required": 4.5},
+  {"text": "Jóslás", "ratio": 6.20, "required": 4.5},
+  {"text": "Labor", "ratio": 9.63, "required": 4.5},
+  {"text": "Fel/le: szint · Lapozó billentyűk: téma · Bal/jobb: mód · Enter: indítás · Esc: vissza", "ratio": 8.96, "required": 4.5},
+  {"text": "←", "ratio": 16.65, "required": 3.0}
+ ],
+ "failures": 0
+}

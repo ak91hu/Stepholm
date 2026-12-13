@@ -1,0 +1,36 @@
+{
+ "file": "card_c13_w5.png",
+ "offset": [
+  2011,
+  1019
+ ],
+ "size": [
+  97,
+  93
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "card_c13",
+ "world": 5,
+ "script_sha256": "2ef493df93b48e426036545ccb52d60d9381d0200e348382615bc329f7250b40",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "card",
+  "pos": 13
+ },
+ "anchors": {
+  "number": [
+   2060.1,
+   1066.8
+  ]
+ }
+}

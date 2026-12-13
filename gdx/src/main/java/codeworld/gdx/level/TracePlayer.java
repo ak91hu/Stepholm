@@ -216,7 +216,7 @@ public final class TracePlayer {
     private void start(Step step, boolean forward) {
         animStep = step;
         animForward = forward;
-        Motion m = Motion.of(step);
+        Motion m = Motion.of(step, session.trace().algorithmId());
         motion = m == null ? null : forward ? m : m.reversed();
         anim = 0f;
         listener.stepStarted(step, forward);
@@ -266,5 +266,18 @@ public final class TracePlayer {
         anim = 1f;
         motion = null;
         animStep = null;
+    }
+
+    /**
+     * Animates an already-applied step without touching the session (a correct EXECUTE
+     * action advances the session first, then plays). Fires the step sound via the listener.
+     */
+    public void playStep(Step step, boolean forward) {
+        anim = 1f;
+        motion = null;
+        animStep = null;
+        if (step != null) {
+            start(step, forward);
+        }
     }
 }

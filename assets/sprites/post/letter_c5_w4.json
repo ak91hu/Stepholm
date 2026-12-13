@@ -1,0 +1,36 @@
+{
+ "file": "letter_c5_w4.png",
+ "offset": [
+  1356,
+  716
+ ],
+ "size": [
+  175,
+  181
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "letter_c5",
+ "world": 4,
+ "script_sha256": "aa4ba682d25a3205d11a2f390930834ebc8fa45e91cd586b91c97e220ba9d704",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "letter",
+  "comp": 5
+ },
+ "anchors": {
+  "number": [
+   1445.7,
+   804.3
+  ]
+ }
+}

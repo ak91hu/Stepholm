@@ -22,10 +22,20 @@ public final class SettingsScreen extends MenuScreen {
         world = game.worldState();
         valueItem(() -> msg().get("settings.volume", "pct", Math.round(services.volume() * 100)),
                 () -> changeVolume(-0.1f), () -> changeVolume(0.1f));
+        item(() -> msg().get("settings.haptics", "pct", services.hapticsEnabled() ? 1 : 0), () -> null,
+                () -> services.setHapticsEnabled(!services.hapticsEnabled()));
+        item(() -> msg().get("settings.motion", "pct", services.reducedMotion() ? 0 : 1), () -> null,
+                () -> services.setReducedMotion(!services.reducedMotion()));
         item(() -> msg().get("settings.language"), () -> null, () -> services.setLang(services.lang().other()));
         item(() -> msg().get("settings.back"), () -> null, game::showMenu);
-        panelY = 250;
-        rowH = 124;
+        panelY = 230;
+        rowH = 96;
+    }
+
+    /** Five rows no longer fit a glass nine-patch (2.0 stretch gate): the smoke band. */
+    @Override
+    protected boolean frostedPanel() {
+        return false;
     }
 
     private void changeVolume(float d) {
@@ -51,7 +61,7 @@ public final class SettingsScreen extends MenuScreen {
         draw.batch.end();
         leftShade(0.85f, 0.7f);
         draw.batch.begin();
-        draw.text(services.large, msg().get("settings.title"), panelX, 800, services.palette.text);
+        draw.text(services.large, msg().get("settings.title"), menuX(), 800, services.palette.text);
         drawMenu(delta);
         float x = 720;
         float y = 250;
@@ -61,7 +71,7 @@ public final class SettingsScreen extends MenuScreen {
         draw.text(services.large, msg().get("glyph.check"), x + 40, y + h - 46, w - 80, services.palette.text, Align.left);
         draw.text(services.small, msg().format("hud.index", Narration.codeArgs()), x + 40, y + 56, w - 80, services.palette.textSecondary, Align.left);
         float cy = panelY + panelH() - 24 - rowH / 2;
-        surfaces.fader(draw.batch, panelX + 136, cy - 8 - surfaces.faderHeight(), panelW - 164, services.volume(), 1f);
+        surfaces.fader(draw.batch, menuX() + 136, cy - 8 - surfaces.faderHeight(), menuW() - 164, services.volume(), 1f);
         draw.batch.end();
         draw.beginShapes();
         MarkKind[] kinds = {MarkKind.EXAMINED, MarkKind.KEY, MarkKind.PLACED, MarkKind.ERROR};
@@ -74,7 +84,7 @@ public final class SettingsScreen extends MenuScreen {
         }
         draw.endShapes();
         draw.batch.begin();
-        draw.text(services.small, msg().get("settings.hint"), panelX, panelY - 30, 0, services.palette.textSecondary, Align.left);
+        draw.text(services.small, msg().get("settings.hint"), menuX(), panelY - 30, 0, services.palette.textSecondary, Align.left);
         draw.batch.end();
     }
 }

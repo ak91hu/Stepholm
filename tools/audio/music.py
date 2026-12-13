@@ -35,6 +35,15 @@ SECTOR_MUSIC = {
             L1='marimba', L2='bell', L3='kickkit', L4='strings', pad_cut=900, seed=909),
 }
 
+# menütéma (S2-28): a 8A.4 egyetlen recept nélküli tétele; nyugodt, ütő nélküli hurok.
+# F dúr (a szektorok egyikében sem használt alaphang), 76 BPM, 4/4, 16 ütem (4 + 4 + 4 + 4: A A B A).
+# Hangszerelés csak a 8A.3 modelljeiből: pad + mélyhang (L0), puha FM-zongora osztinátó (L1),
+# vibrafon-dallam (L2), shaker + basszus lábdob és seprű nélkül (L3 = 'nokit'), vonós + csillogás (L4).
+# Nincs ének, beszéd; a lecsengés a hurok elejére hajtva (tail folding, lásd render_stems).
+MENU_MUSIC = dict(name='Menü', root=53, mode='ion', bpm=76, meter=(4, 2), A=[1, 5, 6, 4], B=[6, 4, 5, 5],
+                  L1='epiano', L2='vibes', L3='nokit', L4='strings', pad_cut=1000, seed=777,
+                  section_bars=4, bars=16)
+
 LAYERS = ['L0', 'L1', 'L2', 'L3', 'L4']
 LAYER_NAMES = {'L0': 'alap (pad + mélyhang)', 'L1': 'pulzus (osztinátó)', 'L2': 'dallam', 'L3': 'ritmus + basszus', 'L4': 'teljesség (ellenszólam, csillogás)'}
 STEM_LUFS = {'L0': -23.0, 'L1': -25.0, 'L2': -24.5, 'L3': -25.0, 'L4': -27.0}   # szólóban mért célhangosság
@@ -58,7 +67,7 @@ class Score:
         self.scale = MODES[cfg['mode']]
         self.ev = []
         form = cfg['A'] + cfg['A'] + cfg['B'] + cfg['A']
-        self.prog = (form * ((bars + 31) // 32))[:bars]
+        self.prog = (form * ((bars + len(form) - 1) // len(form)))[:bars]
         self._compose()
 
     # --- harmónia
@@ -118,16 +127,16 @@ class Score:
                 p = voicing[arp[k % len(arp)] % len(voicing)] + 12
                 v = (0.85 if k % self.sub == 0 else 0.6) * r.uniform(0.9, 1.05)
                 self._add('L1', self.cfg['L1'], self._hum(t0 + k * self.step), self.step * 2.2, p, v, PAN['L1'])
-            # L3: ritmus és basszus
+            # L3: ritmus és basszus ('nokit': lábdob nélküli, puha kíséret a menütémához)
             kit = self.cfg['L3']
             for k in range(n_steps):
                 tk = t0 + k * self.step
                 beat, pos = divmod(k, self.sub)
-                if pos == 0 and (beat == 0 or (beat == 2 and kit != 'shakerkit')):
+                if kit != 'nokit' and pos == 0 and (beat == 0 or (beat == 2 and kit != 'shakerkit')):
                     self._add('L3', 'kick', self._hum(tk, 3), 0.4, None, 0.9 if beat == 0 else 0.7, 0.0)
                 if pos == 0 and beat % 2 == 1 and kit == 'brushkit':
                     self._add('L3', 'brush', self._hum(tk, 4), 0.4, None, 0.75, PAN['brush'])
-                if kit in ('shakerkit', 'kickkit', 'brushkit'):
+                if kit in ('shakerkit', 'kickkit', 'brushkit', 'nokit'):
                     self._add('L3', 'shaker', self._hum(tk, 5), 0.09, None, (0.7 if pos == 0 else 0.45) * r.uniform(0.85, 1.1), PAN['shaker'])
             bass_steps = [0, self.sub * 2] if self.beats == 4 else [0, self.sub]
             for i, k in enumerate(bass_steps):

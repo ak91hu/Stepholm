@@ -1,0 +1,71 @@
+package codeworld.gdx.level;
+
+/**
+ * Which plate a topic plays on and how it is framed (decision 0010: sidings and buckets share the
+ * {@code rail_sort} plate; T10–T12 play in the dispatch centre). GL-free.
+ */
+public final class SidingLayout {
+
+    /** Sidings (T04, T07, T08) and the main track between the side panels and the bottom row. */
+    private static final SceneFrame SIDINGS = new SceneFrame(0.8f, -22f);
+    /** The main track and the ten buckets (T09). */
+    private static final SceneFrame BUCKETS = new SceneFrame(0.8f, 122f);
+    /** The lamp tree of the priority queue (T10). */
+    private static final SceneFrame LAMPS = new SceneFrame(0.8f, -42f);
+    /** The card row of the ranking board (T11, T12). */
+    private static final SceneFrame CARDS = new SceneFrame(0.8f, 30f);
+
+    private SidingLayout() {
+    }
+
+    /** Whether the topic plays in the dispatch centre. */
+    public static boolean dispatch(String topicName) {
+        return "T10".equals(topicName) || "T11".equals(topicName) || "T12".equals(topicName);
+    }
+
+    /** Plate prefix of a topic. */
+    public static String prefixFor(String topicName) {
+        if (dispatch(topicName)) {
+            return "dispatch";
+        }
+        if ("T04".equals(topicName) || "T07".equals(topicName) || "T08".equals(topicName)
+                || "T09".equals(topicName)) {
+            return "rail_sort";
+        }
+        return "rail_game";
+    }
+
+    /** Framing of the plate of a topic. */
+    public static SceneFrame frameFor(String topicName) {
+        switch (topicName) {
+            case "T04":
+            case "T07":
+            case "T08":
+                return SIDINGS;
+            case "T09":
+                return BUCKETS;
+            case "T10":
+                return LAMPS;
+            case "T11":
+            case "T12":
+                return CARDS;
+            default:
+                return SceneFrame.FULL;
+        }
+    }
+
+    private static String base(String topicName, int world) {
+        String prefix = prefixFor(topicName);
+        return "plates/" + (dispatch(topicName) ? "dispatch/" : "rail/") + prefix + "_w" + world;
+    }
+
+    /** Plate image path for a topic, world state and tier. */
+    public static String plateJpg(String topicName, int world, String tier) {
+        return base(topicName, world) + "_" + tier + ".jpg";
+    }
+
+    /** Anchors path for a topic and world state. */
+    public static String anchorsJson(String topicName, int world) {
+        return base(topicName, world) + ".anchors.json";
+    }
+}

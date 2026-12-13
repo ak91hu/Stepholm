@@ -1,0 +1,226 @@
+{
+  "lang": "en",
+  "modeName": "Puzzle Workshop",
+  "puzzles": [
+    {
+      "id": "P01",
+      "story": "The night closure of the marshalling yard placed {q} axle counters next to {n} occupied sections. In part 1 you tell how many counters fall on an occupied section. In part 2 the line grows to {span, number} positions: now you give the length of the longest continuous free stretch.",
+      "understand": [
+        {
+          "q": "How many occupied sections does the example list?",
+          "answer": "6"
+        },
+        {
+          "q": "How many counters of the example fall on an occupied section?",
+          "answer": "5"
+        },
+        {
+          "q": "How long is the longest free stretch in the example?",
+          "answer": "14"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Sort, merge, search and measure gaps",
+          "explanation": "Sort the {n} sections, merge the overlapping ones, and check the {q} counters with binary search. In part 2 you measure the gaps: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Merging without sorting",
+          "explanation": "Without sorting, overlapping sections that show up later escape the merge, so the answer is wrong. Always sort first.",
+          "correct": false
+        },
+        {
+          "label": "Keeping touching sections apart",
+          "explanation": "If the section ending at 7 and the one starting at 8 stay apart, you judge the counter on the boundary wrongly. Touching sections belong together.",
+          "correct": false
+        },
+        {
+          "label": "Walking the whole line",
+          "explanation": "You would match all {span, number} positions against all {n} sections: {naive} steps, far beyond the time limit.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Sort the sections by their starts and merge the overlapping ones. A counter is covered when it lies between the start and the end of a merged section.",
+        "strategy": "Part 1 is sorting plus binary search; part 2 is the largest gap between the merged sections. Never walk the whole line ({naive} steps)."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
+    },
+    {
+      "id": "P08",
+      "story": "The dispatch centre light panel holds {n} lamps, and each of its {m} buttons toggles several lamps at once. In part 1 you start from the dark panel and reach the target state with as few presses as you can. Part 2 keeps the same target but starts the panel from a given state. Both parts ask for the exact smallest press count.",
+      "understand": [
+        {
+          "q": "How many lamps are lit in the example target state?",
+          "answer": "3"
+        },
+        {
+          "q": "What is the smallest press count in part 1 of the example?",
+          "answer": "2"
+        },
+        {
+          "q": "What is the smallest press count in part 2 of the example?",
+          "answer": "2"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Breadth-first search over the state space",
+          "explanation": "Every state is one pattern of the {n} lamps, and one press is an XOR move. Breadth-first search meets the target at the shortest distance: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Depth-first search for the shortest path",
+          "explanation": "Depth-first search returns the first path it reaches, not the shortest one. Shortest paths need breadth-first order.",
+          "correct": false
+        },
+        {
+          "label": "Searching without a visited set",
+          "explanation": "Without a visited set you walk the patterns of the {n} lamps again and again, and the search blows up. The set remembers where you have already been.",
+          "correct": false
+        },
+        {
+          "label": "Greedy button pressing",
+          "explanation": "The button that toggles the most right now is not always part of the shortest solution. A greedy pick can lead you into a dead end.",
+          "correct": false
+        },
+        {
+          "label": "Rounding a fractional solution without checking",
+          "explanation": "Rounded fractional coefficients do not always form a valid switching plan. Always check a rounded answer.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Every pattern of the {n} lamps is one state; two states share an edge when a single press moves from one to the other. The shortest path length is the answer.",
+        "strategy": "Part 1 is breadth-first search from the dark panel to the target; part 2 is the same search from the given start. Pressing any button twice is never useful: {fast} steps instead of {naive} orders."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
+    },
+    {
+      "id": "P03",
+      "story": "The post-office sorting hall holds 366 machines in twenty-six layers; every belt runs forward from one machine to the next, never in a circle. In part 1 you count every route from the BE gate to the KI gate. In part 2 only the routes count that pass through the customs machine while steering clear of the broken one.",
+      "understand": [
+        {
+          "q": "How many machines does the example input list?",
+          "answer": "8"
+        },
+        {
+          "q": "How many routes run from BE to KI in the example?",
+          "answer": "5"
+        },
+        {
+          "q": "How many routes pass through the customs machine and avoid the broken one?",
+          "answer": "1"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Depth-first counting with memoisation",
+          "explanation": "Starting from BE, you work out each machine's route count once and remember it. Part 2 multiplies two legs: from BE to customs, and from customs to KI, skipping the broken machine: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Listing every route one by one",
+          "explanation": "Walking each route end to end instead of remembering shared subresults means you walk the shared stretches again and again. Without memoisation the search is hopelessly slow.",
+          "correct": false
+        },
+        {
+          "label": "Counting forward to customs only",
+          "explanation": "Counting only from BE to the customs machine leaves every route past customs out of the product. Part 2 needs both legs: getting there and going on.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "A machine's route count is the sum of its followers' counts; KI counts one. The broken machine counts zero.",
+        "strategy": "Part 1 is a memoised count from BE to KI; part 2 multiplies the BE-to-customs count by the customs-to-KI count, skipping the broken machine: {fast} steps instead of {naive}."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
+    },
+    {
+      "id": "P05",
+      "story": "Parcel codes at the post office run twelve digits long; a code counts as valid when it holds no digit the faulty reader cannot see and its digit sum leaves the required remainder. In part 1 you give the number of valid codes. In part 2 only the codes count in which no two equal digits ever stand next to each other.",
+      "understand": [
+        {
+          "q": "How many digits can the faulty reader not see in the example?",
+          "answer": "1"
+        },
+        {
+          "q": "How many valid codes does the example hold?",
+          "answer": "729"
+        },
+        {
+          "q": "How many remain under the stricter rule of part 2 in the example?",
+          "answer": "512"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Generative counting, position by position",
+          "explanation": "You move from one position to the next, remembering only the running remainder and the previous digit. Every valid code is then born exactly once: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Trying the whole value range",
+          "explanation": "Testing all {naive} candidates with a filter does not fit into the time limit. Build the codes straight from the rules, position by position.",
+          "correct": false
+        },
+        {
+          "label": "Grouping first, multiplying later",
+          "explanation": "Grouping codes by digit multiset and multiplying by permutations counts codes with repeated digits several times over. Only position-by-position building counts each code once.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Walk from the first digit to the last; an intermediate state is the triple of position, remainder and previous digit. Forbidden digits never enter the building.",
+        "strategy": "Part 1 is tabulated or memoised counting by remainder; part 2 adds the rule that equal digits never stand side by side: {fast} steps instead of {naive}."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
+    },
+    {
+      "id": "P06",
+      "story": "The loading bay of Warehouse Town stacks crates in forty rows and forty columns. An empty slot gains a crate when at least two of its four side neighbours already hold one; when the round ends, every ripe slot fills at once. In part 1 you tell after how many rounds the bay settles; part 2 asks for the final crate count.",
+      "understand": [
+        {
+          "q": "How many crates does the example bay hold at the start?",
+          "answer": "20"
+        },
+        {
+          "q": "After how many rounds does the example bay settle?",
+          "answer": "2"
+        },
+        {
+          "q": "How many crates does the example bay hold in the end?",
+          "answer": "36"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Two-phase round simulation",
+          "explanation": "In each round you first read the four side neighbours of every slot, and you place crates only when the round ends. Every count then refers to the frozen state: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Counting diagonal neighbours too",
+          "explanation": "A diagonally placed crate is no side neighbour: counting in eight directions marks slots as ripe that the rule never ripens. Only the four side neighbours count.",
+          "correct": false
+        },
+        {
+          "label": "Placing crates mid-round",
+          "explanation": "Putting a crate down at once lets neighbouring slots count it in the same round, so the rounds of part 1 collapse into each other. Always wait for the round to end.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Each round has two phases: first count the neighbouring crates for every empty slot, then fill every slot with at least two at once.",
+        "strategy": "Part 1 is the number of rounds that change anything; part 2 is the final crate count. Always count neighbours in the round's starting state: {fast} steps instead of {naive}."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
+    }
+  ]
+}

@@ -38,6 +38,14 @@ class ArchitectureTest {
     }
 
     @Test
+    void growthDependsOnlyOnAlgo() {
+        noClasses().that().resideInAPackage("codeworld.growth..")
+                .should().dependOnClassesThat().resideInAnyPackage("codeworld.game..", "codeworld.content..",
+                        "codeworld.gate..", "codeworld.curriculum..", "codeworld.learn..")
+                .check(classes);
+    }
+
+    @Test
     void noPackageCycles() {
         slices().matching("codeworld.(*)..").should().beFreeOfCycles().check(classes);
     }

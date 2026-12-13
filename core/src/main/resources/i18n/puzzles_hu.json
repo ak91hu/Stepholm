@@ -1,0 +1,226 @@
+{
+  "lang": "hu",
+  "modeName": "Feladatműhely",
+  "puzzles": [
+    {
+      "id": "P01",
+      "story": "A rendezőpályaudvar éjszakai vágányzárában {n} foglalt szakasz mellé {q} tengelyszámlálót telepítettek. Az 1. részben azt kell megmondanod, hány számláló esik foglalt szakaszra. A 2. részben a vonal {span, number} helynyire nő: ekkor a leghosszabb egybefüggő szabad szakasz hosszát kell megmondanod.",
+      "understand": [
+        {
+          "q": "Hány foglalt szakasz szerepel a példában?",
+          "answer": "6"
+        },
+        {
+          "q": "Hány számláló esik foglalt szakaszra a példában?",
+          "answer": "5"
+        },
+        {
+          "q": "Milyen hosszú a leghosszabb szabad szakasz a példában?",
+          "answer": "14"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Rendezés, összevonás, keresés és résmérés",
+          "explanation": "Rendezed {n, hu:art} {n} szakaszt, összevonod az átfedőket, és {q, hu:art} {q} számlálót bináris kereséssel vizsgálod. A 2. részben a réseket méred: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Összevonás rendezés nélkül",
+          "explanation": "Rendezés nélkül a később előkerülő átfedő szakaszok kimaradnak az összevonásból, így a válasz hibás lesz. Mindig rendezz először.",
+          "correct": false
+        },
+        {
+          "label": "Az érintkezők külön tartása",
+          "explanation": "Ha a hetesben végződő és a nyolcasban kezdődő szakasz külön marad, az érintkezési ponton álló számlálót rosszul ítéled meg. Az érintkezők összetartoznak.",
+          "correct": false
+        },
+        {
+          "label": "A teljes vonal bejárása",
+          "explanation": "Mind a {span, number} helyet összevetnéd mind a {n, hu:art} {n} szakasszal: ez {naive} lépés, ebbe a gépidő nem fér bele.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Rendezd a szakaszokat a kezdetük szerint, és vond össze az egymásba érőket. Egy számláló akkor esik szakaszra, ha egy összevont szakasz eleje és vége közé esik.",
+        "strategy": "Az 1. rész rendezés és bináris keresés; a 2. rész a legnagyobb rés az összevont szakaszok között. A teljes vonalat ({naive} lépés) nem kell bejárni."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "P08",
+      "story": "A diszpécserközpont fénypaneljén {n} lámpa sorakozik, és {m} gomb mindegyike több lámpát is átkapcsol egyszerre. Az 1. részben a sötét panelről indulva érd el a célállapotot a lehető legkevesebb gombnyomással. A 2. rész célja ugyanaz, de a panel egy megadott kezdőállapotból indul. Mindkét részre a pontos legkisebb nyomásszámot add meg.",
+      "understand": [
+        {
+          "q": "Hány lámpa ég a példa célállapotában?",
+          "answer": "3"
+        },
+        {
+          "q": "Hány gombnyomás kell a legkevesebb a példa 1. részében?",
+          "answer": "2"
+        },
+        {
+          "q": "Hány gombnyomás kell a legkevesebb a példa 2. részében?",
+          "answer": "2"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Szélességi keresés az állapottéren",
+          "explanation": "Minden állapot a {n} lámpa egy mintája, egy gombnyomás pedig XOR-átmenet. A szélességi keresés az első elérésekor a legrövidebb utat adja: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Mélységi keresés a legrövidebb úthoz",
+          "explanation": "A mélységi keresés az elsőnek megtalált utat adja vissza, nem a legrövidebbet. A legrövidebb úthoz szélességben kell keresni.",
+          "correct": false
+        },
+        {
+          "label": "Keresés látogatott-halmaz nélkül",
+          "explanation": "Látogatott-halmaz nélkül a {n} lámpa mintáit újra meg újra bejárod, és a keresés felrobban. A halmaz jegyzi meg, hol jártál már.",
+          "correct": false
+        },
+        {
+          "label": "Mohó gombnyomás",
+          "explanation": "A soron legtöbbet kapcsoló gomb nem mindig része a legrövidebb megoldásnak. A mohó választás zsákutcába vihet.",
+          "correct": false
+        },
+        {
+          "label": "Tört-megoldás kerekítése ellenőrzés nélkül",
+          "explanation": "A kerekített tört-együtthatókból nem mindig lesz érvényes kapcsolási terv. A kerekített választ mindig ellenőrizni kell.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "A {n} lámpa minden mintája egy állapot; két állapot között akkor van él, ha egyetlen gombnyomás visz át az egyikből a másikba. A legrövidebb út hossza a válasz.",
+        "strategy": "Az 1. rész szélességi keresés a sötét paneltől a célig, a 2. rész ugyanez a megadott kezdőállapotból. Minden gombot legfeljebb egyszer érdemes megnyomni: {fast} lépés {naive} sorrend helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "P03",
+      "story": "A postahivatal géptermében 366 válogatógép áll huszonhat rétegben; a szalagok csak előrefelé visznek, egyik géptől a másikig, körbe soha. Az 1. részben azt kell megmondanod, hányféle útvonal vezet a BE kaputól a KI kapuig. A 2. részben csak azok az útvonalak számítanak, amelyek átmennek a vámgépen, és elkerülik a meghibásodott gépet.",
+      "understand": [
+        {
+          "q": "Hány gép szerepel a példabemenetben?",
+          "answer": "8"
+        },
+        {
+          "q": "Hány útvonal vezet a példában BE-től KI-ig?",
+          "answer": "5"
+        },
+        {
+          "q": "Hány útvonal megy át a vámgépen úgy, hogy elkerüli a hibás gépet?",
+          "answer": "1"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Memoizált mélységi számlálás",
+          "explanation": "A BE-től indulva minden gép útvonalszámát egyszer számolod ki, és megjegyzed. A 2. rész két szorzat: BE-től a vámgépig, és a vámgéptől KI-ig, a hibás gépet kihagyva: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Útvonalak egyenkénti felsorolása",
+          "explanation": "Ha minden útvonalat végigjársz ahelyett, hogy részeredményeket jegyeznél meg, a közös szakaszokat újra meg újra bejárod. Megjegyzés nélkül a keresés reménytelenül lassú.",
+          "correct": false
+        },
+        {
+          "label": "Csak előrefelé számolás a vámgépig",
+          "explanation": "Ha csak a BE-től a vámgépig számolsz, a vámgép utáni szakasz útvonalai hiányoznak a szorzatból. A 2. részhez mindkét láb kell: az odavezető és a továbbhaladó.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Egy gép útvonalszáma a követői útvonalszámainak összege; a KI értéke egy. A hibás gépet nullának veszed.",
+        "strategy": "Az 1. rész memoizált számlálás BE-től KI-ig; a 2. rész a BE-től vámgépig és a vámgéptől KI-ig tartó számlálás szorzata, a hibás gép kihagyásával: {fast} lépés {naive} helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "P05",
+      "story": "A postahivatal csomagszámai tizenkét jegyű kódok; egy kód akkor érvényes, ha nem tartalmaz a hibás olvasó számára láthatatlan jegyet, és a jegyösszege a megadott maradékot adja. Az 1. részben az érvényes kódok számát kell megmondanod. A 2. részben csak azok számítanak, amelyekben két egyforma jegy soha nem áll egymás mellett.",
+      "understand": [
+        {
+          "q": "Hány számjegy olvashatatlan a példában?",
+          "answer": "1"
+        },
+        {
+          "q": "Hány érvényes kód van a példában?",
+          "answer": "729"
+        },
+        {
+          "q": "Hány marad belőlük a 2. rész szigorúbb szabályával a példában?",
+          "answer": "512"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Létrehozó számlálás pozícióról pozícióra",
+          "explanation": "Pozícióról pozícióra haladsz, és csak az épülő maradékot meg az előző jegyet jegyzed meg. Így minden érvényes kód pontosan egyszer születik meg: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "A teljes értéktartomány végigpróbálása",
+          "explanation": "Ha mind a {naive} jelöltet szűréssel próbálod végig, a gépidőbe nem férsz bele. Építsd fel a kódokat közvetlenül a szabályokból, pozícióról pozícióra.",
+          "correct": false
+        },
+        {
+          "label": "Csoportosítás utólagos szorzással",
+          "explanation": "Ha a kódokat jegykészletek szerint csoportosítod, és permutációkkal szorzol, az ismétlődő jegyű kódokat többször számolod. Csak a pozíciónkénti építkezés számol minden kódot egyszer.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Az első jegytől haladj az utolsó felé; egy köztes állapot a pozíció, a maradék és az előző jegy hármasa. A tiltott jegyek már az építkezéskor kimaradnak.",
+        "strategy": "Az 1. rész táblázatos vagy visszalépéses számlálás a maradék szerint; a 2. rész ugyanez azzal a szabállyal, hogy egyforma jegyek nem állhatnak egymás mellett: {fast} lépés {naive} helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "P06",
+      "story": "Raktárváros rakodóterén negyven sorban és negyven oszlopban állnak a ládák. Egy üres helyre akkor kerül láda, ha a négy oldalszomszéd közül legalább kettőn már áll; a forduló végén minden érett helyre egyszerre kerül láda. Az 1. részben azt kell megmondanod, hány forduló alatt áll be a rend; a 2. rész a végső ládaszámot kéri.",
+      "understand": [
+        {
+          "q": "Hány láda áll a példatérben kezdetben?",
+          "answer": "20"
+        },
+        {
+          "q": "Hány forduló alatt áll be a rend a példában?",
+          "answer": "2"
+        },
+        {
+          "q": "Hány láda áll a példatérben a végén?",
+          "answer": "36"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Kétfázisú fordulószimuláció",
+          "explanation": "Minden fordulóban előbb minden celláról leolvasod a négy oldalszomszédot, és csak a forduló végén teszel fel ládákat. Így minden számlálás a rögzített állapotra vonatkozik: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Átlós szomszédok is",
+          "explanation": "Az átlósan álló láda nem oldalszomszéd: ha nyolc irányban számolsz, olyan helyek is érettnek látszanak, amelyek a szabály szerint nem azok. Csak a négy oldalszomszéd számít.",
+          "correct": false
+        },
+        {
+          "label": "Azonnali felrakás menet közben",
+          "explanation": "Ha a ládát a forduló közben azonnal felrakod, a szomszédos cellák még ugyanabban a fordulóban beleszámítják. Ekkor az 1. rész fordulói összecsúsznak: mindig várd meg a forduló végét.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Egy forduló két fázisból áll: előbb minden üres helyre megszámolod az oldalszomszéd ládákat, aztán egyszerre felrakod, ahol legalább kettő van.",
+        "strategy": "Az 1. rész a változást hozó fordulók száma; a 2. rész a végső ládaszám. A szomszédokat mindig a forduló eleji állapotban számold: {fast} lépés {naive} helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
+    }
+  ]
+}

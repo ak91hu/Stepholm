@@ -10,6 +10,7 @@ import codeworld.game.Misconception;
 import codeworld.game.Mode;
 import codeworld.learn.BuggyModel;
 import codeworld.learn.InsertionBuggyModels;
+import codeworld.learn.SortingBuggyModels;
 import codeworld.util.Resources;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -62,16 +63,55 @@ class I18nBundleTest {
             needed.add(b.explanationKey());
             needed.add("buggy." + b.misconceptionId() + ".title");
         }
+        for (BuggyModel b : SortingBuggyModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
+        for (BuggyModel b : codeworld.learn.PriorityQueueBuggyModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
+        for (BuggyModel b : codeworld.learn.MinMaxBuggyModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
+        for (BuggyModel b : codeworld.learn.SelectBuggyModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
+        for (BuggyModel b : codeworld.learn.EfficiencyModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
+        for (BuggyModel b : codeworld.learn.AsymptoticModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
         for (Level l : LevelCatalog.all()) {
             needed.add(l.titleKey());
             needed.add(l.goalKey());
         }
-        for (String kind : List.of("INSERT_POSITION", "SHIFT_OR_STOP", "NEXT_STEP")) {
+        for (String kind : List.of("INSERT_POSITION", "SHIFT_OR_STOP", "NEXT_STEP", "STEP_COUNT",
+                "GROWTH_ORDER", "MERGE_SOURCE", "MERGE_SPLIT", "HEAP_LARGEST", "HEAP_BUILD_NEXT", "PIVOT_SIDE",
+                "PARTITION_RESULT", "COUNT_CUMULATIVE", "COUNT_POSITION", "RADIX_POSITION", "BUCKET_INDEX",
+                "MINMAX_PAIR", "SELECT_SIDE")) {
             needed.add("q." + kind);
             needed.add("feedback.correct." + kind);
         }
         for (int i = 1; i <= 8; i++) {
             needed.add("code.T03." + i);
+        }
+        Map<String, Integer> procedures = Map.ofEntries(Map.entry("MERGE", 17), Map.entry("MERGE-SORT", 5),
+                Map.entry("MAX-HEAPIFY", 10), Map.entry("BUILD-MAX-HEAP", 3), Map.entry("HEAPSORT", 5),
+                Map.entry("PARTITION", 8), Map.entry("QUICKSORT", 4), Map.entry("RANDOMIZED-PARTITION", 3),
+                Map.entry("RANDOMIZED-QUICKSORT", 4), Map.entry("COUNTING-SORT", 11), Map.entry("RADIX-SORT", 2),
+                Map.entry("BUCKET-SORT", 6), Map.entry("HEAP-MAXIMUM", 1), Map.entry("HEAP-EXTRACT-MAX", 7),
+                Map.entry("HEAP-INCREASE-KEY", 6), Map.entry("MAX-HEAP-INSERT", 3),
+                Map.entry("MINIMUM-AND-MAXIMUM", 3), Map.entry("RANDOMIZED-SELECT", 6));
+        for (Map.Entry<String, Integer> e : procedures.entrySet()) {
+            for (int i = 1; i <= e.getValue(); i++) {
+                needed.add("code." + e.getKey() + "." + i);
+            }
         }
         for (int i = 0; i <= 3; i++) {
             needed.add("mastery.level." + i);
@@ -143,7 +183,7 @@ class I18nBundleTest {
         for (String lang : List.of("hu", "en")) {
             @SuppressWarnings("unchecked")
             List<Object> items = (List<Object>) codeworld.util.Json.object(Resources.text("i18n/misconceptions_" + lang + ".json")).get("items");
-            assertThat(items).hasSize(7);
+            assertThat(items).hasSize(56);
             for (Object o : items) {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> item = (Map<String, Object>) o;
@@ -193,6 +233,8 @@ class I18nBundleTest {
     @Test
     void numbersAreFormattedNotHandWritten() {
         Map<String, Object> args = new java.util.LinkedHashMap<>(Narration.codeArgs());
+        args.put("line", 13);
+        args.put("line2", 9);
         assertThat(hu.format("feedback.wrong", args)).endsWith("mit vizsgál az 5. sor.");
         assertThat(hu.format("feedback.correct.SHIFT_OR_STOP", args)).isEqualTo("Pontosan: az 5. sor feltétele (A[i] > kulcs) dönt.");
         assertThat(hu.format("misconception.OFF_BY_ONE_LEFT.explain", args)).startsWith("Eltolás (a 6. sor) csak akkor jön, ha az 5. sor");
@@ -213,7 +255,8 @@ class I18nBundleTest {
     void everyMessageFormatsInBothLanguages() {
         Map<String, Object> args = new java.util.HashMap<>();
         for (String name : List.of("key", "value", "j", "to", "pos", "n", "k", "total", "count", "stars", "max", "correct",
-                "asked", "compares", "shifts", "speed", "pct", "level", "topic", "title", "name", "testLine", "shiftLine", "first")) {
+                "asked", "compares", "shifts", "speed", "pct", "level", "topic", "title", "name", "testLine", "shiftLine", "first",
+                "line", "line2", "formula", "a", "b")) {
             args.put(name, 5);
         }
         for (Msg m : List.of(hu, en, new Msg(Lang.EN, Pseudo.localize(Map.of("x", en.pattern("narr.end")))))) {

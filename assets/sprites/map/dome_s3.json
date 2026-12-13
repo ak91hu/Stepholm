@@ -1,0 +1,30 @@
+{
+ "file": "dome_s3.png",
+ "offset": [
+  1628,
+  687
+ ],
+ "size": [
+  533,
+  497
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "dome_s3",
+ "world": 0,
+ "script_sha256": "afdccc10bf9e3bc293f1ab14bee6200cd0a22a037d556a4cfbcb0601aaf68080",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "dome",
+  "sector": 3
+ }
+}

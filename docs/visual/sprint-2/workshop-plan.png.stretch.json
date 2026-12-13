@@ -1,0 +1,7 @@
+{
+ "max": 2.0,
+ "draws": [
+  {"element": "panel_glass", "w": 521.0, "h": 154.0, "stretch": 1.350, "ok": true}
+ ],
+ "failures": 0
+}

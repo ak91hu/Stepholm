@@ -33,4 +33,5 @@ mus_theme_s6
 mus_theme_s7
 mus_theme_s8
 mus_theme_s9
+mus_menu
 calib_impulse

@@ -1,0 +1,36 @@
+{
+ "file": "letter_c8.png",
+ "offset": [
+  1817,
+  716
+ ],
+ "size": [
+  185,
+  181
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "letter_c8",
+ "world": 3,
+ "script_sha256": "aa4ba682d25a3205d11a2f390930834ebc8fa45e91cd586b91c97e220ba9d704",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "letter",
+  "comp": 8
+ },
+ "anchors": {
+  "number": [
+   1908.6,
+   804.3
+  ]
+ }
+}

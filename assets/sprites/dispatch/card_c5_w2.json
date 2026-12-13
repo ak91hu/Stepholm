@@ -1,0 +1,36 @@
+{
+ "file": "card_c5_w2.png",
+ "offset": [
+  1275,
+  1019
+ ],
+ "size": [
+  97,
+  93
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "card_c5",
+ "world": 2,
+ "script_sha256": "2ef493df93b48e426036545ccb52d60d9381d0200e348382615bc329f7250b40",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "card",
+  "pos": 5
+ },
+ "anchors": {
+  "number": [
+   1323.9,
+   1066.8
+  ]
+ }
+}

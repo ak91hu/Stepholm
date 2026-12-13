@@ -1,6 +1,6 @@
 package codeworld.algo.trace;
 
-import java.util.SplittableRandom;
+import codeworld.util.SeededRandom;
 
 /** Deterministic input generators; the same arguments always give the same array. */
 public final class SeededInputs {
@@ -10,7 +10,7 @@ public final class SeededInputs {
 
     /** n values uniformly from [min, max]. */
     public static int[] randomArray(int n, int min, int max, long seed) {
-        SplittableRandom r = new SplittableRandom(seed);
+        SeededRandom r = new SeededRandom(seed);
         int[] a = new int[n];
         for (int i = 0; i < n; i++) {
             a[i] = r.nextInt(min, max + 1);
@@ -20,7 +20,7 @@ public final class SeededInputs {
 
     /** 1..n in order, then {@code swaps} random adjacent transpositions. */
     public static int[] nearlySorted(int n, int swaps, long seed) {
-        SplittableRandom r = new SplittableRandom(seed);
+        SeededRandom r = new SeededRandom(seed);
         int[] a = new int[n];
         for (int i = 0; i < n; i++) {
             a[i] = i + 1;
@@ -43,6 +43,11 @@ public final class SeededInputs {
         return a;
     }
 
+    /** n fractional keys from [0, 1) in hundredths (0‥99), see {@link Hundredths}. */
+    public static int[] hundredths(int n, long seed) {
+        return randomArray(n, 0, Hundredths.SCALE - 1, seed);
+    }
+
     /** n values drawn from 1..k. */
     public static int[] fewUnique(int n, int k, long seed) {
         return randomArray(n, 1, k, seed);
@@ -54,7 +59,7 @@ public final class SeededInputs {
         if (range < n) {
             throw new IllegalArgumentException("range too small");
         }
-        SplittableRandom r = new SplittableRandom(seed);
+        SeededRandom r = new SeededRandom(seed);
         int[] pool = new int[range];
         for (int i = 0; i < range; i++) {
             pool[i] = min + i;

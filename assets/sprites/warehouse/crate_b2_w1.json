@@ -1,0 +1,44 @@
+{
+ "file": "crate_b2_w1.png",
+ "offset": [
+  706,
+  901
+ ],
+ "size": [
+  219,
+  175
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "crate_b2",
+ "world": 1,
+ "script_sha256": "5b55f4fc8501a0e7f120792848726ef6ce0a287900236bda25ca4c56b92ac570",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "crate",
+  "bay": 2
+ },
+ "anchors": {
+  "next": [
+   829.8,
+   960.5
+  ],
+  "prev": [
+   754.0,
+   960.5
+  ],
+  "key": [
+   794.1,
+   1008.2
+  ]
+ }
+}

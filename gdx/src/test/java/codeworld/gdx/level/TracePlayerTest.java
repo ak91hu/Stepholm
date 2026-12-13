@@ -6,6 +6,7 @@ import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.TraceReplayer;
+import codeworld.content.CodeTrack;
 import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
 import codeworld.game.LevelSession;
@@ -199,12 +200,13 @@ class TracePlayerTest {
     void textbookViews() {
         Level l = textbook();
         TraceReplayer rep = new TraceReplayer(l.trace());
+        CodeTrack code = CodeTrack.of(l.trace());
         ArrayView start = ArrayView.of(rep, 0);
         assertThat(start.values()).containsExactly(5, 2, 4, 6, 1, 3);
         assertThat(start.hole()).isEqualTo(-1);
         assertThat(start.keyHeld()).isFalse();
         assertThat(start.sortedUpTo()).isEqualTo(1);
-        assertThat(start.codeLine()).isZero();
+        assertThat(code.at(0).line()).isEqualTo(1);
         ArrayView lifted = ArrayView.of(rep, 1);
         assertThat(lifted.keyHeld()).isTrue();
         assertThat(lifted.key()).isEqualTo(2);
@@ -213,13 +215,13 @@ class TracePlayerTest {
         assertThat(lifted.mark(1)).isEqualTo(MarkKind.KEY);
         assertThat(lifted.examined()).isZero();
         assertThat(lifted.mark(0)).isEqualTo(MarkKind.EXAMINED);
-        assertThat(lifted.j()).isEqualTo(2);
-        assertThat(lifted.i()).isEqualTo(1);
-        assertThat(lifted.codeLine()).isEqualTo(2);
+        assertThat(code.at(1).vars()).containsExactly(new CodeTrack.Var("var.key", 2), new CodeTrack.Var("j", 2),
+                new CodeTrack.Var("i", 1));
+        assertThat(code.at(1).line()).isEqualTo(2);
         ArrayView shifted = ArrayView.of(rep, 3);
         assertThat(shifted.hole()).isZero();
-        assertThat(shifted.i()).isZero();
-        assertThat(shifted.codeLine()).isEqualTo(6);
+        assertThat(code.at(3).vars().get(2).value()).isZero();
+        assertThat(code.at(3).line()).isEqualTo(6);
         ArrayView end = ArrayView.of(rep, l.trace().size());
         assertThat(end.finished()).isTrue();
         assertThat(end.values()).containsExactly(1, 2, 3, 4, 5, 6);
@@ -246,9 +248,7 @@ class TracePlayerTest {
                 assertThat(multiset(state)).isEqualTo(multiset(l.input()));
             }
             assertThat(v.sortedUpTo()).isBetween(1, v.size());
-            if (v.codeLine() > 0) {
-                assertThat(v.codeLine()).isIn(2, 5, 6, 8);
-            }
+            assertThat(CodeTrack.of(l.trace()).at(k).line()).isIn(k == 0 ? List.of(1) : List.of(2, 5, 6, 8));
         }
         assertThat(ArrayView.of(rep, l.trace().size()).values()).isSorted();
     }

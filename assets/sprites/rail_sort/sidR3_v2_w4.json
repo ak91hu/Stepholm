@@ -1,0 +1,32 @@
+{
+ "file": "sidR3_v2_w4.png",
+ "offset": [
+  2080,
+  438
+ ],
+ "size": [
+  275,
+  212
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 0.9754,
+ "name": "sidR3_v2",
+ "world": 4,
+ "script_sha256": "be12dce7ae36671ec13937049ac5567a8da3a3e52d78da64d70fb3c4bd5d27b9",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "siding",
+  "side": "R",
+  "pos": 3,
+  "value": 2
+ }
+}

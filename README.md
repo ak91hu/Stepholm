@@ -8,6 +8,43 @@ algoritmus-trace visszajátszása: a képernyő soha nem futtat algoritmust, a j
 Sprint 1 („Járható váz”): a beszúró rendezés (T03) a Rendezőpályaudvaron **Megfigyelés** és **Jóslás** módban
 játszható; főmenü, szektortérkép, beállítások, nyelvváltás (HU · EN) újraindítás nélkül.
 
+Sprint 2 („Rendezőpályaudvar”): T01–T09 = COMPLETE. Új a **Végrehajtás** mód (a játékos maga rakja le
+a lépéseket; T03–T09), a **Növekedési verseny** Labor (grafikon, sorrend, kártya-állítások),
+a végtelen **Gyakorlópálya** (adaptív feladatok a témákból) és a **Feladatműhely** (P01 Vágányfoglalás:
+Megértés → Terv → Saját kód letöltéssel → Visszatekintés). A főmenü és a szektortérkép saját
+rendereket kapott (fényváltás, dioráma üvegbúrákkal).
+
+Sprint 3 („Diszpécserközpont”): T10–T12 = COMPLETE. Új a **Kihívás** mód (súlyozott
+műveleti költség, keretgazdálkodás, néma végrehajtás, végső összesítés), a
+**Diszpécser-nézet** (hívásfa + rangsor) és a P08 Fénypanel Feladatműhely-feladat;
+az **Ismétlés-ütemező** a Napi gyakorlás adagját számolja.
+
+Sprint 4 („Raktárváros és Postahivatal”): T13–T22 = COMPLETE. Új a **Mutató-nézet**
+(csomópontok + nyilak + memóriatömb: verem, sor, láncolt lista, tömbös objektumtároló,
+gyökeres fa) és a **Postahivatal-nézet** (rekeszek, láncok, kipróbálási sorozat:
+közvetlen címzés, láncolás, hasítófüggvények, nyílt címzés, dupla hasítás);
+a Raktárváros (T13–T17) és a Postahivatal (T18–T22) szektor 30 új szinttel,
+tévhit-magyarázatokkal és kvízzel. A Feladatműhely P03 Levélútvonalak,
+P05 Csomagszámok és P06 Rakodótér feladatokkal bővült.
+
+![Mutató-nézet (Raktárváros)](docs/visual/sprint-4/list-view.png)
+
+| Postahivatal-nézet | Postahivatal-nézet (angol) |
+|---|---|
+| ![Postahivatal-nézet](docs/visual/sprint-4/hash-view.png) | ![Postahivatal-nézet angolul](docs/visual/sprint-4/hash-view_en.png) |
+
+![Kihívás mód](docs/visual/sprint-3/challenge.png)
+
+| Diszpécser-nézet | Kihívás mód |
+|---|---|
+| ![Diszpécser-nézet](docs/visual/sprint-3/pq-view.png) | ![Kihívás](docs/visual/sprint-3/challenge.png) |
+
+![Végrehajtás mód](docs/visual/sprint-2/level-execute.png)
+
+| Főmenü (új render) | Szektortérkép (dioráma) | Feladatműhely |
+|---|---|---|
+| ![Főmenü](docs/visual/sprint-2/menu.png) | ![Szektortérkép](docs/visual/sprint-2/sector-map.png) | ![Műhely](docs/visual/sprint-2/workshop-plan.png) |
+
 ![Jóslás mód a Rendezőpályaudvaron](docs/visual/sprint-1/level-predict.png)
 
 | Főmenü | Megfigyelés mód |
@@ -37,7 +74,8 @@ minőségű plate-ek; a konténerek külön, árnyékfogóval renderelt sprite-o
 ```
 ./gradlew :lwjgl3:run                 # játék (asztali, fejlesztői indító)
 ./gradlew check                       # tesztek, ArchUnit, JaCoCo, tiltott kifejezések
-./gradlew sprintGate -Psprint=1       # sprint-kapu
+./gradlew sprintGate -Psprint=4       # sprint-kapu
+./gradlew :core:puzzleGate            # Feladatműhely-kapu: 10 000 seed minden feladatra
 ```
 
 Windows alatt `gradlew.bat`. VisualProbe (képernyőkép n frame után, majd kilépés 0 kóddal):
@@ -46,7 +84,9 @@ Windows alatt `gradlew.bat`. VisualProbe (képernyőkép n frame után, majd kil
 ./gradlew :lwjgl3:run --args="--probe=level-predict --out=docs/visual/sprint-1/level-predict.png"
 ```
 
-Kapcsolók: `--probe=<menu|sector-map|settings|level-watch|level-predict|level-feedback|level-correct|level-result>`,
+Kapcsolók: `--probe=<menu|sector-map|settings|level-watch|level-predict|level-feedback|level-correct|level-result|
+level-execute|growth-race|growth-order|growth-claims|growth-t01|practice-yard|workshop-plan|heap-view|merge-view|
+challenge|pq-view|list-view|hash-view>`,
 `--out=<png>` (a projektgyökérhez képest), `--frames=<n>` (alapértelmezés 30), `--lang=<hu|en>`, `--pseudo`
 (pszeudo-lokalizáció). A probe a képpel együtt `<png>.contrast.json`-t ír: minden szövegfutam kontrasztja a
 valódi (szöveg nélkül renderelt) háttéren, a küszöb 4,5 : 1 (nagy szövegnél 3 : 1).
@@ -58,6 +98,8 @@ fut: https://ak91hu.github.io/stepholm/. A `.github/workflows/pages.yml` minden 
 lefordítja a webes buildet, és közzéteszi. Egyszeri beállítás a repóban: **Settings → Pages → Source: GitHub Actions**.
 
 Helyi próba: `./gradlew :web:gdx_teavm_web_js_release_run` (helyi szerver, 8080-as port).
+Két webes backend: Wasm GC (`web/build/dist/wasm`, ha a böngésző tudja) és JS-fallback (`web/build/dist/js`)
+egyetlen `index.html`-lel; a zenét MP3-stemekből keveri a `WebAudioMusicEngine`.
 
 ## Vezérlés
 

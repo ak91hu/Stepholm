@@ -7,3 +7,13 @@ prefixfüggvény  # szakszó a magyar kiadásból (terms_hu)
 # A spylls a hu_HU szótár kétszintű toldalékolását nem minden esetben bontja; a hunspell ismeri ezeket:
 te              # személyes névmás (tegező szöveg: „a te válaszod”)
 sorok           # „elsőbbségi sorok”
+konténeren      # „32 fordított konténeren” (a ragozott alakot a spylls nem bontja)
+pivot           # a magyar kiadás szóhasználata (a spec 12. fejezete is így használja: „a pivot rangja”)
+párok           # a „pár” többes száma (a ragozott alakot a spylls nem bontja)
+párokban        # „Tíz szám, párokban” (a ragozott alakot a spylls nem bontja)
+tagjai          # „a pár tagjai” (a ragozott alakot a spylls nem bontja)
+őket            # személyes névmás tárgyesetben („keresd meg őket”)
+alulcsordulással  # „túl- és alulcsordulással” (a ragozott alakot a spylls nem bontja)
+ürességet       # „jelzi az ürességet” (a ragozott alakot a spylls nem bontja)
+rákövetkező     # szakszó a magyar kiadásból (MEGELŐZŐ/RÁKÖVETKEZŐ)
+mod             # matematikai jelölés („{key} mod {n}”, osztó módszer)

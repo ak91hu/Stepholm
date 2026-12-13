@@ -49,6 +49,349 @@
       "explain": "The loop test is i > 0, so the very first element is examined too. If it is also larger than the key, the key goes into place {first}.",
       "author": "content-author",
       "reviewer": "pending"
+    },
+    {
+      "key": "buggy.MERGE_TIE_RIGHT",
+      "title": "Taking from the right on a tie",
+      "explain": "Line {line} takes from the left lane on equal elements (≤). Taking from the right flips equal elements, so the sort stops being stable.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.MERGE_NOSENTINEL",
+      "title": "Stopping when a lane runs out",
+      "explain": "Without the ∞ sentinels of lines {line} and {line2}, the lanes fit their halves exactly. When one runs out there is nothing to compare, so the merge stops halfway.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.HEAP_SMALLCHILD",
+      "title": "Swapping with the smaller child",
+      "explain": "Before the exchange on line {line}, line {line2} picks the largest child. Swapping with the smaller one leaves the larger on top, so the heap property breaks.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.HEAP_NOREC",
+      "title": "Stopping after a single exchange",
+      "explain": "Line {line} calls itself again after the exchange, so the element sinks as far as needed. If you stop after one exchange, the heap below stays unordered.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.HEAP_BUILDUP",
+      "title": "Building the heap top-down",
+      "explain": "Line {line} walks from the top down, but the children are not heaps yet. Only bottom-up (from the last inner node) makes every branch a heap.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PART_PIVOTSIDE",
+      "title": "Keeping equal elements high",
+      "explain": "Line {line} also sends equal elements to the low side (≤). If only smaller ones join, equals pile up high and the split comes out wrong.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PART_IFIRST",
+      "title": "Starting the low side too early",
+      "explain": "Line {line} starts the end of the low side at p − 1. Starting at p misplaces the first exchange, and the pivot lands elsewhere too.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PART_NOFINALSWAP",
+      "title": "Skipping the final exchange",
+      "explain": "The exchange on line {line} puts the pivot between the two sides. Skipping it strands the pivot at the right end instead of its place inside.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.COUNT_FORWARD",
+      "title": "Writing B front to back",
+      "explain": "Line {line} writes B from the back, so equal keys keep their original order. Writing forwards turns the last into the first, so the sort is not stable.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.COUNT_NOCUMUL",
+      "title": "Placing by raw counts",
+      "explain": "After the cumulative pass of line {line}, C[i] already points at a place. Placing by raw counts sends elements to the wrong places.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.RADIX_MSD",
+      "title": "Starting with the top digit",
+      "explain": "Line {line} starts with the least significant digit, and every pass is stable. Starting at the top lets the last pass decide, so the lower digits lose their say.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.RADIX_UNSTABLE",
+      "title": "An unstable digit pass",
+      "explain": "The digit pass also writes from the back (line {line} of the counting pass), which keeps it stable. Writing forwards flips equal digits.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BUCKET_NOSORT",
+      "title": "Joining unsorted buckets",
+      "explain": "Line {line} sorts each bucket before joining them. Without sorting, every bucket stays a mess inside.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BUCKET_FIXEDINDEX",
+      "title": "The wrong bucket formula",
+      "explain": "Line {line} spreads keys over as many buckets as elements. Dividing by ten only works for ten buckets: otherwise elements land in the wrong bucket.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PQ_NO_SIFT",
+      "title": "Extracting without sinking",
+      "explain": "Line {line} sinks the last element placed at the root: it swaps with the larger child while it lasts. If you skip the sinking, the small element stuck at the root breaks the heap.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PQ_SMALL_CHILD",
+      "title": "Swapping with the smaller child",
+      "explain": "Before the sinking of line {line} you decide which child is the largest. Swapping with the smaller one leaves the larger on top, so the heap property breaks.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.PQ_RISE_THROUGH",
+      "title": "Floating past the stopping point",
+      "explain": "The test on line {line} decides whether the key keeps rising: only past a smaller parent. Swapping past a larger parent as well wrecks the heap.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.MINMAX_EAGER",
+      "title": "Every pair overwrites the candidates",
+      "explain": "Line {line} only compares the smaller of the pair against the minimum and the larger against the maximum. Loading every pair without the test throws away what earlier pairs found.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.MINMAX_REVERSED",
+      "title": "Minimum and maximum swapped",
+      "explain": "Line {line} sends the smaller of the pair toward the minimum and the larger toward the maximum. Loading them the other way round leaves the largest element in the minimum and the smallest in the maximum.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SELECT_NO_UPDATE",
+      "title": "Forgetting to update i on a right move",
+      "explain": "Line {line} subtracts k on a right move: the new i is the rank inside the new segment. Without the subtraction you chase the wrong rank.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SELECT_OFF_BY_ONE",
+      "title": "Counting k one short",
+      "explain": "Line {line} gives k = q − p + 1: the left side holds that many elements with the pivot. Skipping one sends the split to the wrong side.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SELECT_MISSES_FOUND",
+      "title": "Searching on after finding the pivot",
+      "explain": "Line {line} says that when i equals k, the pivot is the answer: you stop. Heading left instead searches on for no reason.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.EFF_SHIFTS_ONLY",
+      "title": "You counted the shifts",
+      "explain": "A comparison and a shift are two separate operations. When the key stops at an element that is not larger, no shift follows that last comparison, so the two counts differ.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.EFF_ALWAYS_WORST",
+      "title": "Always the worst case",
+      "explain": "The count n(n − 1)/2 belongs to input in decreasing order only. On other inputs the key stops earlier: count, round by round, how many elements it passes.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.EFF_OFF_BY_ONE",
+      "title": "One too many",
+      "explain": "The first element is sorted on its own, so the outer loop runs only n − 1 rounds. Counting a step for the first element as well gives one too many.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ASY_LOGBASE",
+      "title": "A larger base grows faster",
+      "explain": "Changing the base of a logarithm only multiplies it by a constant. So all logarithms grow at the same rate, whatever their base.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ASY_CONSTFACTOR",
+      "title": "A larger factor grows faster",
+      "explain": "A constant factor does not change the order of growth. If the leading terms of two functions differ only in their factor, both belong to the same class.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ASY_NEAREXP",
+      "title": "n · lg n beats the power",
+      "explain": "A logarithm grows more slowly than any positive power of n. So n · lg n falls behind every power of n with an exponent above one, however close to one it is.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ASY_LOWERTERM",
+      "title": "The smaller term decided",
+      "explain": "The fastest-growing term sets the growth of a sum. For large n the other terms become negligible next to it.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SET_APPEND",
+      "title": "Always appending at the end",
+      "explain": "The search fixes the insert position (line {line}): the key travels while it meets larger elements. Parking it at the end every time breaks the order.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SET_PREPEND",
+      "title": "Always landing at the front",
+      "explain": "The search fixes the insert position (line {line}): smaller elements need no shifting. Parking every key at the front breaks the order.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.STACK_OVERWRITE",
+      "title": "The top never moves on",
+      "explain": "After a push, line {line} moves the top one place up. If the top stays, the next push lands on the previous value.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.STACK_CLEAR_ON_POP",
+      "title": "A stack pop zeroes the cell",
+      "explain": "On a pop, line {line} hands back the top value and the top steps down. The cell needs no zeroing: below the top is no longer the stack.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.QUEUE_OVERWRITE",
+      "title": "The tail never moves on",
+      "explain": "On an enqueue, line {line} moves the tail one place forward. If the tail stays, the next arrival lands on the previous value.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.QUEUE_CLEAR_ON_DEQUEUE",
+      "title": "A queue dequeue zeroes the cell",
+      "explain": "On a dequeue, line {line} hands back the head value and the head steps forward. The cell needs no zeroing: past the head is no longer the queue.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LIST_REVERSED_RELINK",
+      "title": "Rewiring in reverse order",
+      "explain": "On a delete, line {line} links the predecessor first, and only then line {line2} the successor. Reversed, the splice briefly breaks: the successor drops out of reach.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LIST_INSERT_TAIL",
+      "title": "Inserting at the tail",
+      "explain": "On an insert, line {line} splices the new node right behind the sentinel, at the head. Splicing it at the tail builds the list backwards.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.OBJECT_ALLOC_TAIL",
+      "title": "Allocating from the end of the free list",
+      "explain": "On an allocate, line {line} pops the head of the free list. The free list is a stack: taking from the end breaks its order.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.OBJECT_FREE_APPEND",
+      "title": "Freeing to the end of the list",
+      "explain": "On a free, line {line} pushes the cell onto the head of the free list. Appending it at the end stops the list working as a stack.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LCRS_SWAPPED",
+      "title": "Swapping the two pointers",
+      "explain": "On an encode, line {line} takes the first child and line {line2} the sibling. Swapping them walks the tree in a different order.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LCRS_REVERSED",
+      "title": "Encoding the children backwards",
+      "explain": "On an encode, line {line} keeps the order of the children: the first child stays first. Splicing them backwards reverses the walk.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DIRECT_SHIFTED",
+      "title": "Parking one slot off",
+      "explain": "With direct addressing the key belongs in its own slot (line {line}): the slot number is the key itself. Parking it one slot off hides it from the search.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DIRECT_PROBE",
+      "title": "Walking on at a collision",
+      "explain": "With direct addressing there is no probing (line {line}): an occupied slot means a repeated key, not a collision. Walking on stores the key twice.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.CHAIN_SHIFTED",
+      "title": "Linking into the next chain",
+      "explain": "On an insert, line {line} links onto the head of the hashed slot's chain. Linking into the next slot sends the search down the wrong chain.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.CHAIN_TAIL",
+      "title": "Appending at the tail of the chain",
+      "explain": "On an insert, line {line} links the new node onto the head of the chain: chains grow at the front. Appending at the tail buries the newest element last.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LINEAR_OVERSHOOT",
+      "title": "Overshooting the first empty slot",
+      "explain": "On an insert, line {line} parks the key in the first empty slot: the search stops at the first empty too. Walking past it parks the key off the search path.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.QUADRATIC_LINEAR",
+      "title": "Stepping linearly instead of quadratically",
+      "explain": "With quadratic probing, line {line} grows the step quadratically. Linear steps reach different slots, and clustering comes back.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DOUBLE_LINEAR_STEP",
+      "title": "Stepping by one",
+      "explain": "With double hashing, line {line} walks in the steps of the second hash. Stepping by one walks the same probe run again.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DOUBLE_DOUBLE_STEP",
+      "title": "Stepping by twice the hash",
+      "explain": "With double hashing, line {line} steps by exactly the second hash value. Doubling the step touches different slots, and the run stops covering the table.",
+      "author": "content-author",
+      "reviewer": "pending"
     }
   ]
 }

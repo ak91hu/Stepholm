@@ -1,18 +1,30 @@
 package codeworld.gdx.level;
 
+import codeworld.algo.select.RandomizedSelect;
+import codeworld.algo.sort.HeapSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.MarkKind;
+import codeworld.algo.trace.RecursionTree;
 import codeworld.algo.trace.Step;
+import codeworld.algo.trace.TraceReplayer;
+import codeworld.content.CodeTrack;
 import codeworld.content.Level;
 import codeworld.content.Narration;
 import codeworld.game.LevelResult;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
+import codeworld.game.PlayerAction;
 import codeworld.game.PredictionSet;
 import codeworld.game.SessionState;
 import codeworld.game.StepJudge;
 import codeworld.gdx.CodeWorldGame;
+import codeworld.gdx.Haptics;
+import codeworld.learn.AdaptiveEngine;
+import codeworld.learn.GeneratorRegistry;
+import codeworld.learn.TopicMastery;
+import codeworld.puzzle.PuzzleDefinition;
+import codeworld.puzzle.Puzzles;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.ui.Palette;
 import codeworld.gdx.ui.Surfaces;
@@ -26,6 +38,7 @@ import com.badlogic.gdx.utils.Align;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -38,21 +51,35 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     /** Indent of the correct-answer confirmation, which replaces the question text behind a ✓ (spec 9.5). */
     private static final float CONFIRM_INDENT = 40;
+    private static final Color SWITCH_FILL = new Color(0.05f, 0.06f, 0.08f, 0.86f);
     private final Color starOff = new Color(1, 1, 1, 0.14f);
 
     private final Level level;
     private final Mode mode;
     private final boolean probe;
-    private final LayeredCompositor compositor;
-    private final SlotView slots;
+    private final WorldView world;
+    private final CodeTrack code;
+    private final TraceReplayer replayer;
+    /** Whether the topic has an abstract diagram besides the photographic scene. */
+    private final boolean hasDiagram;
+    private boolean sceneView;
     private final Hud hud;
     private final ValueMapping mapping;
+    private final RecursionTree recursion;
     private TracePlayer player;
     private final Map<Integer, Boolean> answers = new HashMap<>();
     private final List<Rect> optionRects = new ArrayList<>();
     private final Vector2 tmp = new Vector2();
     private int focusOption;
     private int hintLevel;
+    /** Pause menu (back gesture, spec S02/S06): the trace freezes while it is open. */
+    private boolean paused;
+    private int pauseFocus;
+    /** Pause dialog panel, centered; rows: 0 = resume, 1 = quit to the sector map. */
+    public static final Rect PAUSE_PANEL = new Rect(520, 250, 560, 400);
+    private static final float PAUSE_ROW_H = 96;
+    /** Switch between diagram and scene, in the gap between the code and the side panel. */
+    static final Rect VIEW_SWITCH = new Rect(572, 700, 288, 64);
     private float errorTime = -1;
     private int errorCell = -1;
     private LevelResult result;
@@ -60,19 +87,79 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private float examinedFade = 1f;
     private int lastExamined = -1;
     private boolean codeVisible = true;
+    /** EXECUTE mode (S2-02): the player performs every step. */
+    private final boolean execute;
+    private List<ExecuteMapper.Tap> taps = new ArrayList<>();
+    private final StringBuilder typed = new StringBuilder();
+    private int cursorPanel;
+    private int cursorCell;
+    private boolean execCanUndo;
+    private float execToast = -1;
+    private StepJudge.Verdict execVerdict;
+    private float execCard = -1;
+    private Class<? extends Step> execExpectedType;
+    private float execError = -1;
+    private List<ExecuteMapper.Tap> execErrorTaps = List.of();
+    private int tabFocus;
+    private float tabsFlash = -1;
+    private ExecuteMapper.Tap dragFrom;
+    private float dragX;
+    private float dragY;
+    private boolean dragging;
+    private final List<Rect> tabRects = new ArrayList<>();
+    private final List<Rect> digitRects = new ArrayList<>();
+    private Rect undoRect;
+    private Rect cardCloseRect;
 
     public ArrayLevelScreen(CodeWorldGame game, Level level, Mode mode, boolean probe) {
+        this(game, level, level.session(mode), mode, probe);
+    }
+
+    /**
+     * Probe-only: plays a prebuilt session (the S3-07 T10–T12 levels are not in the catalog yet,
+     * so the pq-view probe brings its own generator-trace session).
+     */
+    public ArrayLevelScreen(CodeWorldGame game, Level level, LevelSession session, Mode mode,
+            boolean probe) {
         super(game);
         this.level = level;
         this.mode = mode;
         this.probe = probe;
-        int world = game.worldState();
-        compositor = new LayeredCompositor(services, world, ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()),
-                services.tokens().ease());
-        slots = new SlotView(services, draw);
+        world = new WorldView(services, draw, level.topic().name(), game.worldState(),
+                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()));
+        code = CodeTrack.of(session.trace());
+        replayer = new TraceReplayer(session.trace());
         hud = new Hud(services, draw, surfaces);
         mapping = new ValueMapping(level.input());
-        player = new TracePlayer(level.session(mode), services.tokens().stepSeconds(), !probe, this);
+        player = new TracePlayer(session, services.tokens().stepSeconds(),
+                !probe && mode != Mode.EXECUTE, this);
+        execute = mode == Mode.EXECUTE;
+        String topic = level.topic().name();
+        hasDiagram = topic.compareTo("T04") >= 0 && topic.compareTo("T12") <= 0
+                || topic.compareTo("T14") >= 0 && topic.compareTo("T22") <= 0;
+        sceneView = !hasDiagram || !execute && startsInScene(topic);
+        if ("T04".equals(topic)) {
+            recursion = RecursionTree.of(player.session().trace(), "MERGE-SORT");
+        } else if ("T06".equals(topic)) {
+            recursion = RecursionTree.of(player.session().trace(), "QUICKSORT");
+        } else if ("T12".equals(topic)) {
+            recursion = RecursionTree.of(player.session().trace(), RandomizedSelect.ID);
+        } else {
+            recursion = null;
+        }
+    }
+
+    /** Topics whose photographic scene shows the whole data structure on its own. */
+    private static boolean startsInScene(String topic) {
+        return "T04".equals(topic) || "T09".equals(topic) || SidingLayout.dispatch(topic);
+    }
+
+    /** Switches between the abstract diagram and the photographic scene. */
+    public void toggleView() {
+        if (hasDiagram && !execute) {
+            sceneView = !sceneView;
+            services.play("ui_click");
+        }
     }
 
     public LevelSession session() {
@@ -106,6 +193,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         snap();
     }
 
+    /** Pause dialog rows in design units: 0 = resume, 1 = quit to the sector map. */
+    public static Rect pauseRow(int i) {
+        return new Rect(PAUSE_PANEL.x() + 40, PAUSE_PANEL.top() - 196 - i * (PAUSE_ROW_H + 12),
+                PAUSE_PANEL.w() - 80, PAUSE_ROW_H);
+    }
+
     @Override
     public void show() {
         Gdx.input.setInputProcessor(new InputAdapter() {
@@ -117,6 +210,22 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             @Override
             public boolean touchDown(int sx, int sy, int pointer, int button) {
                 viewport.unproject(tmp.set(sx, sy));
+                if (paused) {
+                    return pauseTouch(tmp.x, tmp.y);
+                }
+                for (int i = 0; i < tabRects.size(); i++) {
+                    if (inside(tmp.x, tmp.y, tabRects.get(i))) {
+                        selectTab(i);
+                        return true;
+                    }
+                }
+                if (execute) {
+                    return executeTouchDown(tmp.x, tmp.y);
+                }
+                if (hasDiagram && inside(tmp.x, tmp.y, VIEW_SWITCH)) {
+                    toggleView();
+                    return true;
+                }
                 for (int i = 0; i < optionRects.size(); i++) {
                     Rect r = optionRects.get(i);
                     if (tmp.x >= r.x() && tmp.x <= r.right() && tmp.y >= r.y() && tmp.y <= r.top()) {
@@ -126,15 +235,52 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                     }
                 }
                 if (session().state() == SessionState.FEEDBACK) {
-                    return false;
+                    player.confirm();
+                    return true;
+                }
+                if (session().state() == SessionState.FINISHED && !player.animating()) {
+                    game.showSectorMap(true);
+                    return true;
                 }
                 player.togglePlay();
                 return true;
+            }
+
+            @Override
+            public boolean touchDragged(int sx, int sy, int pointer) {
+                if (paused || !execute) {
+                    return false;
+                }
+                viewport.unproject(tmp.set(sx, sy));
+                return executeTouchDragged(tmp.x, tmp.y);
+            }
+
+            @Override
+            public boolean touchUp(int sx, int sy, int pointer, int button) {
+                if (paused || !execute) {
+                    return false;
+                }
+                viewport.unproject(tmp.set(sx, sy));
+                return executeTouchUp(tmp.x, tmp.y);
             }
         });
     }
 
     private boolean key(int keycode) {
+        if (paused) {
+            return pauseKey(keycode);
+        }
+        if (execute) {
+            return executeKey(keycode);
+        }
+        if (keycode == Input.Keys.TAB) {
+            cycleMode();
+            return true;
+        }
+        if (keycode == Input.Keys.V && hasDiagram) {
+            toggleView();
+            return true;
+        }
         LevelSession s = session();
         if (s.state() == SessionState.AWAITING_PREDICTION && (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN)) {
             int n = s.prediction().options().size();
@@ -167,7 +313,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 break;
             case EXIT:
                 services.play("ui_back");
-                game.showSectorMap(true);
+                paused = true;
+                pauseFocus = 0;
                 break;
             case CONFIRM:
                 if (s.state() == SessionState.AWAITING_PREDICTION) {
@@ -198,8 +345,572 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         return true;
     }
 
+    /**
+     * Keys while the pause menu is open: up/down moves, Enter activates,
+     * Esc/back-gesture resumes. Everything else is swallowed so the trace cannot move.
+     */
+    private boolean pauseKey(int keycode) {
+        if (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN) {
+            pauseFocus = 1 - pauseFocus;
+            services.play("ui_hover");
+        } else if (keycode == Input.Keys.ENTER || keycode == Input.Keys.NUMPAD_ENTER || keycode == Input.Keys.SPACE) {
+            if (pauseFocus == 0) {
+                services.play("ui_click");
+                paused = false;
+            } else {
+                services.play("ui_back");
+                game.showSectorMap(true);
+            }
+        } else if (keycode == Input.Keys.ESCAPE || keycode == Input.Keys.BACK) {
+            services.play("ui_click");
+            paused = false;
+        } else {
+            return true;
+        }
+        return true;
+    }
+
+    /** Taps while the pause menu is open: only the two rows act, the rest is ignored. */
+    private boolean pauseTouch(float x, float y) {
+        for (int i = 0; i < 2; i++) {
+            Rect r = pauseRow(i);
+            if (x >= r.x() && x <= r.right() && y >= r.y() && y <= r.top()) {
+                pauseFocus = i;
+                if (i == 0) {
+                    services.play("ui_click");
+                    paused = false;
+                } else {
+                    services.play("ui_back");
+                    game.showSectorMap(true);
+                }
+                return true;
+            }
+        }
+        return true;
+    }
+
+    /** EXECUTE mode unlocked on this level: at least one star earned (any scored mode). */
+    private boolean executeUnlocked() {
+        return level.modes().contains(Mode.EXECUTE) && services.progress().levelStars(level.id()) >= 1;
+    }
+
+    /** Mode tabs left to right (only modes the level offers). */
+    private List<Mode> tabs() {
+        return level.modes();
+    }
+
+    private boolean hasPracticeTab() {
+        return GeneratorRegistry.sortingYard().hasTopic(level.topic().name());
+    }
+
+    /** Workshop tab on topics with a puzzle (P01 covers T03–T06). */
+    private boolean hasWorkshopTab() {
+        for (PuzzleDefinition d : Puzzles.all()) {
+            if (d.spec().topics().contains(level.topic().name())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int tabCount() {
+        return tabs().size() + (hasPracticeTab() ? 1 : 0) + (hasWorkshopTab() ? 1 : 0);
+    }
+
+    private boolean isPracticeTab(int i) {
+        return hasPracticeTab() && i == tabs().size();
+    }
+
+    private boolean isWorkshopTab(int i) {
+        return hasWorkshopTab() && i == tabCount() - 1;
+    }
+
+    private String workshopPuzzle() {
+        for (PuzzleDefinition d : Puzzles.all()) {
+            if (d.spec().topics().contains(level.topic().name())) {
+                return d.spec().id();
+            }
+        }
+        return "P01";
+    }
+
+    private static boolean inside(float x, float y, Rect r) {
+        return x >= r.x() && x <= r.right() && y >= r.y() && y <= r.top();
+    }
+
+    /** Cursor spots of EXECUTE: main array, aux arrays, then buckets (with list index). */
+    private List<ExecuteMapper.Tap> cursorSpots() {
+        ArrayState st = state();
+        List<ExecuteMapper.Tap> out = new ArrayList<>();
+        for (int i = 0; i < st.size(); i++) {
+            out.add(new ExecuteMapper.Tap(ArrayState.MAIN, i));
+        }
+        for (String name : st.auxArrays()) {
+            int[] cells = st.array(name);
+            for (int i = 0; i < cells.length; i++) {
+                out.add(new ExecuteMapper.Tap(name, i));
+            }
+        }
+        for (int b = 0; b < st.bucketCount(); b++) {
+            int len = Math.max(1, st.bucket(b).length);
+            for (int i = 0; i < len; i++) {
+                out.add(new ExecuteMapper.Tap(ArrayState.bucketName(b), i));
+            }
+        }
+        return out;
+    }
+
+    private void syncCursor() {
+        List<ExecuteMapper.Tap> spots = cursorSpots();
+        if (spots.isEmpty()) {
+            cursorPanel = 0;
+            cursorCell = 0;
+            return;
+        }
+        cursorPanel = Math.max(0, Math.min(cursorPanel, spots.size() - 1));
+    }
+
+    /** Cell tapped at design point: main strip, aux strips, then bucket pads. */
+    private ExecuteMapper.Tap tapAt(float x, float y) {
+        ArrayState st = state();
+        for (int c = 0; c < st.size(); c++) {
+            if (inside(x, y, Hud.stripCell(st.size(), c))) {
+                return new ExecuteMapper.Tap(ArrayState.MAIN, c);
+            }
+        }
+        for (AuxPanel panel : auxPanels()) {
+            int[] cells = st.array(panel.name());
+            for (int c = 0; c < cells.length; c++) {
+                if (inside(x, y, AuxStripView.cellRect(panel.rect(), cells.length, c, panel.compact() ? 34f : 56f,
+                        panel.compact() ? 14f : 20f, panel.compact() ? 10f : 14f))) {
+                    return new ExecuteMapper.Tap(panel.name(), c);
+                }
+            }
+        }
+        int[] hit = BucketStripView.padHit(bucketPanel(), x, y);
+        if (hit != null) {
+            int len = st.bucket(hit[0]).length;
+            if (len == 0) {
+                return new ExecuteMapper.Tap(ArrayState.bucketName(hit[0]), 0);
+            }
+            return new ExecuteMapper.Tap(ArrayState.bucketName(hit[0]),
+                    Math.max(0, Math.min(len - 1, len - 1 - hit[1])));
+        }
+        return null;
+    }
+
+    /** Aux strips with their panel geometry, shared by drawing and hit-testing. */
+    private List<AuxPanel> auxPanels() {
+        ArrayState st = state();
+        String topic = level.topic().name();
+        List<AuxPanel> out = new ArrayList<>();
+        if ("T04".equals(topic)) {
+            float hw = Hud.EXTRA_AUX.w();
+            float hh = Hud.EXTRA_AUX.h() / 2;
+            Rect up = new Rect(Hud.EXTRA_AUX.x(), Hud.EXTRA_AUX.y() + hh, hw, hh);
+            Rect lo = new Rect(Hud.EXTRA_AUX.x(), Hud.EXTRA_AUX.y(), hw, hh);
+            if (st.hasArray("L")) {
+                out.add(new AuxPanel("L", up, true));
+            }
+            if (st.hasArray("R")) {
+                out.add(new AuxPanel("R", lo, true));
+            }
+        } else if ("T07".equals(topic) || "T08".equals(topic)) {
+            Rect left = new Rect(Hud.EXTRA.x(), Hud.EXTRA.y(), Hud.EXTRA.w() / 2, Hud.EXTRA.h());
+            Rect right = new Rect(Hud.EXTRA.x() + Hud.EXTRA.w() / 2, Hud.EXTRA.y(), Hud.EXTRA.w() / 2,
+                    Hud.EXTRA.h());
+            if (st.hasArray("C")) {
+                out.add(new AuxPanel("C", left, false));
+            }
+            if (st.hasArray("B")) {
+                out.add(new AuxPanel("B", right, false));
+            }
+        }
+        return out;
+    }
+
+    private record AuxPanel(String name, Rect rect, boolean compact) {
+    }
+
+    private static Rect bucketPanel() {
+        return Hud.EXTRA;
+    }
+
+    /** Keys of EXECUTE (spec 9.6 S08): arrows select, Space toggles, Enter places, U undoes. */
+    private boolean executeKey(int keycode) {
+        LevelSession s = session();
+        if (s.state() == SessionState.FINISHED) {
+            if (keycode == Input.Keys.ENTER || keycode == Input.Keys.NUMPAD_ENTER
+                    || keycode == Input.Keys.SPACE) {
+                game.showSectorMap(true);
+                return true;
+            }
+            if (keycode == Input.Keys.R) {
+                game.showLevel(level, mode);
+                return true;
+            }
+            return false;
+        }
+        if (execVerdict != null && execCard <= 0) {
+            if (keycode == Input.Keys.ENTER || keycode == Input.Keys.NUMPAD_ENTER
+                    || keycode == Input.Keys.SPACE || keycode == Input.Keys.ESCAPE
+                    || keycode == Input.Keys.BACK) {
+                services.play("ui_click");
+                execVerdict = null;
+            }
+            return true;
+        }
+        if (keycode == Input.Keys.U) {
+            executeUndo();
+            return true;
+        }
+        if (keycode == Input.Keys.H) {
+            if (hintLevel < 3 && s.state() != SessionState.FINISHED) {
+                hintLevel++;
+                s.useHint();
+                services.play("ui_click");
+            }
+            return true;
+        }
+        if (keycode == Input.Keys.R) {
+            game.showLevel(level, mode);
+            return true;
+        }
+        if (keycode == Input.Keys.ESCAPE || keycode == Input.Keys.BACK) {
+            services.play("ui_back");
+            paused = true;
+            pauseFocus = 0;
+            return true;
+        }
+        if (keycode == Input.Keys.C) {
+            codeVisible = !codeVisible;
+            return true;
+        }
+        if (keycode == Input.Keys.TAB) {
+            cycleMode();
+            return true;
+        }
+        if (keycode == Input.Keys.LEFT || keycode == Input.Keys.RIGHT) {
+            List<ExecuteMapper.Tap> spots = cursorSpots();
+            if (!spots.isEmpty()) {
+                syncCursor();
+                cursorPanel = Math.floorMod(cursorPanel + (keycode == Input.Keys.RIGHT ? 1 : -1), spots.size());
+                cursorCell = 0;
+                services.play("ui_hover");
+            }
+            return true;
+        }
+        if (keycode == Input.Keys.UP || keycode == Input.Keys.DOWN) {
+            services.play("ui_hover");
+            return true;
+        }
+        if (keycode == Input.Keys.SPACE) {
+            toggleCursorTap();
+            tryAct();
+            return true;
+        }
+        if (keycode == Input.Keys.ENTER || keycode == Input.Keys.NUMPAD_ENTER) {
+            if (!tryAct() && !taps.isEmpty()) {
+                services.play("ui_error");
+            }
+            return true;
+        }
+        if (keycode == Input.Keys.BACKSPACE || keycode == Input.Keys.DEL) {
+            if (typed.length() > 0) {
+                typed.setLength(typed.length() - 1);
+                services.play("ui_hover");
+            } else if (!taps.isEmpty()) {
+                taps.clear();
+                services.play("ui_back");
+            }
+            return true;
+        }
+        int digit = digitOf(keycode);
+        if (digit >= 0) {
+            if (typed.length() < 4) {
+                typed.append(digit);
+                services.play("ui_click");
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private static int digitOf(int keycode) {
+        if (keycode >= Input.Keys.NUM_0 && keycode <= Input.Keys.NUM_9) {
+            return keycode - Input.Keys.NUM_0;
+        }
+        if (keycode >= Input.Keys.NUMPAD_0 && keycode <= Input.Keys.NUMPAD_9) {
+            return keycode - Input.Keys.NUMPAD_0;
+        }
+        return -1;
+    }
+
+    private void toggleCursorTap() {
+        List<ExecuteMapper.Tap> spots = cursorSpots();
+        if (spots.isEmpty()) {
+            return;
+        }
+        syncCursor();
+        ExecuteMapper.Tap tap = spots.get(cursorPanel);
+        taps = ExecuteMapper.toggle(taps, tap);
+        services.play("ui_click");
+    }
+
+    private void cycleMode() {
+        List<Mode> modes = tabs();
+        int i = modes.indexOf(mode);
+        selectTab((i + 1) % tabCount());
+    }
+
+    /** Taps in EXECUTE: tabs, digit pad, undo, card close, then cells. */
+    private boolean executeTouchDown(float x, float y) {
+        LevelSession s = session();
+        for (int i = 0; i < tabRects.size(); i++) {
+            if (inside(x, y, tabRects.get(i))) {
+                selectTab(i);
+                return true;
+            }
+        }
+        if (s.state() == SessionState.FINISHED) {
+            game.showSectorMap(true);
+            return true;
+        }
+        if (execVerdict != null) {
+            if (execCard <= 0 && cardCloseRect != null && inside(x, y, cardCloseRect)) {
+                services.play("ui_click");
+                execVerdict = null;
+            }
+            return true;
+        }
+        for (int i = 0; i < digitRects.size(); i++) {
+            if (inside(x, y, digitRects.get(i))) {
+                pressDigit(i);
+                return true;
+            }
+        }
+        if (undoRect != null && inside(x, y, undoRect)) {
+            executeUndo();
+            return true;
+        }
+        if (inside(x, y, Hud.SIDE)) {
+            if (hintLevel < 3 && s.state() != SessionState.FINISHED) {
+                hintLevel++;
+                s.useHint();
+                services.play("ui_click");
+            }
+            return true;
+        }
+        ExecuteMapper.Tap tap = tapAt(x, y);
+        if (tap != null) {
+            taps = ExecuteMapper.toggle(taps, tap);
+            syncCursorTo(tap);
+            dragFrom = tap;
+            dragX = x;
+            dragY = y;
+            dragging = false;
+            services.play("step_cell");
+            return true;
+        }
+        taps.clear();
+        typed.setLength(0);
+        return true;
+    }
+
+    private boolean executeTouchDragged(float x, float y) {
+        if (dragFrom == null) {
+            return false;
+        }
+        if (!dragging && Math.hypot(x - dragX, y - dragY) > 20) {
+            dragging = true;
+        }
+        if (dragging) {
+            dragX = x;
+            dragY = y;
+        }
+        return true;
+    }
+
+    private boolean executeTouchUp(float x, float y) {
+        if (dragFrom == null) {
+            return false;
+        }
+        ExecuteMapper.Tap from = dragFrom;
+        dragFrom = null;
+        if (!dragging) {
+            return true;
+        }
+        dragging = false;
+        ExecuteMapper.Tap to = tapAt(x, y);
+        if (to != null && !to.equals(from)) {
+            taps = List.of(from, to);
+            tryAct();
+        }
+        return true;
+    }
+
+    private void syncCursorTo(ExecuteMapper.Tap tap) {
+        List<ExecuteMapper.Tap> spots = cursorSpots();
+        for (int i = 0; i < spots.size(); i++) {
+            if (spots.get(i).equals(tap)) {
+                cursorPanel = i;
+                return;
+            }
+        }
+    }
+
+    private void selectTab(int i) {
+        List<Mode> modes = tabs();
+        if (i < 0 || i >= tabCount()) {
+            return;
+        }
+        tabFocus = i;
+        if (isPracticeTab(i)) {
+            if (!practiceUnlocked()) {
+                services.play("ui_error");
+                tabsFlash = 1.2f;
+                return;
+            }
+            services.play("ui_click");
+            game.showPractice(level.topic().name());
+            return;
+        }
+        if (isWorkshopTab(i)) {
+            services.play("ui_click");
+            game.showWorkshop(workshopPuzzle());
+            return;
+        }
+        Mode next = modes.get(i);
+        if (next == mode) {
+            return;
+        }
+        if (next == Mode.CHALLENGE) {
+            services.play("ui_click");
+            game.showChallenge(level);
+            return;
+        }
+        if (next == Mode.EXECUTE && !executeUnlocked()) {
+            services.play("ui_error");
+            tabsFlash = 1.2f;
+            return;
+        }
+        services.play("ui_click");
+        game.showLevel(level, next);
+    }
+
+    /** Digit pad buttons: 1–9, 0, backspace, confirm. */
+    private void pressDigit(int i) {
+        if (i < 10) {
+            int digit = (i + 1) % 10;
+            if (typed.length() < 4) {
+                typed.append(digit);
+                services.play("ui_click");
+            }
+            return;
+        }
+        if (i == 10) {
+            if (typed.length() > 0) {
+                typed.setLength(typed.length() - 1);
+                services.play("ui_hover");
+            } else if (!taps.isEmpty()) {
+                taps.clear();
+                services.play("ui_back");
+            }
+            return;
+        }
+        if (!tryAct() && !taps.isEmpty()) {
+            services.play("ui_error");
+        }
+    }
+
+    private void executeUndo() {
+        if (!execCanUndo) {
+            services.play("ui_error");
+            return;
+        }
+        try {
+            session().undo();
+        } catch (IllegalStateException e) {
+            services.play("ui_error");
+            return;
+        }
+        player.snap();
+        taps.clear();
+        typed.setLength(0);
+        execVerdict = null;
+        execCanUndo = false;
+        services.play("ui_back");
+    }
+
+    /**
+     * Confirms the selection as the expected step. Returns false while the gesture is
+     * incomplete; a well-formed but wrong action is judged (mistake, no state change).
+     */
+    private boolean tryAct() {
+        LevelSession s = session();
+        if (s.state() != SessionState.AWAITING_ACTION) {
+            return false;
+        }
+        Step expected = s.nextStep();
+        Integer typedValue = typed.length() == 0 ? null : Integer.parseInt(typed.toString());
+        PlayerAction action = ExecuteMapper.actionFor(expected, taps, typedValue, s.current());
+        if (action == null) {
+            return false;
+        }
+        execExpectedType = expected.getClass();
+        StepJudge.Verdict v = s.act(action);
+        if (v.correct()) {
+            taps = new ArrayList<>();
+            typed.setLength(0);
+            execCanUndo = true;
+            player.playStep(expected, true);
+            services.play(soundFor(action));
+            services.play("predict_ok");
+            services.buzz(Haptics.Effect.CORRECT);
+            execToast = TracePlayer.TOAST_SECONDS;
+            execError = -1;
+            execErrorTaps = List.of();
+        } else {
+            execErrorTaps = new ArrayList<>(taps);
+            execError = 0.45f;
+            execVerdict = v;
+            execCard = TracePlayer.CARD_DELAY;
+            services.play("predict_fail");
+            services.buzz(Haptics.Effect.WRONG);
+        }
+        return true;
+    }
+
+    /** Step sound of a correct EXECUTE action. */
+    private static String soundFor(PlayerAction action) {
+        if (action instanceof PlayerAction.Swap) {
+            return "step_swap";
+        }
+        if (action instanceof PlayerAction.Write) {
+            return "step_shift";
+        }
+        if (action instanceof PlayerAction.Load || action instanceof PlayerAction.LoadAt) {
+            return "step_probe";
+        }
+        if (action instanceof PlayerAction.Count) {
+            return "step_modmul";
+        }
+        if (action instanceof PlayerAction.BucketAppend) {
+            return "step_split";
+        }
+        return "step_write";
+    }
+
+    /** Arguments of an EXECUTE misconception text: pseudocode lines for buggy models. */
+    private static Map<String, Object> executeArgs(String key) {
+        return Narration.explanationArgs(key);
+    }
+
     @Override
     public void stepStarted(Step step, boolean forward) {
+        if (mode == Mode.EXECUTE) {
+            return;
+        }
         if (step instanceof Step.CompareValue) {
             Step.CompareValue cv = (Step.CompareValue) step;
             services.play("step_compare", mapping.pitch(session().current().value(cv.i())));
@@ -214,8 +925,10 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         answers.put(session().position(), verdict.correct());
         if (verdict.correct()) {
             services.play("predict_ok");
+            services.buzz(Haptics.Effect.CORRECT);
         } else {
             services.play("predict_fail");
+            services.buzz(Haptics.Effect.WRONG);
             errorTime = 0;
             errorCell = player.view().examined();
         }
@@ -232,17 +945,37 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         services.progress().record(topic, result, LocalDate.now());
         if (mode == Mode.WATCH) {
             services.mastery(topic).watchCompleted();
+        } else if (mode == Mode.EXECUTE) {
+            services.mastery(topic).executeFinished(level.textbook(), result.errors());
+            if (result.stars() >= 3) {
+                services.buzz(Haptics.Effect.STARS);
+            } else if (result.stars() >= 1) {
+                services.buzz(Haptics.Effect.STAR);
+            }
         } else {
             services.mastery(topic).predictFinished(result.correct(), result.asked());
+            if (result.stars() >= 3) {
+                services.buzz(Haptics.Effect.STARS);
+            } else if (result.stars() >= 1) {
+                services.buzz(Haptics.Effect.STAR);
+            }
         }
         services.save();
         services.play("level_complete");
     }
 
     @Override
+    public Rect backSpot() {
+        return new Rect(Hud.HEADER_PLAQUE.x() + 14, Hud.HEADER_PLAQUE.cy() - 30, 60, 60);
+    }
+
+    @Override
     public void render(float delta) {
-        tick(delta);
-        player.update(delta);
+        float dt = paused ? 0 : delta;
+        tick(dt);
+        if (!paused) {
+            player.update(delta);
+        }
         LevelSession s = session();
         ArrayView v = player.view();
         Motion motion = player.motion();
@@ -254,7 +987,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         examinedFade = Math.min(1f, examinedFade + delta / Math.max(0.05f, services.tokens().stepSeconds() / player.speed()));
         float shake = 0;
         if (errorTime >= 0) {
-            errorTime += delta;
+            errorTime += dt;
             if (errorTime < 0.45f) {
                 shake = (float) Math.sin(errorTime / 0.45f * Math.PI * 6) * 6f * (1 - errorTime / 0.45f);
             }
@@ -264,32 +997,55 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         int shakeCell = errorCell;
         float shakeNow = shake;
-        renderWorld(() -> {
-            compositor.drawPlate(draw.batch, W, H);
-            compositor.drawContainers(draw.batch, v, motion, t, shakeCell, shakeNow);
-        });
+        int k = s.position();
+        WorldView.Frame frame = new WorldView.Frame(v, motion, player.animatedStep(), t, shakeCell, shakeNow,
+                examinedFade, s.trace(), k, s.current());
+        renderWorld(() -> world.drawWorld(draw.batch, frame));
         presentWorld();
-        draw.batch.end();
-        slots.drawMarks(compositor, new SlotView.State(v, motion, t, errorCell, shake, examinedFade));
-        draw.batch.begin();
-        slots.drawLabels(compositor, v);
+        if (sceneView) {
+            draw.batch.end();
+            world.drawMarks(frame);
+            draw.batch.begin();
+            world.drawLabels(frame);
+        }
         hud.panels(!player.cardVisible(), codeVisible);
         hud.header(level, mode);
         hud.metrics(s, delta);
         if (codeVisible) {
-            hud.code(v, delta);
+            hud.code(code.at(k), delta);
         }
-        hud.watcher(v);
-        hud.strip(v);
+        if (!execute) {
+            hud.watcher(code.at(k), v);
+        }
+        hud.strip(v, "T09".equals(level.topic().name()));
+        if (!sceneView) {
+            extraViews(s);
+        }
+        if (hasDiagram && !execute) {
+            viewSwitch();
+        }
+        if (execute) {
+            tickExecute(dt);
+            drawSelection(v);
+        }
         String hint = msg().get("help.controls");
         if (mode == Mode.PREDICT) {
             hint = s.state() == SessionState.FEEDBACK && !s.lastVerdict().correct() ? msg().get("help.feedback")
                     : msg().get("help.predict") + " · " + hint;
+        } else if (execute) {
+            hint = msg().get("mode.EXECUTE.desc");
         }
         hud.timeline(s, player, answers, hint);
         optionRects.clear();
         if (s.state() == SessionState.FINISHED && !player.animating()) {
             result(s);
+        } else if (execute) {
+            if (execVerdict != null && execCard <= 0) {
+                executeCard(s);
+            } else {
+                executeSide(s);
+            }
+            executeWatch(s);
         } else if (player.cardVisible()) {
             misconception(s);
         } else if (s.state() == SessionState.AWAITING_PREDICTION || s.state() == SessionState.FEEDBACK) {
@@ -297,24 +1053,477 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         } else {
             narration(s);
         }
+        if (paused) {
+            drawPause();
+        }
         draw.batch.end();
+    }
+
+    private void viewSwitch() {
+        Rect r = VIEW_SWITCH;
+        draw.batch.end();
+        draw.beginShapes();
+        draw.roundRect(r.x(), r.y(), r.w(), r.h(), 12, SWITCH_FILL);
+        draw.endShapes();
+        draw.batch.begin();
+        surfaces.button(draw.batch, r.x() + 36, r.cy(), 52, "normal", 1f);
+        draw.fitText(services.body, msg().get(sceneView ? "hud.view.diagram" : "hud.view.scene") + " (V)", r.x() + 74,
+                r.cy() + 11, r.w() - 90, services.palette.text, Align.left);
     }
 
     private ArrayState state() {
         return session().current();
     }
 
+    /**
+     * Abstract sorting views of the T04–T12 chapters (S2-07, S3-05), pointer views of T14–T17
+     * (S4-07) and hash views of T18–T22 (S4-08): the heap tree, the recursion tree, the L/R/C/B
+     * lanes, the ten buckets, the dispatcher call tree with the rank display, the node boxes
+     * with the memory strip and the post-office bins with chains and probe runs — every one
+     * refreshed from the trace state, never from the scene.
+     */
+    private void extraViews(LevelSession s) {
+        String topic = level.topic().name();
+        boolean sorting = "T04".equals(topic) || "T05".equals(topic) || "T06".equals(topic)
+                || "T07".equals(topic) || "T08".equals(topic) || "T09".equals(topic)
+                || "T10".equals(topic) || "T11".equals(topic) || "T12".equals(topic);
+        boolean pointers = "T14".equals(topic) || "T15".equals(topic) || "T16".equals(topic)
+                || "T17".equals(topic);
+        boolean hashing = topic.compareTo("T18") >= 0 && topic.compareTo("T22") <= 0;
+        if (!sorting && !pointers && !hashing) {
+            return;
+        }
+        ArrayState st = state();
+        int k = s.position();
+        Step last = k > 0 ? s.lastStep() : null;
+        StepFocus.Focus focus = StepFocus.of(last);
+        int swapA = -1;
+        int swapB = -1;
+        if (player.animatedStep() instanceof Step.Swap) {
+            Step.Swap swap = (Step.Swap) player.animatedStep();
+            swapA = swap.i();
+            swapB = swap.j();
+        }
+        switch (topic) {
+            case "T04":
+                hud.panel(Hud.EXTRA_TREE);
+                hud.panel(Hud.EXTRA_AUX);
+                RecursionTreeView.draw(services, draw, Hud.EXTRA_TREE, recursion, k);
+                auxDraw(st, focus);
+                break;
+            case "T05": {
+                hud.panel(Hud.EXTRA);
+                int n = st.size();
+                int hs = st.register(HeapSort.HEAP_SIZE);
+                if (hs <= 0 || hs > n) {
+                    hs = n;
+                }
+                HeapTreeView.draw(services, draw, Hud.EXTRA, st.values(), hs,
+                        player.view().examined(), swapA, swapB,
+                        s.state() == SessionState.FINISHED);
+                break;
+            }
+            case "T06":
+                hud.panel(Hud.EXTRA);
+                RecursionTreeView.draw(services, draw, Hud.EXTRA, recursion, k);
+                break;
+            case "T07":
+            case "T08":
+                hud.panel(Hud.EXTRA);
+                auxDraw(st, focus);
+                break;
+            default:
+                hud.panel(Hud.EXTRA);
+                int[][] pads = new int[st.bucketCount()][];
+                for (int b = 0; b < pads.length; b++) {
+                    pads[b] = st.bucket(b);
+                }
+                BucketStripView.draw(services, draw, Hud.EXTRA, pads, focus.bucket());
+                break;
+            case "T10":
+                hud.panel(Hud.EXTRA);
+                DispatcherView.drawHeap(services, draw, Hud.EXTRA, st, player.view().examined(), swapA,
+                        swapB);
+                break;
+            case "T11":
+                hud.panel(Hud.EXTRA);
+                DispatcherView.drawPairs(services, draw, Hud.EXTRA, s.trace(), k);
+                break;
+            case "T12":
+                hud.panel(Hud.EXTRA_TREE);
+                hud.panel(Hud.EXTRA_AUX);
+                DispatcherView.drawSelect(services, draw, Hud.EXTRA_TREE, Hud.EXTRA_AUX, recursion,
+                        s.trace(), st, k);
+                break;
+            case "T14":
+            case "T15":
+            case "T16":
+            case "T17":
+                hud.panel(Hud.EXTRA);
+                ListView.draw(services, draw, Hud.EXTRA, st, ListView.schemeFor(topic, st), last);
+                break;
+            case "T18":
+            case "T19":
+            case "T20":
+            case "T21":
+            case "T22":
+                hud.panel(Hud.EXTRA);
+                HashView.draw(services, draw, Hud.EXTRA, st, HashView.modeOf(st), s.trace(), k);
+                break;
+        }
+    }
+
+    /** L/R lanes of merge stacked in the aux half-panel (S2-07). */
+    private void auxDraw(ArrayState st, StepFocus.Focus focus) {
+        for (AuxPanel p : auxPanels()) {
+            int cell = focus.aux() != null && p.name().equals(focus.aux().array()) ? focus.aux().index()
+                    : -1;
+            if (p.compact()) {
+                AuxStripView.drawCompact(services, draw, p.rect(), p.name(), st.array(p.name()), cell);
+            } else {
+                AuxStripView.draw(services, draw, p.rect(), p.name(), st.array(p.name()), cell);
+            }
+        }
+    }
+
+    /** EXECUTE timers: toast, card delay, error flash and tab-lock flash. */
+    private void tickExecute(float dt) {
+        if (execToast > 0) {
+            execToast -= dt;
+        }
+        if (execCard > 0) {
+            execCard -= dt;
+        }
+        if (execError > 0) {
+            execError -= dt;
+        }
+        if (tabsFlash > 0) {
+            tabsFlash -= dt;
+        }
+    }
+
+    /** Cell rectangle of a tap, or null for unknown arrays. */
+    private Rect tapRect(ExecuteMapper.Tap tap) {
+        ArrayState st = state();
+        if (ArrayState.MAIN.equals(tap.array())) {
+            if (tap.index() < 0 || tap.index() >= st.size()) {
+                return null;
+            }
+            return Hud.stripCell(st.size(), tap.index());
+        }
+        for (AuxPanel panel : auxPanels()) {
+            if (panel.name().equals(tap.array())) {
+                int[] cells = st.array(panel.name());
+                if (tap.index() < 0 || tap.index() >= cells.length) {
+                    return null;
+                }
+                return AuxStripView.cellRect(panel.rect(), cells.length, tap.index(),
+                        panel.compact() ? 34f : 56f, panel.compact() ? 14f : 20f,
+                        panel.compact() ? 10f : 14f);
+            }
+        }
+        if (tap.array().startsWith("B[")) {
+            int bucket;
+            try {
+                bucket = Integer.parseInt(tap.array().substring(2, tap.array().length() - 1));
+            } catch (NumberFormatException e) {
+                return null;
+            }
+            if (bucket < 0 || bucket >= BucketStripView.PADS) {
+                return null;
+            }
+            float col = bucketPanel().w() / BucketStripView.PADS;
+            float head = BucketStripView.headY(bucketPanel());
+            float y = head - 34 - tap.index() * BucketStripView.ROW_H;
+            return new Rect(bucketPanel().x() + bucket * col + 3, y - 20, col - 6, 24);
+        }
+        return null;
+    }
+
+    /** Selection, error and cursor frames plus the drag chip (EXECUTE). */
+    private void drawSelection(ArrayView v) {
+        Palette p = services.palette;
+        draw.batch.end();
+        draw.beginShapes();
+        for (ExecuteMapper.Tap tap : ExecuteMapper.highlight(taps)) {
+            Rect r = tapRect(tap);
+            if (r != null) {
+                draw.roundFrame(r.x(), r.y(), r.w(), r.h(), 7, 3f, p.mark(MarkKind.EXAMINED));
+            }
+        }
+        if (execError > 0) {
+            for (ExecuteMapper.Tap tap : execErrorTaps) {
+                Rect r = tapRect(tap);
+                if (r != null) {
+                    draw.roundFrame(r.x() - 3, r.y() - 3, r.w() + 6, r.h() + 6, 9, 4f, p.bad);
+                }
+            }
+        }
+        List<ExecuteMapper.Tap> spots = cursorSpots();
+        if (!spots.isEmpty()) {
+            syncCursor();
+            ExecuteMapper.Tap cursor = spots.get(cursorPanel);
+            Rect r = tapRect(cursor);
+            if (r != null) {
+                draw.ring(r.cx(), r.cy(), Math.max(r.w(), r.h()) / 2 + 7, 3f, p.signal);
+            }
+        }
+        if (dragging && dragFrom != null) {
+            draw.shapes.setColor(0.05f, 0.06f, 0.08f, 0.9f);
+            draw.shapes.circle(dragX, dragY, 26, 24);
+        }
+        draw.endShapes();
+        draw.batch.begin();
+        if (dragging && dragFrom != null) {
+            draw.text(services.heading, tapLabel(dragFrom), dragX - 40, dragY + 11, 80, p.text,
+                    Align.center);
+        }
+    }
+
+    /** Short cell name of a tap: A[3], L[1], B[2][0] (no words, needs no i18n key). */
+    private String tapLabel(ExecuteMapper.Tap tap) {
+        return tap.array() + "[" + services.msg().number(Narration.index(tap.array(), tap.index())) + "]";
+    }
+
+    /** Mode tabs of the level screen with the lock state (S2-02); returns the content top. */
+    private float drawTabs(Rect r) {
+        return drawTabs(r, false);
+    }
+
+    /**
+     * Tabs with an optional mode description. The question and the narration use the compact
+     * form (the lock condition stays on the tab itself as {@code mode.locked}) so the options
+     * keep a usable row height; the EXECUTE side panel uses the full form. The last tab is
+     * always the practice yard (S2-19), locked until the topic's prerequisites reach
+     * mastery level 3.
+     */
+    private float drawTabs(Rect r, boolean compact) {
+        Palette p = services.palette;
+        List<Mode> modes = tabs();
+        int extras = compact ? 0 : (hasPracticeTab() ? 1 : 0) + (hasWorkshopTab() ? 1 : 0);
+        int modeCount = modes.size();
+        tabRects.clear();
+        float tabH = 64;
+        float tabY = r.top() - 14 - tabH;
+        float tabY2 = tabY - (extras > 0 ? tabH + 8 : 0);
+        float modeW;
+        float extraW;
+        if (compact) {
+            int count = modeCount + (hasPracticeTab() ? 1 : 0) + (hasWorkshopTab() ? 1 : 0);
+            modeW = (r.w() - 68 - (count - 1) * 8) / count;
+            extraW = modeW;
+        } else {
+            modeW = (r.w() - 68 - (modeCount - 1) * 8) / modeCount;
+            extraW = extras > 0 ? (r.w() - 68 - (extras - 1) * 8) / extras : 0;
+        }
+        List<Rect> locked = new ArrayList<>();
+        int extraSeen = 0;
+        int tabIndex = 0;
+        for (int i = 0; i < tabCount(); i++) {
+            boolean practiceTab = isPracticeTab(i);
+            boolean workshopTab = isWorkshopTab(i);
+            Mode m = !practiceTab && !workshopTab ? modes.get(i) : null;
+            Rect t;
+            if (compact) {
+                t = new Rect(r.x() + 34 + tabIndex * (modeW + 8), tabY, modeW, tabH);
+                tabIndex++;
+            } else if (m != null) {
+                t = new Rect(r.x() + 34 + modes.indexOf(m) * (modeW + 8), tabY, modeW, tabH);
+            } else {
+                t = new Rect(r.x() + 34 + extraSeen * (extraW + 8), tabY2, extraW, tabH);
+                extraSeen++;
+            }
+            tabRects.add(t);
+            boolean lockedTab = practiceTab ? !practiceUnlocked()
+                    : workshopTab ? false : m == Mode.EXECUTE && !executeUnlocked();
+            if (lockedTab) {
+                locked.add(new Rect(t.x() + 24 - 10, t.cy() - 10, 20, 20));
+            }
+            surfaces.button(draw.batch, t.x() + 24, t.cy(), 40,
+                    !practiceTab && !workshopTab && m == mode ? "hover" : lockedTab ? "disabled" : "normal", 1f);
+            String label = practiceTab ? msg().get("hud.lab.practice")
+                    : workshopTab ? msg().get("hud.lab.workshop") : msg().get("mode." + m.name() + ".name");
+            draw.boxText(services.small, label, t.x() + 52, t.top() - 6, t.w() - 60, t.h() - 12,
+                    lockedTab ? p.textSecondary : p.text, Align.left);
+        }
+        if (!locked.isEmpty()) {
+            draw.batch.end();
+            draw.beginShapes();
+            for (Rect l : locked) {
+                draw.lock(l.x(), l.y(), l.w(), p.ink);
+            }
+            draw.endShapes();
+            draw.batch.begin();
+        }
+        if (tabsFlash > 0) {
+            tabFocus = Math.max(0, tabFocus);
+        }
+        if (compact) {
+            return (extras > 0 ? tabY2 : tabY) - 8;
+        }
+        boolean shownPractice = tabsFlash > 0 && isPracticeTab(tabFocus);
+        String desc;
+        if (shownPractice) {
+            desc = msg().get("hud.lab.practiceDesc");
+            if (!practiceUnlocked()) {
+                desc = msg().get("hud.lab.practiceLocked");
+            }
+        } else {
+            Mode shown = tabsFlash > 0 && tabFocus < modes.size() ? modes.get(tabFocus) : mode;
+            boolean shownLocked = shown == Mode.EXECUTE && !executeUnlocked();
+            desc = msg().get(shownLocked ? "mode.locked" : "mode." + shown.name() + ".desc");
+        }
+        draw.boxText(services.small, desc, r.x() + 34, (extras > 0 ? tabY2 : tabY) - 10, r.w() - 68, 40,
+                p.textSecondary, Align.left);
+        return (extras > 0 ? tabY2 : tabY) - 56;
+    }
+
+    /** The practice yard is unlocked when every prerequisite reached mastery level 3. */
+    private boolean practiceUnlocked() {
+        Map<String, TopicMastery> mastery = new LinkedHashMap<>();
+        for (String t : GeneratorRegistry.sortingYard().topics()) {
+            mastery.put(t, services.mastery(t).snapshot());
+        }
+        return AdaptiveEngine.unlocked(level.topic().name(), mastery);
+    }
+
+    /** Mode tabs of the level screen with the lock state (S2-02). */
+    private void executeSide(LevelSession s) {
+        Rect r = Hud.SIDE;
+        Palette p = services.palette;
+        float y = drawTabs(r);
+        String counts = msg().get("result.correct", "correct", s.correctAnswers(), "asked",
+                s.correctAnswers() + s.errors()) + " · " + msg().get("result.errors", "n", s.errors())
+                + " · " + msg().get("result.hints", "n", s.hints());
+        y -= draw.boxText(services.small, counts, r.x() + 34, y, r.w() - 68, 30, p.text, Align.left) + 8;
+        if (typed.length() > 0) {
+            y -= draw.boxText(services.heading, typed.toString(), r.x() + 34, y, r.w() - 68, 44, p.signal,
+                    Align.left) + 4;
+        }
+        if (execToast > 0) {
+            draw.boxText(services.body, msg().get("execute.correct"), r.x() + 34, y, r.w() - 68, 60,
+                    p.ok, Align.left);
+        } else if (hintLevel > 0) {
+            String hint = msg().format("hint." + level.topic().name() + "." + hintLevel,
+                    Narration.codeArgs());
+            draw.boxText(services.small, hint, r.x() + 34, r.y() + 62, r.w() - 68, y - r.y() - 62,
+                    p.info, Align.left);
+        }
+    }
+
+    /** Watch panel in EXECUTE: digit pad for WriteAt, else undo and the selection. */
+    private void executeWatch(LevelSession s) {
+        Rect r = Hud.WATCH;
+        Palette p = services.palette;
+        digitRects.clear();
+        undoRect = null;
+        boolean needDigits = s.state() == SessionState.AWAITING_ACTION && s.nextStep() instanceof Step.WriteAt;
+        draw.batch.end();
+        draw.beginShapes();
+        draw.endShapes();
+        draw.batch.begin();
+        if (needDigits) {
+            String[] keys = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "←", "✓"};
+            float cw = r.w() / 4;
+            float rh = r.h() / 3;
+            for (int i = 0; i < 12; i++) {
+                Rect b = new Rect(r.x() + (i % 4) * cw + 2, r.top() - (i / 4 + 1) * rh + 2, cw - 4, rh - 4);
+                digitRects.add(b);
+                float size = Math.min(cw, rh) - 12;
+                surfaces.button(draw.batch, b.cx(), b.cy(), size, "normal", 1f);
+                draw.batch.end();
+                draw.beginShapes();
+                draw.shapes.setColor(0.05f, 0.06f, 0.08f, 0.92f);
+                draw.shapes.circle(b.cx(), b.cy(), size * 0.3f, 20);
+                draw.endShapes();
+                draw.batch.begin();
+                draw.text(services.small, keys[i], b.cx() - size * 0.3f, b.cy() + 8, size * 0.6f, p.text,
+                        Align.center);
+            }
+        } else {
+            Rect b = new Rect(r.x() + 24, r.y() + 34, 96, 88);
+            undoRect = b;
+            surfaces.button(draw.batch, b.cx(), b.cy(), 76, execCanUndo ? "normal" : "disabled", 1f);
+            draw.text(services.heading, "U", b.x(), b.cy() + 13, b.w(),
+                    execCanUndo ? p.text : p.textSecondary, Align.center);
+            float x = b.right() + 12;
+            draw.boxText(services.small, selectionText(), x, r.top() - 30, r.right() - x - 8, 90,
+                    p.text, Align.left);
+            if (typed.length() > 0) {
+                draw.text(services.heading, typed.toString(), x, r.y() + 40, r.right() - x - 8, p.signal,
+                        Align.left);
+            }
+        }
+    }
+
+    private String selectionText() {
+        if (taps.isEmpty()) {
+            return "–";
+        }
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < taps.size(); i++) {
+            if (i > 0) {
+                out.append(" + ");
+            }
+            out.append(tapLabel(taps.get(i)));
+        }
+        return out.toString();
+    }
+
+    /** Wrong-action card (S2-02): the misconception name and explanation, closed by button. */
+    private void executeCard(LevelSession s) {
+        Rect side = Hud.SIDE;
+        float w = Math.min(side.w(), surfaces.maxWidth(Surfaces.CARD));
+        float h = Math.min(side.h() + 40, surfaces.maxHeight(Surfaces.CARD));
+        Rect r = new Rect(side.right() - w, side.top() - h + 20, w, h);
+        Palette p = services.palette;
+        surfaces.card(draw.batch, r.x(), r.y(), r.w(), r.h(), 1f);
+        float pad = 44;
+        float x = r.x() + pad;
+        float tw = r.w() - 2 * pad;
+        float y = r.top() - 54;
+        draw.fitText(services.small, msg().get("feedback.title.wrong").toUpperCase(java.util.Locale.ROOT), x, y, tw,
+                p.inkBad, Align.left);
+        y -= 30;
+        String title;
+        String explanation;
+        if (execVerdict != null) {
+            title = execVerdict.misconception() == null ? msg().get("feedback.title.wrong")
+                    : msg().get(execVerdict.misconception().titleKey());
+            explanation = msg().format(execVerdict.explanationKey(), executeArgs(execVerdict.explanationKey()));
+        } else {
+            title = msg().get("feedback.title.wrong");
+            explanation = "";
+        }
+        y -= draw.boxText(services.heading, title, x, y, tw, 52, p.ink, Align.left) + 16;
+        if (execExpectedType != null) {
+            String kind = msg().get("execute.wrong." + execExpectedType.getSimpleName());
+            y -= draw.boxText(services.body,
+                    msg().get("feedback.right") + ": " + kind, x, y, tw, 76, p.ink, Align.left) + 10;
+        }
+        y -= draw.boxText(services.small, explanation, x, y, tw, y - r.y() - 90, p.ink, Align.left);
+        Rect close = new Rect(r.x() + 40, r.y() + 24, r.w() - 80, 56);
+        cardCloseRect = close;
+        surfaces.button(draw.batch, close.x() + 8 + close.h() / 2, close.cy(), close.h(), "hover", 1f);
+        draw.text(services.body, msg().get("settings.back"), close.x() + 24 + close.h(),
+                close.cy() + 13, close.w() - 40 - close.h(), p.ink, Align.left);
+    }
+
     /** Observe mode side panel: what just happened, from the step template. */
     private void narration(LevelSession s) {
         Rect r = Hud.SIDE;
         Palette p = services.palette;
-        draw.fitText(services.small, msg().get("mode." + mode.name() + ".name").toUpperCase(java.util.Locale.ROOT),
-                r.x() + 34, r.top() - 26, r.w() - 68, p.signal, Align.left);
-        Narration.Line line = Narration.of(s.lastStep(), state());
-        String text = msg().format(line.key(), line.args());
-        float room = r.h() - 62 - 80;
+        float top = drawTabs(r, true);
+        Narration.Line line = s.lastStep() == null ? Narration.start(s.trace().algorithmId())
+                : Narration.of(s.lastStep(), replayer.stateAt(s.position() - 1));
+        Map<String, Object> args = new HashMap<>(line.args());
+        if (s.lastStep() instanceof Step.Call || s.lastStep() instanceof Step.Return) {
+            args.computeIfPresent("name", (key, id) -> Hud.procedureName(msg(), (String) id));
+        }
+        String text = msg().format(line.key(), args);
+        float room = top - 4 - (r.y() + 62 + 52 + 8);
         BitmapFont f = draw.height(services.heading, text, r.w() - 68) <= room ? services.heading : services.body;
-        draw.boxText(f, text, r.x() + 34, r.top() - 62, r.w() - 68, room, p.text, Align.left);
+        draw.boxText(f, text, r.x() + 34, top - 4, r.w() - 68, room, p.text, Align.left);
         String goal = msg().get(level.goalKey());
         draw.boxText(services.small, goal, r.x() + 34, r.y() + 62, r.w() - 68, 52, p.textSecondary, Align.left);
     }
@@ -336,19 +1545,19 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         Step next = feedback ? player.lastNext() : s.nextStep();
         Narration.Line q = Narration.question(set, st, next);
         String question = msg().format(q.key(), q.args());
-        draw.fitText(services.small, msg().get("mode.PREDICT.name").toUpperCase(java.util.Locale.ROOT), r.x() + 34, r.top() - 26,
-                r.w() - 68, p.signal, Align.left);
+        float top = drawTabs(r, true);
         boolean confirmed = feedback && s.lastVerdict().correct();
         float qh;
         float markY = 0;
         if (confirmed) {
-            String fb = msg().format(s.lastVerdict().explanationKey(), Narration.feedbackArgs(set.decision(), st));
+            String fb = msg().format(s.lastVerdict().explanationKey(),
+                    Narration.feedbackArgs(set.decision(), st, s.lastVerdict().explanationKey()));
             float tw = r.w() - 68 - CONFIRM_INDENT;
             BitmapFont f = draw.height(services.heading, fb, tw) <= 90 ? services.heading : services.body;
-            markY = r.top() - 58 - f.getCapHeight() / 2;
-            qh = draw.boxText(f, fb, r.x() + 34 + CONFIRM_INDENT, r.top() - 58, tw, 90, p.text, Align.left);
+            markY = top - 4 - f.getCapHeight() / 2;
+            qh = draw.boxText(f, fb, r.x() + 34 + CONFIRM_INDENT, top - 4, tw, 90, p.text, Align.left);
         } else {
-            qh = draw.boxText(services.heading, question, r.x() + 34, r.top() - 58, r.w() - 68, 90, p.text, Align.left);
+            qh = draw.boxText(services.heading, question, r.x() + 34, top - 4, r.w() - 68, 90, p.text, Align.left);
         }
         List<PredictionSet.Option> opts = set.options();
         int n = opts.size();
@@ -356,7 +1565,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         int rows = (n + cols - 1) / cols;
         float gx = r.x() + 26;
         float gw = r.w() - 52;
-        float gTop = r.top() - 58 - qh - 22;
+        float gTop = top - 4 - qh - 22;
         String hint = hintLevel > 0 && !feedback
                 ? msg().format("hint." + level.topic().name() + "." + hintLevel, Narration.codeArgs()) : null;
         float hintH = hint == null ? 0 : Math.min(76, draw.height(services.small, hint, r.w() - 68)) + 12;
@@ -391,14 +1600,28 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             draw.endShapes();
             draw.batch.begin();
         }
-        float btn = Math.min(84, rowH + 8);
+        float btn = rowH >= 76 ? Math.min(84, rowH + 8) : rowH;
+        com.badlogic.gdx.graphics.g2d.BitmapFont badge = btn >= 50 ? services.heading : services.body;
         for (int i = 0; i < n; i++) {
             Rect o = optionRects.get(i);
             boolean dim = feedback && i != correct && i != player.chosen();
             String state = feedback ? (dim ? "disabled" : "normal") : i == focusOption ? "hover" : "normal";
             float bx = o.x() + 8 + btn / 2;
             surfaces.button(draw.batch, bx, o.cy(), btn, state, 1f);
-            draw.text(services.heading, Integer.toString(i + 1), bx - 20, o.cy() + 17, 40, dim ? p.text : p.ink, Align.center);
+            float digitY = badge == services.heading ? o.cy() + 17
+                    : o.cy() + badge.getCapHeight() / 2 + 3;
+            float digitW = Math.min(40, btn - 4);
+            // Dark inset disc behind the digit (digit-pad pattern): the brass shades vary,
+            // the disc keeps the digit readable on every button state.
+            Color disc = new Color(0.05f, 0.06f, 0.08f, 0.92f);
+            draw.batch.end();
+            draw.beginShapes();
+            draw.shapes.setColor(disc.r, disc.g, disc.b, disc.a);
+            draw.shapes.circle(bx, o.cy(), Math.max(15, btn * 0.32f), 24);
+            draw.endShapes();
+            draw.batch.begin();
+            draw.text(badge, Integer.toString(i + 1), bx - digitW / 2, digitY, digitW,
+                    dim ? p.textSecondary : p.text, Align.center);
             Narration.Line ol = Narration.option(opts.get(i), set.decision().kind(), st, next);
             String text = msg().format(ol.key(), ol.args());
             float tx = o.x() + 16 + btn;
@@ -456,8 +1679,36 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         draw.endShapes();
         draw.batch.begin();
         y = rowTop - 26 - Math.max(hc, hr) - 18;
-        String explain = msg().format(v.explanationKey(), Narration.feedbackArgs(set.decision(), st));
+        String explain = msg().format(v.explanationKey(), Narration.feedbackArgs(set.decision(), st, v.explanationKey()));
         draw.boxText(services.small, explain, x, y, tw, y - r.y() - 40, p.ink, Align.left);
+    }
+
+    /** S06 pause menu: resume or quit to the sector map; the batch is running. */
+    private void drawPause() {
+        Rect p = PAUSE_PANEL;
+        Palette palette = services.palette;
+        draw.batch.end();
+        draw.beginShapes();
+        draw.shapes.setColor(0.02f, 0.03f, 0.04f, 0.62f);
+        draw.shapes.rect(left(), 0, visibleWidth(), H);
+        draw.endShapes();
+        draw.batch.begin();
+        surfaces.glass(draw.batch, p.x(), p.y(), p.w(), p.h(), true, 1f);
+        draw.text(services.heading, msg().get("hud.paused"), p.x() + 40, p.top() - 40, p.w() - 80,
+                palette.text, Align.left);
+        for (int i = 0; i < 2; i++) {
+            Rect r = pauseRow(i);
+            surfaces.button(draw.batch, r.x() + 8 + r.h() / 2, r.cy(), r.h(), i == pauseFocus ? "hover" : "normal", 1f);
+            String label = msg().get(i == 0 ? "menu.play" : "map.title");
+            draw.text(services.body, label, r.x() + 24 + r.h(), r.cy() + 13, r.w() - 40 - r.h(),
+                    i == pauseFocus ? palette.text : palette.textSecondary, Align.left);
+        }
+        draw.batch.end();
+        draw.beginShapes();
+        Rect r = pauseRow(pauseFocus);
+        draw.ring(r.x() + 8 + r.h() / 2, r.cy(), Surfaces.bezelRadius(r.h()) + 5, 3, palette.signal);
+        draw.endShapes();
+        draw.batch.begin();
     }
 
     /** End of the run: stars and counts (spec S10, short form). */
@@ -499,6 +1750,6 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     @Override
     public void dispose() {
-        compositor.dispose();
+        world.dispose();
     }
 }

@@ -40,8 +40,16 @@ public final class MusicDirector {
     private MixPlan.Ramp stingerRelease;
 
     public MusicDirector(MusicData data, int sector, int worldState, String profileId) {
+        this(data, data.theme(sector), worldState, profileId);
+    }
+
+    /**
+     * Creates a director for an explicit theme; {@code data.menuTheme()} drives the menu and
+     * sector-map music (spec 8A.4, Szabad profile) so stingers stay on its beat grid.
+     */
+    public MusicDirector(MusicData data, MusicData.Theme theme, int worldState, String profileId) {
         this.data = data;
-        this.theme = data.theme(sector);
+        this.theme = theme;
         this.worldState = clampState(worldState);
         this.profile = data.profile(profileId);
         for (int l = 0; l < MusicData.LAYERS; l++) {

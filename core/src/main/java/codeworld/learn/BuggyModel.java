@@ -15,4 +15,9 @@ public interface BuggyModel {
     default String explanationKey() {
         return "buggy." + misconceptionId() + ".explain";
     }
+
+    /** i18n key of the short name shown with the explanation. */
+    default String titleKey() {
+        return "buggy." + misconceptionId() + ".title";
+    }
 }

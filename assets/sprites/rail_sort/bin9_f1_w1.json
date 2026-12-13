@@ -1,0 +1,31 @@
+{
+ "file": "bin9_f1_w1.png",
+ "offset": [
+  2438,
+  1102
+ ],
+ "size": [
+  322,
+  193
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 0.7729,
+ "name": "bin9_f1",
+ "world": 1,
+ "script_sha256": "be12dce7ae36671ec13937049ac5567a8da3a3e52d78da64d70fb3c4bd5d27b9",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "fill",
+  "bin": 9,
+  "level": 1
+ }
+}

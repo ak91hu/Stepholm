@@ -4,3 +4,12 @@ Stepholm        # the game's name
 Esc             # key name
 RSA             # procedure name (Rivest–Shamir–Adleman)
 automata        # CLRS term (plural of automaton)
+radix           # in RADIX-SORT (spec C procedure name)
+heapsort        # in HEAPSORT (spec C procedure name)
+quicksort       # in quicksort/Quicksort (spec C procedure name)
+heapify         # in MAX-HEAPIFY (spec C procedure name)
+max-heapify     # full CLRS procedure name with hyphen
+radix-sort      # full CLRS procedure name with hyphen
+randomized-select  # full CLRS procedure name with hyphen
+coprime         # spec 12/T22 term (relatively prime step)
+quadratically   # in QUADRATIC probing texts

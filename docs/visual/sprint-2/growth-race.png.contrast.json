@@ -1,0 +1,31 @@
+{
+ "runs": [
+  {"text": "Labor", "ratio": 10.85, "required": 3.0},
+  {"text": "Grafikon", "ratio": 15.19, "required": 4.5},
+  {"text": "Sorrend", "ratio": 8.11, "required": 4.5},
+  {"text": "Állítások", "ratio": 8.64, "required": 4.5},
+  {"text": "0", "ratio": 9.18, "required": 4.5},
+  {"text": "500", "ratio": 9.39, "required": 4.5},
+  {"text": "1000", "ratio": 8.77, "required": 4.5},
+  {"text": "1500", "ratio": 8.98, "required": 4.5},
+  {"text": "2000", "ratio": 8.55, "required": 4.5},
+  {"text": "2", "ratio": 8.17, "required": 4.5},
+  {"text": "16", "ratio": 8.01, "required": 4.5},
+  {"text": "32", "ratio": 7.92, "required": 4.5},
+  {"text": "48", "ratio": 7.82, "required": 4.5},
+  {"text": "64", "ratio": 7.63, "required": 4.5},
+  {"text": "n", "ratio": 7.64, "required": 4.5},
+  {"text": "Összehasonlítás", "ratio": 7.48, "required": 4.5},
+  {"text": "496", "ratio": 10.24, "required": 4.5},
+  {"text": "160", "ratio": 6.37, "required": 4.5},
+  {"text": "n = 32", "ratio": 16.66, "required": 3.0},
+  {"text": "Beszúró rendezés", "ratio": 16.77, "required": 4.5},
+  {"text": "496", "ratio": 16.88, "required": 4.5},
+  {"text": "Összefésülő rendezés", "ratio": 17.12, "required": 4.5},
+  {"text": "160", "ratio": 17.36, "required": 4.5},
+  {"text": "Táblázat", "ratio": 9.38, "required": 4.5},
+  {"text": "Tab: lapozás · Enter: választás · 1–6: lerakás · Esc: vissza", "ratio": 7.47, "required": 4.5},
+  {"text": "←", "ratio": 15.17, "required": 3.0}
+ ],
+ "failures": 0
+}

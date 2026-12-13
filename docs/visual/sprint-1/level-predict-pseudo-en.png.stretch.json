@@ -9,10 +9,10 @@
   {"element": "panel_glass", "w": 635.0, "h": 190.0, "stretch": 1.695, "ok": true},
   {"element": "panel_glass", "w": 285.0, "h": 190.0, "stretch": 0.637, "ok": true},
   {"element": "panel_glass", "w": 713.0, "h": 190.0, "stretch": 1.931, "ok": true},
-  {"element": "plaque_sector", "w": 353.0, "h": 96.5, "stretch": 1.028, "ok": true},
-  {"element": "plaque_sector", "w": 353.0, "h": 96.5, "stretch": 1.028, "ok": true},
-  {"element": "plaque_sector", "w": 353.0, "h": 96.5, "stretch": 1.028, "ok": true},
-  {"element": "plaque_sector", "w": 353.0, "h": 96.5, "stretch": 1.028, "ok": true}
+  {"element": "plaque_sector", "w": 353.0, "h": 80.5, "stretch": 1.028, "ok": true},
+  {"element": "plaque_sector", "w": 353.0, "h": 80.5, "stretch": 1.028, "ok": true},
+  {"element": "plaque_sector", "w": 353.0, "h": 80.5, "stretch": 1.028, "ok": true},
+  {"element": "plaque_sector", "w": 353.0, "h": 80.5, "stretch": 1.028, "ok": true}
  ],
  "failures": 0
 }

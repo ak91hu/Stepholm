@@ -1,7 +1,9 @@
 package codeworld.gdx.screen;
 
 import codeworld.gdx.CodeWorldGame;
+import codeworld.gdx.SafeArea;
 import codeworld.gdx.Services;
+import codeworld.gdx.level.Rect;
 import codeworld.gdx.level.ValueMapping;
 import codeworld.gdx.ui.Draw;
 import codeworld.gdx.ui.Surfaces;
@@ -10,6 +12,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.ExtendViewport;
 
@@ -57,9 +61,73 @@ public abstract class BaseScreen extends ScreenAdapter {
         return viewport.getWorldWidth();
     }
 
+    /** Safe-area bounds in design units: the visible world minus the platform insets. */
+    protected float safeL() {
+        return left() + SafeArea.pxToU(services.display().left(), visibleWidth(), screenW());
+    }
+
+    protected float safeR() {
+        return left() + visibleWidth() - SafeArea.pxToU(services.display().right(), visibleWidth(), screenW());
+    }
+
+    protected float safeB() {
+        return SafeArea.pxToU(services.display().bottom(), H, screenH());
+    }
+
+    protected float safeT() {
+        return H - SafeArea.pxToU(services.display().top(), H, screenH());
+    }
+
+    private static int screenW() {
+        try {
+            return Gdx.graphics.getWidth();
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
+    private static int screenH() {
+        try {
+            return Gdx.graphics.getHeight();
+        } catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
     /** Seconds since the screen was shown (for ambient animation). */
     protected float time() {
         return time;
+    }
+
+    /** Place of the on-screen back button (the same as Esc or the back gesture), or null for none. */
+    public Rect backSpot() {
+        return null;
+    }
+
+    /** Draws the back button over the finished frame. */
+    public void drawBack() {
+        Rect r = backSpot();
+        if (r == null) {
+            return;
+        }
+        draw.beginShapes();
+        draw.shapes.setColor(0.05f, 0.06f, 0.08f, 0.92f);
+        draw.shapes.circle(r.cx(), r.cy(), r.w() / 2, 32);
+        draw.ring(r.cx(), r.cy(), r.w() / 2, 2, services.palette.textSecondary);
+        draw.endShapes();
+        draw.batch.begin();
+        draw.text(services.heading, "←", r.x(), r.cy() + 13, r.w(), services.palette.text, Align.center);
+        draw.batch.end();
+    }
+
+    /** Whether the screen point hits the back button. */
+    public boolean backHit(int screenX, int screenY) {
+        Rect r = backSpot();
+        if (r == null) {
+            return false;
+        }
+        Vector2 p = viewport.unproject(new Vector2(screenX, screenY));
+        return Math.hypot(p.x - r.cx(), p.y - r.cy()) <= r.w() / 2 + 8;
     }
 
     protected void tick(float delta) {

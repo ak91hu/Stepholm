@@ -1,0 +1,4886 @@
+{
+ "sector": "dispatch",
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "note": "offsets are pixels on the high plate (3200x1440); scale by plate_width/3200 for mid/low. rendered_world: worlds with alike light share one render (spec 13).",
+ "sprites": [
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p1",
+   "file": "bulb_p1_w1.png",
+   "offset": [
+    1545,
+    293
+   ],
+   "size": [
+    109,
+    125
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p2",
+   "file": "bulb_p2_w1.png",
+   "offset": [
+    1207,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p3",
+   "file": "bulb_p3_w1.png",
+   "offset": [
+    1874,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p4",
+   "file": "bulb_p4_w1.png",
+   "offset": [
+    1038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p5",
+   "file": "bulb_p5_w1.png",
+   "offset": [
+    1376,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p6",
+   "file": "bulb_p6_w1.png",
+   "offset": [
+    1711,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p7",
+   "file": "bulb_p7_w1.png",
+   "offset": [
+    2038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p8",
+   "file": "bulb_p8_w1.png",
+   "offset": [
+    953,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p9",
+   "file": "bulb_p9_w1.png",
+   "offset": [
+    1122,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p10",
+   "file": "bulb_p10_w1.png",
+   "offset": [
+    1292,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p11",
+   "file": "bulb_p11_w1.png",
+   "offset": [
+    1461,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p12",
+   "file": "bulb_p12_w1.png",
+   "offset": [
+    1629,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p13",
+   "file": "bulb_p13_w1.png",
+   "offset": [
+    1792,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p14",
+   "file": "bulb_p14_w1.png",
+   "offset": [
+    1956,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "bulb_p15",
+   "file": "bulb_p15_w1.png",
+   "offset": [
+    2119,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p1",
+   "file": "glow_p1_w1.png",
+   "offset": [
+    1424,
+    205
+   ],
+   "size": [
+    351,
+    310
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p2",
+   "file": "glow_p2_w1.png",
+   "offset": [
+    1093,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p3",
+   "file": "glow_p3_w1.png",
+   "offset": [
+    1753,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p4",
+   "file": "glow_p4_w1.png",
+   "offset": [
+    928,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p5",
+   "file": "glow_p5_w1.png",
+   "offset": [
+    1259,
+    562
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p6",
+   "file": "glow_p6_w1.png",
+   "offset": [
+    1590,
+    562
+   ],
+   "size": [
+    350,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p7",
+   "file": "glow_p7_w1.png",
+   "offset": [
+    1916,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p8",
+   "file": "glow_p8_w1.png",
+   "offset": [
+    845,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p9",
+   "file": "glow_p9_w1.png",
+   "offset": [
+    1011,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p10",
+   "file": "glow_p10_w1.png",
+   "offset": [
+    1176,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p11",
+   "file": "glow_p11_w1.png",
+   "offset": [
+    1341,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p12",
+   "file": "glow_p12_w1.png",
+   "offset": [
+    1507,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p13",
+   "file": "glow_p13_w1.png",
+   "offset": [
+    1671,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p14",
+   "file": "glow_p14_w1.png",
+   "offset": [
+    1834,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "glow_p15",
+   "file": "glow_p15_w1.png",
+   "offset": [
+    1998,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c1",
+   "file": "card_c1_w1.png",
+   "offset": [
+    906,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 1
+   },
+   "anchors": {
+    "number": [
+     955.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c2",
+   "file": "card_c2_w1.png",
+   "offset": [
+    999,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 2
+   },
+   "anchors": {
+    "number": [
+     1047.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c3",
+   "file": "card_c3_w1.png",
+   "offset": [
+    1091,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 3
+   },
+   "anchors": {
+    "number": [
+     1139.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c4",
+   "file": "card_c4_w1.png",
+   "offset": [
+    1183,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 4
+   },
+   "anchors": {
+    "number": [
+     1231.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c5",
+   "file": "card_c5_w1.png",
+   "offset": [
+    1275,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 5
+   },
+   "anchors": {
+    "number": [
+     1323.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c6",
+   "file": "card_c6_w1.png",
+   "offset": [
+    1367,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 6
+   },
+   "anchors": {
+    "number": [
+     1415.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c7",
+   "file": "card_c7_w1.png",
+   "offset": [
+    1459,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 7
+   },
+   "anchors": {
+    "number": [
+     1508.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c8",
+   "file": "card_c8_w1.png",
+   "offset": [
+    1552,
+    1019
+   ],
+   "size": [
+    95,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 8
+   },
+   "anchors": {
+    "number": [
+     1600.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c9",
+   "file": "card_c9_w1.png",
+   "offset": [
+    1644,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 9
+   },
+   "anchors": {
+    "number": [
+     1692.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c10",
+   "file": "card_c10_w1.png",
+   "offset": [
+    1735,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 10
+   },
+   "anchors": {
+    "number": [
+     1784.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c11",
+   "file": "card_c11_w1.png",
+   "offset": [
+    1827,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 11
+   },
+   "anchors": {
+    "number": [
+     1876.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c12",
+   "file": "card_c12_w1.png",
+   "offset": [
+    1919,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 12
+   },
+   "anchors": {
+    "number": [
+     1968.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c13",
+   "file": "card_c13_w1.png",
+   "offset": [
+    2011,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 13
+   },
+   "anchors": {
+    "number": [
+     2060.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c14",
+   "file": "card_c14_w1.png",
+   "offset": [
+    2103,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 14
+   },
+   "anchors": {
+    "number": [
+     2152.2,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 1,
+   "rendered_world": 1,
+   "name": "card_c15",
+   "file": "card_c15_w1.png",
+   "offset": [
+    2195,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 15
+   },
+   "anchors": {
+    "number": [
+     2244.2,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p1",
+   "file": "bulb_p1_w2.png",
+   "offset": [
+    1545,
+    293
+   ],
+   "size": [
+    109,
+    125
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p2",
+   "file": "bulb_p2_w2.png",
+   "offset": [
+    1207,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p3",
+   "file": "bulb_p3_w2.png",
+   "offset": [
+    1874,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p4",
+   "file": "bulb_p4_w2.png",
+   "offset": [
+    1038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p5",
+   "file": "bulb_p5_w2.png",
+   "offset": [
+    1376,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p6",
+   "file": "bulb_p6_w2.png",
+   "offset": [
+    1711,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p7",
+   "file": "bulb_p7_w2.png",
+   "offset": [
+    2038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p8",
+   "file": "bulb_p8_w2.png",
+   "offset": [
+    953,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p9",
+   "file": "bulb_p9_w2.png",
+   "offset": [
+    1122,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p10",
+   "file": "bulb_p10_w2.png",
+   "offset": [
+    1292,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p11",
+   "file": "bulb_p11_w2.png",
+   "offset": [
+    1461,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p12",
+   "file": "bulb_p12_w2.png",
+   "offset": [
+    1629,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p13",
+   "file": "bulb_p13_w2.png",
+   "offset": [
+    1792,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p14",
+   "file": "bulb_p14_w2.png",
+   "offset": [
+    1956,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "bulb_p15",
+   "file": "bulb_p15_w2.png",
+   "offset": [
+    2119,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p1",
+   "file": "glow_p1_w2.png",
+   "offset": [
+    1424,
+    205
+   ],
+   "size": [
+    351,
+    310
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p2",
+   "file": "glow_p2_w2.png",
+   "offset": [
+    1093,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p3",
+   "file": "glow_p3_w2.png",
+   "offset": [
+    1753,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p4",
+   "file": "glow_p4_w2.png",
+   "offset": [
+    928,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p5",
+   "file": "glow_p5_w2.png",
+   "offset": [
+    1259,
+    562
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p6",
+   "file": "glow_p6_w2.png",
+   "offset": [
+    1590,
+    562
+   ],
+   "size": [
+    350,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p7",
+   "file": "glow_p7_w2.png",
+   "offset": [
+    1916,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p8",
+   "file": "glow_p8_w2.png",
+   "offset": [
+    845,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p9",
+   "file": "glow_p9_w2.png",
+   "offset": [
+    1011,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p10",
+   "file": "glow_p10_w2.png",
+   "offset": [
+    1176,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p11",
+   "file": "glow_p11_w2.png",
+   "offset": [
+    1341,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p12",
+   "file": "glow_p12_w2.png",
+   "offset": [
+    1507,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p13",
+   "file": "glow_p13_w2.png",
+   "offset": [
+    1671,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p14",
+   "file": "glow_p14_w2.png",
+   "offset": [
+    1834,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "glow_p15",
+   "file": "glow_p15_w2.png",
+   "offset": [
+    1998,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c1",
+   "file": "card_c1_w2.png",
+   "offset": [
+    906,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 1
+   },
+   "anchors": {
+    "number": [
+     955.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c2",
+   "file": "card_c2_w2.png",
+   "offset": [
+    999,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 2
+   },
+   "anchors": {
+    "number": [
+     1047.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c3",
+   "file": "card_c3_w2.png",
+   "offset": [
+    1091,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 3
+   },
+   "anchors": {
+    "number": [
+     1139.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c4",
+   "file": "card_c4_w2.png",
+   "offset": [
+    1183,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 4
+   },
+   "anchors": {
+    "number": [
+     1231.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c5",
+   "file": "card_c5_w2.png",
+   "offset": [
+    1275,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 5
+   },
+   "anchors": {
+    "number": [
+     1323.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c6",
+   "file": "card_c6_w2.png",
+   "offset": [
+    1367,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 6
+   },
+   "anchors": {
+    "number": [
+     1415.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c7",
+   "file": "card_c7_w2.png",
+   "offset": [
+    1459,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 7
+   },
+   "anchors": {
+    "number": [
+     1508.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c8",
+   "file": "card_c8_w2.png",
+   "offset": [
+    1552,
+    1019
+   ],
+   "size": [
+    95,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 8
+   },
+   "anchors": {
+    "number": [
+     1600.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c9",
+   "file": "card_c9_w2.png",
+   "offset": [
+    1644,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 9
+   },
+   "anchors": {
+    "number": [
+     1692.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c10",
+   "file": "card_c10_w2.png",
+   "offset": [
+    1735,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 10
+   },
+   "anchors": {
+    "number": [
+     1784.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c11",
+   "file": "card_c11_w2.png",
+   "offset": [
+    1827,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 11
+   },
+   "anchors": {
+    "number": [
+     1876.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c12",
+   "file": "card_c12_w2.png",
+   "offset": [
+    1919,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 12
+   },
+   "anchors": {
+    "number": [
+     1968.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c13",
+   "file": "card_c13_w2.png",
+   "offset": [
+    2011,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 13
+   },
+   "anchors": {
+    "number": [
+     2060.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c14",
+   "file": "card_c14_w2.png",
+   "offset": [
+    2103,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 14
+   },
+   "anchors": {
+    "number": [
+     2152.2,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 2,
+   "rendered_world": 2,
+   "name": "card_c15",
+   "file": "card_c15_w2.png",
+   "offset": [
+    2195,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 15
+   },
+   "anchors": {
+    "number": [
+     2244.2,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p1",
+   "file": "bulb_p1.png",
+   "offset": [
+    1545,
+    293
+   ],
+   "size": [
+    109,
+    125
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p2",
+   "file": "bulb_p2.png",
+   "offset": [
+    1207,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p3",
+   "file": "bulb_p3.png",
+   "offset": [
+    1874,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p4",
+   "file": "bulb_p4.png",
+   "offset": [
+    1038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p5",
+   "file": "bulb_p5.png",
+   "offset": [
+    1376,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p6",
+   "file": "bulb_p6.png",
+   "offset": [
+    1711,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p7",
+   "file": "bulb_p7.png",
+   "offset": [
+    2038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p8",
+   "file": "bulb_p8.png",
+   "offset": [
+    953,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p9",
+   "file": "bulb_p9.png",
+   "offset": [
+    1122,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p10",
+   "file": "bulb_p10.png",
+   "offset": [
+    1292,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p11",
+   "file": "bulb_p11.png",
+   "offset": [
+    1461,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p12",
+   "file": "bulb_p12.png",
+   "offset": [
+    1629,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p13",
+   "file": "bulb_p13.png",
+   "offset": [
+    1792,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p14",
+   "file": "bulb_p14.png",
+   "offset": [
+    1956,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "bulb_p15",
+   "file": "bulb_p15.png",
+   "offset": [
+    2119,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p1",
+   "file": "glow_p1.png",
+   "offset": [
+    1424,
+    205
+   ],
+   "size": [
+    351,
+    310
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p2",
+   "file": "glow_p2.png",
+   "offset": [
+    1093,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p3",
+   "file": "glow_p3.png",
+   "offset": [
+    1753,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p4",
+   "file": "glow_p4.png",
+   "offset": [
+    928,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p5",
+   "file": "glow_p5.png",
+   "offset": [
+    1259,
+    562
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p6",
+   "file": "glow_p6.png",
+   "offset": [
+    1590,
+    562
+   ],
+   "size": [
+    350,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p7",
+   "file": "glow_p7.png",
+   "offset": [
+    1916,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p8",
+   "file": "glow_p8.png",
+   "offset": [
+    845,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p9",
+   "file": "glow_p9.png",
+   "offset": [
+    1011,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p10",
+   "file": "glow_p10.png",
+   "offset": [
+    1176,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p11",
+   "file": "glow_p11.png",
+   "offset": [
+    1341,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p12",
+   "file": "glow_p12.png",
+   "offset": [
+    1507,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p13",
+   "file": "glow_p13.png",
+   "offset": [
+    1671,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p14",
+   "file": "glow_p14.png",
+   "offset": [
+    1834,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "glow_p15",
+   "file": "glow_p15.png",
+   "offset": [
+    1998,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c1",
+   "file": "card_c1.png",
+   "offset": [
+    906,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 1
+   },
+   "anchors": {
+    "number": [
+     955.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c2",
+   "file": "card_c2.png",
+   "offset": [
+    999,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 2
+   },
+   "anchors": {
+    "number": [
+     1047.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c3",
+   "file": "card_c3.png",
+   "offset": [
+    1091,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 3
+   },
+   "anchors": {
+    "number": [
+     1139.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c4",
+   "file": "card_c4.png",
+   "offset": [
+    1183,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 4
+   },
+   "anchors": {
+    "number": [
+     1231.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c5",
+   "file": "card_c5.png",
+   "offset": [
+    1275,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 5
+   },
+   "anchors": {
+    "number": [
+     1323.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c6",
+   "file": "card_c6.png",
+   "offset": [
+    1367,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 6
+   },
+   "anchors": {
+    "number": [
+     1415.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c7",
+   "file": "card_c7.png",
+   "offset": [
+    1459,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 7
+   },
+   "anchors": {
+    "number": [
+     1508.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c8",
+   "file": "card_c8.png",
+   "offset": [
+    1552,
+    1019
+   ],
+   "size": [
+    95,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 8
+   },
+   "anchors": {
+    "number": [
+     1600.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c9",
+   "file": "card_c9.png",
+   "offset": [
+    1644,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 9
+   },
+   "anchors": {
+    "number": [
+     1692.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c10",
+   "file": "card_c10.png",
+   "offset": [
+    1735,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 10
+   },
+   "anchors": {
+    "number": [
+     1784.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c11",
+   "file": "card_c11.png",
+   "offset": [
+    1827,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 11
+   },
+   "anchors": {
+    "number": [
+     1876.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c12",
+   "file": "card_c12.png",
+   "offset": [
+    1919,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 12
+   },
+   "anchors": {
+    "number": [
+     1968.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c13",
+   "file": "card_c13.png",
+   "offset": [
+    2011,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 13
+   },
+   "anchors": {
+    "number": [
+     2060.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c14",
+   "file": "card_c14.png",
+   "offset": [
+    2103,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 14
+   },
+   "anchors": {
+    "number": [
+     2152.2,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 3,
+   "rendered_world": 3,
+   "name": "card_c15",
+   "file": "card_c15.png",
+   "offset": [
+    2195,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 15
+   },
+   "anchors": {
+    "number": [
+     2244.2,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p1",
+   "file": "bulb_p1_w4.png",
+   "offset": [
+    1545,
+    293
+   ],
+   "size": [
+    109,
+    125
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p2",
+   "file": "bulb_p2_w4.png",
+   "offset": [
+    1207,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p3",
+   "file": "bulb_p3_w4.png",
+   "offset": [
+    1874,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p4",
+   "file": "bulb_p4_w4.png",
+   "offset": [
+    1038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p5",
+   "file": "bulb_p5_w4.png",
+   "offset": [
+    1376,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p6",
+   "file": "bulb_p6_w4.png",
+   "offset": [
+    1711,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p7",
+   "file": "bulb_p7_w4.png",
+   "offset": [
+    2038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p8",
+   "file": "bulb_p8_w4.png",
+   "offset": [
+    953,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p9",
+   "file": "bulb_p9_w4.png",
+   "offset": [
+    1122,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p10",
+   "file": "bulb_p10_w4.png",
+   "offset": [
+    1292,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p11",
+   "file": "bulb_p11_w4.png",
+   "offset": [
+    1461,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p12",
+   "file": "bulb_p12_w4.png",
+   "offset": [
+    1629,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p13",
+   "file": "bulb_p13_w4.png",
+   "offset": [
+    1792,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p14",
+   "file": "bulb_p14_w4.png",
+   "offset": [
+    1956,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "bulb_p15",
+   "file": "bulb_p15_w4.png",
+   "offset": [
+    2119,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p1",
+   "file": "glow_p1_w4.png",
+   "offset": [
+    1424,
+    205
+   ],
+   "size": [
+    351,
+    310
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p2",
+   "file": "glow_p2_w4.png",
+   "offset": [
+    1093,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p3",
+   "file": "glow_p3_w4.png",
+   "offset": [
+    1753,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p4",
+   "file": "glow_p4_w4.png",
+   "offset": [
+    928,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p5",
+   "file": "glow_p5_w4.png",
+   "offset": [
+    1259,
+    562
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p6",
+   "file": "glow_p6_w4.png",
+   "offset": [
+    1590,
+    562
+   ],
+   "size": [
+    350,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p7",
+   "file": "glow_p7_w4.png",
+   "offset": [
+    1916,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p8",
+   "file": "glow_p8_w4.png",
+   "offset": [
+    845,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p9",
+   "file": "glow_p9_w4.png",
+   "offset": [
+    1011,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p10",
+   "file": "glow_p10_w4.png",
+   "offset": [
+    1176,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p11",
+   "file": "glow_p11_w4.png",
+   "offset": [
+    1341,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p12",
+   "file": "glow_p12_w4.png",
+   "offset": [
+    1507,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p13",
+   "file": "glow_p13_w4.png",
+   "offset": [
+    1671,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p14",
+   "file": "glow_p14_w4.png",
+   "offset": [
+    1834,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "glow_p15",
+   "file": "glow_p15_w4.png",
+   "offset": [
+    1998,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c1",
+   "file": "card_c1_w4.png",
+   "offset": [
+    906,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 1
+   },
+   "anchors": {
+    "number": [
+     955.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c2",
+   "file": "card_c2_w4.png",
+   "offset": [
+    999,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 2
+   },
+   "anchors": {
+    "number": [
+     1047.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c3",
+   "file": "card_c3_w4.png",
+   "offset": [
+    1091,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 3
+   },
+   "anchors": {
+    "number": [
+     1139.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c4",
+   "file": "card_c4_w4.png",
+   "offset": [
+    1183,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 4
+   },
+   "anchors": {
+    "number": [
+     1231.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c5",
+   "file": "card_c5_w4.png",
+   "offset": [
+    1275,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 5
+   },
+   "anchors": {
+    "number": [
+     1323.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c6",
+   "file": "card_c6_w4.png",
+   "offset": [
+    1367,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 6
+   },
+   "anchors": {
+    "number": [
+     1415.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c7",
+   "file": "card_c7_w4.png",
+   "offset": [
+    1459,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 7
+   },
+   "anchors": {
+    "number": [
+     1508.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c8",
+   "file": "card_c8_w4.png",
+   "offset": [
+    1552,
+    1019
+   ],
+   "size": [
+    95,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 8
+   },
+   "anchors": {
+    "number": [
+     1600.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c9",
+   "file": "card_c9_w4.png",
+   "offset": [
+    1644,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 9
+   },
+   "anchors": {
+    "number": [
+     1692.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c10",
+   "file": "card_c10_w4.png",
+   "offset": [
+    1735,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 10
+   },
+   "anchors": {
+    "number": [
+     1784.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c11",
+   "file": "card_c11_w4.png",
+   "offset": [
+    1827,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 11
+   },
+   "anchors": {
+    "number": [
+     1876.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c12",
+   "file": "card_c12_w4.png",
+   "offset": [
+    1919,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 12
+   },
+   "anchors": {
+    "number": [
+     1968.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c13",
+   "file": "card_c13_w4.png",
+   "offset": [
+    2011,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 13
+   },
+   "anchors": {
+    "number": [
+     2060.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c14",
+   "file": "card_c14_w4.png",
+   "offset": [
+    2103,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 14
+   },
+   "anchors": {
+    "number": [
+     2152.2,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 4,
+   "rendered_world": 4,
+   "name": "card_c15",
+   "file": "card_c15_w4.png",
+   "offset": [
+    2195,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 15
+   },
+   "anchors": {
+    "number": [
+     2244.2,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p1",
+   "file": "bulb_p1_w5.png",
+   "offset": [
+    1545,
+    293
+   ],
+   "size": [
+    109,
+    125
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p2",
+   "file": "bulb_p2_w5.png",
+   "offset": [
+    1207,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p3",
+   "file": "bulb_p3_w5.png",
+   "offset": [
+    1874,
+    476
+   ],
+   "size": [
+    118,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p4",
+   "file": "bulb_p4_w5.png",
+   "offset": [
+    1038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p5",
+   "file": "bulb_p5_w5.png",
+   "offset": [
+    1376,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p6",
+   "file": "bulb_p6_w5.png",
+   "offset": [
+    1711,
+    659
+   ],
+   "size": [
+    112,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p7",
+   "file": "bulb_p7_w5.png",
+   "offset": [
+    2038,
+    659
+   ],
+   "size": [
+    123,
+    114
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p8",
+   "file": "bulb_p8_w5.png",
+   "offset": [
+    953,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p9",
+   "file": "bulb_p9_w5.png",
+   "offset": [
+    1122,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p10",
+   "file": "bulb_p10_w5.png",
+   "offset": [
+    1292,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p11",
+   "file": "bulb_p11_w5.png",
+   "offset": [
+    1461,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p12",
+   "file": "bulb_p12_w5.png",
+   "offset": [
+    1629,
+    837
+   ],
+   "size": [
+    109,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p13",
+   "file": "bulb_p13_w5.png",
+   "offset": [
+    1792,
+    837
+   ],
+   "size": [
+    115,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p14",
+   "file": "bulb_p14_w5.png",
+   "offset": [
+    1956,
+    837
+   ],
+   "size": [
+    121,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "bulb_p15",
+   "file": "bulb_p15_w5.png",
+   "offset": [
+    2119,
+    837
+   ],
+   "size": [
+    127,
+    119
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "bulb",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p1",
+   "file": "glow_p1_w5.png",
+   "offset": [
+    1424,
+    205
+   ],
+   "size": [
+    351,
+    310
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 1
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p2",
+   "file": "glow_p2_w5.png",
+   "offset": [
+    1093,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p3",
+   "file": "glow_p3_w5.png",
+   "offset": [
+    1753,
+    384
+   ],
+   "size": [
+    353,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p4",
+   "file": "glow_p4_w5.png",
+   "offset": [
+    928,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p5",
+   "file": "glow_p5_w5.png",
+   "offset": [
+    1259,
+    562
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p6",
+   "file": "glow_p6_w5.png",
+   "offset": [
+    1590,
+    562
+   ],
+   "size": [
+    350,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p7",
+   "file": "glow_p7_w5.png",
+   "offset": [
+    1916,
+    562
+   ],
+   "size": [
+    355,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p8",
+   "file": "glow_p8_w5.png",
+   "offset": [
+    845,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p9",
+   "file": "glow_p9_w5.png",
+   "offset": [
+    1011,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 9
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p10",
+   "file": "glow_p10_w5.png",
+   "offset": [
+    1176,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 10
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p11",
+   "file": "glow_p11_w5.png",
+   "offset": [
+    1341,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 11
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p12",
+   "file": "glow_p12_w5.png",
+   "offset": [
+    1507,
+    741
+   ],
+   "size": [
+    351,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 12
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p13",
+   "file": "glow_p13_w5.png",
+   "offset": [
+    1671,
+    741
+   ],
+   "size": [
+    352,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 13
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p14",
+   "file": "glow_p14_w5.png",
+   "offset": [
+    1834,
+    741
+   ],
+   "size": [
+    354,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 14
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "glow_p15",
+   "file": "glow_p15_w5.png",
+   "offset": [
+    1998,
+    741
+   ],
+   "size": [
+    356,
+    307
+   ],
+   "blend": "additive",
+   "params": {
+    "kind": "glow",
+    "pos": 15
+   },
+   "anchors": {}
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c1",
+   "file": "card_c1_w5.png",
+   "offset": [
+    906,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 1
+   },
+   "anchors": {
+    "number": [
+     955.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c2",
+   "file": "card_c2_w5.png",
+   "offset": [
+    999,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 2
+   },
+   "anchors": {
+    "number": [
+     1047.8,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c3",
+   "file": "card_c3_w5.png",
+   "offset": [
+    1091,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 3
+   },
+   "anchors": {
+    "number": [
+     1139.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c4",
+   "file": "card_c4_w5.png",
+   "offset": [
+    1183,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 4
+   },
+   "anchors": {
+    "number": [
+     1231.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c5",
+   "file": "card_c5_w5.png",
+   "offset": [
+    1275,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 5
+   },
+   "anchors": {
+    "number": [
+     1323.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c6",
+   "file": "card_c6_w5.png",
+   "offset": [
+    1367,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 6
+   },
+   "anchors": {
+    "number": [
+     1415.9,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c7",
+   "file": "card_c7_w5.png",
+   "offset": [
+    1459,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 7
+   },
+   "anchors": {
+    "number": [
+     1508.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c8",
+   "file": "card_c8_w5.png",
+   "offset": [
+    1552,
+    1019
+   ],
+   "size": [
+    95,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 8
+   },
+   "anchors": {
+    "number": [
+     1600.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c9",
+   "file": "card_c9_w5.png",
+   "offset": [
+    1644,
+    1019
+   ],
+   "size": [
+    96,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 9
+   },
+   "anchors": {
+    "number": [
+     1692.0,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c10",
+   "file": "card_c10_w5.png",
+   "offset": [
+    1735,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 10
+   },
+   "anchors": {
+    "number": [
+     1784.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c11",
+   "file": "card_c11_w5.png",
+   "offset": [
+    1827,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 11
+   },
+   "anchors": {
+    "number": [
+     1876.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c12",
+   "file": "card_c12_w5.png",
+   "offset": [
+    1919,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 12
+   },
+   "anchors": {
+    "number": [
+     1968.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c13",
+   "file": "card_c13_w5.png",
+   "offset": [
+    2011,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 13
+   },
+   "anchors": {
+    "number": [
+     2060.1,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c14",
+   "file": "card_c14_w5.png",
+   "offset": [
+    2103,
+    1019
+   ],
+   "size": [
+    97,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 14
+   },
+   "anchors": {
+    "number": [
+     2152.2,
+     1066.8
+    ]
+   }
+  },
+  {
+   "world": 5,
+   "rendered_world": 5,
+   "name": "card_c15",
+   "file": "card_c15_w5.png",
+   "offset": [
+    2195,
+    1019
+   ],
+   "size": [
+    98,
+    93
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "card",
+    "pos": 15
+   },
+   "anchors": {
+    "number": [
+     2244.2,
+     1066.8
+    ]
+   }
+  }
+ ]
+}

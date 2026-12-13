@@ -21,4 +21,7 @@ for w in (1, 2, 3, 4, 5):
 for w in (1, 2, 3, 4, 5):
     run('railyard_menu_w%d' % w, lambda w=w: R.build([5, 2, 4, 6, 1, 3], cam='menu', world=w))
 run('forest', lambda: F.build())
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lint_s2s4  # noqa: E402  (S2-S4 sector plates with their sprite objects)
+lint_s2s4.run_all(run)
 json.dump(out, open(sys.argv[-1], 'w'), indent=1)

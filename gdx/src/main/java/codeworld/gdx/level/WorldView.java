@@ -1,0 +1,212 @@
+package codeworld.gdx.level;
+
+import codeworld.algo.trace.ArrayState;
+import codeworld.algo.trace.MarkKind;
+import codeworld.algo.trace.Step;
+import codeworld.algo.trace.Trace;
+import codeworld.algo.trace.TracedIntArray;
+import codeworld.gdx.Services;
+import codeworld.gdx.ui.Draw;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Disposable;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The photographic world of a topic, whichever plate it plays on: the marshalling yard with its main
+ * track, sidings and buckets, or the dispatch centre. Every object shown comes from the trace state.
+ */
+public final class WorldView implements Disposable {
+
+    /**
+     * One frame of the world.
+     *
+     * @param view main array
+     * @param motion crane motion, or null
+     * @param step step being animated, or null
+     * @param t linear progress of the animation
+     * @param errorCell cell with the error frame, or −1
+     * @param shake displacement of the error cell in u
+     * @param fadeIn opacity of the examined frame
+     * @param trace the run
+     * @param k number of applied steps
+     * @param state state after {@code k} steps
+     */
+    public record Frame(ArrayView view, Motion motion, Step step, float t, int errorCell, float shake, float fadeIn,
+                        Trace trace, int k, ArrayState state) {
+    }
+
+    private record Chip(Rect rect, String text) {
+    }
+
+    private static final Color CHIP = new Color(0.05f, 0.06f, 0.08f, 0.86f);
+    /** Keys listed above a bucket before the ellipsis. */
+    private static final int BIN_ROWS = 3;
+
+    private final Services services;
+    private final Draw draw;
+    private final boolean fractions;
+    private final DispatchScene dispatch;
+    private final LayeredCompositor compositor;
+    private final SlotView slots;
+
+    public WorldView(Services services, Draw draw, String topic, int world, String tier) {
+        this.services = services;
+        this.draw = draw;
+        this.fractions = "T09".equals(topic);
+        this.slots = new SlotView(services, draw);
+        if (SidingLayout.dispatch(topic)) {
+            dispatch = new DispatchScene(services, draw, topic, world, tier);
+            compositor = null;
+        } else {
+            dispatch = null;
+            compositor = new LayeredCompositor(services, topic, world, tier, services.tokens().ease());
+        }
+    }
+
+    /** Which cells of auxiliary array {@code array} were written since it was allocated. */
+    static boolean[] written(Trace trace, int k, String array, int length) {
+        boolean[] out = new boolean[length];
+        for (int i = k - 1; i >= 0; i--) {
+            Step st = trace.step(i);
+            if (st instanceof Step.Alloc a && a.array().equals(array)) {
+                break;
+            }
+            if (st instanceof Step.WriteAt s && s.array().equals(array)) {
+                out[s.index()] = true;
+            } else if (st instanceof Step.Copy s && s.to().equals(array)) {
+                out[s.j()] = true;
+            }
+        }
+        return out;
+    }
+
+    /** The world layer (inside the off-screen pass, batch running). */
+    public void drawWorld(SpriteBatch batch, Frame f) {
+        if (dispatch != null) {
+            dispatch.drawWorld(batch, f.view());
+            return;
+        }
+        compositor.drawPlate(batch);
+        for (String array : f.state().auxArrays()) {
+            int[] cells = f.state().array(array);
+            compositor.drawSiding(batch, array, cells, written(f.trace(), f.k(), array, cells.length));
+        }
+        if (f.step() instanceof Step.Swap s && s.i() != s.j()) {
+            compositor.drawExchange(batch, f.view(), s.i(), s.j(), f.t());
+        } else {
+            compositor.drawContainers(batch, f.view(), f.motion(), f.t(), f.errorCell(), f.shake());
+        }
+        for (int b = 0; b < f.state().bucketCount(); b++) {
+            compositor.drawBin(batch, b, f.state().bucket(b).length);
+        }
+    }
+
+    /** State frames and chips (shapes phase, batch not running). */
+    public void drawMarks(Frame f) {
+        if (dispatch != null) {
+            dispatch.drawMarks(f.view());
+            return;
+        }
+        slots.drawMarks(compositor, new SlotView.State(f.view(), f.motion(), f.t(), f.errorCell(), f.shake(),
+                f.fadeIn()));
+        draw.beginShapes();
+        StepFocus.Focus focus = StepFocus.of(f.k() > 0 ? f.trace().step(f.k() - 1) : null);
+        if (focus.aux() != null && f.state().auxArrays().contains(focus.aux().array())) {
+            int[] cells = f.state().array(focus.aux().array());
+            Rect r = compositor.sidingBounds(focus.aux().array(), focus.aux().index(), cells.length,
+                    cells[focus.aux().index()]);
+            if (r != null) {
+                draw.roundFrame(r.x() - 4, r.y() - 4, r.w() + 8, r.h() + 8, 8, 3,
+                        services.palette.mark(MarkKind.EXAMINED));
+            }
+        }
+        float[] bin = focus.bucket() < 0 ? null : compositor.binOpening(focus.bucket());
+        if (bin != null) {
+            draw.marker(MarkKind.EXAMINED, bin[0], bin[1] - 50, 24, services.palette.mark(MarkKind.EXAMINED));
+        }
+        for (Chip c : chips(f)) {
+            Rect r = c.rect();
+            draw.roundRect(r.x(), r.y(), r.w(), r.h(), 7, CHIP);
+        }
+        draw.endShapes();
+    }
+
+    /** Vector texts of the world (batch running). */
+    public void drawLabels(Frame f) {
+        if (dispatch != null) {
+            dispatch.drawLabels(f.view());
+            return;
+        }
+        slots.drawLabels(compositor, f.view());
+        for (Chip c : chips(f)) {
+            Rect r = c.rect();
+            BitmapFont font = r.h() >= 40 && draw.width(services.body, c.text()) <= r.w() - 8 ? services.body
+                    : services.small;
+            draw.text(font, c.text(), r.cx() - 50, r.cy() + font.getCapHeight() / 2, 100, services.palette.text,
+                    Align.center);
+        }
+    }
+
+    /** Whether the stencil of a container shows {@code v} itself. */
+    private boolean stencilled(int v) {
+        return v == TracedIntArray.SENTINEL || !fractions && v >= 1 && v <= LayeredCompositor.VALUES;
+    }
+
+    private void chip(List<Chip> out, Rect r, int v) {
+        if (r != null && !stencilled(v)) {
+            String text = CellText.of(services.msg(), v, fractions);
+            float w = Math.max(r.w() * 0.56f, draw.width(services.small, text) + 10);
+            out.add(new Chip(new Rect(r.x() + r.w() * 0.58f - w / 2, r.y() + r.h() * 0.24f, w, r.h() * 0.52f), text));
+        }
+    }
+
+    /** True keys over the stencils that cannot show them, and the keys in the buckets. */
+    private List<Chip> chips(Frame f) {
+        List<Chip> out = new ArrayList<>();
+        ArrayView v = f.view();
+        if (!(f.step() instanceof Step.Swap) && f.motion() == null) {
+            for (int c = 0; c < v.size(); c++) {
+                if (v.occupied(c)) {
+                    chip(out, compositor.cellBounds(c, v.size(), v.values()[c]), v.values()[c]);
+                }
+            }
+        }
+        for (String array : f.state().auxArrays()) {
+            int[] cells = f.state().array(array);
+            boolean[] written = written(f.trace(), f.k(), array, cells.length);
+            for (int c = 0; c < cells.length; c++) {
+                if (written[c]) {
+                    chip(out, compositor.sidingBounds(array, c, cells.length, cells[c]), cells[c]);
+                }
+            }
+        }
+        for (int b = 0; b < f.state().bucketCount(); b++) {
+            float[] at = compositor.binOpening(b);
+            int[] keys = f.state().bucket(b);
+            if (at == null) {
+                continue;
+            }
+            int shown = Math.min(BIN_ROWS, keys.length);
+            for (int i = 0; i < shown; i++) {
+                String text = CellText.of(services.msg(), keys[i], fractions)
+                        + (i == shown - 1 && keys.length > BIN_ROWS ? " …" : "");
+                float w = draw.width(services.small, text) + 14;
+                out.add(new Chip(new Rect(at[0] - w / 2, at[1] + (shown - 1 - i) * 27, w, 25), text));
+            }
+        }
+        return out;
+    }
+
+    @Override
+    public void dispose() {
+        if (dispatch != null) {
+            dispatch.dispose();
+        } else {
+            compositor.dispose();
+        }
+    }
+}
