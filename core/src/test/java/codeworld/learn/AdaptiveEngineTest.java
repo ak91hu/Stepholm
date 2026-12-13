@@ -188,6 +188,8 @@ class AdaptiveEngineTest {
                 return new Difficulty(8, 99, 3, false);
             case "T14":
                 return new Difficulty(8, 99, 3, false);
+            case "T15":
+                return new Difficulty(6, 99, 3, false);
             case "T11":
                 return new Difficulty(9, 99, 3, false);
             case "T12":
