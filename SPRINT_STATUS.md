@@ -18,10 +18,9 @@ Aktuális sprint: 3 – "Diszpécserközpont: elsőbbségi sor, rendezett mintá
 Státuszok: TODO, IN_PROGRESS, DONE, BLOCKED (ok a megjegyzésben). A story-k a táblázat sorrendjében (függőségi sorrend) készülnek.
 
 Megjegyzések:
-- A Sprint 2 lezárva a kódoldalon (minden nem-art story DONE, lásd `docs/sprints/S2-review.md`
-  tervezet); S2-25/26/27 (art) a leválasztott render-folyamatban fut, képei a render végén
-  kerülnek a megfelelő commitokba (0010 döntés). A végső `sprintGate -Psprint=2` + main-merge +
-  `sprint-2` tag az art végén fut.
+- Sprint 2 és 3: minden story kész, a renderekkel összekötve (0028 döntés). S2-25/26/27 DONE (`docs/art/gate-S2.md`,
+  `gate-S3.md`: PASS). Hátravan: sprintkapu, review-k, main-merge, `sprint-2` és `sprint-3` tag.
+- S4 art: a `docs/art/gate-S4.md` FAIL; a `warehouse_w4`, `post_w1`, `post_w4` plate túl sötét, újra kell renderelni.
 - Az S4 story-k (`stories/S4-*.md`) elkészültek (tervezés), implementálásuk a Sprint 3 után,
   `sprint/4` ágon indul.
 - A Sprint 1 lezárva: tag `sprint-1`, review: `docs/sprints/S1-review.md`.
