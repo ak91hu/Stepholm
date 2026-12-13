@@ -1,0 +1,37 @@
+{
+ "file": "chain_c11_d1_w4.png",
+ "offset": [
+  2275,
+  825
+ ],
+ "size": [
+  159,
+  199
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "chain_c11_d1",
+ "world": 4,
+ "script_sha256": "aa4ba682d25a3205d11a2f390930834ebc8fa45e91cd586b91c97e220ba9d704",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "chain",
+  "comp": 11,
+  "depth": 1
+ },
+ "anchors": {
+  "number": [
+   2352.8,
+   965.5
+  ]
+ }
+}

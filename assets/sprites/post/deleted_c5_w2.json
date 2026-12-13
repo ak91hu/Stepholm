@@ -1,0 +1,30 @@
+{
+ "file": "deleted_c5_w2.png",
+ "offset": [
+  1360,
+  748
+ ],
+ "size": [
+  169,
+  135
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "deleted_c5",
+ "world": 2,
+ "script_sha256": "aa4ba682d25a3205d11a2f390930834ebc8fa45e91cd586b91c97e220ba9d704",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "deleted",
+  "comp": 5
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "file": "letter_counter_w5.png",
+ "offset": [
+  1684,
+  1304
+ ],
+ "size": [
+  300,
+  136
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 1.0,
+ "name": "letter_counter",
+ "world": 5,
+ "script_sha256": "aa4ba682d25a3205d11a2f390930834ebc8fa45e91cd586b91c97e220ba9d704",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "counter"
+ },
+ "anchors": {
+  "number": [
+   1829.5,
+   1368.5
+  ]
+ }
+}

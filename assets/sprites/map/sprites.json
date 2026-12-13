@@ -1,0 +1,171 @@
+{
+ "sector": "map",
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "note": "offsets are pixels on the high plate (3200x1440); scale by plate_width/3200 for mid/low. rendered_world: worlds with alike light share one render (spec 13).",
+ "sprites": [
+  {
+   "world": 0,
+   "rendered_world": 0,
+   "name": "dome_s2",
+   "file": "dome_s2.png",
+   "offset": [
+    1020,
+    748
+   ],
+   "size": [
+    549,
+    518
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "dome",
+    "sector": 2
+   },
+   "anchors": {}
+  },
+  {
+   "world": 0,
+   "rendered_world": 0,
+   "name": "dome_s3",
+   "file": "dome_s3.png",
+   "offset": [
+    1628,
+    687
+   ],
+   "size": [
+    533,
+    497
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "dome",
+    "sector": 3
+   },
+   "anchors": {}
+  },
+  {
+   "world": 0,
+   "rendered_world": 0,
+   "name": "dome_s4",
+   "file": "dome_s4.png",
+   "offset": [
+    2090,
+    614
+   ],
+   "size": [
+    601,
+    475
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "dome",
+    "sector": 4
+   },
+   "anchors": {}
+  },
+  {
+   "world": 0,
+   "rendered_world": 0,
+   "name": "dome_s5",
+   "file": "dome_s5.png",
+   "offset": [
+    811,
+    411
+   ],
+   "size": [
+    504,
+    415
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "dome",
+    "sector": 5
+   },
+   "anchors": {}
+  },
+  {
+   "world": 0,
+   "rendered_world": 0,
+   "name": "dome_s6",
+   "file": "dome_s6.png",
+   "offset": [
+    1366,
+    458
+   ],
+   "size": [
+    467,
+    429
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "dome",
+    "sector": 6
+   },
+   "anchors": {}
+  },
+  {
+   "world": 0,
+   "rendered_world": 0,
+   "name": "dome_s7",
+   "file": "dome_s7.png",
+   "offset": [
+    1861,
+    389
+   ],
+   "size": [
+    494,
+    408
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "dome",
+    "sector": 7
+   },
+   "anchors": {}
+  },
+  {
+   "world": 0,
+   "rendered_world": 0,
+   "name": "dome_s8",
+   "file": "dome_s8.png",
+   "offset": [
+    1184,
+    234
+   ],
+   "size": [
+    413,
+    366
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "dome",
+    "sector": 8
+   },
+   "anchors": {}
+  },
+  {
+   "world": 0,
+   "rendered_world": 0,
+   "name": "dome_s9",
+   "file": "dome_s9.png",
+   "offset": [
+    1656,
+    206
+   ],
+   "size": [
+    414,
+    358
+   ],
+   "blend": "premultiplied",
+   "params": {
+    "kind": "dome",
+    "sector": 9
+   },
+   "anchors": {}
+  }
+ ]
+}

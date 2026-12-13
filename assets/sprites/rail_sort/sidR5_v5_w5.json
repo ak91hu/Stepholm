@@ -1,0 +1,32 @@
+{
+ "file": "sidR5_v5_w5.png",
+ "offset": [
+  2500,
+  437
+ ],
+ "size": [
+  305,
+  210
+ ],
+ "plate_size": [
+  3200,
+  1440
+ ],
+ "premultiplied": true,
+ "blend": "premultiplied",
+ "fog_transmittance": 0.9652,
+ "name": "sidR5_v5",
+ "world": 5,
+ "script_sha256": "be12dce7ae36671ec13937049ac5567a8da3a3e52d78da64d70fb3c4bd5d27b9",
+ "render": {
+  "w": 3200,
+  "h": 1440,
+  "samples": 32
+ },
+ "params": {
+  "kind": "siding",
+  "side": "R",
+  "pos": 5,
+  "value": 5
+ }
+}
