@@ -34,7 +34,9 @@ public final class SectorMapScreen extends BaseScreen {
 
     private static final Rect DETAIL = new Rect(1030, 310, 540, 460);
     /** Growth-lab button right of the detail panel bottom. */
-    private static final Rect LAB = new Rect(1270, 196, 300, 100);
+    private static final Rect LAB = new Rect(1342, 218, 228, 80);
+    /** Details of the shown topic (S20), next to the lab. */
+    private static final Rect TOPIC = new Rect(1030, 218, 300, 80);
     private static final Mode[] MODES = {Mode.WATCH, Mode.PREDICT};
     private static final float ROW = 44;
     private static final float MODE_BTN = 56;
@@ -58,9 +60,13 @@ public final class SectorMapScreen extends BaseScreen {
     private float lockedFlash;
 
     public SectorMapScreen(CodeWorldGame game, boolean levelsOpen) {
+        this(game, levelsOpen, game.lastLevel());
+    }
+
+    /** The map with the topic and level of {@code last} shown (null: the first sector). */
+    public SectorMapScreen(CodeWorldGame game, boolean levelsOpen, Level last) {
         super(game);
         this.levelsOpen = levelsOpen;
-        Level last = game.lastLevel();
         if (last != null) {
             focus = last.topic().sector().ordinal();
         }
@@ -261,12 +267,29 @@ public final class SectorMapScreen extends BaseScreen {
                     game.showLab();
                     return true;
                 }
+                if (inside(tmp.x, tmp.y, TOPIC)) {
+                    details();
+                    return true;
+                }
                 return detailTouch(tmp.x, tmp.y);
             }
         });
     }
 
+    private void details() {
+        if (topicList.isEmpty()) {
+            services.play("ui_error");
+            return;
+        }
+        services.play("ui_click");
+        game.showTopic(topicList.get(topicFocus).name());
+    }
+
     private boolean key(int keycode) {
+        if (keycode == Input.Keys.T) {
+            details();
+            return true;
+        }
         if (keycode == Input.Keys.L) {
             services.play("ui_click");
             game.showLab();
@@ -387,9 +410,15 @@ public final class SectorMapScreen extends BaseScreen {
         layout(Sector.values()[focus]);
         detail(Sector.values()[focus]);
         surfaces.glass(draw.batch, LAB.x(), LAB.y(), LAB.w(), LAB.h(), true, 1f);
-        draw.text(services.body, msg().get("hud.lab.title"), LAB.x() + 70, LAB.cy() + 11, LAB.w() - 90, p.text,
+        surfaces.button(draw.batch, LAB.x() + 48, LAB.cy(), 52, "normal", 1f);
+        draw.fitText(services.body, msg().get("hud.lab.title"), LAB.x() + 82, LAB.cy() + 10, LAB.w() - 102, p.text,
                 Align.left);
-        surfaces.button(draw.batch, LAB.x() + 40, LAB.cy(), 60, "normal", 1f);
+        if (!topicList.isEmpty()) {
+            surfaces.glass(draw.batch, TOPIC.x(), TOPIC.y(), TOPIC.w(), TOPIC.h(), true, 1f);
+            surfaces.button(draw.batch, TOPIC.x() + 48, TOPIC.cy(), 52, "normal", 1f);
+            draw.fitText(services.body, msg().get("topic.details"), TOPIC.x() + 82, TOPIC.cy() + 10, TOPIC.w() - 102, p.text,
+                    Align.left);
+        }
         float hintY = safeB() + 4;
         draw.batch.end();
         draw.beginShapes();

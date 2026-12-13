@@ -3,7 +3,8 @@
  "draws": [
   {"element": "plaque_sector", "w": 455.0, "h": 136.0, "stretch": 1.867, "ok": true},
   {"element": "panel_glass", "w": 335.0, "h": 134.0, "stretch": 0.789, "ok": true},
-  {"element": "panel_glass", "w": 335.0, "h": 134.0, "stretch": 0.789, "ok": true}
+  {"element": "panel_glass", "w": 263.0, "h": 114.0, "stretch": 0.571, "ok": true},
+  {"element": "panel_glass", "w": 335.0, "h": 114.0, "stretch": 0.789, "ok": true}
  ],
  "failures": 0
 }

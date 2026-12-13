@@ -20,6 +20,8 @@ public final class CoreResources implements ResourceSupplier {
             names.add("i18n/messages_" + lang + ".properties");
             names.add("i18n/terms_" + lang + ".properties");
             names.add("i18n/misconceptions_" + lang + ".json");
+            names.add("i18n/quiz_" + lang + ".json");
+            names.add("i18n/puzzles_" + lang + ".json");
         }
         names.add("audio/music_profiles.json");
         return names.toArray(new String[0]);

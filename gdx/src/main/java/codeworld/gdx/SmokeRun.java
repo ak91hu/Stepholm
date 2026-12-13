@@ -2,6 +2,7 @@ package codeworld.gdx;
 
 import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
+import codeworld.curriculum.Topic;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
 import codeworld.game.SessionState;
@@ -9,9 +10,11 @@ import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
 import codeworld.gdx.level.TouchPlayer;
 import codeworld.gdx.screen.PracticeScreen;
+import codeworld.gdx.screen.QuizScreen;
 import codeworld.learn.GeneratorRegistry;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import java.util.Set;
 import java.util.function.IntConsumer;
 
 /**
@@ -49,15 +52,56 @@ final class SmokeRun {
         for (String topic : GeneratorRegistry.sortingYard().topics()) {
             world.accept(runs++ % 5 + 1);
             game.unlockPractice();
-            PracticeScreen s = new PracticeScreen(game, topic);
-            game.show(s);
+            game.showPractice(topic);
             for (int k = 0; k < PRACTICE_KEYS; k++) {
                 Gdx.input.getInputProcessor().keyDown(k % 3 == 0 ? Input.Keys.DOWN : Input.Keys.ENTER);
                 draw(0.05f);
                 draw(0.5f);
             }
         }
+        game.showWeekly();
+        run((PracticeScreen) game.screen());
+        game.showShift();
+        run((PracticeScreen) game.screen());
+        game.showDose(GeneratorRegistry.sortingYard().topics(), "rep");
+        run((PracticeScreen) game.screen());
+        for (Topic topic : Topic.values()) {
+            if (!LevelCatalog.forTopic(topic).isEmpty()) {
+                game.showTopic(topic.name());
+                draw(0.1f);
+                quiz(topic);
+            }
+        }
+        game.showToday();
+        draw(0.1f);
+        game.showSettings();
+        draw(0.1f);
         Gdx.app.log("Smoke", runs + " runs, " + frames + " frames");
+    }
+
+    /** Answers until the run is over: mostly the first option, sometimes the second, so every ending is reached. */
+    private void run(PracticeScreen s) {
+        runs++;
+        for (int k = 0; k < 3000 && !s.over(); k++) {
+            Gdx.input.getInputProcessor().keyDown(k % 5 == 0 ? Input.Keys.DOWN : Input.Keys.ENTER);
+            draw(0.05f);
+            draw(0.5f);
+        }
+        if (!s.over()) {
+            throw new IllegalStateException(s.session().kind() + " run did not finish");
+        }
+        draw(0f);
+    }
+
+    private void quiz(Topic topic) {
+        runs++;
+        QuizScreen s = new QuizScreen(game, Set.of(topic), game::showToday);
+        game.show(s);
+        for (int k = 0; !s.session().finished(); k++) {
+            Gdx.input.getInputProcessor().keyDown(k % 3 == 0 ? Input.Keys.H : Input.Keys.ENTER);
+            draw(0.1f);
+        }
+        draw(0f);
     }
 
     private void draw(float delta) {

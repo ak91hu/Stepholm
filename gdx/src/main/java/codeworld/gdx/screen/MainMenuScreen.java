@@ -1,5 +1,6 @@
 package codeworld.gdx.screen;
 
+import codeworld.content.Level;
 import codeworld.gdx.CodeWorldGame;
 import codeworld.gdx.level.Rect;
 import codeworld.gdx.ui.Surfaces;
@@ -23,16 +24,41 @@ public final class MainMenuScreen extends MenuScreen {
     private static final float CONFIRM_ROW_H = 80;
 
     private final int world;
+    private final boolean dayDone;
+    private final int minutes;
     private boolean confirming;
     private int confirmFocus;
 
     public MainMenuScreen(CodeWorldGame game) {
         super(game);
         this.world = game.worldState();
-        item(() -> msg().get("menu.play"), () -> msg().get("menu.newPlayer"), () -> game.showSectorMap(false));
+        this.dayDone = services.dayDone();
+        this.minutes = services.today().estimatedMinutes();
+        Level last = game.lastLevel();
+        if (last == null) {
+            item(() -> msg().get("menu.play"), () -> msg().get("menu.newPlayer"), () -> game.showSectorMap(false));
+        } else {
+            item(() -> msg().get("menu.continue"), () -> last.topic().name() + " · "
+                    + msg().get("mode." + game.lastMode().name() + ".name"), () -> game.showLevel(last, game.lastMode()));
+            item(() -> msg().get("map.title"), () -> null, () -> game.showSectorMap(false));
+        }
+        item(() -> msg().get("menu.today"), this::todayDetail, game::showToday);
+        item(() -> msg().get("menu.shift"), () -> null, game::showShift);
         item(() -> msg().get("menu.settings"), () -> null, game::showSettings);
         item(() -> msg().get("menu.language"), () -> null, () -> services.setLang(services.lang().other()));
         item(() -> msg().get("menu.quit"), () -> null, () -> Gdx.app.exit());
+        panelY = 122;
+        rowH = 78;
+    }
+
+    /** Seven rows do not fit a glass nine-patch (2.0 stretch gate): the smoke band. */
+    @Override
+    protected boolean frostedPanel() {
+        return false;
+    }
+
+    private String todayDetail() {
+        return dayDone ? msg().get("today.done") : msg().get("today.minutes", "n", minutes);
     }
 
     @Override
@@ -112,10 +138,10 @@ public final class MainMenuScreen extends MenuScreen {
         leftShade(0.95f, 0.7f);
         vignette(0.35f);
         draw.batch.begin();
-        draw.text(services.title, msg().get("app.title"), menuX() - 4, 846, services.palette.text);
-        draw.text(services.heading, msg().get("app.subtitle"), menuX(), 694, services.palette.text);
+        draw.text(services.title, msg().get("app.title"), menuX() - 4, 876, services.palette.text);
+        draw.text(services.heading, msg().get("app.subtitle"), menuX(), 752, services.palette.text);
         drawMenu(delta);
-        draw.text(services.small, msg().get("menu.hint"), menuX(), 112, 0, services.palette.textSecondary, Align.left);
+        draw.text(services.small, msg().get("menu.hint"), menuX(), 104, 0, services.palette.textSecondary, Align.left);
         if (confirming) {
             drawConfirm();
         }

@@ -2,14 +2,21 @@ package codeworld.gdx;
 
 import codeworld.audio.SfxCatalog;
 import codeworld.audio.SfxRecipe;
+import codeworld.curriculum.Sector;
+import codeworld.curriculum.Topic;
 import codeworld.game.Progress;
+import codeworld.gdx.level.WorkshopTech;
 import codeworld.gdx.ui.Palette;
 import codeworld.gdx.ui.SkinFactory;
 import codeworld.gdx.ui.Tokens;
 import codeworld.i18n.Lang;
 import codeworld.i18n.Msg;
 import codeworld.i18n.Pseudo;
+import codeworld.learn.AdaptiveEngine;
+import codeworld.learn.GeneratorRegistry;
 import codeworld.learn.MasteryTracker;
+import codeworld.learn.RepeatScheduler;
+import codeworld.learn.SaveCode;
 import codeworld.learn.SaveGame;
 import codeworld.learn.TopicMastery;
 import com.badlogic.gdx.Gdx;
@@ -22,6 +29,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Disposable;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -30,6 +38,11 @@ import java.util.Map;
 public final class Services implements Disposable {
 
     private static final String PREFS = "codeworld";
+
+    /** Preference keys owned by the puzzle workshop. */
+    private static boolean workshopKey(String key) {
+        return key.startsWith("puzzle.P") || key.equals(WorkshopTech.STARTED_KEY);
+    }
 
     public final Palette palette = new Palette();
     public final BitmapFont small;
@@ -281,12 +294,140 @@ public final class Services implements Disposable {
         prefs.flush();
     }
 
-    /** Current save content: mastery levels and coverage plus skills, items and streak. */
+    /** Current save content: mastery levels and coverage plus skills, items, streak and settings. */
     public SaveGame saveGame() {
         Map<String, TopicMastery> topics = new LinkedHashMap<>();
-        mastery.forEach((k, v) -> topics.put(k, v.snapshot()));
-        return new SaveGame(topics, loaded.skills(), loaded.items(), loaded.streak(),
-                Map.of("lang", lang.code()));
+        mastery.forEach((k, v) -> {
+            TopicMastery m = v.snapshot();
+            if (m.level() > 0 || !m.covered().isEmpty()) {
+                topics.put(k, m);
+            }
+        });
+        Map<String, String> settings = new LinkedHashMap<>(loaded.settings());
+        settings.put("lang", lang.code());
+        return new SaveGame(topics, loaded.skills(), loaded.items(), loaded.streak(), settings);
+    }
+
+    /** A value stored with the save (weekly record, finished blocks of the day …), or {@code def}. */
+    public String setting(String key, String def) {
+        return loaded.settings().getOrDefault(key, def);
+    }
+
+    /** Stores a value with the save; {@link #save()} persists it. */
+    public void putSetting(String key, String value) {
+        SaveGame now = saveGame();
+        Map<String, String> settings = new LinkedHashMap<>(now.settings());
+        settings.put(key, value);
+        adoptSave(new SaveGame(now.topics(), now.skills(), now.items(), now.streak(), settings));
+    }
+
+    /** The player's calendar day; fixed in probes, so their pictures do not depend on the date. */
+    public LocalDate day() {
+        return probing ? LocalDate.of(2026, 12, 14) : LocalDate.now();
+    }
+
+    /** The daily plan (spec 9.6 S18). */
+    public RepeatScheduler.Dose today() {
+        return scheduler().plan(day(), saveGame());
+    }
+
+    /** Whether the review and the new step of the day are finished. */
+    public boolean dayDone() {
+        return scheduler().completedOn(day());
+    }
+
+    /** Whether a block ({@code rep} or {@code step}) of today's plan is finished. */
+    public boolean blockDone(String block) {
+        return day().toString().equals(setting("today." + block, ""));
+    }
+
+    /** Closes a block of today's plan; the streak grows once nothing but the bonus blocks is left. */
+    public void closeBlock(String block) {
+        LocalDate day = day();
+        putSetting("today." + block, day.toString());
+        RepeatScheduler scheduler = scheduler();
+        RepeatScheduler.Dose dose = scheduler.plan(day, saveGame());
+        boolean reviews = blockDone("rep") || dose.repetitions().isEmpty() && dose.refresher().isEmpty();
+        boolean step = blockDone("step") || dose.newStep().isEmpty();
+        if (reviews && step && !scheduler.completedOn(day)) {
+            adoptSave(scheduler.completeDose(saveGame(), day));
+        }
+    }
+
+    /** Average mastery of a sector as shown to the player: an overdue topic counts one level less. */
+    public double sectorMastery(Sector sector) {
+        RepeatScheduler scheduler = scheduler();
+        return Arrays.stream(Topic.values()).filter(t -> t.sector() == sector)
+                .mapToInt(t -> scheduler.shownLevel(t.name(), mastery(t.name()).level(), day())).average().orElse(0);
+    }
+
+    /** The forgetting model over the current save. */
+    public RepeatScheduler scheduler() {
+        return new RepeatScheduler(GeneratorRegistry.sortingYard(), saveGame());
+    }
+
+    /**
+     * Feeds a finished prediction or execution into the forgetting model (spec 9.6 S07): its mistakes return
+     * in the daily plan. Topics whose practice is still locked have no generated repetition yet.
+     */
+    public void recordPlay(String topic, boolean flawless, LocalDate today) {
+        SaveGame now = saveGame();
+        if (!GeneratorRegistry.sortingYard().hasTopic(topic) || !AdaptiveEngine.unlocked(topic, now.topics())) {
+            return;
+        }
+        RepeatScheduler scheduler = new RepeatScheduler(GeneratorRegistry.sortingYard(), now);
+        if (!flawless) {
+            scheduler.recordAnswer(topic, GeneratorRegistry.decisionType(topic), null, false);
+        }
+        scheduler.reviewToday(topic, flawless, today, false);
+        adoptSave(scheduler.store(now));
+    }
+
+    /** The whole save as one line of text (spec 9.6 S16): progress, mastery, settings and workshop answers. */
+    public String saveCode() {
+        Map<String, String> all = new LinkedHashMap<>(progress.toMap());
+        all.putAll(saveGame().toMap());
+        all.put("volume", Float.toString(volume));
+        all.put("haptics", Boolean.toString(hapticsEnabled));
+        all.put("reducedMotion", Boolean.toString(reducedMotion));
+        all.put("puzzle.seed", Long.toString(puzzleSeed()));
+        for (Map.Entry<String, ?> e : prefs.get().entrySet()) {
+            if (workshopKey(e.getKey())) {
+                all.put(e.getKey(), String.valueOf(e.getValue()));
+            }
+        }
+        return SaveCode.encode(all);
+    }
+
+    /**
+     * Replaces the current save by the one in {@code code}.
+     *
+     * @throws RuntimeException if the code is damaged; the current save is untouched then
+     */
+    public void loadSaveCode(String code) {
+        Map<String, String> all = SaveCode.decode(code);
+        Progress newProgress = Progress.fromMap(all);
+        SaveGame newSave = SaveGame.fromMap(all, LocalDate.now());
+        float newVolume = Float.parseFloat(all.getOrDefault("volume", Float.toString(volume)));
+        long seed = Long.parseLong(all.getOrDefault("puzzle.seed", Long.toString(puzzleSeed())));
+        prefs.clear();
+        for (Map.Entry<String, String> e : all.entrySet()) {
+            if (workshopKey(e.getKey())) {
+                if (e.getKey().endsWith("stage") || e.getKey().contains("fails")) {
+                    prefs.putInteger(e.getKey(), Integer.parseInt(e.getValue()));
+                } else {
+                    prefs.putString(e.getKey(), e.getValue());
+                }
+            }
+        }
+        prefs.putLong("puzzle.seed", seed);
+        progress = newProgress;
+        adoptSave(newSave);
+        setVolume(newVolume);
+        setHapticsEnabled(Boolean.parseBoolean(all.getOrDefault("haptics", "true")));
+        setReducedMotion(Boolean.parseBoolean(all.getOrDefault("reducedMotion", "false")));
+        setLang(Lang.fromCode(newSave.settings().getOrDefault("lang", lang.code()), lang));
+        save();
     }
 
     /**

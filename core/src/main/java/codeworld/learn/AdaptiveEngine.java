@@ -234,6 +234,22 @@ public final class AdaptiveEngine {
         return best.selection;
     }
 
+    /** Fixed difficulty of step {@code i} out of {@code last}: the input grows from the smallest to the largest size. */
+    public static Difficulty difficultyAt(String topic, int i, int last) {
+        Ladder ladder = LADDERS.get(topic);
+        if (ladder == null) {
+            throw new IllegalArgumentException("No ladder for topic " + topic);
+        }
+        int n = ladder.minN() + (ladder.maxN() - ladder.minN()) * i / last;
+        return new Difficulty(n, ladder.valueRange(), MAX_DECISIONS, false);
+    }
+
+    /** Topics that name {@code topic} as a prerequisite, in canonical order. */
+    public static List<String> dependents(String topic) {
+        return PREREQUISITES.entrySet().stream().filter(e -> e.getValue().contains(topic)).map(Map.Entry::getKey)
+                .sorted().toList();
+    }
+
     /** Canonical hash of the task input: the same task never counts twice in the window. */
     public static long inputHash(Task task) {
         long content;

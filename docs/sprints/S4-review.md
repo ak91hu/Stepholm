@@ -38,11 +38,16 @@ Utólagos review és beépítés ugyanaznap: lásd „A beépítés során javí
 - A T01/T02/T18/T20 témákra épülő Gyakorlás feloldható lett; az esetnevek lefordítva.
 - Hibás állítások javítva három tévhit- és hét kvízszövegben (részletek: 0031).
 
+## A specifikáció szerinti átnézés során pótolva (0032)
+
+Kvíz (S12), Ma (S18), Végtelen műszak (S17), Heti kihívás, Téma részletei (S20), mentési kód, webes offline mód,
+Folytatás a főmenüben, szektoronkénti fényállapot. A gépi végigjátszás ezeket is bejárja.
+
 ## Mérőszámok
 
 | | |
 |---|---|
-| Tesztek | core 20403, gdx 198 – mind zöld (köztük 10k-seedes generátortesztek minden új témára) |
+| Tesztek | core 20427, gdx 198, web 1 új erőforrás-teszt – mind zöld (köztük 10k-seedes generátortesztek minden új témára) |
 | `core` lefedettség (JaCoCo) | sor ≥ 90 %, ág ≥ 80 % (`check` része, zöld) |
 | Probe-képek | `docs/visual/sprint-4/`: `list-view`, `hash-view`, `hash-view_en`; kontraszt ≥ 4,5 : 1, nyújtás ≤ 2,0× |
 | Tananyag-lefedettség | `docs/curriculum-coverage.md`: T01–T22 COMPLETE (COMPLETE: 22, ENGINE: 0, NONE: 25) |
@@ -53,8 +58,8 @@ Utólagos review és beépítés ugyanaznap: lásd „A beépítés során javí
 
 - S4 art: `docs/art/gate-S4.md` FAIL – `warehouse_w4`, `post_w1`, `post_w4` túl sötét, újra-renderre vár
   (külön folyamat); addig a következő világosabb állapotuk látszik helyettük.
-- Sprint 2: `sprintGate -Psprint=2` nem futott; S3-review, `sprint-2`/`sprint-3` tag hátravan (a kódjuk a
-  sprint 4-gyel együtt a `main`-en van).
+- A 2. és 3. sprintnek külön kapufutása nem volt; követelményeiket a kumulatív `sprintGate -Psprint=4` ellenőrzi.
+- A specifikációhoz képest nyitott pontok listája: 0032.
 - T20 pályánként egyetlen számítást mutat; több kulcs összevetése (miért csapda a kettőhatvány) még hiányzik.
 - T18-L1 64 rekesze nem fér el a postai falon, ezért ott csak az ábra látszik.
 - D3, az anyanyelvi átnézés (kvíz és tévhitek) továbbra is nyitott (S2-review óta).

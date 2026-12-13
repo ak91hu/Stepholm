@@ -83,7 +83,7 @@ public final class ChallengeScreen extends BaseScreen {
         this.trace = level.trace();
         this.replayer = new TraceReplayer(trace);
         this.probe = probe;
-        world = new WorldView(services, draw, level.topic().name(), game.worldState(),
+        world = new WorldView(services, draw, level.topic().name(), game.worldState(level.topic().sector()),
                 ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()));
         hud = new Hud(services, draw, surfaces);
         structure = StructureView.covers(level.topic().name());
@@ -536,8 +536,13 @@ public final class ChallengeScreen extends BaseScreen {
         }
         saved = true;
         String topic = level.topic().name();
+        int before = services.mastery(topic).level();
         services.progress().record(topic, result, LocalDate.now());
         services.mastery(topic).executeFinished(level.textbook(), result.errors());
+        services.recordPlay(topic, result.errors() == 0, services.day());
+        if (services.mastery(topic).level() > before) {
+            services.closeBlock("step");
+        }
         if (result.stars() >= 3) {
             services.buzz(Haptics.Effect.STARS);
         } else if (result.stars() >= 1) {

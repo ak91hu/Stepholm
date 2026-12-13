@@ -27,6 +27,19 @@ a Raktárváros (T13–T17) és a Postahivatal (T18–T22) szektor 30 új szintt
 tévhit-magyarázatokkal és kvízzel. A Feladatműhely P03 Levélútvonalak,
 P05 Csomagszámok és P06 Rakodótér feladatokkal bővült.
 
+Tanulás a pályákon túl: a **Ma** képernyő napi adagot állít össze (esedékes ismétlés, egy új lépcsőfok, Heti kihívás),
+a **Végtelen műszak** vegyes feladatokat ad három biztonsági ponttal, a **Téma részletei** a tudásszintet, a kötelező
+eseteket és a felejtési görbét mutatja, a **Kvíz** az elméletet kérdezi. A mentés kódként átvihető másik eszközre;
+a webes változat az első teljes betöltés után internet nélkül is indul.
+
+| Ma | Téma részletei |
+|---|---|
+| ![Ma](docs/visual/sprint-4/today.png) | ![Téma részletei](docs/visual/sprint-4/topic.png) |
+
+| Végtelen műszak | Kvíz |
+|---|---|
+| ![Végtelen műszak](docs/visual/sprint-4/shift.png) | ![Kvíz](docs/visual/sprint-4/quiz.png) |
+
 ![Raktárváros: láncolt lista mutatókábelekkel](docs/visual/sprint-4/warehouse-scene.png)
 
 ![Postahivatal: láncolt hasító táblázat](docs/visual/sprint-4/post-scene.png)
@@ -90,7 +103,7 @@ Windows alatt `gradlew.bat`. VisualProbe (képernyőkép n frame után, majd kil
 
 Kapcsolók: `--probe=<menu|sector-map|settings|level-watch|level-predict|level-feedback|level-correct|level-result|
 level-execute|growth-race|growth-order|growth-claims|growth-t01|practice-yard|workshop-plan|heap-view|merge-view|
-challenge|pq-view|list-view|hash-view>`, továbbá `smoke` (minden pálya végigjátszása érintéssel),
+challenge|pq-view|list-view|hash-view|today|topic|quiz|shift|weekly>`, továbbá `smoke` (minden pálya végigjátszása érintéssel),
 `view.<pálya>.<lépés>[.alt]`, `predict.<pálya>.<kérdés>`, `execute.<pálya>.<lépés>`, `practice.<téma>`,
 `--out=<png>` (a projektgyökérhez képest), `--frames=<n>` (alapértelmezés 30), `--lang=<hu|en>`, `--pseudo`
 (pszeudo-lokalizáció). A probe a képpel együtt `<png>.contrast.json`-t ír: minden szövegfutam kontrasztja a
@@ -112,7 +125,7 @@ egyetlen `index.html`-lel; a zenét MP3-stemekből keveri a `WebAudioMusicEngine
 |---|---|---|
 | Menük | ↑ / ↓, Enter, Esc | választás, indítás, vissza / kilépés |
 | Beállítások | ← / → | hangerő |
-| Szektortérkép | nyilak, Enter, Esc | szektor; a Rendezőpályaudvaron ↑/↓ szint, ←/→ mód |
+| Szektortérkép | nyilak, Enter, Esc | szektor; a Rendezőpályaudvaron ↑/↓ szint, ←/→ mód; T: téma részletei, L: labor |
 | Szint | Szóköz | lejátszás / szünet |
 | | → / ← | következő / előző lépés (Jóslásban a megválaszolatlan döntési pont után zárolt) |
 | | + / − | sebesség 0,25×–4× |

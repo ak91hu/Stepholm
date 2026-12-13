@@ -1,13 +1,16 @@
 {
  "runs": [
-  {"text": "Stepholm", "ratio": 6.55, "required": 3.0},
-  {"text": "Algoritmusok – kézbe véve", "ratio": 4.09, "required": 3.0},
-  {"text": "Játék", "ratio": 9.50, "required": 3.0},
-  {"text": "Kezdés: Rendezőpályaudvar", "ratio": 5.15, "required": 4.5},
-  {"text": "Beállítások", "ratio": 5.03, "required": 3.0},
-  {"text": "Nyelv: magyar", "ratio": 4.76, "required": 3.0},
-  {"text": "Kilépés", "ratio": 5.79, "required": 3.0},
-  {"text": "Fel/le: választás · Enter: indítás · Esc: kilépés", "ratio": 6.48, "required": 4.5}
+  {"text": "Stepholm", "ratio": 7.27, "required": 3.0},
+  {"text": "Algoritmusok – kézbe véve", "ratio": 5.55, "required": 3.0},
+  {"text": "Játék", "ratio": 14.55, "required": 3.0},
+  {"text": "Kezdés: Rendezőpályaudvar", "ratio": 7.79, "required": 4.5},
+  {"text": "Ma", "ratio": 7.91, "required": 3.0},
+  {"text": "Becsült idő: 5 perc", "ratio": 7.64, "required": 4.5},
+  {"text": "Végtelen műszak", "ratio": 7.54, "required": 3.0},
+  {"text": "Beállítások", "ratio": 6.96, "required": 3.0},
+  {"text": "Nyelv: magyar", "ratio": 7.45, "required": 3.0},
+  {"text": "Kilépés", "ratio": 9.47, "required": 3.0},
+  {"text": "Fel/le: választás · Enter: indítás · Esc: kilépés", "ratio": 6.91, "required": 4.5}
  ],
  "failures": 0
 }

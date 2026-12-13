@@ -256,7 +256,7 @@ class I18nBundleTest {
         Map<String, Object> args = new java.util.HashMap<>();
         for (String name : List.of("key", "value", "j", "to", "pos", "n", "k", "total", "count", "stars", "max", "correct",
                 "asked", "compares", "shifts", "speed", "pct", "level", "topic", "title", "name", "testLine", "shiftLine", "first",
-                "line", "line2", "formula", "a", "b")) {
+                "line", "line2", "formula", "a", "b", "chapter", "days", "theta", "names", "topics", "avg", "need", "sector")) {
             args.put(name, 5);
         }
         for (Msg m : List.of(hu, en, new Msg(Lang.EN, Pseudo.localize(Map.of("x", en.pattern("narr.end")))))) {

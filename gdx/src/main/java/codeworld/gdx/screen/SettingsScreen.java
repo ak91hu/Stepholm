@@ -4,7 +4,9 @@ import codeworld.algo.trace.MarkKind;
 import codeworld.content.Narration;
 import codeworld.gdx.CodeWorldGame;
 import codeworld.gdx.level.ValueMapping;
+import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.Align;
 
@@ -16,6 +18,7 @@ import com.badlogic.gdx.utils.Align;
 public final class SettingsScreen extends MenuScreen {
 
     private final int world;
+    private String status;
 
     public SettingsScreen(CodeWorldGame game) {
         super(game);
@@ -27,12 +30,15 @@ public final class SettingsScreen extends MenuScreen {
         item(() -> msg().get("settings.motion", "pct", services.reducedMotion() ? 0 : 1), () -> null,
                 () -> services.setReducedMotion(!services.reducedMotion()));
         item(() -> msg().get("settings.language"), () -> null, () -> services.setLang(services.lang().other()));
+        item(() -> msg().get("settings.export"), () -> null, this::exportSave);
+        item(() -> msg().get("settings.import"), () -> null, this::importSave);
         item(() -> msg().get("settings.back"), () -> null, game::showMenu);
-        panelY = 230;
-        rowH = 96;
+        panelW = 560;
+        panelY = 104;
+        rowH = 88;
     }
 
-    /** Five rows no longer fit a glass nine-patch (2.0 stretch gate): the smoke band. */
+    /** The rows no longer fit a glass nine-patch (2.0 stretch gate): the smoke band. */
     @Override
     protected boolean frostedPanel() {
         return false;
@@ -44,6 +50,44 @@ public final class SettingsScreen extends MenuScreen {
             v = 0f;
         }
         services.setVolume(v);
+    }
+
+    /** Save code to the clipboard, and to a file for the devices without one. */
+    private void exportSave() {
+        String code = services.saveCode();
+        Gdx.app.getClipboard().setContents(code);
+        game.exports().saveText("stepholm-save.txt", code);
+        status = "settings.exported";
+    }
+
+    /** The desktop reads the clipboard; browsers and phones ask for the code in their own text field. */
+    private void importSave() {
+        if (Gdx.app.getType() == Application.ApplicationType.Desktop) {
+            load(Gdx.app.getClipboard().getContents());
+            return;
+        }
+        Gdx.input.getTextInput(new Input.TextInputListener() {
+            @Override
+            public void input(String text) {
+                load(text);
+            }
+
+            @Override
+            public void canceled() {
+                status = null;
+            }
+        }, msg().get("settings.import"), "", "");
+    }
+
+    private void load(String code) {
+        try {
+            services.loadSaveCode(String.valueOf(code));
+            game.reloadSave();
+            status = "settings.imported";
+        } catch (RuntimeException e) {
+            status = "settings.importBad";
+            services.play("ui_error");
+        }
     }
 
     @Override
@@ -61,7 +105,7 @@ public final class SettingsScreen extends MenuScreen {
         draw.batch.end();
         leftShade(0.85f, 0.7f);
         draw.batch.begin();
-        draw.text(services.large, msg().get("settings.title"), menuX(), 800, services.palette.text);
+        draw.text(services.large, msg().get("settings.title"), menuX(), 852, services.palette.text);
         drawMenu(delta);
         float x = 720;
         float y = 250;
@@ -71,7 +115,7 @@ public final class SettingsScreen extends MenuScreen {
         draw.text(services.large, msg().get("glyph.check"), x + 40, y + h - 46, w - 80, services.palette.text, Align.left);
         draw.text(services.small, msg().format("hud.index", Narration.codeArgs()), x + 40, y + 56, w - 80, services.palette.textSecondary, Align.left);
         float cy = panelY + panelH() - 24 - rowH / 2;
-        surfaces.fader(draw.batch, menuX() + 136, cy - 8 - surfaces.faderHeight(), menuW() - 164, services.volume(), 1f);
+        surfaces.fader(draw.batch, menuX() + 136, cy - 8 - surfaces.faderHeight(), 300, services.volume(), 1f);
         draw.batch.end();
         draw.beginShapes();
         MarkKind[] kinds = {MarkKind.EXAMINED, MarkKind.KEY, MarkKind.PLACED, MarkKind.ERROR};
@@ -84,6 +128,9 @@ public final class SettingsScreen extends MenuScreen {
         }
         draw.endShapes();
         draw.batch.begin();
+        if (status != null) {
+            draw.boxText(services.body, msg().get(status), x + 40, y - 24, w - 80, 70, services.palette.signal, Align.left);
+        }
         draw.text(services.small, msg().get("settings.hint"), menuX(), panelY - 30, 0, services.palette.textSecondary, Align.left);
         draw.batch.end();
     }

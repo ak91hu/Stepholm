@@ -20,7 +20,8 @@
   {"text": "Jósold meg a számlálót", "ratio": 6.14, "required": 4.5},
   {"text": "Megfigyelés", "ratio": 10.18, "required": 4.5},
   {"text": "Jóslás", "ratio": 6.20, "required": 4.5},
-  {"text": "Labor", "ratio": 9.63, "required": 4.5},
+  {"text": "Labor", "ratio": 10.56, "required": 4.5},
+  {"text": "Téma részletei", "ratio": 9.34, "required": 4.5},
   {"text": "Fel/le: szint · Lapozó billentyűk: téma · Bal/jobb: mód · Enter: indítás · Esc: vissza", "ratio": 8.96, "required": 4.5},
   {"text": "←", "ratio": 16.65, "required": 3.0}
  ],

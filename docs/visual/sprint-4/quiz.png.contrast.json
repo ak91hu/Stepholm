@@ -1,0 +1,15 @@
+{
+ "runs": [
+  {"text": "Kvíz", "ratio": 10.35, "required": 3.0},
+  {"text": "T04 · 1. kérdés / 3", "ratio": 9.67, "required": 4.5},
+  {"text": "Melyik egyenlet írja le az összefésülő rendezés futási idejét?", "ratio": 15.95, "required": 4.5},
+  {"text": "1. T(n) = 2T(n/2) + Θ(n)", "ratio": 16.52, "required": 4.5},
+  {"text": "2. T(n) = 2T(n/2) + Θ(1)", "ratio": 17.16, "required": 4.5},
+  {"text": "3. T(n) = T(n/2) + Θ(n)", "ratio": 17.26, "required": 4.5},
+  {"text": "4. T(n) = 2T(n−1) + Θ(n)", "ratio": 17.47, "required": 4.5},
+  {"text": "Tipp", "ratio": 16.66, "required": 4.5},
+  {"text": "1–4: válasz · H: tipp · Enter: tovább · Esc: vissza", "ratio": 7.45, "required": 4.5},
+  {"text": "←", "ratio": 16.77, "required": 3.0}
+ ],
+ "failures": 0
+}

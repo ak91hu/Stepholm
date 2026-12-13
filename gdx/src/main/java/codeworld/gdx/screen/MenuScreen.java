@@ -192,7 +192,7 @@ abstract class MenuScreen extends BaseScreen {
         } else {
             surfaces.band(draw.batch, mx, panelY, mw, ph, 1f);
         }
-        float btn = 92;
+        float btn = Math.min(92, rowH - 4);
         for (int i = 0; i < items.size(); i++) {
             float top = rowTop(i);
             float cy = top - rowH / 2;
@@ -205,11 +205,11 @@ abstract class MenuScreen extends BaseScreen {
             float tw = mw - (tx - mx) - 28;
             boolean f = i == focus;
             if (detail == null && it.left == null) {
-                draw.text(services.heading, label, tx, cy + 21, tw, f ? services.palette.text : services.palette.textSecondary, Align.left);
+                draw.fitText(services.heading, label, tx, cy + 21, tw, f ? services.palette.text : services.palette.textSecondary, Align.left);
             } else {
-                draw.text(services.heading, label, tx, cy + 34, tw, f ? services.palette.text : services.palette.textSecondary, Align.left);
+                draw.fitText(services.heading, label, tx, cy + 30, tw, f ? services.palette.text : services.palette.textSecondary, Align.left);
                 if (detail != null) {
-                    draw.text(services.small, detail, tx, cy - 8, tw, services.palette.textSecondary, Align.left);
+                    draw.fitText(services.small, detail, tx, cy - 8, tw, services.palette.textSecondary, Align.left);
                 }
             }
         }

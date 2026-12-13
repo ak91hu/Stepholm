@@ -135,7 +135,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         this.level = level;
         this.mode = mode;
         this.probe = probe;
-        world = new WorldView(services, draw, level.topic().name(), game.worldState(),
+        world = new WorldView(services, draw, level.topic().name(), game.worldState(level.topic().sector()),
                 ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()));
         code = CodeTrack.of(session.trace());
         replayer = new TraceReplayer(session.trace());
@@ -1006,6 +1006,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         saved = true;
         String topic = level.topic().name();
+        int before = services.mastery(topic).level();
         services.progress().record(topic, result, LocalDate.now());
         if (mode == Mode.WATCH) {
             services.mastery(topic).watchCompleted();
@@ -1026,6 +1027,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             } else if (result.stars() >= 1) {
                 services.buzz(Haptics.Effect.STAR);
             }
+        }
+        if (mode != Mode.WATCH) {
+            services.recordPlay(topic, result.errors() == 0, services.day());
+        }
+        if (services.mastery(topic).level() > before) {
+            services.closeBlock("step");
         }
         services.save();
         services.play("level_complete");
