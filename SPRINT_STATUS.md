@@ -10,7 +10,7 @@ Aktuális sprint: 4 – "Raktárváros és Postahivatal: alapvető adatszerkezet
 | S4-03 | Kétirányú láncolt lista őrszemmel: LIST-SEARCH, LIST-INSERT, LIST-DELETE | algo-engineer | DONE | T15 → ENGINE; `check` zöld |
 | S4-04 | Objektumok tömbös ábrázolása: több- és egytömbös, ALLOCATE-OBJECT, FREE-OBJECT | algo-engineer | TODO | függ: S4-03 |
 | S4-05 | Gyökeres fák: bal-gyerek, jobb-testvér ábrázolás | algo-engineer | TODO | függ: S4-04 |
-| S4-06 | Hasítás: közvetlen címzés, láncolás, osztó és szorzó módszer, lineáris és négyzetes kipróbálás, dupla hasítás | algo-engineer | IN_PROGRESS | subagent ses_d91dabdf |
+| S4-06 | Hasítás: közvetlen címzés, láncolás, osztó és szorzó módszer, lineáris és négyzetes kipróbálás, dupla hasítás | algo-engineer | DONE | T18–T22 → ENGINE; `check` zöld |
 | S4-07 | Mutató-nézet (csomópontok + nyilak + memóriatömb) | gdx-engineer | TODO | függ: S4-02, S4-03, S4-04, S4-05 |
 | S4-08 | Postahivatal-nézet (rekeszek, láncok, kipróbálási sorozat) | gdx-engineer | TODO | függ: S4-06 |
 | S4-09 | Szintek, tévhitek, kvíz T13-T22 | content-author | TODO | függ: S4-01 – S4-06 |

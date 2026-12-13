@@ -32,7 +32,8 @@ public final class GeneratorRegistry {
                 new QuickSortGenerator(), new CountingSortGenerator(), new RadixSortGenerator(),
                 new BucketSortGenerator(), new PriorityQueueGenerator(), new MinMaxGenerator(),
                 new SelectGenerator(), new DynamicSetGenerator(), new StackQueueGenerator(),
-                new ListGenerator()));
+                new ListGenerator(), new HashGenerator("T18"), new HashGenerator("T19"),
+                new HashGenerator("T20"), new HashGenerator("T21"), new HashGenerator("T22")));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -76,7 +77,14 @@ public final class GeneratorRegistry {
             case "T12":
             case "T14":
             case "T15":
+            case "T18":
                 return DecisionType.INDEX_ADDRESS;
+            case "T19":
+                return DecisionType.TABLE_CELL;
+            case "T20":
+            case "T21":
+            case "T22":
+                return DecisionType.MODULAR_STEP;
             default:
                 throw new IllegalArgumentException("No decision type for topic " + topic);
         }

@@ -109,6 +109,41 @@ public final class CoverageRegistry {
                 List.of(),
                 "codeworld.learn.ListGenerator", "codeworld.learn.ListGeneratorTest",
                 List.of())));
+        map.put(Topic.T18, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.hash.DirectTable",
+                List.of("codeworld.algo.hash.DirectTableTest",
+                        "codeworld.learn.HashGeneratorTest"),
+                List.of(),
+                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
+                List.of())));
+        map.put(Topic.T19, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.hash.ChainedTable",
+                List.of("codeworld.algo.hash.ChainedTableTest",
+                        "codeworld.learn.HashGeneratorTest"),
+                List.of(),
+                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
+                List.of())));
+        map.put(Topic.T20, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.hash.DivisionHash",
+                List.of("codeworld.algo.hash.HashFunctionTest",
+                        "codeworld.learn.HashGeneratorTest"),
+                List.of(),
+                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
+                List.of())));
+        map.put(Topic.T21, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.hash.LinearProbing",
+                List.of("codeworld.algo.hash.OpenAddressingTest",
+                        "codeworld.learn.HashGeneratorTest"),
+                List.of(),
+                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
+                List.of())));
+        map.put(Topic.T22, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.hash.DoubleHashing",
+                List.of("codeworld.algo.hash.OpenAddressingTest",
+                        "codeworld.learn.HashGeneratorTest"),
+                List.of(),
+                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
+                List.of())));
         return new CoverageRegistry(map);
     }
 
