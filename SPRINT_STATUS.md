@@ -13,7 +13,7 @@ Aktuális sprint: 3 – "Diszpécserközpont: elsőbbségi sor, rendezett mintá
 | S3-06 | Ismétlés-ütemező: hibázott témák a Napi gyakorlásban | algo-engineer | DONE | 9 teszt + 30 napos szimuláció zöld; heti seed stabil; SaveGame-körút OK |
 | S3-07 | Szintek, tévhitek, kvíz T10-T12 | content-author | DONE | T10–T12 COMPLETE (9+9 kvíz, 8+8 tévhit); provizórikus modellek adoptálva; MANDATORY+pályák S3-01/02-vel összhangban |
 | S3-F1 | P08 Fénypanel (K09 állapotter-BFS bitmaszkkal, K10 egyenletrendszer-modell), HU/EN; Technikatér K09-K10 | puzzle-designer | DONE | 10+4+8 teszt + puzzleGate 2 puzzle × 10k zöld; WorkshopModelTest hasSize(2) |
-| S3-08 | Probe-képek, lefedettségi riport | gdx-engineer | TODO | kapu: challenge, pq-view; T10–T12 COMPLETE |
+| S3-08 | Probe-képek, lefedettségi riport | gdx-engineer | DONE | challenge + pq-view (EN is) kapu-zöld, coverage T01–T12 COMPLETE, README frissítve |
 
 Státuszok: TODO, IN_PROGRESS, DONE, BLOCKED (ok a megjegyzésben). A story-k a táblázat sorrendjében (függőségi sorrend) készülnek.
 

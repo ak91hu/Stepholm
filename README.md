@@ -14,6 +14,17 @@ a végtelen **Gyakorlópálya** (adaptív feladatok a témákból) és a **Felad
 Megértés → Terv → Saját kód letöltéssel → Visszatekintés). A főmenü és a szektortérkép saját
 rendereket kapott (fényváltás, dioráma üvegbúrákkal).
 
+Sprint 3 („Diszpécserközpont”): T10–T12 = COMPLETE. Új a **Kihívás** mód (súlyozott
+műveleti költség, keretgazdálkodás, néma végrehajtás, végső összesítés), a
+**Diszpécser-nézet** (hívásfa + rangsor) és a P08 Fénypanel Feladatműhely-feladat;
+az **Ismétlés-ütemező** a Napi gyakorlás adagját számolja.
+
+![Kihívás mód](docs/visual/sprint-3/challenge.png)
+
+| Diszpécser-nézet | Kihívás mód |
+|---|---|
+| ![Diszpécser-nézet](docs/visual/sprint-3/pq-view.png) | ![Kihívás](docs/visual/sprint-3/challenge.png) |
+
 ![Végrehajtás mód](docs/visual/sprint-2/level-execute.png)
 
 | Főmenü (új render) | Szektortérkép (dioráma) | Feladatműhely |
@@ -49,7 +60,7 @@ minőségű plate-ek; a konténerek külön, árnyékfogóval renderelt sprite-o
 ```
 ./gradlew :lwjgl3:run                 # játék (asztali, fejlesztői indító)
 ./gradlew check                       # tesztek, ArchUnit, JaCoCo, tiltott kifejezések
-./gradlew sprintGate -Psprint=2       # sprint-kapu
+./gradlew sprintGate -Psprint=3       # sprint-kapu
 ./gradlew :core:puzzleGate            # Feladatműhely-kapu: 10 000 seed minden feladatra
 ```
 
@@ -60,7 +71,8 @@ Windows alatt `gradlew.bat`. VisualProbe (képernyőkép n frame után, majd kil
 ```
 
 Kapcsolók: `--probe=<menu|sector-map|settings|level-watch|level-predict|level-feedback|level-correct|level-result|
-level-execute|growth-race|growth-order|growth-claims|growth-t01|practice-yard|workshop-plan|heap-view|merge-view>`,
+level-execute|growth-race|growth-order|growth-claims|growth-t01|practice-yard|workshop-plan|heap-view|merge-view|
+challenge|pq-view>`,
 `--out=<png>` (a projektgyökérhez képest), `--frames=<n>` (alapértelmezés 30), `--lang=<hu|en>`, `--pseudo`
 (pszeudo-lokalizáció). A probe a képpel együtt `<png>.contrast.json`-t ír: minden szövegfutam kontrasztja a
 valódi (szöveg nélkül renderelt) háttéren, a küszöb 4,5 : 1 (nagy szövegnél 3 : 1).

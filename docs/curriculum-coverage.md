@@ -13,9 +13,9 @@ Generálva: `codeworld.curriculum.WriteCoverageReport`. Ne szerkeszd kézzel.
 | T07 | Leszámláló rendezés | Rendezőpályaudvar | COMPLETE | `CountingSort`, `CountingSortTest`, `SortingBuggyModelsTest`, `LevelCatalogTest`, `SortingLevelsTest`, `CountingSortGeneratorTest`; szintek: T07-L1, T07-L2, T07-L3 |
 | T08 | Számjegyes rendezés | Rendezőpályaudvar | COMPLETE | `RadixSort`, `RadixSortTest`, `SortingBuggyModelsTest`, `LevelCatalogTest`, `SortingLevelsTest`, `RadixSortGeneratorTest`; szintek: T08-L1, T08-L2, T08-L3 |
 | T09 | Edényrendezés | Rendezőpályaudvar | COMPLETE | `BucketSort`, `BucketSortTest`, `SortingBuggyModelsTest`, `LevelCatalogTest`, `SortingLevelsTest`, `BucketSortGeneratorTest`; szintek: T09-L1, T09-L2, T09-L3 |
-| T10 | Elsőbbségi sorok megvalósítása kupacokkal | Diszpécserközpont | NONE | – |
-| T11 | Mediánok és rendezett minták | Diszpécserközpont | NONE | – |
-| T12 | Kiválasztás átlagosan lineáris időben | Diszpécserközpont | NONE | – |
+| T10 | Elsőbbségi sorok megvalósítása kupacokkal | Diszpécserközpont | COMPLETE | `PriorityQueue`, `PriorityQueueTest`, `PrioritySelectBuggyModelsTest`, `LevelCatalogTest`, `PrioritySelectLevelsTest`, `PriorityQueueGeneratorTest`; szintek: T10-L1, T10-L2, T10-L3 |
+| T11 | Mediánok és rendezett minták | Diszpécserközpont | COMPLETE | `MinMax`, `MinMaxTest`, `PrioritySelectBuggyModelsTest`, `LevelCatalogTest`, `PrioritySelectLevelsTest`, `MinMaxGeneratorTest`; szintek: T11-L1, T11-L2, T11-L3 |
+| T12 | Kiválasztás átlagosan lineáris időben | Diszpécserközpont | COMPLETE | `RandomizedSelect`, `RandomizedSelectTest`, `PrioritySelectBuggyModelsTest`, `LevelCatalogTest`, `PrioritySelectLevelsTest`, `SelectGeneratorTest`; szintek: T12-L1, T12-L2, T12-L3 |
 | T13 | Dinamikus halmazok | Raktárváros | NONE | – |
 | T14 | Vermek és sorok megvalósítása tömbökkel | Raktárváros | NONE | – |
 | T15 | Láncolt listák | Raktárváros | NONE | – |
@@ -52,7 +52,7 @@ Generálva: `codeworld.curriculum.WriteCoverageReport`. Ne szerkeszd kézzel.
 | T46 | A Rivest-Shamir-Adleman nyilvános kulcsú titkosírás | Trezor | NONE | – |
 | T47 | Az RSA számelméleti alapjai | Trezor | NONE | – |
 
-- NONE: 38
+- NONE: 35
 - ENGINE: 0
 - PLAYABLE: 0
-- COMPLETE: 9
+- COMPLETE: 12
