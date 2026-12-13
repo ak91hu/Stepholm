@@ -1,7 +1,7 @@
 {
  "runs": [
   {"text": "Raktárváros", "ratio": 11.92, "required": 4.5},
-  {"text": "[level.T15-L1.title]", "ratio": 8.38, "required": 3.0},
+  {"text": "Lista a tankönyvből", "ratio": 8.38, "required": 3.0},
   {"text": "Megfigyelés", "ratio": 5.24, "required": 4.5},
   {"text": "6", "ratio": 8.00, "required": 3.0},
   {"text": "Összehasonlítás", "ratio": 4.68, "required": 4.5},
@@ -9,6 +9,15 @@
   {"text": "Olvasás", "ratio": 5.17, "required": 4.5},
   {"text": "17", "ratio": 11.68, "required": 3.0},
   {"text": "Írás", "ratio": 6.31, "required": 4.5},
+  {"text": "Őrszemes-lista(L)", "ratio": 6.07, "required": 4.5},
+  {"text": "1", "ratio": 6.32, "required": 4.5},
+  {"text": "LIST-SEARCH keres, LIST-INSERT az őrszem mögé fűz, LIST-DELETE átköt", "ratio": 6.51, "required": 4.5},
+  {"text": "p", "ratio": 5.29, "required": 4.5},
+  {"text": "=", "ratio": 5.45, "required": 4.5},
+  {"text": "1", "ratio": 10.40, "required": 3.0},
+  {"text": "r", "ratio": 5.43, "required": 4.5},
+  {"text": "=", "ratio": 5.53, "required": 4.5},
+  {"text": "8", "ratio": 10.42, "required": 3.0},
   {"text": "A", "ratio": 5.29, "required": 3.0},
   {"text": "0", "ratio": 8.48, "required": 3.0},
   {"text": "1", "ratio": 5.71, "required": 4.5},
@@ -93,7 +102,7 @@
   {"text": "Megfigyelés", "ratio": 10.28, "required": 4.5},
   {"text": "Gyakorlás", "ratio": 11.72, "required": 4.5},
   {"text": "Írás: PREV 2. helyére 7 kerül.", "ratio": 10.88, "required": 3.0},
-  {"text": "[level.T15-L1.goal]", "ratio": 6.18, "required": 4.5},
+  {"text": "Öt tankönyvi kulcs láncán keresd, szúrd be és töröld az elemeket: minden törlésnél kösd át a mutatókat jó sorrendben.", "ratio": 6.28, "required": 4.5},
   {"text": "←", "ratio": 16.65, "required": 3.0}
  ],
  "failures": 0

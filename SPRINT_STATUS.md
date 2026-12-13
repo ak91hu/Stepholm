@@ -15,7 +15,7 @@ Aktuális sprint: 4 – "Raktárváros és Postahivatal: alapvető adatszerkezet
 | S4-08 | Postahivatal-nézet (rekeszek, láncok, kipróbálási sorozat) | gdx-engineer | DONE | hash-view probe + kontraszt/stretch zöld; `check` zöld |
 | S4-09 | Szintek, tévhitek, kvíz T13-T22 | content-author | DONE | 30 szint + 20 tévhit + 30+30 kvíz; T13–T22 → COMPLETE; gate OK; `check` zöld |
 | S4-F1 | P03 Levélútvonalak (K11), P05 Csomagszámok (K02), P06 Rakodótér (K03), HU/EN; arany adatok P03-ra a prototípusból | puzzle-designer | DONE | puzzleGate 5×10k zöld; `check` zöld |
-| S4-10 | Probe-képek, lefedettségi riport | gdx-engineer | IN_PROGRESS | subagent ses_d90beb9 |
+| S4-10 | Probe-képek, lefedettségi riport | gdx-engineer | DONE | list/hash/hash_en probe + README + coverage; sprintGate S4 PASSED |
 
 Státuszok: TODO, IN_PROGRESS, DONE, BLOCKED (ok a megjegyzésben). A story-k a táblázat sorrendjében (függőségi sorrend) készülnek.
 

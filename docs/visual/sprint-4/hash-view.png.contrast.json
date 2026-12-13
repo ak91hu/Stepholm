@@ -1,7 +1,7 @@
 {
  "runs": [
   {"text": "Postahivatal", "ratio": 11.93, "required": 4.5},
-  {"text": "[level.T22-L1.title]", "ratio": 8.38, "required": 3.0},
+  {"text": "Dupla hasítás körbefordulással", "ratio": 8.42, "required": 3.0},
   {"text": "Megfigyelés", "ratio": 5.24, "required": 4.5},
   {"text": "0", "ratio": 8.00, "required": 3.0},
   {"text": "Összehasonlítás", "ratio": 4.68, "required": 4.5},
@@ -9,6 +9,15 @@
   {"text": "Olvasás", "ratio": 5.17, "required": 4.5},
   {"text": "2", "ratio": 11.68, "required": 3.0},
   {"text": "Írás", "ratio": 6.31, "required": 4.5},
+  {"text": "Dupla-hasítás(T)", "ratio": 6.07, "required": 4.5},
+  {"text": "1", "ratio": 6.32, "required": 4.5},
+  {"text": "az i-edik próba helye h1 + i · h2", "ratio": 6.51, "required": 4.5},
+  {"text": "p", "ratio": 5.29, "required": 4.5},
+  {"text": "=", "ratio": 5.45, "required": 4.5},
+  {"text": "1", "ratio": 10.40, "required": 3.0},
+  {"text": "r", "ratio": 5.43, "required": 4.5},
+  {"text": "=", "ratio": 5.53, "required": 4.5},
+  {"text": "11", "ratio": 10.43, "required": 3.0},
   {"text": "A", "ratio": 5.29, "required": 3.0},
   {"text": "-1", "ratio": 8.48, "required": 3.0},
   {"text": "1", "ratio": 5.70, "required": 4.5},
@@ -64,7 +73,7 @@
   {"text": "Megfigyelés", "ratio": 10.28, "required": 4.5},
   {"text": "Gyakorlás", "ratio": 11.72, "required": 4.5},
   {"text": "Írás: a 2. hely új értéke 21.", "ratio": 10.88, "required": 3.0},
-  {"text": "[level.T22-L1.goal]", "ratio": 6.18, "required": 4.5},
+  {"text": "Hetes táblán a második hasítófüggvény lépteivel kerülöd ki az ütközéseket: minden beszúrásnál jósold meg a leszálló rekeszt.", "ratio": 6.27, "required": 4.5},
   {"text": "←", "ratio": 16.65, "required": 3.0}
  ],
  "failures": 0
