@@ -78,7 +78,8 @@ public final class AdaptiveEngine {
             Map.entry("T10", List.of("EXTRACT_LAST", "FLOAT_TO_ROOT", "KEY_STAYS")),
             Map.entry("T11", List.of("EVEN_N", "ODD_N")),
             Map.entry("T12", List.of("IMMEDIATE_HIT", "MULTIPLE_RIGHT")),
-            Map.entry("T13", List.of("EMPTY_SET", "MISSING_KEY")));
+            Map.entry("T13", List.of("EMPTY_SET", "MISSING_KEY")),
+            Map.entry("T14", List.of("OVERFLOW", "UNDERFLOW", "WRAPAROUND")));
 
     /** Input-size range and value-range parameter per topic (spec 4.7, 12). */
     private static final Map<String, Ladder> LADDERS = Map.ofEntries(
@@ -94,7 +95,8 @@ public final class AdaptiveEngine {
             Map.entry("T10", new Ladder(7, 15, 99)),
             Map.entry("T11", new Ladder(6, 15, 99)),
             Map.entry("T12", new Ladder(8, 15, 99)),
-            Map.entry("T13", new Ladder(6, 12, 99)));
+            Map.entry("T13", new Ladder(6, 12, 99)),
+            Map.entry("T14", new Ladder(5, 12, 99)));
 
     private final GeneratorRegistry registry;
     private final SeededRandom random;

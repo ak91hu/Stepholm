@@ -31,7 +31,7 @@ public final class GeneratorRegistry {
                 new InsertionSortGenerator(), new MergeSortGenerator(), new HeapSortGenerator(),
                 new QuickSortGenerator(), new CountingSortGenerator(), new RadixSortGenerator(),
                 new BucketSortGenerator(), new PriorityQueueGenerator(), new MinMaxGenerator(),
-                new SelectGenerator(), new DynamicSetGenerator()));
+                new SelectGenerator(), new DynamicSetGenerator(), new StackQueueGenerator()));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -73,6 +73,7 @@ public final class GeneratorRegistry {
             case "T08":
             case "T09":
             case "T12":
+            case "T14":
                 return DecisionType.INDEX_ADDRESS;
             default:
                 throw new IllegalArgumentException("No decision type for topic " + topic);

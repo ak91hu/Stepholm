@@ -95,6 +95,13 @@ public final class CoverageRegistry {
                 List.of(),
                 "codeworld.learn.DynamicSetGenerator", "codeworld.learn.DynamicSetGeneratorTest",
                 List.of())));
+        map.put(Topic.T14, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.stack.ArrayStack",
+                List.of("codeworld.algo.stack.ArrayStackQueueTest",
+                        "codeworld.learn.StackQueueGeneratorTest"),
+                List.of(),
+                "codeworld.learn.StackQueueGenerator", "codeworld.learn.StackQueueGeneratorTest",
+                List.of())));
         return new CoverageRegistry(map);
     }
 
