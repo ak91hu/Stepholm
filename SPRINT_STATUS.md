@@ -1,7 +1,22 @@
 # Sprint-állapot
 
-Aktuális sprint: 4 – "Raktárváros és Postahivatal: alapvető adatszerkezetek és a teljes hasítás-fejezet"
-Ág: sprint/4 (a sprint/3-ból ágazva, main-merge előtt – 0010 döntés mintája)
+Aktuális sprint: 5 – „Erdő: bináris keresőfák, piros-fekete fák, augmentált fák"
+Ág: sprint/5 (a main-ről ágazva, sprint-4 merge után)
+
+| Story | Cím | Agent | Státusz | Megjegyzés |
+|-------|-----|-------|---------|------------|
+| S5-01 | BST: bejárások, keresés, min/max, megelőző/rákövetkező | algo-engineer | TODO | témák: T23–T25 |
+| S5-02 | BST beszúrás és törlés (rákövetkező kulcsának átmásolása) | algo-engineer | TODO | függ: S5-01; T26 |
+| S5-03 | Forgatások, RB-INSERT, RB-INSERT-FIXUP | algo-engineer | TODO | függ: S5-02; T27–T28 |
+| S5-04 | Rendezett-minta-fa: size mező, OS-SELECT, OS-RANK | algo-engineer | TODO | függ: S5-03; T29 |
+| S5-05 | Intervallum-fa: max mező, INTERVAL-SEARCH | algo-engineer | TODO | függ: S5-03; T30 |
+| S5-06 | Fa-renderelő: automatikus elrendezés, forgatás-animáció | gdx-engineer | TODO | függ: S5-01–S5-05 |
+| S5-07 | Erdő-képernyő, Végrehajtás interakciók | gdx-engineer | TODO | függ: S5-01–S5-06 |
+| S5-08 | Szintek, tévhitek, kvíz T23–T30 | content-author | TODO | függ: S5-01–S5-05 |
+| S5-F1 | P10 Magszóródás (K06), P11 Rakománypakolás (K12), HU/EN | puzzle-designer | TODO | témák: T33, T36 |
+| S5-09 | Probe-képek, lefedettségi riport | gdx-engineer | TODO | kapu: tree-view; T23–T30 = COMPLETE |
+
+Előző sprint (4 – lezárva, merge-ölve `main`-re, tag `sprint-4`):
 
 | Story | Cím | Agent | Státusz | Megjegyzés |
 |-------|-----|-------|---------|------------|
@@ -21,5 +36,4 @@ Státuszok: TODO, IN_PROGRESS, DONE, BLOCKED (ok a megjegyzésben). A story-k a 
 
 Megjegyzések:
 - Sprint 2 és 3: minden story kész. Hátravan: sprintkapuk (`-Psprint=2`, `-Psprint=3`), S3 review (tervezet: `docs/sprints/S3-review.md`), main-merge, `sprint-2` és `sprint-3` tag.
-- S4 art: a `docs/art/gate-S4.md` FAIL; a `warehouse_w4`, `post_w1`, `post_w4` plate túl sötét, újra kell renderelni (külön folyamat). A gdx-nézetek a meglévő plate-ekkel + `rail_game` fallbackkal készülnek.
-- A Sprint 1 lezárva: tag `sprint-1`, review: `docs/sprints/S1-review.md`.
+- Lezárt sprintek: Sprint 1 (tag `sprint-1`, review: `docs/sprints/S1-review.md`), Sprint 4 (tag `sprint-4`, review: `docs/sprints/S4-review.md`).
