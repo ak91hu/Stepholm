@@ -146,6 +146,20 @@ public final class CoverageRegistry {
                 List.of(),
                 "codeworld.learn.BstInsertDeleteGenerator", "codeworld.learn.BstInsertDeleteGeneratorTest",
                 List.of())));
+        map.put(Topic.T27, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.tree.RedBlackTree",
+                List.of("codeworld.algo.tree.RedBlackTreeTest",
+                        "codeworld.learn.RedBlackRotateGeneratorTest"),
+                List.of(),
+                "codeworld.learn.RedBlackRotateGenerator", "codeworld.learn.RedBlackRotateGeneratorTest",
+                List.of())));
+        map.put(Topic.T28, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.tree.RedBlackTree",
+                List.of("codeworld.algo.tree.RedBlackTreeTest",
+                        "codeworld.learn.RedBlackInsertGeneratorTest"),
+                List.of(),
+                "codeworld.learn.RedBlackInsertGenerator", "codeworld.learn.RedBlackInsertGeneratorTest",
+                List.of())));
         return new CoverageRegistry(map);
     }
 
