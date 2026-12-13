@@ -37,7 +37,8 @@ public final class GeneratorRegistry {
                 new ObjectGenerator(), new TreeGenerator(), new BstTraversalGenerator(),
                 new BstSearchGenerator(), new BstSuccessorGenerator(),
                 new BstInsertDeleteGenerator(), new RedBlackRotateGenerator(),
-                new RedBlackInsertGenerator(), new OrderStatisticGenerator()));
+                new RedBlackInsertGenerator(), new OrderStatisticGenerator(),
+                new IntervalSearchGenerator()));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -75,6 +76,7 @@ public final class GeneratorRegistry {
             case "T24":
             case "T25":
             case "T26":
+            case "T30":
                 return DecisionType.COMPARE_SHIFT_SWAP;
             case "T02":
             case "T28":

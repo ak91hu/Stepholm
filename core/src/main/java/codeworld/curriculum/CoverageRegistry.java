@@ -167,6 +167,13 @@ public final class CoverageRegistry {
                 List.of(),
                 "codeworld.learn.OrderStatisticGenerator", "codeworld.learn.OrderStatisticGeneratorTest",
                 List.of())));
+        map.put(Topic.T30, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.tree.IntervalTree",
+                List.of("codeworld.algo.tree.IntervalTreeTest",
+                        "codeworld.learn.IntervalSearchGeneratorTest"),
+                List.of(),
+                "codeworld.learn.IntervalSearchGenerator", "codeworld.learn.IntervalSearchGeneratorTest",
+                List.of())));
         return new CoverageRegistry(map);
     }
 

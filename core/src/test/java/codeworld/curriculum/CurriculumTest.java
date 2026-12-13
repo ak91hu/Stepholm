@@ -70,7 +70,7 @@ class CurriculumTest {
     }
 
     @Test
-    void registryDeclaresT01ToT29Coverage() {
+    void registryDeclaresT01ToT30Coverage() {
         CoverageRegistry r = CoverageRegistry.current();
         assertThat(r.level(Topic.T03)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(r.entry(Topic.T03).evidence().levelIds()).containsExactly("T03-L1", "T03-L2", "T03-L3");
@@ -311,13 +311,23 @@ class CurriculumTest {
         assertThat(t29.generatorClass()).isEqualTo("codeworld.learn.OrderStatisticGenerator");
         assertThat(t29.generatorTestClass()).isEqualTo("codeworld.learn.OrderStatisticGeneratorTest");
         assertThat(t29.executeLevelIds()).isEmpty();
+        Evidence t30 = r.entry(Topic.T30).evidence();
+        assertThat(r.level(Topic.T30)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(t30.algorithmClass()).isEqualTo("codeworld.algo.tree.IntervalTree");
+        assertThat(t30.testClasses()).containsExactlyInAnyOrder(
+                "codeworld.algo.tree.IntervalTreeTest",
+                "codeworld.learn.IntervalSearchGeneratorTest");
+        assertThat(t30.levelIds()).isEmpty();
+        assertThat(t30.generatorClass()).isEqualTo("codeworld.learn.IntervalSearchGenerator");
+        assertThat(t30.generatorTestClass()).isEqualTo("codeworld.learn.IntervalSearchGeneratorTest");
+        assertThat(t30.executeLevelIds()).isEmpty();
         for (Topic t : Topic.values()) {
             if (t != Topic.T03 && t != Topic.T01 && t != Topic.T02 && t != Topic.T10 && t != Topic.T11
                     && t != Topic.T12 && t != Topic.T13 && t != Topic.T14 && t != Topic.T15
                     && t != Topic.T16 && t != Topic.T17 && t != Topic.T18 && t != Topic.T19 && t != Topic.T20 && t != Topic.T21
                     && t != Topic.T22 && t != Topic.T23 && t != Topic.T24 && t != Topic.T25
                     && t != Topic.T26 && t != Topic.T27 && t != Topic.T28
-                    && t != Topic.T29 && !engines.containsKey(t)) {
+                    && t != Topic.T29 && t != Topic.T30 && !engines.containsKey(t)) {
                 assertThat(r.level(t)).isEqualTo(CoverageLevel.NONE);
             }
         }
@@ -348,7 +358,7 @@ class CurriculumTest {
         assertThat(md).contains("szintek: T04-L1, T04-L2, T04-L3");
         assertThat(md).contains("szintek: T09-L1, T09-L2, T09-L3");
         assertThat(md).contains("| T10 |").contains("COMPLETE");
-        assertThat(md).contains("| T47 |").contains("- NONE: 18").contains("- ENGINE: 7")
+        assertThat(md).contains("| T47 |").contains("- NONE: 17").contains("- ENGINE: 8")
                 .contains("- COMPLETE: 22");
         Path out = dir.resolve("sub/coverage.md");
         WriteCoverageReport.main(new String[] {out.toString()});
