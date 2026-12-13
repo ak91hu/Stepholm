@@ -194,7 +194,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     /** Pause dialog rows in design units: 0 = resume, 1 = quit to the sector map. */
     public static Rect pauseRow(int i) {
-        return new Rect(PAUSE_PANEL.x() + 40, PAUSE_PANEL.top() - 116 - i * (PAUSE_ROW_H + 12),
+        return new Rect(PAUSE_PANEL.x() + 40, PAUSE_PANEL.top() - 196 - i * (PAUSE_ROW_H + 12),
                 PAUSE_PANEL.w() - 80, PAUSE_ROW_H);
     }
 

@@ -83,3 +83,12 @@ véletlenszerű: ugyanaz a bemenet ugyanazt az `app.wasm`-ot adja.
   toolchain-frissítés (upstream 1.7.1 / TeaVM 0.15.0 → 0.17.1, de a spec 6. fejezete 1.6.2-t rögzít —
   spec-döntés kell hozzá). A Wasm-ág éles bekapcsolásáig a JS-ág a hibátlan alapértelmezés, és a
   betöltő minden Wasm-indítási hibánál automatikusan oda vált vissza.
+
+## Helyesbítés (2026-12-13)
+
+- A fenti JS-füstteszt csak konzolüzenetet nézett, képernyőképet nem. A JS-ág valójában fekete maradt: a gdx-teavm
+  betöltője a hiányzó `startup-logo.png`-nál végleg megáll. A saját, átlátszó képet a `web/src/main/webapp/assets/` adja.
+- A hangkalibráció egy átmásolt tömbbe olvasott, ezért −4800 mintát mért, és a `start()` hibája leállította a játékot.
+  A csúcsot most a böngésző oldalán keressük; a zenei ütemezés hibája nem érheti el a játékciklust.
+- Az alapértelmezett backend a JavaScript. A Wasm csak `?backend=wasm` kapcsolóval indul, és képkocka közbeni
+  összeomlásnál is visszaáll JavaScriptre.

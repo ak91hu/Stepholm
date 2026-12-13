@@ -1,13 +1,13 @@
 {
  "runs": [
   {"text": "Feladatműhely · P01", "ratio": 7.04, "required": 3.0},
-  {"text": "1. Megértés", "ratio": 17.11, "required": 4.5},
-  {"text": "2. Terv", "ratio": 16.99, "required": 4.5},
-  {"text": "3. Megoldás · 1. rész", "ratio": 17.11, "required": 4.5},
-  {"text": "4. Megoldás · 2. rész", "ratio": 17.11, "required": 4.5},
-  {"text": "5. Visszatekintés", "ratio": 16.88, "required": 4.5},
-  {"text": "A rendezőpályaudvar éjszakai vágányzárában 240 foglalt szakasz mellé 1500 tengelyszámlálót telepítettek. Az 1. részben azt kell megmondanod, hány számláló esik foglalt szakaszra. A 2. részben a vonal 400 000 000 000 000 helynyire nő: ekkor a leghosszabb egybefüggő szabad szakasz hosszát kell megmondanod.", "ratio": 14.83, "required": 4.5},
-  {"text": "14-24 39-42 49-53 39-56 22-30 55-59  34 48 37 44 21 14 9 56 ", "ratio": 8.83, "required": 4.5},
+  {"text": "1. Megértés", "ratio": 17.23, "required": 4.5},
+  {"text": "2. Terv", "ratio": 17.23, "required": 4.5},
+  {"text": "3. Megoldás · 1. rész", "ratio": 17.23, "required": 4.5},
+  {"text": "4. Megoldás · 2. rész", "ratio": 17.23, "required": 4.5},
+  {"text": "5. Visszatekintés", "ratio": 17.12, "required": 4.5},
+  {"text": "A rendezőpályaudvar éjszakai vágányzárában 240 foglalt szakasz mellé 1500 tengelyszámlálót telepítettek. Az 1. részben azt kell megmondanod, hány számláló esik foglalt szakaszra. A 2. részben a vonal 400 000 000 000 000 helynyire nő: ekkor a leghosszabb egybefüggő szabad szakasz hosszát kell megmondanod.", "ratio": 16.52, "required": 4.5},
+  {"text": "14-24 39-42 49-53 39-56 22-30 55-59  34 48 37 44 21 14 9 56 ", "ratio": 9.27, "required": 4.5},
   {"text": "1. Hány foglalt szakasz szerepel a példában?", "ratio": 15.48, "required": 4.5},
   {"text": "2. Hány számláló esik foglalt szakaszra a példában?", "ratio": 15.01, "required": 4.5},
   {"text": "3. Milyen hosszú a leghosszabb szabad szakasz a példában?", "ratio": 15.60, "required": 4.5},
@@ -24,7 +24,8 @@
   {"text": "0", "ratio": 8.28, "required": 4.5},
   {"text": "←", "ratio": 6.30, "required": 4.5},
   {"text": "✓", "ratio": 6.79, "required": 4.5},
-  {"text": "Számok: beírás · Enter: ellenőrzés · Esc: vissza", "ratio": 7.84, "required": 4.5}
+  {"text": "Számok: beírás · Enter: ellenőrzés · Esc: vissza", "ratio": 7.84, "required": 4.5},
+  {"text": "←", "ratio": 15.33, "required": 3.0}
  ],
  "failures": 0
 }

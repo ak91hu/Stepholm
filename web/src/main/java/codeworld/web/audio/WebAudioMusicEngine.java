@@ -309,7 +309,7 @@ public final class WebAudioMusicEngine implements MusicEngine {
             if (st == 1) {
                 bufs.put(id, JsMusic.take(id));
                 if (id.equals(CALIB)) {
-                    mp3Offset = Mp3Calibration.measureOffset(channel(id));
+                    mp3Offset = Mp3Calibration.offsetOfPeak(JsMusic.peak(bufs.get(id)));
                     calibMeasured = true;
                 }
                 done.add(id);
@@ -318,14 +318,6 @@ public final class WebAudioMusicEngine implements MusicEngine {
             }
         }
         pending.removeAll(done);
-    }
-
-    private float[] channel(String id) {
-        JSObject buf = bufs.get(id);
-        int n = (int) loopSamplesOf(buf);
-        float[] y = new float[n];
-        JsMusic.readChannel(buf, y);
-        return y;
     }
 
     private boolean allNeededReady() {
@@ -492,10 +484,6 @@ public final class WebAudioMusicEngine implements MusicEngine {
 
     private static float ampDb(double db) {
         return db <= codeworld.audio.music.MusicDirector.SILENT ? 0 : (float) Math.pow(10, db / 20);
-    }
-
-    private static long loopSamplesOf(JSObject buf) {
-        return JsMusic.bufferLength(buf);
     }
 
     private static final class BedVoice {

@@ -245,6 +245,10 @@
     status.textContent = t.starting + " (" + t.wasm + ")";
     loader.className = "done";
     document.getElementById("canvas").focus();
+    // A crash inside a frame callback never reaches the promise below.
+    window.addEventListener("error", function (e) {
+      if (e.error instanceof WebAssembly.RuntimeError) { fallBackToJs(e.error); }
+    });
     var started;
     try {
       started = teavm.exports.main([]);
@@ -265,7 +269,9 @@
       status.textContent = t.noWebgl;
       return;
     }
-    var backend = backendOverride() || (supportsWasmGC() ? "wasm" : "js");
+    // The Wasm GC build of TeaVM 0.15.0 crashes in the first frames (decision 0019), so JavaScript is
+    // the default; ?backend=wasm still starts the Wasm build for testing.
+    var backend = backendOverride() === "wasm" && supportsWasmGC() ? "wasm" : "js";
     console.info("[loader] backend: " + backend);
     if (backend === "wasm") {
       await startWasm();

@@ -48,7 +48,7 @@ final class JsMusic {
 
     @JSBody(params = {"ctx", "gain", "buf", "when", "offset", "start", "end"},
             script = "var s = ctx.createBufferSource(); s.buffer = buf; s.loop = true;"
-                    + " s.loopStart = start; s.loopEnd = end; s.connect(gain); s.start(when, offset); return s;")
+                    + " s.loopStart = start; s.loopEnd = end; s.connect(gain); s.start(when, Math.max(0, offset)); return s;")
     static native JSObject startLoop(JSObject ctx, JSObject gain, JSObject buf, double when, double offset,
             double start, double end);
 
@@ -59,18 +59,26 @@ final class JsMusic {
     @JSBody(params = {"src", "when"}, script = "try { src.stop(when); } catch (e) { }")
     static native void stopAt(JSObject src, double when);
 
-    @JSBody(params = {"param", "v", "when"}, script = "param.setValueAtTime(v, when);")
+    /**
+     * The automation calls below clear a colliding curve and retry: browsers reject overlapping
+     * value curves, and a lost fade must never stop the game.
+     */
+    @JSBody(params = {"param", "v", "when"}, script = "try { param.setValueAtTime(v, when); } catch (e) {"
+            + " try { param.cancelScheduledValues(0); param.setValueAtTime(v, when); } catch (f) { } }")
     static native void setValue(JSObject param, float v, double when);
 
     @JSBody(params = {"param", "vals", "when", "dur"},
             script = "var c = (vals instanceof Float32Array) ? vals : Float32Array.from(vals);"
-                    + " param.setValueCurveAtTime(c, when, dur);")
+                    + " try { param.setValueCurveAtTime(c, when, dur); } catch (e) {"
+                    + " try { param.cancelScheduledValues(0); param.setValueCurveAtTime(c, when, dur); }"
+                    + " catch (f) { } }")
     static native void setCurve(JSObject param, float[] vals, double when, double dur);
 
     @JSBody(params = {"param", "when"}, script = "param.cancelScheduledValues(when);")
     static native void cancelFrom(JSObject param, double when);
 
-    @JSBody(params = {"param", "v", "when"}, script = "param.linearRampToValueAtTime(v, when);")
+    @JSBody(params = {"param", "v", "when"}, script = "try { param.linearRampToValueAtTime(v, when); }"
+            + " catch (e) { }")
     static native void rampTo(JSObject param, float v, double when);
 
     @JSBody(params = {"ctx"},
@@ -105,14 +113,6 @@ final class JsMusic {
                     + " for (var i = 0; i < d.length; i++) {"
                     + " var a = Math.abs(d[i]); if (a > top) { top = a; best = i; } } return best;")
     static native int peak(JSObject buf);
-
-    @JSBody(params = {"buf", "dst"},
-            script = "var d = buf.getChannelData(0); var n = Math.min(d.length, dst.length);"
-                    + " for (var i = 0; i < n; i++) { dst[i] = d[i]; } return n;")
-    static native int readChannel(JSObject buf, float[] dst);
-
-    @JSBody(params = {"buf"}, script = "return buf.length;")
-    static native int bufferLength(JSObject buf);
 
     /** Economy mode (spec 8A.6): little memory or iOS → the state bed only. */
     @JSBody(params = {},

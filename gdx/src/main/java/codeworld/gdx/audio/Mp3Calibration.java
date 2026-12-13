@@ -41,7 +41,16 @@ public final class Mp3Calibration {
      * Every stem loop point shifts by this amount.
      */
     public static int measureOffset(float[] decodedMono) {
-        return peakIndex(decodedMono) - ENCODED_IMPULSE;
+        return offsetOfPeak(peakIndex(decodedMono));
+    }
+
+    /**
+     * Decoder offset for an impulse found at sample {@code peak}. An offset beyond the wrap padding
+     * means the impulse was not found; the stems then play uncorrected.
+     */
+    public static int offsetOfPeak(int peak) {
+        int offset = peak - ENCODED_IMPULSE;
+        return Math.abs(offset) > WRAP_PAD ? 0 : offset;
     }
 
     /**
