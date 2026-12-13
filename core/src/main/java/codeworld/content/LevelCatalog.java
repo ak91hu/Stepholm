@@ -550,10 +550,10 @@ public final class LevelCatalog {
                 new LevelInput.HashQueryOps(false, 10, 8, 0, 0, 0), 0, WATCH_PREDICT);
     }
 
-    /** T20-L2: the multiplication method (the slot is the upper bits). */
+    /** T20-L2: the multiplication method with s ≈ 0.618 · 2^8; its upper and lower bits differ. */
     private static Level t20l2() {
         return new Level("T20-L2", Topic.T20, MultiplicationHash.ID,
-                new LevelInput.HashQueryOps(true, 123, 8, 77, 8, 3), SEED_T20_2, WATCH_PREDICT);
+                new LevelInput.HashQueryOps(true, 123, 8, 159, 8, 3), SEED_T20_2, WATCH_PREDICT);
     }
 
     /** T20-L3: division with a good modulus. */
@@ -616,6 +616,11 @@ public final class LevelCatalog {
                         List.of(new Operation.Search(25), new Operation.Insert(38),
                                 new Operation.Minimum(), new Operation.Maximum())),
                 SEED_T22_3, ALL_PLAY_CHALLENGE, PROBE_STEPS);
+    }
+
+    /** Whether any level of {@code topic} can be performed step by step (T01, T02, T18 and T20 have none). */
+    public static boolean executable(Topic topic) {
+        return forTopic(topic).stream().anyMatch(l -> l.modes().contains(Mode.EXECUTE));
     }
 
     public static List<Level> forTopic(Topic topic) {

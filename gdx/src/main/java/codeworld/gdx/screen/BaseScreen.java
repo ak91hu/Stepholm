@@ -130,6 +130,17 @@ public abstract class BaseScreen extends ScreenAdapter {
         return Math.hypot(p.x - r.cx(), p.y - r.cy()) <= r.w() / 2 + 8;
     }
 
+    /** Touch coordinates of a point in design units (probes play by touch). */
+    public Vector2 toScreen(Vector2 point) {
+        Vector2 p = viewport.project(new Vector2(point));
+        return new Vector2(p.x, Gdx.graphics.getHeight() - p.y);
+    }
+
+    /** Touch coordinates of the centres of {@code rects}. */
+    public java.util.List<Vector2> toScreens(java.util.List<Rect> rects) {
+        return rects.stream().map(r -> toScreen(new Vector2(r.cx(), r.cy()))).toList();
+    }
+
     protected void tick(float delta) {
         time += delta;
     }

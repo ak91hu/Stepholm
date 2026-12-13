@@ -146,7 +146,7 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         if (topic == Topic.T17) {
             return TreeBuggyModels.all();
         }
-        if (topic == Topic.T18 || topic == Topic.T19 || topic == Topic.T21 || topic == Topic.T22) {
+        if (topic.ordinal() >= Topic.T18.ordinal() && topic.ordinal() <= Topic.T22.ordinal()) {
             return HashBuggyModels.forTopic(topic.name());
         }
         if (topic.ordinal() < Topic.T04.ordinal() || topic.ordinal() > Topic.T09.ordinal()) {
@@ -221,6 +221,9 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         }
         if (levelInput instanceof LevelInput.ChainedOps ops) {
             return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.HashQueryOps query) {
+            return query.query();
         }
         if (levelInput instanceof LevelInput.LinearOps ops) {
             return ops.scenario();

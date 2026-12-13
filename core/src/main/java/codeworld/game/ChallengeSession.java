@@ -6,6 +6,7 @@ import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
 import codeworld.learn.BuggyModel;
+import codeworld.learn.Structures;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
@@ -232,8 +233,8 @@ public final class ChallengeSession {
         }
         List<PlayerAction> textbookSequence = new ArrayList<>();
         EnumMap<OpKind, Integer> textbookCounts = zeroCounts();
-        for (Step step : textbook.steps()) {
-            if (executable.contains(step.getClass())) {
+        for (Step step : textbook.steps().subList(Structures.setupEnd(textbook), textbook.size())) {
+            if (LevelSession.playable(step, executable)) {
                 textbookSequence.add(PlayerAction.from(step));
                 addCost(textbookCounts, step.cost());
             }
@@ -272,7 +273,9 @@ public final class ChallengeSession {
 
     /** Auto-plays to the next executable step, charging the budget from the trace metrics. */
     private void settle() {
-        while (position < textbook.size() && !executable.contains(textbook.step(position).getClass())) {
+        int setup = Structures.setupEnd(textbook);
+        while (position < textbook.size()
+                && (position < setup || !LevelSession.playable(textbook.step(position), executable))) {
             charge(textbook.step(position).cost());
             position++;
         }

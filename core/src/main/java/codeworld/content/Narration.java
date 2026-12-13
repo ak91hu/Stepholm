@@ -1,28 +1,14 @@
 package codeworld.content;
 
-import codeworld.algo.hash.ChainedTable;
-import codeworld.algo.hash.DirectTable;
 import codeworld.algo.hash.DivisionHash;
-import codeworld.algo.hash.DoubleHashing;
 import codeworld.algo.hash.MultiplicationHash;
-import codeworld.algo.hash.OpenAddressTable;
 import codeworld.algo.heap.PriorityQueue;
-import codeworld.algo.list.SentinelList;
-import codeworld.algo.objects.ArrayObjects;
 import codeworld.algo.select.MinMax;
 import codeworld.algo.select.RandomizedSelect;
-import codeworld.algo.set.OperationCard;
-import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.InsertionSort;
 import codeworld.algo.sort.MergeSort;
 import codeworld.algo.sort.QuickSort;
-import codeworld.algo.sort.RadixSort;
-import codeworld.algo.sort.RandomizedQuickSort;
-import codeworld.algo.stack.ArrayQueue;
-import codeworld.algo.stack.ArrayStack;
-import codeworld.algo.stack.QueueCard;
-import codeworld.algo.stack.StackCard;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
@@ -33,6 +19,7 @@ import codeworld.algo.trace.TracedIntArray;
 import codeworld.game.BuggyDecoys;
 import codeworld.game.PredictionSet;
 import codeworld.growth.GrowthQuestions;
+import codeworld.learn.Structures;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,7 +45,9 @@ public final class Narration {
         }
         String proc = before.callStack().isEmpty() ? ""
                 : before.callStack().get(before.callStack().size() - 1).proc();
-        Line specific = procedureLine(step, before, proc);
+        String structure = Structures.idOf(before);
+        Line specific = structure.isEmpty() ? procedureLine(step, before, proc)
+                : StructureNarration.of(structure, step, before);
         if (specific != null) {
             return specific;
         }
@@ -187,23 +176,6 @@ public final class Narration {
             if (PriorityQueue.MAXIMUM_NOTE.equals(s.messageKey()) || PriorityQueue.EXTRACT_NOTE.equals(s.messageKey())) {
                 return line("narr.returned", "value", s.args()[0]);
             }
-            Line card = cardLine(s);
-            if (card != null) {
-                return card;
-            }
-            Line hash = hashLine(s);
-            if (hash != null) {
-                return hash;
-            }
-        }
-        if (step instanceof Step.Note s) {
-            if (ArrayObjects.OUT_OF_STORAGE.equals(s.messageKey())) {
-                return line("narr.noRoom");
-            }
-            if (ArrayStack.UNDERFLOW_NOTE.equals(s.messageKey())
-                    || ArrayQueue.UNDERFLOW_NOTE.equals(s.messageKey())) {
-                return line("narr.underflow");
-            }
         }
         if (step instanceof Step.Call s && proc.isEmpty() && !MergeSort.ID.equals(s.proc())
                 && !CountingSort.ID.equals(s.proc())) {
@@ -228,66 +200,6 @@ public final class Narration {
         }
         if (step instanceof Step.Write s) {
             return line("narr.set", "to", s.index() + 1, "value", label(s.newValue()));
-        }
-        return null;
-    }
-
-    /**
-     * Narration of an operation card (dynamic set, stack, queue): the procedure name and its
-     * answer (NIL when the operation has none). Cards ride in notes so judging and replay
-     * treat them like any other step.
-     */
-    private static Line cardLine(Step.Note s) {
-        if (OperationCard.NOTE.equals(s.messageKey()) && s.args()[0] instanceof OperationCard card) {
-            return line("narr.card", "name", card.op(), "value", card.isNil() ? "NIL" : card.result());
-        }
-        if (StackCard.NOTE.equals(s.messageKey()) && s.args()[0] instanceof StackCard card) {
-            return line("narr.card", "name", card.op(), "value", card.isNil() ? "NIL" : card.result());
-        }
-        if (QueueCard.NOTE.equals(s.messageKey()) && s.args()[0] instanceof QueueCard card) {
-            return line("narr.card", "name", card.op(), "value", card.isNil() ? "NIL" : card.result());
-        }
-        if (ArrayStack.OVERFLOW_NOTE.equals(s.messageKey())
-                || ArrayQueue.OVERFLOW_NOTE.equals(s.messageKey())) {
-            return line("narr.overflow", "value", s.args()[0]);
-        }
-        return null;
-    }
-
-    /**
-     * Narration of a hashing note (probes, hash computations, load): the key and the slot it
-     * points at. All arguments are display positions the message formatters can render.
-     */
-    private static Line hashLine(Step.Note s) {
-        if (OpenAddressTable.PROBE_NOTE.equals(s.messageKey())) {
-            return line("narr.probe", "key", s.args()[0], "pos", s.args()[2]);
-        }
-        if (DivisionHash.NOTE.equals(s.messageKey())) {
-            return line("narr.divide", "key", s.args()[0], "n", s.args()[1], "count", s.args()[2]);
-        }
-        if (MultiplicationHash.NOTE.equals(s.messageKey())) {
-            return line("narr.multiply", "key", s.args()[0], "count", s.args()[5]);
-        }
-        if (DivisionHash.TRAP_NOTE.equals(s.messageKey())) {
-            return line("narr.trap", "n", s.args()[1]);
-        }
-        if (DoubleHashing.COPRIME_NOTE.equals(s.messageKey())) {
-            return line("narr.coprime", "count", s.args()[1]);
-        }
-        if (ChainedTable.CHAIN_NOTE.equals(s.messageKey())) {
-            return line("narr.chainLink", "pos", s.args()[1], "count", s.args()[2]);
-        }
-        if (ChainedTable.LOAD_NOTE.equals(s.messageKey())) {
-            return line("narr.loadFactor", "count", s.args()[0], "n", s.args()[1]);
-        }
-        if (DirectTable.WASTE_NOTE.equals(s.messageKey())) {
-            return line("narr.waste", "count", s.args()[0], "n", s.args()[1]);
-        }
-        if (ArrayObjects.ALLOC_NOTE.equals(s.messageKey())) {
-            return line("narr.allocCell", "pos", s.args()[0]);
-        }
-        if (ArrayObjects.FREE_NOTE.equals(s.messageKey())) {
-            return line("narr.freeCell", "pos", s.args()[0]);
         }
         return null;
     }
@@ -355,6 +267,12 @@ public final class Narration {
 
     /** Text after the last step. */
     public static Line end(Trace trace) {
+        if (DivisionHash.ID.equals(trace.algorithmId()) || MultiplicationHash.ID.equals(trace.algorithmId())) {
+            return line("narr.s.done");
+        }
+        if (Structures.covers(trace.algorithmId())) {
+            return line("narr.s.end", "compares", trace.metrics().compares(), "count", trace.metrics().writes());
+        }
         if (!InsertionSort.ID.equals(trace.algorithmId())) {
             return line("narr.endRun", "compares", trace.metrics().compares(), "count", trace.metrics().swaps());
         }
@@ -423,9 +341,26 @@ public final class Narration {
                 return minmaxPairQuestion(state, next);
             case SELECT_SIDE:
                 return selectSideQuestion(state);
+            case INSERT_POSITION:
+                return line(slots(state) ? "q.SLOT" : "q.INSERT_POSITION", "key", state.register(0));
             default:
                 return line("q." + d.kind().name(), "key", state.register(0));
         }
+    }
+
+    /** Whether cells are addressed slots numbered from 0 (hash tables) and not places from 1. */
+    private static boolean slots(ArrayState state) {
+        String id = Structures.idOf(state);
+        return !id.isEmpty() && Structures.firstIndex(id) == 0;
+    }
+
+    /** Key of the feedback text of verdict {@code explanationKey}: structures have their own words. */
+    public static String feedbackKey(String explanationKey, ArrayState state) {
+        if (explanationKey.startsWith("execute.wrong.") && !Structures.idOf(state).isEmpty()) {
+            return "execute.wrong.cell";
+        }
+        return slots(state) && "feedback.correct.INSERT_POSITION".equals(explanationKey) ? "feedback.correct.SLOT"
+                : explanationKey;
     }
 
     /** Float-up question: the key meets its parent (insertion compares against a register). */
@@ -591,7 +526,7 @@ public final class Narration {
         if (kind == DecisionKind.GROWTH_ORDER) {
             return line("opt.growthClass", "formula", GrowthQuestions.ORDER_CLASSES.get(o.answer()).formula());
         }
-        return line("opt.position", "pos", o.answer() + 1);
+        return slots(state) ? line("opt.slot", "pos", o.answer()) : line("opt.position", "pos", o.answer() + 1);
     }
 
     private static Line mergeOption(PredictionSet.Option o, ArrayState state, Step next) {
@@ -634,7 +569,7 @@ public final class Narration {
         Map<String, Object> m = codeArgs();
         m.put("key", state.register(0));
         m.put("correct", d.correctAnswer());
-        if (d.kind() == DecisionKind.BUCKET_INDEX) {
+        if (d.kind() == DecisionKind.BUCKET_INDEX || d.kind() == DecisionKind.INSERT_POSITION && slots(state)) {
             m.put("pos", d.correctAnswer());
         } else {
             m.put("pos", d.correctAnswer() + 1);

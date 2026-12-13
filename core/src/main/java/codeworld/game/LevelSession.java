@@ -8,6 +8,9 @@ import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
 import codeworld.learn.BuggyModel;
+import codeworld.learn.Choice;
+import codeworld.learn.StepQuestions;
+import codeworld.learn.Structures;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -103,14 +106,18 @@ public final class LevelSession {
      */
     public LevelSession(String levelId, Trace trace, Mode mode, List<DecisionPoint> questions, long seed,
             List<BuggyModel> models, Object modelInput) {
+        Objects.requireNonNull(models, "models");
         if (!mode.isAvailable()) {
             throw new IllegalArgumentException("Mode not available yet: " + mode);
         }
         if (mode == Mode.EXECUTE) {
             throw new IllegalArgumentException("EXECUTE sessions need executable step types, not decisions");
         }
-        if (!trace.decisions().containsAll(questions)) {
-            throw new IllegalArgumentException("Questions must be decisions of the trace");
+        for (DecisionPoint d : questions) {
+            if (!trace.decisions().contains(d) && StepQuestions.of(trace, models, modelInput).stream()
+                    .noneMatch(q -> q.decision().equals(d))) {
+                throw new IllegalArgumentException("Questions must be decisions of the trace");
+            }
         }
         this.levelId = levelId;
         this.trace = trace;
@@ -241,6 +248,9 @@ public final class LevelSession {
         }
         return predictionCache.computeIfAbsent(idx, i -> {
             DecisionPoint d = asked.get(i);
+            if (d.kind() == DecisionKind.NEXT_STEP) {
+                return PredictionSet.ofSteps(d, seed, nextSteps(d));
+            }
             if (!predictModels.isEmpty()) {
                 return PredictionSet.of(d, seed, BuggyDecoys.decoys(d, trace, predictModels, modelInput));
             }
@@ -248,6 +258,16 @@ public final class LevelSession {
             int examined = next instanceof Step.CompareValue ? ((Step.CompareValue) next).i() : -1;
             return PredictionSet.of(asked.get(i), current(), examined, seed);
         });
+    }
+
+    /** The reference step and the buggy steps behind a NEXT_STEP question. */
+    private List<Choice> nextSteps(DecisionPoint d) {
+        for (StepQuestions.Question q : StepQuestions.of(trace, predictModels, modelInput)) {
+            if (q.stepIndex() == d.stepIndex()) {
+                return q.choices();
+            }
+        }
+        throw new IllegalStateException("No buggy step before step " + d.stepIndex());
     }
 
     /** Verdict of the last answer (valid in FEEDBACK). */
@@ -430,9 +450,18 @@ public final class LevelSession {
         }
     }
 
-    /** Auto-plays to the next executable step (EXECUTE mode); the state then waits for an action. */
+    /** Whether the player performs {@code step}; exchanging a cell with itself is no gesture at all. */
+    static boolean playable(Step step, Set<Class<? extends Step>> executable) {
+        return executable.contains(step.getClass()) && !(step instanceof Step.Swap s && s.i() == s.j());
+    }
+
+    /**
+     * Auto-plays to the next executable step (EXECUTE mode); the state then waits for an action. The
+     * setup of a data structure is never the player's job.
+     */
     private void settleExecute() {
-        while (position < trace.size() && !executable.contains(trace.step(position).getClass())) {
+        int setup = Structures.setupEnd(trace);
+        while (position < trace.size() && (position < setup || !playable(trace.step(position), executable))) {
             position++;
         }
         state = position >= trace.size() ? SessionState.FINISHED : SessionState.AWAITING_ACTION;

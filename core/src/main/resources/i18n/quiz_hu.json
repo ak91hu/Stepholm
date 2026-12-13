@@ -702,16 +702,16 @@
       "id": "T14-Q3",
       "topic": "T14",
       "chapter": "10. fejezet",
-      "stem": "Öt kapacitású sorba egymás után beteszel öt elemet. Hol áll a farok mutató?",
+      "stem": "Öt kapacitású sorba egymás után beteszel öt elemet. A helyeket egytől számozod. Hová mutat a sor vége?",
       "options": [
-        {"text": "5", "why": "Az ötös index már a hatodik hely: öt kapacitásnál nincs ilyen."},
-        {"text": "4", "why": "A négyes az utolsó betett elem helye: a farok már átlépett rajta."},
-        {"text": "0", "why": ""},
-        {"text": "1", "why": "Az egyes az első elem helye: a farok az utolsó után jár."}
+        {"text": "6", "why": "Hatodik hely nincs: öt kapacitásnál az ötös az utolsó."},
+        {"text": "5", "why": "Az ötös az utolsó betett elem helye: a vége már továbblépett róla."},
+        {"text": "1", "why": ""},
+        {"text": "2", "why": "A kettesre csak egy hatodik berakás után lépne, de a sor már tele van."}
       ],
       "correct": 2,
-      "explanation": "Öt sorba tétel után a farok körbefordul: az ötödik helyről a nulladikra lép.",
-      "hint": "Hová lép a farok az utolsó rekesz után?",
+      "explanation": "Minden berakás után továbblép a sor vége, az ötödik helyről pedig visszafordul az elsőre.",
+      "hint": "Hová lép a sor vége az utolsó hely után?",
       "author": "content-author",
       "reviewer": "függőben"
     },
@@ -775,7 +775,7 @@
         {"text": "6", "why": "A hatos cella volt a szabad lista feje a felszabadítás előtt: a felszabadított cella ugrik a fejre."},
         {"text": "2", "why": ""},
         {"text": "1", "why": "Az egyes cella az ötös kulcsé: foglalt cellába nem kerül új kulcs."},
-        {"text": "8", "why": "Nyolc cellában nincs nyolcas sorszámú cella a listák számára: a cellák egytől számozódnak."}
+        {"text": "8", "why": "A nyolcas cella a szabad lista legvégén áll: a foglalás az elejéről vesz el."}
       ],
       "correct": 1,
       "explanation": "A felszabadított kettes cella kerül a szabad lista fejére: a foglalás ugyanott ad helyet.",
@@ -806,7 +806,7 @@
       "chapter": "10. fejezet",
       "stem": "Egytömbös ábrázolásban az egyes lista ⟨1, 2, 3⟩, a kettes lista ⟨4, 5⟩ kulcsait tartja. Hová kerül a ⟨3⟩-as kulcs a főtömbben?",
       "options": [
-        {"text": "3", "why": "A hármas tömbelem a második kulcshoz tartozik: minden kulcshoz három tömbelem jut."},
+        {"text": "3", "why": "A hármas sorszámú elem az első cella kulcsa: minden cella három tömbelemet foglal."},
         {"text": "6", "why": "A hatos tömbelem a második cellához tartozik: a hármas kulcs a harmadik cellában van."},
         {"text": "9", "why": ""},
         {"text": "12", "why": "A tizenkettes tömbelem már a negyedik cellához tartozna: csak öt kulcs van."}
@@ -841,7 +841,7 @@
       "stem": "Ugyanebben az átírásban melyik csomópont a gyökér jobb testvére?",
       "options": [
         {"text": "a második csomópont", "why": "A második csomópont a gyökér gyereke, nem a testvére."},
-        {"text": "a harmadik csomópont", "why": "A harmadik csomópont is a gyökér gyereke: a testvér másik irányba mutatna."},
+        {"text": "a harmadik csomópont", "why": "A harmadik csomópont is a gyökér gyereke: a gyökér fölötte áll, nem mellette."},
         {"text": "nincs (NIL)", "why": ""},
         {"text": "az első csomópont", "why": "Az első csomópont maga a gyökér: nem lehet a saját testvére."}
       ],
@@ -1008,15 +1008,15 @@
       "id": "T20-Q3",
       "topic": "T20",
       "chapter": "11. fejezet",
-      "stem": "A szorzó módszer a ⟨123⟩ kulcson dolgozik (s = 77, w = 8, p = 3). Melyik rekeszbe kerül a kulcs?",
+      "stem": "A szorzó módszer a ⟨123⟩ kulcson dolgozik (s = 159, w = 8, p = 3). Melyik rekeszbe kerül a kulcs?",
       "options": [
-        {"text": "3", "why": "A hármas a köztes szorzat maradéka lenne: a rekesz a felső bitekből jön."},
-        {"text": "5", "why": "Az ötös a szorzat alsó bitjeihez tartozna: a felső bitek döntenek."},
-        {"text": "0", "why": "A nullás rekeszbe csak nulla köztes érték tenne: itt nem az jön ki."},
-        {"text": "7", "why": ""}
+        {"text": "6", "why": "A hatos az első három bit lenne, ha a vezető nullát kihagyod: a szorzat nyolc bitjéből a legfelső bit nulla."},
+        {"text": "5", "why": "Az ötös a szorzat alsó három bitje: a felső bitek döntenek."},
+        {"text": "0", "why": "A nullás rekeszbe csak harminckettőnél kisebb szorzat tenne: itt nagyobb jön ki."},
+        {"text": "3", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A köztes szorzat felső három bitje hét: a kulcs a hetes rekeszbe kerül.",
+      "explanation": "A szorzat nyolc bitje ⟨01100101⟩. A felső három hármat ér: a kulcs a hármas rekeszbe kerül.",
       "hint": "A szorzat felső p bitje adja a rekeszt: mennyi az itt?",
       "author": "content-author",
       "reviewer": "függőben"
@@ -1078,13 +1078,13 @@
       "chapter": "11. fejezet",
       "stem": "A hetes táblába beszúrod a ⟨20⟩ kulcsot. Melyik rekeszbe kerül?",
       "options": [
-        {"text": "6", "why": "A hatos az otthon: a tizenhármas ül benne, ezért továbbmész."},
-        {"text": "1", "why": "Az egyes a második próba után jönne: a keresett kulcs hamarabb megáll."},
+        {"text": "6", "why": "A hatos az otthon: a hatos kulcs ül benne, ezért továbbmész."},
+        {"text": "1", "why": "Az egyes rekeszben a tizenhármas ül: a hármas lépésköz nem is arra visz."},
         {"text": "0", "why": "A nullás rekesz lineáris léptekkel jönne: itt hármas a lépésköz."},
         {"text": "5", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A ⟨20⟩ kulcs otthona a hatos, az foglalt, a hármas lépés az ötösbe visz: az az első üres.",
+      "explanation": "Az otthon a hatos rekesz, onnan hármasával lépsz: a hatos és a kettes foglalt, az ötös az első üres.",
       "hint": "Mennyi az otthon és a lépésköz, és mi van az otthonban?",
       "author": "content-author",
       "reviewer": "függőben"
@@ -1114,7 +1114,7 @@
       "options": [
         {"text": "3", "why": "Három próba után nincs vége: a sorozat körbemegy a táblán."},
         {"text": "6", "why": "Hat különböző rekesz kevés: a sorozat mind a hetet érinti."},
-        {"text": "1", "why": "Egy rekesz csak egyes lépésköznél jönne ki: a hármas körbevisz."},
+        {"text": "1", "why": "Egyetlen rekesz csak nulla lépésköznél jönne ki: a hármas lépés körbevisz."},
         {"text": "7", "why": ""}
       ],
       "correct": 3,

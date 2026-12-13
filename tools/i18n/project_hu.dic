@@ -17,3 +17,7 @@ alulcsordulással  # „túl- és alulcsordulással” (a ragozott alakot a spyl
 ürességet       # „jelzi az ürességet” (a ragozott alakot a spylls nem bontja)
 rákövetkező     # szakszó a magyar kiadásból (MEGELŐZŐ/RÁKÖVETKEZŐ)
 mod             # matematikai jelölés („{key} mod {n}”, osztó módszer)
+Alulcsordulás   # szakszó a magyar kiadásból (verem, sor)
+pivottal        # a „pivot” ragozott alakja
+hátulról        # „hátulról tolj” (a ragozott alakot a spylls nem bontja)
+véget           # „véget ér” (a ragozott alakot a spylls nem bontja)

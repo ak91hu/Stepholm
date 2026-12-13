@@ -5,6 +5,7 @@ import codeworld.algo.hash.DirectTable;
 import codeworld.algo.hash.DivisionHash;
 import codeworld.algo.hash.DoubleHashing;
 import codeworld.algo.hash.LinearProbing;
+import codeworld.algo.hash.MultiplicationHash;
 import codeworld.algo.hash.OpenAddressTable;
 import codeworld.algo.hash.QuadraticProbing;
 import codeworld.algo.set.DynamicSet;
@@ -28,23 +29,25 @@ import java.util.Set;
  * the same trace mag as the reference tables. Direct addressing lands one slot off or
  * probes like open addressing; chaining links into the next bucket or appends at the tail;
  * open addressing overshoots the first empty slot or walks with the wrong step; double
- * hashing steps by one or by twice the second hash. T20 has no executable algorithm and
- * no level decisions, so it has no models here. Every decoy of a level question is a real
- * step of one of these traces.
+ * hashing steps by one or by twice the second hash. The T20 models compute a wrong slot: the
+ * quotient or a slot counted from one (division), the lower bits (multiplication). Every decoy of
+ * a level question is a real step of one of these traces.
  */
 public final class HashBuggyModels {
 
     private HashBuggyModels() {
     }
 
-    /** All eight models in story order (two per executable hashing topic). */
+    /** Every model in topic order. */
     public static List<BuggyModel> all() {
         return List.of(new DirectShifted(), new DirectProbe(), new ChainShifted(), new ChainTail(),
+                new Computation("DIVISION_QUOTIENT"), new Computation("DIVISION_FROM_ONE"),
+                new Computation("MULTIPLICATION_LOWER_BITS"),
                 new LinearOvershoot(), new QuadraticLinear(), new DoubleLinearStep(),
                 new DoubleDoubleStep());
     }
 
-    /** The models of one topic ({@code T18}, {@code T19}, {@code T21} or {@code T22}). */
+    /** The models of one topic ({@code T18}–{@code T22}). */
     public static List<BuggyModel> forTopic(String topic) {
         List<BuggyModel> models = new ArrayList<>();
         for (BuggyModel model : all()) {
@@ -69,6 +72,40 @@ public final class HashBuggyModels {
     /** Empty trace for a foreign scenario (the T21 models share their topic). */
     private static Trace empty() {
         return new TraceRecorder().finish("HASH-FOREIGN", 0, new int[0]);
+    }
+
+    /** The T20 models: one hash computation of {@link HashGenerator.HashQuery} with a wrong result. */
+    private record Computation(String misconceptionId) implements BuggyModel {
+
+        @Override
+        public String topic() {
+            return "T20";
+        }
+
+        @Override
+        public Trace run(Object input) {
+            HashGenerator.HashQuery q = (HashGenerator.HashQuery) input;
+            boolean multiplication = "MULTIPLICATION_LOWER_BITS".equals(misconceptionId);
+            if (q.multiplication() != multiplication) {
+                return empty();
+            }
+            TraceRecorder rec = new TraceRecorder();
+            int[] initial = {q.key()};
+            TracedIntArray a = new TracedIntArray(initial, rec);
+            String id = multiplication ? MultiplicationHash.ID : DivisionHash.ID;
+            a.call(id, 0, 0);
+            a.setRegister(0, q.key());
+            if (multiplication) {
+                int r0 = MultiplicationHash.rawProduct(q.key(), q.s(), q.w());
+                rec.record(new Step.Note(MultiplicationHash.NOTE, q.key(), q.s(), q.w(), q.p(), r0,
+                        r0 & ((1 << q.p()) - 1)));
+            } else {
+                int h = "DIVISION_QUOTIENT".equals(misconceptionId) ? q.key() / q.m() : q.key() % q.m() + 1;
+                rec.record(new Step.Note(DivisionHash.NOTE, q.key(), q.m(), h));
+            }
+            a.ret(id, 0, 0);
+            return rec.finish(misconceptionId, 0, initial);
+        }
     }
 
     /** DIRECT_SHIFTED: every key lands one slot to the right (wrapping around). */

@@ -323,6 +323,7 @@ public final class ObjectBuggyModels {
             if (freeTail) {
                 if (free == ArrayObjects.NIL) {
                     setNext(x, ArrayObjects.NIL);
+                    a.setRegister(ArrayObjects.FREE, x);
                 } else {
                     int tail = free;
                     while (nextAt(tail) != ArrayObjects.NIL) {

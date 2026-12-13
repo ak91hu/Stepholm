@@ -3,8 +3,6 @@ package codeworld.learn;
 import codeworld.algo.heap.PriorityQueue;
 import codeworld.algo.heap.PriorityQueue.Op;
 import codeworld.algo.sort.HeapSort;
-import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.util.SeededRandom;
@@ -59,7 +57,7 @@ public final class PriorityQueueGenerator implements TaskGenerator {
     /** Hand-checked fallback bank: every scenario covers its documented case. */
     static final List<PriorityQueue.Scenario> FALLBACK = List.of(
             new PriorityQueue.Scenario(new int[] {9, 8, 5, 7, 6, 2, 4, 1, 3},
-                    List.of(new Op.Maximum(), new Op.IncreaseKey(8, 20), new Op.Maximum())),
+                    List.of(new Op.Maximum(), new Op.IncreaseKey(8, 20), new Op.ExtractMax())),
             new PriorityQueue.Scenario(new int[] {10, 9, 8, 7, 6, 5, 4},
                     List.of(new Op.Maximum(), new Op.IncreaseKey(3, 8), new Op.ExtractMax())),
             new PriorityQueue.Scenario(new int[] {7, 6, 5, 4, 3, 2, 1}, List.of(new Op.ExtractMax(),
@@ -129,15 +127,8 @@ public final class PriorityQueueGenerator implements TaskGenerator {
         if (callSites.size() != ops.size()) {
             return null;
         }
-        int cap = Math.max(1, d.decisions());
-        List<DecisionPoint> decisions = new ArrayList<>();
-        List<List<Choice>> choices = new ArrayList<>();
-        for (int k = 0; k < callSites.size() && decisions.size() < cap; k++) {
-            int stepIndex = callSites.get(k);
-            decisions.add(new DecisionPoint(stepIndex, DecisionKind.NEXT_STEP, 0, List.of(0)));
-            choices.add(List.of(new Choice(ref.step(stepIndex), null)));
-        }
-        if (decisions.isEmpty()) {
+        StepQuestions.Asked asked = StepQuestions.ask(ref, PriorityQueueBuggyModels.all(), scenario, seed, d.decisions());
+        if (asked == null) {
             return null;
         }
         Set<CaseId> coveredIds = new HashSet<>();
@@ -146,7 +137,8 @@ public final class PriorityQueueGenerator implements TaskGenerator {
         }
         double b = AdaptiveModel.difficulty(Stage.ENDLESS_PRACTICE, DecisionType.COMPARE_SHIFT_SWAP,
                 heap.length, N0, !must.isEmpty());
-        return new Task(topic(), seed, version(), scenario, ref, decisions, coveredIds, b, choices);
+        return new Task(topic(), seed, version(), scenario, ref, asked.decisions(), coveredIds, b,
+                asked.choices());
     }
 
     /** Draws a valid max-heap of n = 7–15 (distinct values when KEY_STAYS is forced). */

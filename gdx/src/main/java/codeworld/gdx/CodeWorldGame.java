@@ -1,17 +1,15 @@
 package codeworld.gdx;
 
-import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.hash.DoubleHashing;
 import codeworld.algo.list.SentinelList;
 import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.QuickSort;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
-import codeworld.algo.trace.TraceReplayer;
 import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
 import codeworld.content.LevelInput;
+import codeworld.content.Operations;
 import codeworld.curriculum.Sector;
 import codeworld.curriculum.Topic;
 import codeworld.audio.music.MusicData;
@@ -22,16 +20,14 @@ import codeworld.gdx.audio.GdxAudioDeviceMusicEngine;
 import codeworld.gdx.audio.MusicEngine;
 import codeworld.learn.CaseId;
 import codeworld.learn.Difficulty;
-import codeworld.learn.HashGenerator;
-import codeworld.learn.ListGenerator;
 import codeworld.learn.SelectGenerator;
+import codeworld.learn.GeneratorRegistry;
+import codeworld.learn.MasteryTracker;
 import codeworld.learn.Task;
 import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
-import codeworld.gdx.level.HashView;
-import codeworld.gdx.level.ListView;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
@@ -135,7 +131,12 @@ public class CodeWorldGame extends ApplicationAdapter {
             openViewProbe(probe.split("\\."));
             return;
         }
+        if (probe.startsWith("execute.") || probe.startsWith("challenge.") || probe.startsWith("predict.")) {
+            openPlayProbe(probe.split("\\."));
+            return;
+        }
         if (probe.startsWith("practice.")) {
+            unlockPractice();
             show(new PracticeScreen(this, probe.substring(9)));
             return;
         }
@@ -279,15 +280,8 @@ public class CodeWorldGame extends ApplicationAdapter {
                 break;
             }
             case "list-view": {
-                Task task = new ListGenerator().generate(LIST_VIEW_SEED, new Difficulty(5, 20, 8, false),
-                        Set.of(new CaseId("T15", "SINGLE_ELEMENT")));
-                Trace trace = task.reference();
-                Level probeLevel = new Level("T15-L1", Topic.T15, SentinelList.ID,
-                        new LevelInput.IntArray(trace.initial()), LIST_VIEW_SEED, List.of(Mode.WATCH));
-                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
-                        new LevelSession("T15-L1", trace, Mode.WATCH, LIST_VIEW_SEED), Mode.WATCH, true);
-                advanceListView(s);
-                show(s);
+                showStep(LevelCatalog.byId("T15-L1"), "LIST-INSERT",
+                        step -> step instanceof Step.WriteAt w && SentinelList.NEXT.equals(w.array()));
                 break;
             }
             case "workshop-plan": {
@@ -295,16 +289,7 @@ public class CodeWorldGame extends ApplicationAdapter {
                 break;
             }
             case "hash-view": {
-                HashGenerator gen = new HashGenerator("T22");
-                Task task = gen.generate(HASH_VIEW_SEED, new Difficulty(5, 20, 8, false),
-                        Set.of(new CaseId("T22", "BIG_STEP")));
-                Trace trace = task.reference();
-                Level probeLevel = new Level("T22-L1", Topic.T22, DoubleHashing.ID,
-                        new LevelInput.IntArray(trace.initial()), HASH_VIEW_SEED, List.of(Mode.WATCH));
-                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
-                        new LevelSession("T22-L1", trace, Mode.WATCH, HASH_VIEW_SEED), Mode.WATCH, true);
-                advanceHashView(s);
-                show(s);
+                showStep(LevelCatalog.byId("T21-L1"), "HASH-INSERT", step -> step instanceof Step.Write);
                 break;
             }
             default:
@@ -313,6 +298,43 @@ public class CodeWorldGame extends ApplicationAdapter {
     }
 
     /** Probe {@code view.<level>.<step>[.alt]}: any level after a step; {@code alt} shows its other view. */
+    /** {@code execute.<level>.<n>}, {@code challenge.<level>.<n>}: after n player steps; {@code predict.…}: question n. */
+    private void openPlayProbe(String[] parts) {
+        Level level = LevelCatalog.byId(parts[1]);
+        int n = Integer.parseInt(parts[2]);
+        if ("challenge".equals(parts[0])) {
+            ChallengeScreen c = new ChallengeScreen(this, level, true);
+            show(c);
+            for (int i = 0; i < n && c.session().state() != SessionState.FINISHED; i++) {
+                c.session().act(codeworld.game.PlayerAction.from(c.session().nextStep()));
+            }
+            return;
+        }
+        if ("execute".equals(parts[0])) {
+            ArrayLevelScreen s = new ArrayLevelScreen(this, level, Mode.EXECUTE, true);
+            show(s);
+            for (int i = 0; i < n && s.session().state() != SessionState.FINISHED; i++) {
+                s.session().act(codeworld.game.PlayerAction.from(s.session().nextStep()));
+            }
+            s.snap();
+            return;
+        }
+        ArrayLevelScreen s = new ArrayLevelScreen(this, level, Mode.PREDICT, true);
+        int[] left = {n};
+        s.fastForward(ss -> ss.state() == SessionState.AWAITING_PREDICTION && left[0]-- == 0);
+        show(s);
+    }
+
+    /** Opens every practice yard (probes only: they never write the player's save). */
+    void unlockPractice() {
+        for (String topic : GeneratorRegistry.sortingYard().topics()) {
+            MasteryTracker m = services.mastery(topic);
+            m.watchCompleted();
+            m.predictFinished(1, 1);
+            m.executeFinished(true, 0);
+        }
+    }
+
     private void openViewProbe(String[] parts) {
         ArrayLevelScreen s = new ArrayLevelScreen(this, LevelCatalog.byId(parts[1]), Mode.WATCH, true);
         s.session().seek(Math.min(Integer.parseInt(parts[2]), s.session().size()));
@@ -326,78 +348,22 @@ public class CodeWorldGame extends ApplicationAdapter {
     /** Fixed seed of the pq-view probe (a T12 generator task with repeated right moves). */
     private static final long PQ_VIEW_SEED = 20261212L;
 
-    /** Fixed seed of the list-view probe (a T15 generator task that hits the tail delete). */
-    private static final long LIST_VIEW_SEED = 20261507L;
-
-    /** Fixed seed of the hash-view probe (a T22 generator task with a wrapping landed insert). */
-    private static final long HASH_VIEW_SEED = 20262207L;
-
-    /**
-     * S4-08 probe set-up: just after the landing write of the first wrapping probe run, so the
-     * numbered probes, the wraparound leg, the h2 step and the freshly marked target bin are all
-     * on screen at once.
-     */
-    private static void advanceHashView(ArrayLevelScreen s) {
+    /** Shows the diagram of {@code level} right after the first {@code match} in an operation {@code proc}. */
+    private void showStep(Level level, String proc, java.util.function.Predicate<Step> match) {
+        ArrayLevelScreen s = new ArrayLevelScreen(this, level, Mode.WATCH, true);
         Trace trace = s.session().trace();
-        TraceReplayer replayer = new TraceReplayer(trace);
-        int target = trace.size();
-        for (int k = 1; k <= trace.size(); k++) {
-            List<HashView.Probe> run = HashView.probesOf(trace, k);
-            if (run.size() >= 2 && HashView.wrapped(run)
-                    && HashView.landingOf(trace, replayer.stateAt(k), k) >= 0) {
-                target = k;
-                break;
-            }
-        }
-        s.session().seek(target);
-        s.snap();
-    }
-
-    /**
-     * S4-07 probe set-up: just after the first pointer relink inside an operation frame whose
-     * slot is already on the chain, so the rewritten box carries the amber frame with the
-     * struck old value.
-     */
-    private static void advanceListView(ArrayLevelScreen s) {
-        Trace trace = s.session().trace();
-        TraceReplayer replayer = new TraceReplayer(trace);
-        int target = trace.size();
-        int depth = 0;
-        for (int k = 0; k < trace.size(); k++) {
-            Step step = trace.step(k);
-            if (step instanceof Step.Call) {
-                depth++;
-                continue;
-            }
-            if (step instanceof Step.Return) {
-                depth--;
-                continue;
-            }
-            if (depth < 2 || !(step instanceof Step.WriteAt)) {
-                continue;
-            }
-            Step.WriteAt w = (Step.WriteAt) step;
-            if (!SentinelList.NEXT.equals(w.array()) && !SentinelList.PREV.equals(w.array())) {
-                continue;
-            }
-            if (w.oldValue() == w.newValue()) {
-                continue;
-            }
-            boolean shown = false;
-            ArrayState probe = replayer.stateAt(k + 1);
-            for (ListView.Node n : ListView.nodesOf(probe, ListView.schemeFor("T15", probe))) {
-                if (n.slot() == w.index()) {
-                    shown = true;
-                    break;
+        for (Operations.Op op : Operations.of(trace)) {
+            for (int k = op.from(); k < op.to() && op.proc().equals(proc); k++) {
+                if (match.test(trace.step(k))) {
+                    s.session().seek(k + 1);
+                    s.snap();
+                    s.toggleView();
+                    show(s);
+                    return;
                 }
             }
-            if (shown) {
-                target = k + 1;
-                break;
-            }
         }
-        s.session().seek(target);
-        s.snap();
+        throw new IllegalStateException("No such step in " + level.id());
     }
 
     /**

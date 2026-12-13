@@ -4,8 +4,6 @@ import codeworld.algo.stack.ArrayQueue;
 import codeworld.algo.stack.ArrayStack;
 import codeworld.algo.stack.QueueOperation;
 import codeworld.algo.stack.StackOperation;
-import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.util.SeededRandom;
@@ -177,7 +175,8 @@ public final class StackQueueGenerator implements TaskGenerator {
         }
         ArrayStack.Scenario scenario = new ArrayStack.Scenario(ops);
         Trace ref = ArrayStack.run(cap, scenario, seed);
-        return finish(ref, scenario, ops.size(), cap, seed, d, must);
+        return finish(ref, scenario, new StackQueueBuggyModels.StackInput(cap, ops), ops.size(), cap,
+                seed, d, must);
     }
 
     Task tryBuildQueue(int cap, List<QueueOperation> ops, long seed, Difficulty d, Set<Case> must) {
@@ -186,11 +185,12 @@ public final class StackQueueGenerator implements TaskGenerator {
         }
         ArrayQueue.Scenario scenario = new ArrayQueue.Scenario(ops);
         Trace ref = ArrayQueue.run(cap, scenario, seed);
-        return finish(ref, scenario, ops.size(), cap, seed, d, must);
+        return finish(ref, scenario, new StackQueueBuggyModels.QueueInput(cap, ops), ops.size(), cap,
+                seed, d, must);
     }
 
-    private Task finish(Trace ref, Object input, int opCount, int cap, long seed, Difficulty d,
-            Set<Case> must) {
+    private Task finish(Trace ref, Object input, Object modelInput, int opCount, int cap, long seed,
+            Difficulty d, Set<Case> must) {
         Set<Case> covered = cases(ref);
         if (!covered.containsAll(must)) {
             return null;
@@ -199,15 +199,8 @@ public final class StackQueueGenerator implements TaskGenerator {
         if (callSites.size() != opCount) {
             return null;
         }
-        int allowed = Math.max(1, d.decisions());
-        List<DecisionPoint> decisions = new ArrayList<>();
-        List<List<Choice>> choices = new ArrayList<>();
-        for (int k = 0; k < callSites.size() && decisions.size() < allowed; k++) {
-            int stepIndex = callSites.get(k);
-            decisions.add(new DecisionPoint(stepIndex, DecisionKind.NEXT_STEP, 0, List.of(0)));
-            choices.add(List.of(new Choice(ref.step(stepIndex), null)));
-        }
-        if (decisions.isEmpty()) {
+        StepQuestions.Asked asked = StepQuestions.ask(ref, StackQueueBuggyModels.all(), modelInput, seed, d.decisions());
+        if (asked == null) {
             return null;
         }
         Set<CaseId> coveredIds = new HashSet<>();
@@ -216,7 +209,8 @@ public final class StackQueueGenerator implements TaskGenerator {
         }
         double b = AdaptiveModel.difficulty(Stage.ENDLESS_PRACTICE, DecisionType.INDEX_ADDRESS, cap,
                 N0, !must.isEmpty());
-        return new Task(topic(), seed, version(), input, ref, decisions, coveredIds, b, choices);
+        return new Task(topic(), seed, version(), input, ref, asked.decisions(), coveredIds, b,
+                asked.choices());
     }
 
     /**

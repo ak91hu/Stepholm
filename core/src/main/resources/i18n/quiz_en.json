@@ -702,16 +702,16 @@
       "id": "T14-Q3",
       "topic": "T14",
       "chapter": "Chapter 10",
-      "stem": "You enqueue five values into a queue of capacity five. Where does the tail point?",
+      "stem": "You enqueue five values into a queue of capacity five. You number the places from one. Where does the tail point?",
       "options": [
-        {"text": "5", "why": "Index 5 would be a sixth place: capacity five has no such slot."},
-        {"text": "4", "why": "4 holds the last arrival: the tail has already stepped past it."},
-        {"text": "0", "why": ""},
-        {"text": "1", "why": "1 holds the first arrival: the tail walks behind the last one."}
+        {"text": "6", "why": "There is no sixth place: with capacity five the fifth one is the last."},
+        {"text": "5", "why": "5 holds the last arrival: the tail has already moved on."},
+        {"text": "1", "why": ""},
+        {"text": "2", "why": "Only a sixth arrival would take the tail there, but the queue is full."}
       ],
       "correct": 2,
-      "explanation": "After five enqueues the tail wraps around: it steps from the last slot back to zero.",
-      "hint": "Where does the tail step after the last slot?",
+      "explanation": "The tail moves on after every arrival, and from the last place it wraps around to the first one.",
+      "hint": "Where does the tail step after the last place?",
       "author": "content-author",
       "reviewer": "pending"
     },
@@ -775,7 +775,7 @@
         {"text": "6", "why": "Cell 6 used to head the free list before the free: the freed cell jumps to the head."},
         {"text": "2", "why": ""},
         {"text": "1", "why": "Cell 1 holds 5: a busy cell takes no new key."},
-        {"text": "8", "why": "With eight cells there is no eighth cell for the lists: cells count from one."}
+        {"text": "8", "why": "Cell 8 sits at the very end of the free list: an allocation takes from the front."}
       ],
       "correct": 1,
       "explanation": "The freed second cell moves to the head of the free list: the allocate hands out that same cell.",
@@ -806,7 +806,7 @@
       "chapter": "Chapter 10",
       "stem": "In the single-array layout, list 1 holds ⟨1, 2, 3⟩ and list 2 holds ⟨4, 5⟩. Where does ⟨3⟩ sit in the main array?",
       "options": [
-        {"text": "3", "why": "Array cell 3 belongs to the second key: every key takes three array cells."},
+        {"text": "3", "why": "Array cell 3 is the key of the first cell: every cell takes three array cells."},
         {"text": "6", "why": "Array cell 6 belongs to the second cell: 3 sits in the third cell."},
         {"text": "9", "why": ""},
         {"text": "12", "why": "Array cell 12 would belong to a fourth cell: only five keys exist."}
@@ -841,7 +841,7 @@
       "stem": "In the same encoding, which node is the right sibling of the root?",
       "options": [
         {"text": "the second node", "why": "The second node is a child of the root, not its sibling."},
-        {"text": "the third node", "why": "The third node is also a child of the root: a sibling would point sideways."},
+        {"text": "the third node", "why": "The third node is also a child of the root: the root stands above it, not beside it."},
         {"text": "none (NIL)", "why": ""},
         {"text": "the first node", "why": "The first node is the root itself: it cannot be its own sibling."}
       ],
@@ -1008,15 +1008,15 @@
       "id": "T20-Q3",
       "topic": "T20",
       "chapter": "Chapter 11",
-      "stem": "The multiplication method works on key ⟨123⟩ (s = 77, w = 8, p = 3). Which slot takes the key?",
+      "stem": "The multiplication method works on key ⟨123⟩ (s = 159, w = 8, p = 3). Which slot takes the key?",
       "options": [
-        {"text": "3", "why": "3 would be the remainder of the middle product: the slot comes from the top bits."},
-        {"text": "5", "why": "5 would belong to the low bits of the product: the top bits decide."},
-        {"text": "0", "why": "Only a zero middle value would land in slot 0: that is not what comes out."},
-        {"text": "7", "why": ""}
+        {"text": "6", "why": "6 would be the first three bits if you dropped the leading zero: the topmost of the eight bits is zero."},
+        {"text": "5", "why": "5 is what the low three bits give: the top bits decide."},
+        {"text": "0", "why": "Only a product below thirty-two would land in slot 0: here it is larger."},
+        {"text": "3", "why": ""}
       ],
       "correct": 3,
-      "explanation": "The top three bits of the middle product are seven, so the key takes the seventh slot.",
+      "explanation": "The eight bits of the product are ⟨01100101⟩. Its top three bits are worth three, so slot 3 takes the key.",
       "hint": "The top p bits of the product give the slot: what are they here?",
       "author": "content-author",
       "reviewer": "pending"
@@ -1078,13 +1078,13 @@
       "chapter": "Chapter 11",
       "stem": "You insert key ⟨20⟩ into the seven-slot table. Which slot takes it?",
       "options": [
-        {"text": "6", "why": "6 is the home: 13 sits in it, so you walk on."},
-        {"text": "1", "why": "1 would only come up after this: 20 stops earlier."},
+        {"text": "6", "why": "6 is the home: key 6 sits in it, so you walk on."},
+        {"text": "1", "why": "Slot 1 holds 13, and the step of three does not even lead there."},
         {"text": "0", "why": "Slot 0 would come up with linear steps: here the step is three."},
         {"text": "5", "why": ""}
       ],
       "correct": 3,
-      "explanation": "The home of 20 is 6, and that is busy; the step of three leads to 5: the first empty slot.",
+      "explanation": "The home is slot 6, and from there you move by three: 6 and 2 are busy, 5 is the first empty slot.",
       "hint": "What are the home and the step, and what sits in the home?",
       "author": "content-author",
       "reviewer": "pending"
@@ -1114,7 +1114,7 @@
       "options": [
         {"text": "3", "why": "There is no end after three probes: the run circles the table."},
         {"text": "6", "why": "Six different slots are one short: the run touches all seven."},
-        {"text": "1", "why": "One slot would come out with a step of one: three carries you around."},
+        {"text": "1", "why": "A single slot would come out only with a step of zero: three carries you around."},
         {"text": "7", "why": ""}
       ],
       "correct": 3,

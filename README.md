@@ -27,6 +27,10 @@ a Raktárváros (T13–T17) és a Postahivatal (T18–T22) szektor 30 új szintt
 tévhit-magyarázatokkal és kvízzel. A Feladatműhely P03 Levélútvonalak,
 P05 Csomagszámok és P06 Rakodótér feladatokkal bővült.
 
+![Raktárváros: láncolt lista mutatókábelekkel](docs/visual/sprint-4/warehouse-scene.png)
+
+![Postahivatal: láncolt hasító táblázat](docs/visual/sprint-4/post-scene.png)
+
 ![Mutató-nézet (Raktárváros)](docs/visual/sprint-4/list-view.png)
 
 | Postahivatal-nézet | Postahivatal-nézet (angol) |
@@ -86,7 +90,8 @@ Windows alatt `gradlew.bat`. VisualProbe (képernyőkép n frame után, majd kil
 
 Kapcsolók: `--probe=<menu|sector-map|settings|level-watch|level-predict|level-feedback|level-correct|level-result|
 level-execute|growth-race|growth-order|growth-claims|growth-t01|practice-yard|workshop-plan|heap-view|merge-view|
-challenge|pq-view|list-view|hash-view>`,
+challenge|pq-view|list-view|hash-view>`, továbbá `smoke` (minden pálya végigjátszása érintéssel),
+`view.<pálya>.<lépés>[.alt]`, `predict.<pálya>.<kérdés>`, `execute.<pálya>.<lépés>`, `practice.<téma>`,
 `--out=<png>` (a projektgyökérhez képest), `--frames=<n>` (alapértelmezés 30), `--lang=<hu|en>`, `--pseudo`
 (pszeudo-lokalizáció). A probe a képpel együtt `<png>.contrast.json`-t ír: minden szövegfutam kontrasztja a
 valódi (szöveg nélkül renderelt) háttéren, a küszöb 4,5 : 1 (nagy szövegnél 3 : 1).

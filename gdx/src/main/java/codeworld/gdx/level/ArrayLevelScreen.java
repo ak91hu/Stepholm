@@ -10,7 +10,11 @@ import codeworld.algo.trace.Step;
 import codeworld.algo.trace.TraceReplayer;
 import codeworld.content.CodeTrack;
 import codeworld.content.Level;
+import codeworld.content.LevelCatalog;
 import codeworld.content.Narration;
+import codeworld.content.Operations;
+import codeworld.content.StructureText;
+import codeworld.curriculum.Topic;
 import codeworld.game.LevelResult;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
@@ -22,6 +26,7 @@ import codeworld.gdx.CodeWorldGame;
 import codeworld.gdx.Haptics;
 import codeworld.learn.AdaptiveEngine;
 import codeworld.learn.GeneratorRegistry;
+import codeworld.learn.Structures;
 import codeworld.learn.TopicMastery;
 import codeworld.puzzle.PuzzleDefinition;
 import codeworld.puzzle.Puzzles;
@@ -63,6 +68,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     /** Whether the topic has an abstract diagram besides the photographic scene. */
     private final boolean hasDiagram;
     private boolean sceneView;
+    /** Whether the topic is a data structure (T13–T22) with its own diagram and tap targets. */
+    private final boolean structure;
+    private final boolean hasScene;
+    private final List<Operations.Op> operations;
+    /** First position shown: the initial content of T13–T17 is already in place. */
+    private final int start;
     private final Hud hud;
     private final ValueMapping mapping;
     private final RecursionTree recursion;
@@ -107,7 +118,6 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private float dragY;
     private boolean dragging;
     private final List<Rect> tabRects = new ArrayList<>();
-    private final List<Rect> digitRects = new ArrayList<>();
     private Rect undoRect;
     private Rect cardCloseRect;
 
@@ -135,9 +145,17 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 !probe && mode != Mode.EXECUTE, this);
         execute = mode == Mode.EXECUTE;
         String topic = level.topic().name();
-        hasDiagram = topic.compareTo("T04") >= 0 && topic.compareTo("T12") <= 0
-                || topic.compareTo("T14") >= 0 && topic.compareTo("T22") <= 0;
-        sceneView = !hasDiagram || !execute && startsInScene(topic);
+        structure = StructureView.covers(topic);
+        hasDiagram = topic.compareTo("T04") >= 0 && topic.compareTo("T22") <= 0;
+        hasScene = structure ? StructureScene.fits(session.trace())
+                : !"T09".equals(topic) || session.trace().initial().length <= BucketStripView.PADS;
+        sceneView = !hasDiagram || !execute && hasScene && startsInScene(topic);
+        operations = structure ? Operations.of(session.trace()) : List.of();
+        start = structure && !execute && SidingLayout.warehouse(topic) ? Structures.setupEnd(session.trace()) : 0;
+        if (start > 0) {
+            session.seek(start);
+            player.snap();
+        }
         if ("T04".equals(topic)) {
             recursion = RecursionTree.of(player.session().trace(), "MERGE-SORT");
         } else if ("T06".equals(topic)) {
@@ -151,12 +169,13 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     /** Topics whose photographic scene shows the whole data structure on its own. */
     private static boolean startsInScene(String topic) {
-        return "T04".equals(topic) || "T09".equals(topic) || SidingLayout.dispatch(topic);
+        return "T04".equals(topic) || "T09".equals(topic) || SidingLayout.dispatch(topic)
+                || StructureView.covers(topic) && !"T17".equals(topic) && !"T20".equals(topic);
     }
 
     /** Switches between the abstract diagram and the photographic scene. */
     public void toggleView() {
-        if (hasDiagram && !execute) {
+        if (hasDiagram && hasScene && !execute) {
             sceneView = !sceneView;
             services.play("ui_click");
         }
@@ -222,7 +241,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 if (execute) {
                     return executeTouchDown(tmp.x, tmp.y);
                 }
-                if (hasDiagram && inside(tmp.x, tmp.y, VIEW_SWITCH)) {
+                if (hasDiagram && hasScene && inside(tmp.x, tmp.y, VIEW_SWITCH)) {
                     toggleView();
                     return true;
                 }
@@ -442,6 +461,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private List<ExecuteMapper.Tap> cursorSpots() {
         ArrayState st = state();
         List<ExecuteMapper.Tap> out = new ArrayList<>();
+        if (structure) {
+            for (StructureView.Cell c : StructureView.cells(level.algorithmId(), st)) {
+                out.add(new ExecuteMapper.Tap(c.array(), c.index()));
+            }
+            return out;
+        }
         for (int i = 0; i < st.size(); i++) {
             out.add(new ExecuteMapper.Tap(ArrayState.MAIN, i));
         }
@@ -473,6 +498,14 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     /** Cell tapped at design point: main strip, aux strips, then bucket pads. */
     private ExecuteMapper.Tap tapAt(float x, float y) {
         ArrayState st = state();
+        if (structure) {
+            for (StructureView.Cell c : StructureView.cells(level.algorithmId(), st)) {
+                if (inside(x, y, c.rect().grow(2))) {
+                    return new ExecuteMapper.Tap(c.array(), c.index());
+                }
+            }
+            return null;
+        }
         for (int c = 0; c < st.size(); c++) {
             if (inside(x, y, Hud.stripCell(st.size(), c))) {
                 return new ExecuteMapper.Tap(ArrayState.MAIN, c);
@@ -487,7 +520,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 }
             }
         }
-        int[] hit = BucketStripView.padHit(bucketPanel(), x, y);
+        int[] hit = BucketStripView.padHit(bucketPanel(), st.bucketCount(), x, y);
         if (hit != null) {
             int len = st.bucket(hit[0]).length;
             if (len == 0) {
@@ -606,7 +639,13 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         if (keycode == Input.Keys.SPACE) {
             toggleCursorTap();
-            tryAct();
+            if (!structure) {
+                tryAct();
+            }
+            return true;
+        }
+        if (keycode == Input.Keys.N && padNil()) {
+            type(DigitPad.NIL);
             return true;
         }
         if (keycode == Input.Keys.ENTER || keycode == Input.Keys.NUMPAD_ENTER) {
@@ -616,21 +655,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             return true;
         }
         if (keycode == Input.Keys.BACKSPACE || keycode == Input.Keys.DEL) {
-            if (typed.length() > 0) {
-                typed.setLength(typed.length() - 1);
-                services.play("ui_hover");
-            } else if (!taps.isEmpty()) {
-                taps.clear();
-                services.play("ui_back");
-            }
+            type(DigitPad.DELETE);
             return true;
         }
         int digit = digitOf(keycode);
         if (digit >= 0) {
-            if (typed.length() < 4) {
-                typed.append(digit);
-                services.play("ui_click");
-            }
+            type(Integer.toString(digit));
             return true;
         }
         return false;
@@ -653,8 +683,57 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         syncCursor();
         ExecuteMapper.Tap tap = spots.get(cursorPanel);
-        taps = ExecuteMapper.toggle(taps, tap);
+        select(tap);
         services.play("ui_click");
+    }
+
+    /** Selects a cell: two cells make a move, but a data structure other than the sorted set writes one. */
+    private void select(ExecuteMapper.Tap tap) {
+        if (structure && level.topic() != Topic.T13) {
+            taps = taps.contains(tap) ? new ArrayList<>() : new ArrayList<>(List.of(tap));
+        } else {
+            taps = ExecuteMapper.toggle(taps, tap);
+        }
+    }
+
+    /** Whether the selected step needs a typed value (the watcher panel becomes a digit pad). */
+    boolean padShown() {
+        LevelSession s = session();
+        return s.state() == SessionState.AWAITING_ACTION
+                && (structure ? padNil() : s.nextStep() instanceof Step.WriteAt);
+    }
+
+    /** Whether the cells of the level hold pointers, which can be NIL. */
+    boolean padNil() {
+        return structure && links(level.topic());
+    }
+
+    /** Topics whose cells hold pointers. */
+    static boolean links(Topic topic) {
+        return topic == Topic.T15 || topic == Topic.T16 || topic == Topic.T17 || topic == Topic.T19;
+    }
+
+    /** Confirm button of the watcher panel when there is nothing to type. */
+    static Rect confirmSpot() {
+        return new Rect(Hud.WATCH.x() + 92, Hud.WATCH.y() + 14, 76, 76);
+    }
+
+    private void type(String key) {
+        if (DigitPad.DELETE.equals(key) && typed.length() == 0) {
+            if (!taps.isEmpty()) {
+                taps.clear();
+                services.play("ui_back");
+            }
+            return;
+        }
+        DigitPad.type(typed, key);
+        services.play(DigitPad.DELETE.equals(key) ? "ui_hover" : "ui_click");
+    }
+
+    private void confirm() {
+        if (!tryAct() && !taps.isEmpty()) {
+            services.play("ui_error");
+        }
     }
 
     private void cycleMode() {
@@ -683,11 +762,19 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             }
             return true;
         }
-        for (int i = 0; i < digitRects.size(); i++) {
-            if (inside(x, y, digitRects.get(i))) {
-                pressDigit(i);
+        if (padShown()) {
+            String key = DigitPad.hit(padNil(), x, y);
+            if (DigitPad.CONFIRM.equals(key)) {
+                confirm();
                 return true;
             }
+            if (key != null) {
+                type(key);
+                return true;
+            }
+        } else if (inside(x, y, confirmSpot())) {
+            confirm();
+            return true;
         }
         if (undoRect != null && inside(x, y, undoRect)) {
             executeUndo();
@@ -703,7 +790,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         ExecuteMapper.Tap tap = tapAt(x, y);
         if (tap != null) {
-            taps = ExecuteMapper.toggle(taps, tap);
+            select(tap);
             syncCursorTo(tap);
             dragFrom = tap;
             dragX = x;
@@ -798,31 +885,6 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         game.showLevel(level, next);
     }
 
-    /** Digit pad buttons: 1–9, 0, backspace, confirm. */
-    private void pressDigit(int i) {
-        if (i < 10) {
-            int digit = (i + 1) % 10;
-            if (typed.length() < 4) {
-                typed.append(digit);
-                services.play("ui_click");
-            }
-            return;
-        }
-        if (i == 10) {
-            if (typed.length() > 0) {
-                typed.setLength(typed.length() - 1);
-                services.play("ui_hover");
-            } else if (!taps.isEmpty()) {
-                taps.clear();
-                services.play("ui_back");
-            }
-            return;
-        }
-        if (!tryAct() && !taps.isEmpty()) {
-            services.play("ui_error");
-        }
-    }
-
     private void executeUndo() {
         if (!execCanUndo) {
             services.play("ui_error");
@@ -852,8 +914,10 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             return false;
         }
         Step expected = s.nextStep();
-        Integer typedValue = typed.length() == 0 ? null : Integer.parseInt(typed.toString());
-        PlayerAction action = ExecuteMapper.actionFor(expected, taps, typedValue, s.current());
+        Integer typedValue = DigitPad.value(typed, level.algorithmId());
+        PlayerAction action = structure
+                ? ExecuteMapper.structureAction(level.algorithmId(), taps, typedValue, s.current())
+                : ExecuteMapper.actionFor(expected, taps, typedValue, s.current());
         if (action == null) {
             return false;
         }
@@ -954,6 +1018,9 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             }
         } else {
             services.mastery(topic).predictFinished(result.correct(), result.asked());
+            if (!LevelCatalog.executable(level.topic()) && result.errors() == 0 && result.hints() == 0) {
+                services.mastery(topic).masteredWithoutExecute();
+            }
             if (result.stars() >= 3) {
                 services.buzz(Haptics.Effect.STARS);
             } else if (result.stars() >= 1) {
@@ -1017,11 +1084,15 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         if (!execute) {
             hud.watcher(code.at(k), v);
         }
-        hud.strip(v, "T09".equals(level.topic().name()));
+        if (structure) {
+            hud.operations(operations, k);
+        } else {
+            hud.strip(v, "T09".equals(level.topic().name()));
+        }
         if (!sceneView) {
             extraViews(s);
         }
-        if (hasDiagram && !execute) {
+        if (hasDiagram && hasScene && !execute) {
             viewSwitch();
         }
         if (execute) {
@@ -1076,25 +1147,24 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     }
 
     /**
-     * Abstract sorting views of the T04–T12 chapters (S2-07, S3-05), pointer views of T14–T17
-     * (S4-07) and hash views of T18–T22 (S4-08): the heap tree, the recursion tree, the L/R/C/B
-     * lanes, the ten buckets, the dispatcher call tree with the rank display, the node boxes
-     * with the memory strip and the post-office bins with chains and probe runs — every one
-     * refreshed from the trace state, never from the scene.
+     * Abstract views of the T04–T12 chapters (S2-07, S3-05) and of the data structures T13–T22
+     * ({@link StructureView}): every one refreshed from the trace state, never from the scene.
      */
     private void extraViews(LevelSession s) {
         String topic = level.topic().name();
         boolean sorting = "T04".equals(topic) || "T05".equals(topic) || "T06".equals(topic)
                 || "T07".equals(topic) || "T08".equals(topic) || "T09".equals(topic)
                 || "T10".equals(topic) || "T11".equals(topic) || "T12".equals(topic);
-        boolean pointers = "T14".equals(topic) || "T15".equals(topic) || "T16".equals(topic)
-                || "T17".equals(topic);
-        boolean hashing = topic.compareTo("T18") >= 0 && topic.compareTo("T22") <= 0;
-        if (!sorting && !pointers && !hashing) {
+        if (!sorting && !structure) {
             return;
         }
         ArrayState st = state();
         int k = s.position();
+        if (structure) {
+            hud.panel(StructureView.PANEL);
+            StructureView.draw(services, draw, s.trace(), k, st, false);
+            return;
+        }
         Step last = k > 0 ? s.lastStep() : null;
         StepFocus.Focus focus = StepFocus.of(last);
         int swapA = -1;
@@ -1155,21 +1225,6 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 DispatcherView.drawSelect(services, draw, Hud.EXTRA_TREE, Hud.EXTRA_AUX, recursion,
                         s.trace(), st, k);
                 break;
-            case "T14":
-            case "T15":
-            case "T16":
-            case "T17":
-                hud.panel(Hud.EXTRA);
-                ListView.draw(services, draw, Hud.EXTRA, st, ListView.schemeFor(topic, st), last);
-                break;
-            case "T18":
-            case "T19":
-            case "T20":
-            case "T21":
-            case "T22":
-                hud.panel(Hud.EXTRA);
-                HashView.draw(services, draw, Hud.EXTRA, st, HashView.modeOf(st), s.trace(), k);
-                break;
         }
     }
 
@@ -1203,8 +1258,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     }
 
     /** Cell rectangle of a tap, or null for unknown arrays. */
-    private Rect tapRect(ExecuteMapper.Tap tap) {
+    Rect tapRect(ExecuteMapper.Tap tap) {
         ArrayState st = state();
+        if (structure) {
+            return StructureView.cell(level.algorithmId(), st, tap.array(), tap.index());
+        }
         if (ArrayState.MAIN.equals(tap.array())) {
             if (tap.index() < 0 || tap.index() >= st.size()) {
                 return null;
@@ -1229,12 +1287,13 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             } catch (NumberFormatException e) {
                 return null;
             }
-            if (bucket < 0 || bucket >= BucketStripView.PADS) {
+            if (bucket < 0 || bucket >= st.bucketCount()) {
                 return null;
             }
-            float col = bucketPanel().w() / BucketStripView.PADS;
+            float col = bucketPanel().w() / BucketStripView.pads(st.bucketCount());
             float head = BucketStripView.headY(bucketPanel());
-            float y = head - 34 - tap.index() * BucketStripView.ROW_H;
+            int row = Math.max(0, st.bucket(bucket).length - 1 - tap.index()); // the newest key is on top
+            float y = head - 34 - row * BucketStripView.ROW_H;
             return new Rect(bucketPanel().x() + bucket * col + 3, y - 20, col - 6, 24);
         }
         return null;
@@ -1265,7 +1324,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             ExecuteMapper.Tap cursor = spots.get(cursorPanel);
             Rect r = tapRect(cursor);
             if (r != null) {
-                draw.ring(r.cx(), r.cy(), Math.max(r.w(), r.h()) / 2 + 7, 3f, p.signal);
+                if (structure) {
+                    draw.roundFrame(r.x() - 3, r.y() - 3, r.w() + 6, r.h() + 6, 9, 2f, p.info);
+                } else {
+                    draw.ring(r.cx(), r.cy(), Math.max(r.w(), r.h()) / 2 + 7, 3f, p.signal);
+                }
             }
         }
         if (dragging && dragFrom != null) {
@@ -1282,6 +1345,9 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     /** Short cell name of a tap: A[3], L[1], B[2][0] (no words, needs no i18n key). */
     private String tapLabel(ExecuteMapper.Tap tap) {
+        if (structure) {
+            return StructureText.cell(msg(), level.algorithmId(), state(), tap.array(), tap.index());
+        }
         return tap.array() + "[" + services.msg().number(Narration.index(tap.array(), tap.index())) + "]";
     }
 
@@ -1337,14 +1403,14 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             boolean lockedTab = practiceTab ? !practiceUnlocked()
                     : workshopTab ? false : m == Mode.EXECUTE && !executeUnlocked();
             if (lockedTab) {
-                locked.add(new Rect(t.x() + 24 - 10, t.cy() - 10, 20, 20));
+                locked.add(new Rect(t.cx(), t.top() - 20, 20, 20));
             }
-            surfaces.button(draw.batch, t.x() + 24, t.cy(), 40,
+            surfaces.button(draw.batch, t.cx(), t.top() - 20, 38,
                     !practiceTab && !workshopTab && m == mode ? "hover" : lockedTab ? "disabled" : "normal", 1f);
             String label = practiceTab ? msg().get("hud.lab.practice")
                     : workshopTab ? msg().get("hud.lab.workshop") : msg().get("mode." + m.name() + ".name");
-            draw.boxText(services.small, label, t.x() + 52, t.top() - 6, t.w() - 60, t.h() - 12,
-                    lockedTab ? p.textSecondary : p.text, Align.left);
+            draw.fitText(services.small, label, t.x() - 3, t.y() + 21, t.w() + 6,
+                    lockedTab ? p.textSecondary : m != null && m == mode ? p.signal : p.text, Align.center);
         }
         if (!locked.isEmpty()) {
             draw.batch.end();
@@ -1411,48 +1477,27 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
     }
 
-    /** Watch panel in EXECUTE: digit pad for WriteAt, else undo and the selection. */
+    /** Watch panel in EXECUTE: digit pad for a typed value, else undo, confirm and the selection. */
     private void executeWatch(LevelSession s) {
         Rect r = Hud.WATCH;
         Palette p = services.palette;
-        digitRects.clear();
         undoRect = null;
-        boolean needDigits = s.state() == SessionState.AWAITING_ACTION && s.nextStep() instanceof Step.WriteAt;
-        draw.batch.end();
-        draw.beginShapes();
-        draw.endShapes();
-        draw.batch.begin();
-        if (needDigits) {
-            String[] keys = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "←", "✓"};
-            float cw = r.w() / 4;
-            float rh = r.h() / 3;
-            for (int i = 0; i < 12; i++) {
-                Rect b = new Rect(r.x() + (i % 4) * cw + 2, r.top() - (i / 4 + 1) * rh + 2, cw - 4, rh - 4);
-                digitRects.add(b);
-                float size = Math.min(cw, rh) - 12;
-                surfaces.button(draw.batch, b.cx(), b.cy(), size, "normal", 1f);
-                draw.batch.end();
-                draw.beginShapes();
-                draw.shapes.setColor(0.05f, 0.06f, 0.08f, 0.92f);
-                draw.shapes.circle(b.cx(), b.cy(), size * 0.3f, 20);
-                draw.endShapes();
-                draw.batch.begin();
-                draw.text(services.small, keys[i], b.cx() - size * 0.3f, b.cy() + 8, size * 0.6f, p.text,
-                        Align.center);
-            }
+        if (padShown()) {
+            DigitPad.draw(services, draw, surfaces, padNil());
         } else {
-            Rect b = new Rect(r.x() + 24, r.y() + 34, 96, 88);
+            Rect b = new Rect(r.x() + 12, r.y() + 14, 76, 76);
             undoRect = b;
-            surfaces.button(draw.batch, b.cx(), b.cy(), 76, execCanUndo ? "normal" : "disabled", 1f);
+            surfaces.button(draw.batch, b.cx(), b.cy(), 72, execCanUndo ? "normal" : "disabled", 1f);
             draw.text(services.heading, "U", b.x(), b.cy() + 13, b.w(),
                     execCanUndo ? p.text : p.textSecondary, Align.center);
-            float x = b.right() + 12;
-            draw.boxText(services.small, selectionText(), x, r.top() - 30, r.right() - x - 8, 90,
-                    p.text, Align.left);
-            if (typed.length() > 0) {
-                draw.text(services.heading, typed.toString(), x, r.y() + 40, r.right() - x - 8, p.signal,
-                        Align.left);
-            }
+            Rect ok = confirmSpot();
+            surfaces.button(draw.batch, ok.cx(), ok.cy(), 72, taps.isEmpty() ? "disabled" : "hover", 1f);
+            draw.batch.end();
+            draw.beginShapes();
+            draw.marker(MarkKind.PLACED, ok.cx(), ok.cy(), 24, taps.isEmpty() ? p.textSecondary : p.text);
+            draw.endShapes();
+            draw.batch.begin();
+            draw.fitText(services.small, selectionText(), r.x() + 16, r.top() - 16, r.w() - 32, p.text, Align.left);
         }
     }
 
@@ -1490,13 +1535,15 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         if (execVerdict != null) {
             title = execVerdict.misconception() == null ? msg().get("feedback.title.wrong")
                     : msg().get(execVerdict.misconception().titleKey());
-            explanation = msg().format(execVerdict.explanationKey(), executeArgs(execVerdict.explanationKey()));
+            String key = Narration.feedbackKey(execVerdict.explanationKey(), state());
+            title = key.startsWith("buggy.") ? msg().get(key.replace(".explain", ".title")) : title;
+            explanation = msg().format(key, executeArgs(key));
         } else {
             title = msg().get("feedback.title.wrong");
             explanation = "";
         }
         y -= draw.boxText(services.heading, title, x, y, tw, 52, p.ink, Align.left) + 16;
-        if (execExpectedType != null) {
+        if (execExpectedType != null && !structure) {
             String kind = msg().get("execute.wrong." + execExpectedType.getSimpleName());
             y -= draw.boxText(services.body,
                     msg().get("feedback.right") + ": " + kind, x, y, tw, 76, p.ink, Align.left) + 10;
@@ -1514,7 +1561,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         Rect r = Hud.SIDE;
         Palette p = services.palette;
         float top = drawTabs(r, true);
-        Narration.Line line = s.lastStep() == null ? Narration.start(s.trace().algorithmId())
+        Narration.Line line = s.lastStep() == null || s.position() == start ? Narration.start(s.trace().algorithmId())
                 : Narration.of(s.lastStep(), replayer.stateAt(s.position() - 1));
         Map<String, Object> args = new HashMap<>(line.args());
         if (s.lastStep() instanceof Step.Call || s.lastStep() instanceof Step.Return) {
@@ -1550,7 +1597,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         float qh;
         float markY = 0;
         if (confirmed) {
-            String fb = msg().format(s.lastVerdict().explanationKey(),
+            String fb = msg().format(Narration.feedbackKey(s.lastVerdict().explanationKey(), st),
                     Narration.feedbackArgs(set.decision(), st, s.lastVerdict().explanationKey()));
             float tw = r.w() - 68 - CONFIRM_INDENT;
             BitmapFont f = draw.height(services.heading, fb, tw) <= 90 ? services.heading : services.body;
@@ -1571,7 +1618,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         float hintH = hint == null ? 0 : Math.min(76, draw.height(services.small, hint, r.w() - 68)) + 12;
         float bottom = r.y() + 22 + hintH;
         float rowH = Math.min(80, (gTop - bottom - (rows - 1) * 10) / rows);
-        float colW = (gw - (cols - 1) * 12) / cols;
+        float colW = Math.min((gw - (cols - 1) * 12) / cols, surfaces.maxWidth(Surfaces.PLAQUE));
         int correct = set.correctIndex();
         for (int i = 0; i < n; i++) {
             int c = i % cols;
@@ -1622,8 +1669,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             draw.batch.begin();
             draw.text(badge, Integer.toString(i + 1), bx - digitW / 2, digitY, digitW,
                     dim ? p.textSecondary : p.text, Align.center);
-            Narration.Line ol = Narration.option(opts.get(i), set.decision().kind(), st, next);
-            String text = msg().format(ol.key(), ol.args());
+            String text = optionText(set, opts.get(i), st, next);
             float tx = o.x() + 16 + btn;
             float tw = o.right() - tx - (feedback ? 48 : 14);
             BitmapFont f = draw.height(services.body, text, tw) <= o.h() - 8 ? services.body : services.small;
@@ -1641,6 +1687,16 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         if (hint != null) {
             draw.boxText(services.small, hint, r.x() + 34, r.y() + 10 + hintH, r.w() - 68, hintH - 12, p.info, Align.left);
         }
+    }
+
+    /** Text of one answer: a step in textbook notation, or the words of the question kind. */
+    private String optionText(PredictionSet set, PredictionSet.Option option, ArrayState st, Step next) {
+        Step step = set.stepOf(option);
+        if (step != null) {
+            return PracticeCard.stepText(msg(), level.topic().name(), st, step);
+        }
+        Narration.Line line = Narration.option(option, set.decision().kind(), st, next);
+        return msg().format(line.key(), line.args());
     }
 
     /** S07: the misconception on a paper card — its name, chosen ✕ vs correct ✓, the explanation. */
@@ -1662,10 +1718,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         y -= draw.boxText(services.heading, title, x, y, tw, 52, p.ink, Align.left) + 16;
         PredictionSet set = player.lastSet();
         ArrayState st = state();
-        Narration.Line a = Narration.option(set.options().get(player.chosen()), set.decision().kind(), st, player.lastNext());
-        Narration.Line b = Narration.option(set.options().get(set.correctIndex()), set.decision().kind(), st, player.lastNext());
-        String chosen = msg().format(a.key(), a.args());
-        String right = msg().format(b.key(), b.args());
+        String chosen = optionText(set, set.options().get(player.chosen()), st, player.lastNext());
+        String right = optionText(set, set.options().get(set.correctIndex()), st, player.lastNext());
         float half = (tw - 16) / 2;
         float rowTop = y;
         draw.fitText(services.small, msg().get("feedback.chosen"), x + 30, rowTop, half - 30, p.inkSecondary, Align.left);

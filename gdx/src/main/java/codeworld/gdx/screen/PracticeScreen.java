@@ -8,6 +8,7 @@ import codeworld.algo.trace.RecursionTree;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.TraceReplayer;
 import codeworld.content.Narration;
+import codeworld.content.Operations;
 import codeworld.game.PracticeSession;
 import codeworld.game.StepJudge;
 import codeworld.gdx.CodeWorldGame;
@@ -20,7 +21,6 @@ import codeworld.gdx.level.HeapTreeView;
 import codeworld.algo.sort.HeapSort;
 import codeworld.gdx.level.Hud;
 import codeworld.gdx.level.Motion;
-import codeworld.gdx.level.Motion;
 import codeworld.gdx.level.PracticeCard;
 import codeworld.gdx.level.PracticeModel;
 import codeworld.gdx.level.RecursionLayout;
@@ -28,6 +28,7 @@ import codeworld.gdx.level.RecursionTreeView;
 import codeworld.gdx.level.Rect;
 import codeworld.gdx.level.SidingLayout;
 import codeworld.gdx.level.StepFocus;
+import codeworld.gdx.level.StructureView;
 import codeworld.gdx.level.ValueMapping;
 import codeworld.gdx.level.WorldView;
 import codeworld.gdx.ui.Palette;
@@ -344,6 +345,7 @@ public final class PracticeScreen extends BaseScreen {
         renderWorld(() -> world.drawWorld(draw.batch, frame));
         presentWorld();
         draw.batch.end();
+        boolean structure = StructureView.covers(topic);
         boolean scene = view.size() > 0 && ("T03".equals(topic) || SidingLayout.dispatch(topic));
         if (scene) {
             world.drawMarks(frame);
@@ -358,7 +360,11 @@ public final class PracticeScreen extends BaseScreen {
         drawInfo();
         if (view.size() > 0) {
             surfaces.glass(draw.batch, Hud.STRIP.x(), Hud.STRIP.y(), Hud.STRIP.w(), Hud.STRIP.h(), false, 1f);
-            hud.strip(view, "T09".equals(topic));
+            if (structure) {
+                hud.operations(Operations.of(task.reference()), position);
+            } else {
+                hud.strip(view, "T09".equals(topic));
+            }
         }
         hud.panel(COVER);
         drawCover();
@@ -413,14 +419,14 @@ public final class PracticeScreen extends BaseScreen {
             if (covered.length() > 0) {
                 covered.append(" · ");
             }
-            covered.append(id.name());
+            covered.append(msg().get("case." + id.name()));
         }
         StringBuilder missing = new StringBuilder();
         for (CaseId id : PracticeModel.missingMandatory(topic, mastery.covered())) {
             if (missing.length() > 0) {
                 missing.append(" · ");
             }
-            missing.append(id.name());
+            missing.append(msg().get("case." + id.name()));
         }
         float y = r.top() - 26;
         if (covered.length() > 0) {
@@ -435,6 +441,11 @@ public final class PracticeScreen extends BaseScreen {
 
     private void drawExtra(ArrayState st) {
         int k = position;
+        if (StructureView.covers(topic)) {
+            hud.panel(StructureView.PANEL);
+            StructureView.draw(services, draw, task.reference(), k, st, false);
+            return;
+        }
         Step last = k > 0 ? task.reference().step(k - 1) : null;
         StepFocus.Focus focus = StepFocus.of(last);
         int swapA = -1;

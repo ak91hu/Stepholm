@@ -64,13 +64,13 @@ class ExecuteMapperTest {
     @Test
     void mainArrayMoves() {
         ArrayState st = state(5, 2, 4, 6, 1, 3);
-        assertThat(ExecuteMapper.actionFor(new Step.Write(2, 2, 5), List.of(a(2)), null, st))
+        assertThat(ExecuteMapper.actionFor(new Step.Write(2, 4, 2), List.of(a(2)), null, st))
                 .isEqualTo(new PlayerAction.Write(2, 2));
         assertThat(ExecuteMapper.actionFor(new Step.Load(0, 3, 6), List.of(a(3)), null, st))
                 .isEqualTo(new PlayerAction.Load(0, 3));
         assertThat(ExecuteMapper.actionFor(new Step.Store(1, 0, 2, 5), List.of(a(1)), null, st))
                 .isEqualTo(new PlayerAction.Store(1, 0));
-        assertThat(ExecuteMapper.actionFor(new Step.Write(2, 2, 5), List.of(), null, st)).isNull();
+        assertThat(ExecuteMapper.actionFor(new Step.Write(2, 4, 2), List.of(), null, st)).isNull();
     }
 
     @Test
@@ -153,10 +153,10 @@ class ExecuteMapperTest {
         assertThat(Hud.stripCell(6, 2)).isEqualTo(cell);
         Rect lane = AuxStripView.cellRect(Hud.EXTRA_AUX, 4, 1, 56f, 20f, 14f);
         assertThat(lane.w()).isGreaterThanOrEqualTo(AuxStripView.MIN_CELL - 4);
-        int[] hit = BucketStripView.padHit(Hud.EXTRA, Hud.EXTRA.x() + 3 * Hud.EXTRA.w() / 10f,
+        int[] hit = BucketStripView.padHit(Hud.EXTRA, 10, Hud.EXTRA.x() + 3 * Hud.EXTRA.w() / 10f,
                 BucketStripView.headY(Hud.EXTRA) - 40);
         assertThat(hit).isEqualTo(new int[] {3, 0});
-        assertThat(BucketStripView.padHit(Hud.EXTRA, -10, 300)).isNull();
+        assertThat(BucketStripView.padHit(Hud.EXTRA, 10, -10, 300)).isNull();
     }
 
     /** 200 seeds: the highlight never contains a cell the player did not tap. */

@@ -26,9 +26,12 @@ public final class SetBuggyModels {
     private SetBuggyModels() {
     }
 
-    /** Both models in story order (append, prepend). */
+    /** What a model does differently. */
+    private enum Change { APPEND, PREPEND, GAP }
+
+    /** The models in story order (append, prepend, delete without closing the gap). */
     public static List<BuggyModel> all() {
-        return List.of(new AppendSet(), new PrependSet());
+        return List.of(new AppendSet(), new PrependSet(), new GapSet());
     }
 
     /** The models of one topic ({@code T13}), in story order. */
@@ -64,7 +67,7 @@ public final class SetBuggyModels {
 
         @Override
         public Trace run(Object input) {
-            return runScenario((SortedArraySet.Scenario) input, true);
+            return runScenario((SortedArraySet.Scenario) input, Change.APPEND);
         }
     }
 
@@ -82,15 +85,30 @@ public final class SetBuggyModels {
 
         @Override
         public Trace run(Object input) {
-            return runScenario((SortedArraySet.Scenario) input, false);
+            return runScenario((SortedArraySet.Scenario) input, Change.PREPEND);
         }
     }
 
-    /**
-     * Runs the scenario like {@link SortedArraySet} except INSERT: {@code append} lands at
-     * the end, otherwise at the front; no scan, no shifts except the prepended block.
-     */
-    static Trace runScenario(SortedArraySet.Scenario input, boolean append) {
+    /** SET_DELETE_GAP: DELETE only drops the size, the later keys stay where they are. */
+    static final class GapSet implements BuggyModel {
+        @Override
+        public String misconceptionId() {
+            return "SET_DELETE_GAP";
+        }
+
+        @Override
+        public String topic() {
+            return "T13";
+        }
+
+        @Override
+        public Trace run(Object input) {
+            return runScenario((SortedArraySet.Scenario) input, Change.GAP);
+        }
+    }
+
+    /** Runs the scenario like {@link SortedArraySet} with the one {@code change}. */
+    private static Trace runScenario(SortedArraySet.Scenario input, Change change) {
         int[] keys = sortedDistinct(input.keys());
         int inserts = 0;
         for (Operation op : input.ops()) {
@@ -102,7 +120,7 @@ public final class SetBuggyModels {
         TraceRecorder rec = new TraceRecorder();
         TracedIntArray a = new TracedIntArray(padded, rec);
         a.call(SortedArraySet.ID, 0, padded.length - 1);
-        Runner set = new Runner(a, rec, keys.length, append);
+        Runner set = new Runner(a, rec, keys.length, change);
         for (Operation op : input.ops()) {
             set.execute(op);
         }
@@ -127,14 +145,14 @@ public final class SetBuggyModels {
     private static final class Runner {
         private final TracedIntArray a;
         private final TraceRecorder rec;
-        private final boolean append;
+        private final Change change;
         private int size;
 
-        Runner(TracedIntArray a, TraceRecorder rec, int size, boolean append) {
+        Runner(TracedIntArray a, TraceRecorder rec, int size, Change change) {
             this.a = a;
             this.rec = rec;
             this.size = size;
-            this.append = append;
+            this.change = change;
             a.setRegister(SortedArraySet.SIZE, size);
         }
 
@@ -176,12 +194,10 @@ public final class SetBuggyModels {
                 a.ret(DynamicSet.INSERT, 0, r);
                 return;
             }
-            int landing = append ? size : 0;
+            int landing = change == Change.GAP ? pos : change == Change.APPEND ? size : 0;
             rec.decision(DecisionKind.INSERT_POSITION, landing, range(0, size));
-            if (!append) {
-                for (int j = size - 1; j >= 0; j--) {
-                    a.copy(ArrayState.MAIN, j, ArrayState.MAIN, j + 1);
-                }
+            for (int j = size - 1; j >= landing; j--) {
+                a.copy(ArrayState.MAIN, j, ArrayState.MAIN, j + 1);
             }
             a.set(landing, key);
             a.setRegister(SortedArraySet.SIZE, size + 1);
@@ -200,7 +216,7 @@ public final class SetBuggyModels {
                 a.ret(DynamicSet.DELETE, 0, r);
                 return;
             }
-            for (int j = pos + 1; j < size; j++) {
+            for (int j = pos + 1; j < size && change != Change.GAP; j++) {
                 a.copy(ArrayState.MAIN, j, ArrayState.MAIN, j - 1);
             }
             a.setRegister(SortedArraySet.SIZE, size - 1);

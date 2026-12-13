@@ -12,8 +12,6 @@ import codeworld.algo.hash.MultiplicationHash;
 import codeworld.algo.hash.OpenAddressTable;
 import codeworld.algo.hash.QuadraticProbing;
 import codeworld.algo.set.Operation;
-import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
 import java.util.ArrayList;
@@ -58,19 +56,7 @@ class HashGeneratorTest {
             assertThat(new TraceReplayer(ref).stateAt(ref.size()).sameContent(ref.finalState())).isTrue();
             assertThat(HashGenerator.cases(t.input(), ref)).isEqualTo(casesOf(t));
             assertThat(new TreeSet<>(currentSet(t))).isEqualTo(new TreeSet<>(finalSet(t)));
-            int calls = HashGenerator.opCount(t.input());
-            int expectedDecisions = topic.equals("T20") ? 1 : Math.min(Math.max(1, d.decisions()), calls);
-            assertThat(t.decisions()).hasSize(expectedDecisions).hasSameSizeAs(t.choices());
-            for (int k = 0; k < t.decisions().size(); k++) {
-                DecisionPoint dp = t.decisions().get(k);
-                assertThat(dp.kind()).isEqualTo(DecisionKind.NEXT_STEP);
-                assertThat(dp.correctAnswer()).isZero();
-                assertThat(dp.candidates()).containsExactly(0);
-                assertThat(t.choices().get(k)).hasSize(1);
-                assertThat(t.choices().get(k).get(0).correct()).isTrue();
-                assertThat(t.choices().get(k).get(0).misconceptionId()).isNull();
-                assertThat(t.choices().get(k).get(0).step()).isEqualTo(ref.step(dp.stepIndex()));
-            }
+            StepQuestionAssert.assertRealQuestions(t, 3);
             assertThat(t.b()).isEqualTo(expectedB(topic, t, false));
             checkEnvelope(topic, t);
             if (seed % 1000 == 0) {

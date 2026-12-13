@@ -1,15 +1,12 @@
 package codeworld.learn;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import codeworld.algo.set.DynamicSet;
 import codeworld.algo.set.Operation;
 import codeworld.algo.set.OperationCard;
 import codeworld.algo.set.SortedArraySet;
 import codeworld.algo.trace.ArrayState;
-import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
@@ -51,18 +48,7 @@ class DynamicSetGeneratorTest {
             assertThat(Arrays.copyOf(ref.finalValues(), ref.finalState().register(SortedArraySet.SIZE)))
                     .containsExactly(expected);
             assertThat(casesOf(in)).isEqualTo(t.covered());
-            assertThat(t.decisions()).hasSize(3).hasSameSizeAs(t.choices());
-            for (int k = 0; k < t.decisions().size(); k++) {
-                DecisionPoint dp = t.decisions().get(k);
-                assertThat(dp.kind()).isEqualTo(DecisionKind.NEXT_STEP);
-                assertThat(dp.correctAnswer()).isZero();
-                assertThat(dp.candidates()).containsExactly(0);
-                assertThat(t.choices().get(k)).hasSize(1);
-                assertThat(t.choices().get(k).get(0).correct()).isTrue();
-                assertThat(t.choices().get(k).get(0).misconceptionId()).isNull();
-                assertThat(t.choices().get(k).get(0).step()).isEqualTo(ref.step(dp.stepIndex()));
-                assertThat(ref.step(dp.stepIndex())).isInstanceOf(Step.Call.class);
-            }
+            StepQuestionAssert.assertRealQuestions(t, 3);
             assertThat(t.b()).isEqualTo(-0.7 + 0.25 * (in.keys().length - DynamicSetGenerator.N0));
             if (seed % 1000 == 0) {
                 Task again = gen.generate(seed, d, Set.of());

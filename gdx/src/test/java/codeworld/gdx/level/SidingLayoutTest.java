@@ -14,7 +14,7 @@ class SidingLayoutTest {
 
     private static final Path ASSETS = Path.of("..", "assets");
     private static final List<String> TOPICS = List.of("T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09",
-            "T10", "T11", "T12");
+            "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22");
 
     private static String text(String path) throws IOException {
         return Files.readString(ASSETS.resolve(path), StandardCharsets.UTF_8);
@@ -34,6 +34,10 @@ class SidingLayoutTest {
         assertThat(SidingLayout.prefixFor("T04")).isEqualTo("rail_sort");
         assertThat(SidingLayout.prefixFor("T06")).isEqualTo("rail_game");
         assertThat(SidingLayout.prefixFor("T10")).isEqualTo("dispatch");
+        assertThat(SidingLayout.prefixFor("T13")).isEqualTo("warehouse");
+        assertThat(SidingLayout.prefixFor("T17")).isEqualTo("warehouse");
+        assertThat(SidingLayout.prefixFor("T18")).isEqualTo("post");
+        assertThat(SidingLayout.prefixFor("T22")).isEqualTo("post");
     }
 
     /** What a topic plays on lies in the free band between the HUD rows. */
@@ -59,6 +63,11 @@ class SidingLayoutTest {
         List<float[]> cards = PlateLayout.points(text(SidingLayout.anchorsJson("T12", 3)), SidingLayout.frameFor("T12"),
                 "slots", "card");
         assertThat(cards).hasSize(15).allSatisfy(p -> assertThat(p[1]).isBetween(Hud.STRIP.top(), Hud.CODE.y()));
+        for (String topic : List.of("T15", "T21")) {
+            List<float[]> spots = PlateLayout.points(text(SidingLayout.anchorsJson(topic, 3)),
+                    SidingLayout.frameFor(topic), "slots", topic.equals("T15") ? "key_label" : "opening");
+            assertThat(spots).hasSize(13).allSatisfy(p -> assertThat(p[1]).isBetween(Hud.STRIP.top(), Hud.CODE.y()));
+        }
     }
 
     @Test

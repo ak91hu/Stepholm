@@ -46,6 +46,16 @@ public final class MasteryTracker {
         }
     }
 
+    /**
+     * A flawless prediction run in a topic that has nothing to execute (T01, T02, T18, T20): it stands for
+     * the flawless execution of the other topics, otherwise everything built on them stays locked.
+     */
+    public void masteredWithoutExecute() {
+        if (level >= 2) {
+            raise(3);
+        }
+    }
+
     public void cover(Set<CaseId> cases) {
         covered.addAll(cases);
     }

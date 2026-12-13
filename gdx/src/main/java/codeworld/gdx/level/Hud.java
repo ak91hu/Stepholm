@@ -6,6 +6,7 @@ import codeworld.algo.trace.MarkKind;
 import codeworld.content.CodeTrack;
 import codeworld.content.Level;
 import codeworld.content.Narration;
+import codeworld.content.Operations;
 import codeworld.curriculum.Sector;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
@@ -257,6 +258,34 @@ public final class Hud {
 
     private String name(CodeTrack.Var var) {
         return var.name().startsWith("var.") ? msg().get(var.name()) : var.name();
+    }
+
+    /** The operations around the running one, in the strip panel: one done, the current, the next two. */
+    public void operations(List<Operations.Op> ops, int k) {
+        Rect r = STRIP;
+        int now = 0;
+        while (now < ops.size() - 1 && k >= ops.get(now).to()) {
+            now++;
+        }
+        boolean finished = k >= ops.get(ops.size() - 1).to();
+        String count = (now + 1) + " / " + ops.size();
+        draw.text(services.small, count, r.right() - 150, r.top() - 14, 124, p.textSecondary, Align.right);
+        draw.fitText(services.small, msg().get("hud.ops"), r.x() + 26, r.top() - 14, 300, p.text, Align.left);
+        int first = Math.max(0, Math.min(now - 1, ops.size() - 4));
+        for (int i = first; i < Math.min(ops.size(), first + 4); i++) {
+            Operations.Op op = ops.get(i);
+            float y = r.top() - 44 - (i - first) * 27;
+            boolean current = i == now && !finished;
+            if (current) {
+                draw.batch.end();
+                draw.beginShapes();
+                draw.roundRect(r.x() + 18, y - 23, r.w() - 36, 28, 6, tmp.set(p.signal.r, p.signal.g, p.signal.b, 0.26f));
+                draw.endShapes();
+                draw.batch.begin();
+            }
+            String text = procedureName(msg(), op.proc()) + (op.key() == null ? "" : "  " + msg().number(op.key()));
+            draw.fitText(services.small, text, r.x() + 30, y, r.w() - 60, current ? p.text : p.textSecondary, Align.left);
+        }
     }
 
     /** Cell rectangle of main-array cell {@code c} (used for drawing and tap hit-testing). */

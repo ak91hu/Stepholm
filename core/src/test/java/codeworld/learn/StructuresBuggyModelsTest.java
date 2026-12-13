@@ -45,6 +45,7 @@ class StructuresBuggyModelsTest {
     private static final Map<String, Class<? extends Step>> EXPECTED = Map.ofEntries(
             Map.entry("SET_APPEND", Step.Write.class),
             Map.entry("SET_PREPEND", Step.Copy.class),
+            Map.entry("SET_DELETE_GAP", Step.SetRegister.class),
             Map.entry("STACK_OVERWRITE", Step.Note.class),
             Map.entry("STACK_CLEAR_ON_POP", Step.Write.class),
             Map.entry("QUEUE_OVERWRITE", Step.SetRegister.class),
@@ -451,13 +452,13 @@ class StructuresBuggyModelsTest {
                 ids.add(m.misconceptionId());
             }
         }
-        assertThat(ids).containsExactly("SET_APPEND", "SET_PREPEND", "STACK_OVERWRITE",
+        assertThat(ids).containsExactly("SET_APPEND", "SET_PREPEND", "SET_DELETE_GAP", "STACK_OVERWRITE",
                 "STACK_CLEAR_ON_POP", "QUEUE_OVERWRITE", "QUEUE_CLEAR_ON_DEQUEUE",
                 "LIST_REVERSED_RELINK", "LIST_INSERT_TAIL", "OBJECT_ALLOC_TAIL",
                 "OBJECT_FREE_APPEND", "LCRS_SWAPPED", "LCRS_REVERSED", "DIRECT_SHIFTED",
                 "DIRECT_PROBE", "CHAIN_SHIFTED", "CHAIN_TAIL", "LINEAR_OVERSHOOT",
                 "QUADRATIC_LINEAR", "DOUBLE_LINEAR_STEP", "DOUBLE_DOUBLE_STEP");
-        assertThat(SetBuggyModels.forTopic("T13")).hasSize(2);
+        assertThat(SetBuggyModels.forTopic("T13")).hasSize(3);
         assertThat(SetBuggyModels.forTopic("T14")).isEmpty();
         assertThat(StackQueueBuggyModels.forTopic("T14")).hasSize(4);
         assertThat(ListBuggyModels.forTopic("T15")).hasSize(2);
@@ -465,7 +466,7 @@ class StructuresBuggyModelsTest {
         assertThat(TreeBuggyModels.forTopic("T17")).hasSize(2);
         assertThat(HashBuggyModels.forTopic("T18")).hasSize(2);
         assertThat(HashBuggyModels.forTopic("T19")).hasSize(2);
-        assertThat(HashBuggyModels.forTopic("T20")).isEmpty();
+        assertThat(HashBuggyModels.forTopic("T20")).hasSize(3);
         assertThat(HashBuggyModels.forTopic("T21")).hasSize(2);
         assertThat(HashBuggyModels.forTopic("T22")).hasSize(2);
         for (String topic : TOPICS) {
@@ -675,7 +676,7 @@ class StructuresBuggyModelsTest {
     void decoysAreRealBuggySteps() {
         Map<String, Object> inputs = new LinkedHashMap<>();
         inputs.put("T13", new SortedArraySet.Scenario(new int[] {3, 7, 12, 18, 21, 26, 33, 41},
-                List.of(new Operation.Insert(13), new Operation.Insert(25), new Operation.Minimum())));
+                List.of(new Operation.Insert(13), new Operation.Insert(25), new Operation.Delete(7))));
         inputs.put("T14", new StackQueueBuggyModels.StackInput(6,
                 List.of(new StackOperation.Push(4), new StackOperation.Push(1),
                         new StackOperation.Pop(), new StackOperation.Push(7))));
@@ -796,7 +797,7 @@ class StructuresBuggyModelsTest {
                 continue;
             }
             int at = -1;
-            for (int p = 0; p < ref.size(); p++) {
+            for (int p = Structures.setupEnd(ref); p < ref.size(); p++) {
                 if (level.executable().contains(ref.step(p).getClass()) && !action.matches(ref.step(p))) {
                     at = p;
                     break;
