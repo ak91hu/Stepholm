@@ -2,6 +2,7 @@ package codeworld.gdx;
 
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
+import codeworld.algo.hash.DoubleHashing;
 import codeworld.algo.list.SentinelList;
 import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.QuickSort;
@@ -21,6 +22,7 @@ import codeworld.gdx.audio.GdxAudioDeviceMusicEngine;
 import codeworld.gdx.audio.MusicEngine;
 import codeworld.learn.CaseId;
 import codeworld.learn.Difficulty;
+import codeworld.learn.HashGenerator;
 import codeworld.learn.ListGenerator;
 import codeworld.learn.SelectGenerator;
 import codeworld.learn.Task;
@@ -28,6 +30,7 @@ import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
+import codeworld.gdx.level.HashView;
 import codeworld.gdx.level.ListView;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
@@ -291,6 +294,19 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(new WorkshopScreen(this, "P01"));
                 break;
             }
+            case "hash-view": {
+                HashGenerator gen = new HashGenerator("T22");
+                Task task = gen.generate(HASH_VIEW_SEED, new Difficulty(5, 20, 8, false),
+                        Set.of(new CaseId("T22", "BIG_STEP")));
+                Trace trace = task.reference();
+                Level probeLevel = new Level("T22-L1", Topic.T22, DoubleHashing.ID,
+                        new LevelInput.IntArray(trace.initial()), HASH_VIEW_SEED, List.of(Mode.WATCH));
+                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
+                        new LevelSession("T22-L1", trace, Mode.WATCH, HASH_VIEW_SEED), Mode.WATCH, true);
+                advanceHashView(s);
+                show(s);
+                break;
+            }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }
@@ -312,6 +328,30 @@ public class CodeWorldGame extends ApplicationAdapter {
 
     /** Fixed seed of the list-view probe (a T15 generator task that hits the tail delete). */
     private static final long LIST_VIEW_SEED = 20261507L;
+
+    /** Fixed seed of the hash-view probe (a T22 generator task with a wrapping landed insert). */
+    private static final long HASH_VIEW_SEED = 20262207L;
+
+    /**
+     * S4-08 probe set-up: just after the landing write of the first wrapping probe run, so the
+     * numbered probes, the wraparound leg, the h2 step and the freshly marked target bin are all
+     * on screen at once.
+     */
+    private static void advanceHashView(ArrayLevelScreen s) {
+        Trace trace = s.session().trace();
+        TraceReplayer replayer = new TraceReplayer(trace);
+        int target = trace.size();
+        for (int k = 1; k <= trace.size(); k++) {
+            List<HashView.Probe> run = HashView.probesOf(trace, k);
+            if (run.size() >= 2 && HashView.wrapped(run)
+                    && HashView.landingOf(trace, replayer.stateAt(k), k) >= 0) {
+                target = k;
+                break;
+            }
+        }
+        s.session().seek(target);
+        s.snap();
+    }
 
     /**
      * S4-07 probe set-up: just after the first pointer relink inside an operation frame whose
