@@ -5,7 +5,7 @@ Aktuális sprint: 4 – "Raktárváros és Postahivatal: alapvető adatszerkezet
 
 | Story | Cím | Agent | Státusz | Megjegyzés |
 |-------|-----|-------|---------|------------|
-| S4-01 | Dinamikus halmaz interfész és műveletkártyák | algo-engineer | IN_PROGRESS | subagent ses_d91fce7 |
+| S4-01 | Dinamikus halmaz interfész és műveletkártyák | algo-engineer | DONE | 811 + 5 teszt zöld; T13 → ENGINE (regiszter, MANDATORY, LADDERS, GeneratorRegistry) |
 | S4-02 | Verem és sor tömbben (körkörös sor, túl-/alulcsordulás) | algo-engineer | TODO | függ: S4-01 |
 | S4-03 | Kétirányú láncolt lista őrszemmel: LIST-SEARCH, LIST-INSERT, LIST-DELETE | algo-engineer | TODO | függ: S4-01 |
 | S4-04 | Objektumok tömbös ábrázolása: több- és egytömbös, ALLOCATE-OBJECT, FREE-OBJECT | algo-engineer | TODO | függ: S4-03 |

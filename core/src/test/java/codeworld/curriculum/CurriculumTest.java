@@ -70,7 +70,7 @@ class CurriculumTest {
     }
 
     @Test
-    void registryDeclaresT01ToT12Coverage() {
+    void registryDeclaresT01ToT13Coverage() {
         CoverageRegistry r = CoverageRegistry.current();
         assertThat(r.level(Topic.T03)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(r.entry(Topic.T03).evidence().levelIds()).containsExactly("T03-L1", "T03-L2", "T03-L3");
@@ -131,9 +131,18 @@ class CurriculumTest {
         assertThat(t12.generatorClass()).isEqualTo("codeworld.learn.SelectGenerator");
         assertThat(t12.generatorTestClass()).isEqualTo("codeworld.learn.SelectGeneratorTest");
         assertThat(t12.executeLevelIds()).containsExactly("T12-L1", "T12-L2", "T12-L3");
+        Evidence t13 = r.entry(Topic.T13).evidence();
+        assertThat(r.level(Topic.T13)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(t13.algorithmClass()).isEqualTo("codeworld.algo.set.SortedArraySet");
+        assertThat(t13.testClasses()).containsExactlyInAnyOrder("codeworld.algo.set.DynamicSetTest",
+                "codeworld.learn.DynamicSetGeneratorTest");
+        assertThat(t13.levelIds()).isEmpty();
+        assertThat(t13.generatorClass()).isEqualTo("codeworld.learn.DynamicSetGenerator");
+        assertThat(t13.generatorTestClass()).isEqualTo("codeworld.learn.DynamicSetGeneratorTest");
+        assertThat(t13.executeLevelIds()).isEmpty();
         for (Topic t : Topic.values()) {
             if (t != Topic.T03 && t != Topic.T01 && t != Topic.T02 && t != Topic.T10 && t != Topic.T11
-                    && t != Topic.T12 && !engines.containsKey(t)) {
+                    && t != Topic.T12 && t != Topic.T13 && !engines.containsKey(t)) {
                 assertThat(r.level(t)).isEqualTo(CoverageLevel.NONE);
             }
         }
@@ -164,7 +173,7 @@ class CurriculumTest {
         assertThat(md).contains("szintek: T04-L1, T04-L2, T04-L3");
         assertThat(md).contains("szintek: T09-L1, T09-L2, T09-L3");
         assertThat(md).contains("| T10 |").contains("COMPLETE");
-        assertThat(md).contains("| T47 |").contains("- NONE: 35").contains("- ENGINE: 0")
+        assertThat(md).contains("| T47 |").contains("- NONE: 34").contains("- ENGINE: 1")
                 .contains("- COMPLETE: 12");
         Path out = dir.resolve("sub/coverage.md");
         WriteCoverageReport.main(new String[] {out.toString()});

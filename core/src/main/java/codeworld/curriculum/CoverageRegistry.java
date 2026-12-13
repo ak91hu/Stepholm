@@ -88,6 +88,13 @@ public final class CoverageRegistry {
                 List.of("T12-L1", "T12-L2", "T12-L3"),
                 "codeworld.learn.SelectGenerator", "codeworld.learn.SelectGeneratorTest",
                 List.of("T12-L1", "T12-L2", "T12-L3"))));
+        map.put(Topic.T13, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.set.SortedArraySet",
+                List.of("codeworld.algo.set.DynamicSetTest",
+                        "codeworld.learn.DynamicSetGeneratorTest"),
+                List.of(),
+                "codeworld.learn.DynamicSetGenerator", "codeworld.learn.DynamicSetGeneratorTest",
+                List.of())));
         return new CoverageRegistry(map);
     }
 

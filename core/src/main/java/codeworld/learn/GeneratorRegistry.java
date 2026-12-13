@@ -25,13 +25,13 @@ public final class GeneratorRegistry {
         this.generators = Map.copyOf(m);
     }
 
-    /** Registry with the generators of the sorting yard and the dispatcher (T01–T12). */
+    /** Registry with the generators of the sorting yard, the dispatcher and the warehouse (T01–T13). */
     public static GeneratorRegistry sortingYard() {
         return new GeneratorRegistry(List.of(new EfficiencyGenerator(), new AsymptoticGenerator(),
                 new InsertionSortGenerator(), new MergeSortGenerator(), new HeapSortGenerator(),
                 new QuickSortGenerator(), new CountingSortGenerator(), new RadixSortGenerator(),
                 new BucketSortGenerator(), new PriorityQueueGenerator(), new MinMaxGenerator(),
-                new SelectGenerator()));
+                new SelectGenerator(), new DynamicSetGenerator()));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -65,6 +65,7 @@ public final class GeneratorRegistry {
             case "T06":
             case "T10":
             case "T11":
+            case "T13":
                 return DecisionType.COMPARE_SHIFT_SWAP;
             case "T02":
                 return DecisionType.CASE_IDENTIFICATION;
