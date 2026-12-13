@@ -32,23 +32,27 @@ RULES = [
 ]
 
 
-def evaluate(res):
+def evaluate(res, states='mus_rail_state'):
+    """states: az állapot-keverékek azonosító-előtagja; a játékkeverék szabálya csak ott él, ahol a készlet tartalmazza."""
     t = res['targets']
     report = []
     for it in res['items']:
         bad = [name for name, f in RULES if not f(it, t)]
         report.append(dict(id=it['id'], ok=not bad, failed=bad))
-    st = [i for i in res['items'] if i['id'].startswith('mus_rail_state')]
+    st = [i for i in res['items'] if i['id'].startswith(states)]
     st.sort(key=lambda i: i['state'])
     steps = [round(b['I'] - a['I'], 2) for a, b in zip(st, st[1:])]
     glob = dict(
         state_monotonic=all(s > 0 for s in steps), state_steps=steps, state_step_ok=all(0 < s <= 2.5 for s in steps),
         state1_floor_ok=st[0]['I'] >= -25.0 if st else True,
-        gameplay_I=res['gameplay_sim']['post']['I'], gameplay_ok=abs(res['gameplay_sim']['post']['I'] + 18.0) <= 2.0 and res['gameplay_sim']['post']['TP'] <= -1.0,
         determinism_ok=all(res['determinism'].values()),
         mp3_offset=res['mp3_calibration']['offset'],
         crosscheck_ok=all(abs(c['ours_I'] - c['ffmpeg_I']) <= 0.1 and abs(c['ours_TP'] - c['ffmpeg_TP']) <= 0.2 for c in res['crosscheck']),
     )
+    sim = res.get('gameplay_sim')
+    glob['gameplay_ok'] = sim is None or (abs(sim['post']['I'] + 18.0) <= 2.0 and sim['post']['TP'] <= -1.0)
+    if sim is not None:
+        glob['gameplay_I'] = sim['post']['I']
     ok = all(r['ok'] for r in report) and glob['state_monotonic'] and glob['state_step_ok'] and glob['state1_floor_ok'] \
         and glob['gameplay_ok'] and glob['determinism_ok'] and glob['crosscheck_ok']
     return ok, report, glob

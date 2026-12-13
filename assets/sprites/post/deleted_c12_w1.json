@@ -26,5 +26,6 @@
  "params": {
   "kind": "deleted",
   "comp": 12
- }
+ },
+ "develop": 0.6
 }

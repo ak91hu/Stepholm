@@ -2,6 +2,8 @@
 
 Generálta: `tools/art/gate/gate_s2s4.py` (spec 9.2), a `tools/art/build_all.py` kombinált S2–S4-renderjéből. Mérés: `gate/metrics.py`, 1600 × 900-as 16:9 nézet, égbolt = a render alfa-maszkja. Küszöbök: levágás < 0,5 %, fekete < 10 %, mikrorészlet p10 ≥ 15 és medián ≥ 50 a referencia-fényű 2–3. állapotban és a diorámán (1., 4., 5.: tájékoztató).
 
+Az „előhívva” jelölésű képek a `tools/art/develop.py` árnyékgörbéjével készültek a render PNG-mesteréből (0033-as döntés); a sorok a görbe utáni mérések (`gate/metrics.py`).
+
 ## Raktárváros
 
 | Plate | Állapot | Ablak / égbolt | Mikrorészlet p10 | Medián | Levágás % | Fekete % | Mikrorészlet | Tónus | Eredmény |
@@ -9,7 +11,7 @@ Generálta: `tools/art/gate/gate_s2s4.py` (spec 9.2), a `tools/art/build_all.py`
 | `warehouse_w1` | 1 Hajnal | 32 / 0 | 23.2 | 75.7 | 0.000 | 5.101 | tájékoztató (teljesül) | OK | PASS |
 | `warehouse_w2` | 2 Reggel | 32 / 0 | 127.7 | 243.8 | 0.001 | 0.881 | OK | OK | PASS |
 | `warehouse_w3` | 3 Nappali üzem | 32 / 0 | 207.0 | 367.0 | 0.155 | 1.615 | OK | OK | PASS |
-| `warehouse_w4` | 4 Esti műszak | 32 / 0 | 122.6 | 178.9 | 0.151 | 12.795 | tájékoztató (teljesül) | FAIL | FAIL |
+| `warehouse_w4` (előhívva) | 4 Esti műszak | 32 / 0 | 113.1 | 164.1 | 0.152 | 4.495 | tájékoztató (teljesül) | OK | PASS |
 | `warehouse_w5` | 5 Éjszakai teljes üzem | 32 / 0 | 132.9 | 315.9 | 0.151 | 8.136 | tájékoztató (teljesül) | OK | PASS |
 
 | Ellenőrzés | Eredmény |
@@ -33,10 +35,10 @@ Renderidők (i5-8250U, 8 szál, Cycles CPU, OIDN; plate 3200 × 1440, 40 minta; 
 
 | Plate | Állapot | Ablak / égbolt | Mikrorészlet p10 | Medián | Levágás % | Fekete % | Mikrorészlet | Tónus | Eredmény |
 |---|---|---|---|---|---|---|---|---|---|
-| `post_w1` | 1 Hajnal | 32 / 0 | 11.9 | 42.9 | 0.000 | 22.849 | tájékoztató (alatta) | FAIL | FAIL |
+| `post_w1` (előhívva) | 1 Hajnal | 32 / 0 | 45.2 | 142.0 | 0.000 | 2.947 | tájékoztató (teljesül) | OK | PASS |
 | `post_w2` | 2 Reggel | 32 / 0 | 19.1 | 63.9 | 0.000 | 8.995 | OK | OK | PASS |
 | `post_w3` | 3 Nappali üzem | 32 / 0 | 52.8 | 186.5 | 0.000 | 8.277 | OK | OK | PASS |
-| `post_w4` | 4 Esti műszak | 32 / 0 | 9.9 | 33.1 | 0.000 | 30.597 | tájékoztató (alatta) | FAIL | FAIL |
+| `post_w4` (előhívva) | 4 Esti műszak | 32 / 0 | 39.0 | 113.6 | 0.000 | 4.062 | tájékoztató (teljesül) | OK | PASS |
 | `post_w5` | 5 Éjszakai teljes üzem | 32 / 0 | 58.9 | 210.4 | 0.000 | 7.473 | tájékoztató (teljesül) | OK | PASS |
 
 | Ellenőrzés | Eredmény |

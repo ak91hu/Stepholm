@@ -20,6 +20,5 @@ Aktuális sprint: 4 – "Raktárváros és Postahivatal: alapvető adatszerkezet
 Státuszok: TODO, IN_PROGRESS, DONE, BLOCKED (ok a megjegyzésben). A story-k a táblázat sorrendjében (függőségi sorrend) készülnek.
 
 Megjegyzések:
-- Sprint 2 és 3: minden story kész, review: `docs/sprints/S2-review.md`, `S3-review.md`; követelményeiket a kumulatív `sprintGate -Psprint=4` ellenőrzi. A specifikáció szerinti átnézés és a nyitott pontok: `docs/decisions/0032-spec-review-s1-s4.md`.
-- S4 art: a `docs/art/gate-S4.md` FAIL; a `warehouse_w4`, `post_w1`, `post_w4` plate túl sötét, újra kell renderelni (külön folyamat). A gdx-nézetek a meglévő plate-ekkel + `rail_game` fallbackkal készülnek.
+- Sprint 2 és 3: minden story kész, review: `docs/sprints/S2-review.md`, `S3-review.md`; követelményeiket a kumulatív `sprintGate -Psprint=4` ellenőrzi. A specifikáció szerinti átnézés és a nyitott pontok: `docs/decisions/0032-spec-review-s1-s4.md`, `0033-open-points-s1-s4.md`.
 - A Sprint 1 lezárva: tag `sprint-1`, review: `docs/sprints/S1-review.md`.

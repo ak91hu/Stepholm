@@ -2,7 +2,6 @@
  {
   "id": "mus_rail_L0",
   "file_android": "audio/android/mus_rail_L0.ogg",
-  "file_web": "audio/web/mus_rail_L0.mp3",
   "samples": 4006957,
   "source": "synth",
   "generator": "tools/audio@e20d868",
@@ -16,13 +15,11 @@
    "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
   },
   "sha256_pcm16": "28c20fcb46ef67f4b6a778d62ba565b037e67251a10c8eb8504219fef8ac3b62",
-  "sha256_android": "0d5d60f260f968b904f6ecf7fd8f144cb246a9b043709a5905cb78b3013ca4a2",
-  "sha256_web": "d8dada07c5bcb484d999af4db003e1d29be1dbe535ba06b12999979bfe704e75"
+  "sha256_android": "0d5d60f260f968b904f6ecf7fd8f144cb246a9b043709a5905cb78b3013ca4a2"
  },
  {
   "id": "mus_rail_L1",
   "file_android": "audio/android/mus_rail_L1.ogg",
-  "file_web": "audio/web/mus_rail_L1.mp3",
   "samples": 4006957,
   "source": "synth",
   "generator": "tools/audio@e20d868",
@@ -36,8 +33,7 @@
    "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
   },
   "sha256_pcm16": "d33c5134db5318c8f6a555f1ba0f5ae5d973ce6346b633b5dfa5fce02b01342f",
-  "sha256_android": "d27b4b5f6554e26006d6f3e6e2c3029cb838677fe8b8c46bfdad2f055e5e439d",
-  "sha256_web": "890ba0aeb4bd5c83e272d1dd96aba7ff02b5a00d4644f77ca77eb3b5f13ba974"
+  "sha256_android": "d27b4b5f6554e26006d6f3e6e2c3029cb838677fe8b8c46bfdad2f055e5e439d"
  },
  {
   "id": "mus_rail_L2",
@@ -62,7 +58,6 @@
  {
   "id": "mus_rail_L3",
   "file_android": "audio/android/mus_rail_L3.ogg",
-  "file_web": "audio/web/mus_rail_L3.mp3",
   "samples": 4006957,
   "source": "synth",
   "generator": "tools/audio@e20d868",
@@ -76,13 +71,11 @@
    "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
   },
   "sha256_pcm16": "7cfcfca40effd2dcd5f094265e8d696e7be150b987ddd482213ab3b72dd906d8",
-  "sha256_android": "405df0391113533cb1833d8d17485131d0700821a9e497fde990c73ade282ca7",
-  "sha256_web": "022434ff81278e3d73876c063f218ab61e1de620d4bf7deb9199ebb87bffc09b"
+  "sha256_android": "405df0391113533cb1833d8d17485131d0700821a9e497fde990c73ade282ca7"
  },
  {
   "id": "mus_rail_L4",
   "file_android": "audio/android/mus_rail_L4.ogg",
-  "file_web": "audio/web/mus_rail_L4.mp3",
   "samples": 4006957,
   "source": "synth",
   "generator": "tools/audio@e20d868",
@@ -96,12 +89,10 @@
    "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
   },
   "sha256_pcm16": "eb3bae6538d2f8a6356f304d92fa0d1d1ce0cca72c07013e90291096948a6c65",
-  "sha256_android": "ad3597021359adbb624ed41e40a35a97f79e23eab379ada8bce256b5a6ee9775",
-  "sha256_web": "bc7c1443a76c38c35b19f8d958972151e80a7b27e0351bb9094a687e3784cc40"
+  "sha256_android": "ad3597021359adbb624ed41e40a35a97f79e23eab379ada8bce256b5a6ee9775"
  },
  {
   "id": "mus_rail_state1",
-  "file_android": "audio/android/mus_rail_state1.ogg",
   "file_web": "audio/web/mus_rail_state1.mp3",
   "samples": 4006957,
   "source": "synth",
@@ -116,12 +107,10 @@
    "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
   },
   "sha256_pcm16": "a6af829b1376c9a71084e1c51398dd3dacd4e69fc679897dee6a4a7af82a84ff",
-  "sha256_android": "01f3a0fe0b8297cefed73b686ec3f2428ecdc58a0ebd829c1233684aa76ba496",
   "sha256_web": "b8f58bc75db93997dcb1b3bdd3f78cc040e411f008d958a58c6ef0500777a4de"
  },
  {
   "id": "mus_rail_state2",
-  "file_android": "audio/android/mus_rail_state2.ogg",
   "file_web": "audio/web/mus_rail_state2.mp3",
   "samples": 4006957,
   "source": "synth",
@@ -136,12 +125,10 @@
    "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
   },
   "sha256_pcm16": "f819b9545a52d26d74938719cafca90020292bfc3d523e129362bf2458a780fe",
-  "sha256_android": "d936f35b107741cb707cf372d75976a45e2c8dbb862e1569750e1f3826cc8a73",
   "sha256_web": "3ea8d0c9d8fa59d49e6a4e99f17ffadbd5740c44b3a9182c3b73a0c95f9b3481"
  },
  {
   "id": "mus_rail_state3",
-  "file_android": "audio/android/mus_rail_state3.ogg",
   "file_web": "audio/web/mus_rail_state3.mp3",
   "samples": 4006957,
   "source": "synth",
@@ -156,12 +143,10 @@
    "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
   },
   "sha256_pcm16": "363ac6530ad4554be3376ee244599455c668bad390762a766ef66e87d03f025e",
-  "sha256_android": "6c203c8f945e085e72ad31768bdac46b5b64577b03866dcbf8ea431a8cc66170",
   "sha256_web": "c6b3fd5dbedf6e088dc789fd04f15eab76b0e6d6da8a3c9fb817c9091fa78f53"
  },
  {
   "id": "mus_rail_state4",
-  "file_android": "audio/android/mus_rail_state4.ogg",
   "file_web": "audio/web/mus_rail_state4.mp3",
   "samples": 4006957,
   "source": "synth",
@@ -176,12 +161,10 @@
    "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
   },
   "sha256_pcm16": "a1ed53b9163697e176835826a05eeed37515431ff0d968ea55424f4cace4c403",
-  "sha256_android": "92c89c6b52457f949101a661977333846295570b0e972160b3290286b3fc7a3b",
   "sha256_web": "2a085f81445630d7758d708ac6cfca8961e0b82edeb7d32202495d455b7be6e8"
  },
  {
   "id": "mus_rail_state5",
-  "file_android": "audio/android/mus_rail_state5.ogg",
   "file_web": "audio/web/mus_rail_state5.mp3",
   "samples": 4006957,
   "source": "synth",
@@ -196,7 +179,6 @@
    "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
   },
   "sha256_pcm16": "fe2dd1cc32a3baa7c5a5adf87367f50d18c830e5cb9a20dc77ea07b031cb453d",
-  "sha256_android": "75508a28ccb4ef394506951aa37b8b30c39811b3a25a1d3786a21dc1d37d3737",
   "sha256_web": "2c4480ef7f14ff3f1f0267654f9239b8ae933fba1abb4510bf8c2a136ce6c165"
  },
  {
@@ -696,5 +678,1191 @@
   },
   "sha256_pcm16": "44e5a74ba3200aaa43396a292331a5c9a7e3da4c65d31f0485d2fa87da5433cd",
   "sha256_web": "6546d51a9ad449560d0f5a8ee363f6b74f9527c57ae0d5f32b432284865bc459"
+ },
+ {
+  "id": "mus_dispatch_L0",
+  "file_android": "audio/android/mus_dispatch_L0.ogg",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=2).L0",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "5e9e16c3dc763c44fd5e558d7a80dce09fa7a9b21621eb244f7d96235f190599",
+  "sha256_android": "4ced9e7b772b5e537fb43531b038acc62dfb900cb77cb92324c02d4eab6e3689"
+ },
+ {
+  "id": "mus_dispatch_L1",
+  "file_android": "audio/android/mus_dispatch_L1.ogg",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=2).L1",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "1c1f8b39922764d451afe16a60a7e64ab7d05c151868033458251ba008aa62ee",
+  "sha256_android": "78e1d9bc7390f1471264235f8a897b0a2fc68e1b30d3cd1d07ed06e4d2b3dfa4"
+ },
+ {
+  "id": "mus_dispatch_L2",
+  "file_android": "audio/android/mus_dispatch_L2.ogg",
+  "file_web": "audio/web/mus_dispatch_L2.mp3",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=2).L2",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "d685bfe709851d51099b319a527fa29f4980626f6e717eef91f757daeb6159ad",
+  "sha256_android": "2ce869f6024fcb668b960f8f82b15144ee8d48c2ac7e51ef9b5f72ae6f5b69cc",
+  "sha256_web": "ca2078fcac28699da7d963e05ea87cd6f0143e813e26456e2c5a6fd79a07a335"
+ },
+ {
+  "id": "mus_dispatch_L3",
+  "file_android": "audio/android/mus_dispatch_L3.ogg",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=2).L3",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "3bebdca3d97d35b06b9fa6121aabead723b8d55b0b655bf7629182c94b0064cf",
+  "sha256_android": "00131df712ea0d741debdafaf97755c99bdd9578fd29339d84b214ec1cc5b90e"
+ },
+ {
+  "id": "mus_dispatch_L4",
+  "file_android": "audio/android/mus_dispatch_L4.ogg",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=2).L4",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "a0d76acb8fa9a1bac880fdd277f56120bb56001ec3b12fd1269d2453b13d79c2",
+  "sha256_android": "f303c4047d484a609d199cf0d7b75f4b02085ee941e911558a2df66024329b13"
+ },
+ {
+  "id": "mus_dispatch_state1",
+  "file_web": "audio/web/mus_dispatch_state1.mp3",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=2, state=1)",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "2609e2c71d25cc0996696e16d63fbd6fd9c37e6b78af652b6378604439efdb8b",
+  "sha256_web": "0917dc6f3a0aff23e6870d3e60f1c48359f742ee2c7fdc04fd7bb62b94633c5b"
+ },
+ {
+  "id": "mus_dispatch_state2",
+  "file_web": "audio/web/mus_dispatch_state2.mp3",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=2, state=2)",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "3b48e28409e4dabd8158b7556750bf677613d6458fac7eefe73e6332fd815739",
+  "sha256_web": "15af877cae272e040485a8c0c39efdba25c15e7b7f2fb4c038732a59fb692042"
+ },
+ {
+  "id": "mus_dispatch_state3",
+  "file_web": "audio/web/mus_dispatch_state3.mp3",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=2, state=3)",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "b2d14b312e3d33833b2100d0e41be106d35fa72984c9cb6df52aad1437e7f5c8",
+  "sha256_web": "bfdc41acec5e22ed64fe41d14d33e58d44cc366142970922d93597538da07ab7"
+ },
+ {
+  "id": "mus_dispatch_state4",
+  "file_web": "audio/web/mus_dispatch_state4.mp3",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=2, state=4)",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "38db2d21e1e05a8b71fb3e2e77b32974414fe0d4a086d6971357d2a765f3ca21",
+  "sha256_web": "f3933147a0f6e16945a054e19dae64f82966fb05c4ec856998a611ac14f033bc"
+ },
+ {
+  "id": "mus_dispatch_state5",
+  "file_web": "audio/web/mus_dispatch_state5.mp3",
+  "samples": 4388571,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=2, state=5)",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "c66f879209c8a0f546b67cfd59d9d933249bf03b668fc090db054fa62bbca515",
+  "sha256_web": "7310e8ca4c42ef3bfb277967ca0cad36bde74ade163cafbd3f1d156b47710099"
+ },
+ {
+  "id": "stg_dispatch_correct",
+  "file_android": "audio/android/stg_dispatch_correct.ogg",
+  "file_web": "audio/web/stg_dispatch_correct.mp3",
+  "samples": 62400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=2, kind=correct)",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "a8a632951b4d70bb90be7ffce754d039806422d68b5cfed5f334eb70d45da016",
+  "sha256_android": "8fb7c1336d84d76ee9c3b1f1ceedec266e8c44b9615b98ab655874ca5b55beab",
+  "sha256_web": "e2e147c1bea88aecc6dd8db16b2867c0afeec7b0c71b9b0e86f21587e304886a"
+ },
+ {
+  "id": "stg_dispatch_streak",
+  "file_android": "audio/android/stg_dispatch_streak.ogg",
+  "file_web": "audio/web/stg_dispatch_streak.mp3",
+  "samples": 86400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=2, kind=streak)",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "6860f817ebb55f83191bb04d0f896a8358b227f56ee3a1fc8d4b4b6d08c55f25",
+  "sha256_android": "cb4aa65ea9045334d26b8fc32f0a8c5a4e9c164f037aa8a21f617a3fac616a73",
+  "sha256_web": "dde1653c7ea305741c1b66303ff39457bfaeb266f43b20c56a62bf8a371da384"
+ },
+ {
+  "id": "stg_dispatch_mastery",
+  "file_android": "audio/android/stg_dispatch_mastery.ogg",
+  "file_web": "audio/web/stg_dispatch_mastery.mp3",
+  "samples": 172800,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=2, kind=mastery)",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "b49b6c8f183b0c3e3f10c9c2e34df46c2d7f7eee4bc4966435bbe7049c541e72",
+  "sha256_android": "3086758fdbadc25ab9c549e350b29addfa3590ac8864c7e05905f0041948dc0a",
+  "sha256_web": "6c4fd234437d44086fb689b8e996f103b5bc5a0be292b4d23ce03d5946a7752b"
+ },
+ {
+  "id": "stg_dispatch_worldstate",
+  "file_android": "audio/android/stg_dispatch_worldstate.ogg",
+  "file_web": "audio/web/stg_dispatch_worldstate.mp3",
+  "samples": 240000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=2, kind=worldstate)",
+  "seed": 202,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "be3dbbe370f1cef875983911fefb6c1dc029ffcfdabaa9ba05a8a2b4df9b34d8",
+  "sha256_android": "f0f2e61cb277bf0d27973585f54e6b60c24bf971f215fafdb6c69e6c8b95d5e7",
+  "sha256_web": "e70d7db670817e1d4fdc7ba54eec9eb7e313d620c612d8a40119459c92594d9e"
+ },
+ {
+  "id": "dispatch_relay",
+  "file_android": "audio/android/dispatch_relay.ogg",
+  "file_web": "audio/web/dispatch_relay.mp3",
+  "samples": 21600,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.dispatch_relay",
+  "seed": 1942839167,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "7b3638d5f42ce7ac4ecbcd0f24808e9a8fa290d6eac6ca97a8573646773a8c46",
+  "sha256_android": "2c2c638303e00ba0d9521f2a85898c3a51249e3645b5ede0368383299da186d8",
+  "sha256_web": "96207b3378629308fd8f7a86464c175f5f2207e555cf342244690a2f6c08684d"
+ },
+ {
+  "id": "dispatch_ring",
+  "file_android": "audio/android/dispatch_ring.ogg",
+  "file_web": "audio/web/dispatch_ring.mp3",
+  "samples": 105600,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.dispatch_ring",
+  "seed": 3429675531,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "ca535d56d69f355ae06c4e48a8dd227e223065f7cdcc41c5477206d7ba7ad0e7",
+  "sha256_android": "afb2670231ba729ec5c3d0b9b0adae8ad1ccd66d371a0f0fdf25fe67caee2739",
+  "sha256_web": "c0cff53ddd1d1028f9eab0fb9b1cea55e3c789c706364e0d42c41666b1c6095d"
+ },
+ {
+  "id": "dispatch_hum_loop",
+  "file_android": "audio/android/dispatch_hum_loop.ogg",
+  "file_web": "audio/web/dispatch_hum_loop.mp3",
+  "samples": 192000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.dispatch_hum_loop",
+  "seed": 2984132625,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "d6e417e867d98eac732079343ddcb4202018b17042940a097bd573d8f7f37694",
+  "sha256_android": "64132d251fa5040454d6f9708a482f67a8be61b888bb981e8d1e9d06c3d81ef0",
+  "sha256_web": "9dce8fcc44cf0985310b73cb3733cb962f6077ae2b9359fb909ddf3731d3dbff"
+ },
+ {
+  "id": "amb_dispatch_state1",
+  "file_android": "audio/android/amb_dispatch_state1.ogg",
+  "file_web": "audio/web/amb_dispatch_state1.mp3",
+  "samples": 2880000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.ambience_dispatch(state=1)",
+  "seed": 2676389897,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "d7260c72f4d3f364e465978d0c388309c87d6bf1356d2a02fb0495801cd16542",
+  "sha256_android": "8182d3a5cd3ea4f95916b580165f628f938d47de8c83ad60d2145479ecad0d1c",
+  "sha256_web": "618d91e3aecf8508b878cbb152248b53ea70c344709cb48994a5c59f14bebef4"
+ },
+ {
+  "id": "amb_dispatch_state3",
+  "file_android": "audio/android/amb_dispatch_state3.ogg",
+  "file_web": "audio/web/amb_dispatch_state3.mp3",
+  "samples": 2880000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.ambience_dispatch(state=3)",
+  "seed": 1904744741,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "833f3cfc570ecca3ddd594599533c6b1be2890f90e28267fd0c66ed319a8bce3",
+  "sha256_android": "f0900b151887703ca02ffe184bfd117c4814875f8a83969df61d2f65aa6a5274",
+  "sha256_web": "37bb5cade09a4b72529df63180413968b1bb4acda77ea65567a8b9edf1cb789d"
+ },
+ {
+  "id": "amb_dispatch_state5",
+  "file_android": "audio/android/amb_dispatch_state5.ogg",
+  "file_web": "audio/web/amb_dispatch_state5.mp3",
+  "samples": 2880000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.ambience_dispatch(state=5)",
+  "seed": 2565585936,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "231f50a2bb340280643754f3cd5964e8b69db13e26e4376f66269f11379f44db",
+  "sha256_android": "6e4b59fec48236481d13a7c559e5b26a00e8d45c82fa9abb710052b19ef8b9db",
+  "sha256_web": "746366c1a9db8e9b8fe8a75f42168f0e5edc419852fc3ed7720c0ce28297202b"
+ },
+ {
+  "id": "mus_warehouse_L0",
+  "file_android": "audio/android/mus_warehouse_L0.ogg",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=3).L0",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "4dfb9a99ca0a73ecd45feb5eb5063b74ea9737053d2d4768f1e5c46c57e1f137",
+  "sha256_android": "57f468baeb5c32a7a8f3b3b4d89a7ce9fc6504cd562c8314b1230c51c1183f44"
+ },
+ {
+  "id": "mus_warehouse_L1",
+  "file_android": "audio/android/mus_warehouse_L1.ogg",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=3).L1",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "0ad391152b2b5c72762ab4767990bcbd3479cc30ed51e697b140790c0f1e8024",
+  "sha256_android": "edfaf42bc2213143e727547f24e5005d262474919506a8a522b105e73cddbc7c"
+ },
+ {
+  "id": "mus_warehouse_L2",
+  "file_android": "audio/android/mus_warehouse_L2.ogg",
+  "file_web": "audio/web/mus_warehouse_L2.mp3",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=3).L2",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "2f6f74d64621fc1674e1fa237b1266439ef458002ab8b03e46014bd5c9fe00e5",
+  "sha256_android": "6647550daf266b38d70dc4498eeea0cb7684702a8c4ed710ec938bd80450d5ce",
+  "sha256_web": "47c4c4dc2825f6a54003ee169acafc8851a6e12df63ffe28aef6ba543339a77b"
+ },
+ {
+  "id": "mus_warehouse_L3",
+  "file_android": "audio/android/mus_warehouse_L3.ogg",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=3).L3",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "63b61cc2281764718656e1bbb1d7976d245995b296c27f722f7bab92928bc86f",
+  "sha256_android": "cde5813ffb140c1c0aeac801b34e18380ae530d77b5d4cbad2b5bea878176b2f"
+ },
+ {
+  "id": "mus_warehouse_L4",
+  "file_android": "audio/android/mus_warehouse_L4.ogg",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=3).L4",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "534ad6c8e8e766c77d1189b565fc0e44d1bbae0a65eaadd6d9bdb5e63ea32566",
+  "sha256_android": "a8545e489c1b8418dc5c9d5db2c0a207992a248b509e0505e3736b61e0581dcc"
+ },
+ {
+  "id": "mus_warehouse_state1",
+  "file_web": "audio/web/mus_warehouse_state1.mp3",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=3, state=1)",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "9adcfa50f2cb23fcda0e3f00bbd93ac293ba25471f9a59d009e19dfc5da9e6fa",
+  "sha256_web": "8f2f0e0b03e3c595084137d0402943505f1a049f7204aee5eaf920b4cd97e802"
+ },
+ {
+  "id": "mus_warehouse_state2",
+  "file_web": "audio/web/mus_warehouse_state2.mp3",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=3, state=2)",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "0c62b87b7ca6afe4dfc9fd46e91b24b41ed804b27662a94f4cd1868039caefa3",
+  "sha256_web": "a682c616f8a3813d5a837534528b97d1772b17d48bae761cf1114c6d1ef634ec"
+ },
+ {
+  "id": "mus_warehouse_state3",
+  "file_web": "audio/web/mus_warehouse_state3.mp3",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=3, state=3)",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "aa946a846d16b00799ca684c5241af7afc6820c5cef8d580d55e21be5b3cd632",
+  "sha256_web": "3f0f41ddbf219bd93dd97ba8d00186f0c2d9217e0ce18d0e68b408124add2007"
+ },
+ {
+  "id": "mus_warehouse_state4",
+  "file_web": "audio/web/mus_warehouse_state4.mp3",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=3, state=4)",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "93754808929a2d4978e22897d74f35c0d78ff216cf51878ebb9a32eb27cf5ea1",
+  "sha256_web": "e1840b95b453b924db78b9c5d83e6dd5e9b1a71352950bb39650102d2cf6adfa"
+ },
+ {
+  "id": "mus_warehouse_state5",
+  "file_web": "audio/web/mus_warehouse_state5.mp3",
+  "samples": 3686400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=3, state=5)",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "627840e52a009758bad909b4e0afd0a2d261c989886f0382080fe67d659ed24a",
+  "sha256_web": "26db62f1fa2e442395555880effce060324cdfc27487044c2a6478322972d608"
+ },
+ {
+  "id": "stg_warehouse_correct",
+  "file_android": "audio/android/stg_warehouse_correct.ogg",
+  "file_web": "audio/web/stg_warehouse_correct.mp3",
+  "samples": 62400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=3, kind=correct)",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "06e504d8781b39f7b466c046c4c2ce6b9173419c8c8c534c51083e293306900d",
+  "sha256_android": "44222c7c2ea62aea22a330cf9a78f38fd5e700e3328c5beaa28caa04edd22656",
+  "sha256_web": "fb91bc1923b0e6e161112e23f2b4cc5eedbd6ee2fcfba601a8efa94b823b66e9"
+ },
+ {
+  "id": "stg_warehouse_streak",
+  "file_android": "audio/android/stg_warehouse_streak.ogg",
+  "file_web": "audio/web/stg_warehouse_streak.mp3",
+  "samples": 86400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=3, kind=streak)",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "2b75e9400a60f71847419f3f2b9e92da384c9b079f5f251883c0af52041ea9d3",
+  "sha256_android": "e97c0cadb619b082153dc0de4c8c00df508e076f97fe6092c4903a0ce5dbfc3e",
+  "sha256_web": "698fa486fe4308f44d5b47ab6919a526bfc3af55396fd4b7674db8981b77d82a"
+ },
+ {
+  "id": "stg_warehouse_mastery",
+  "file_android": "audio/android/stg_warehouse_mastery.ogg",
+  "file_web": "audio/web/stg_warehouse_mastery.mp3",
+  "samples": 172800,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=3, kind=mastery)",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "7bd7e594b60263f36f6e27fe2c254d366dc31b125776537e4f337869cffd48bc",
+  "sha256_android": "1f35d4f648ff760b6dd6db5c1c6ae8e369dfbc8a8e542bad931503ae5ecfb39b",
+  "sha256_web": "6b922eedcca3842d62de444c349a823a17d459f10705e47b682a7737139b374f"
+ },
+ {
+  "id": "stg_warehouse_worldstate",
+  "file_android": "audio/android/stg_warehouse_worldstate.ogg",
+  "file_web": "audio/web/stg_warehouse_worldstate.mp3",
+  "samples": 240000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=3, kind=worldstate)",
+  "seed": 303,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "2c34b2ef8e687fd1e4c739c7f33628034d4478125428bb0a85d15a99a6da8b1b",
+  "sha256_android": "66372756d16fc12505b702d19f2fa3d7010d5e8cfbab5fce80af2c980f7b8fae",
+  "sha256_web": "92b72018ad7f900742b0c38baae8e854713274dcaf8be117b044932e6bf3f02d"
+ },
+ {
+  "id": "warehouse_forklift_start",
+  "file_android": "audio/android/warehouse_forklift_start.ogg",
+  "file_web": "audio/web/warehouse_forklift_start.mp3",
+  "samples": 52800,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.warehouse_forklift_start",
+  "seed": 3972188797,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "4fd93f615d79d9ea8665e003fbbf8db03abc317c44be42658322e6e56037d6bc",
+  "sha256_android": "bc3e3fef01d666ee9e3471bcd76aae8ba79848abf17fbe5c4a3e0d94b522299f",
+  "sha256_web": "2e32069e2153342c4b143470420ee27f56b0e76e60e59768cf51c7d4a4e5a957"
+ },
+ {
+  "id": "warehouse_forklift_loop",
+  "file_android": "audio/android/warehouse_forklift_loop.ogg",
+  "file_web": "audio/web/warehouse_forklift_loop.mp3",
+  "samples": 192000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.warehouse_forklift_loop",
+  "seed": 3335941225,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "8cb8fe35e6b172015722ed603eaf4602fa9346993ab7c23aac5ba440b995c36c",
+  "sha256_android": "084e4abea139896930d4edcd0b1ba4bdbe3c940da55ed625d10fe79d8fb83e36",
+  "sha256_web": "c5970acf032599140b277748fd5dd4260bc5639767f3c40db24e63fc24eef43d"
+ },
+ {
+  "id": "warehouse_forklift_stop",
+  "file_android": "audio/android/warehouse_forklift_stop.ogg",
+  "file_web": "audio/web/warehouse_forklift_stop.mp3",
+  "samples": 62400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.warehouse_forklift_stop",
+  "seed": 3739182897,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "8a3bb48aed905e9da31f558ad26509962d7133c2321c6b57f8f71dbd8d751293",
+  "sha256_android": "1b58609e9468733af911db0851573762dd54a88f18e92fe2803eb960b472d7cd",
+  "sha256_web": "c3fdb644195cea6b6afeeeafdccad293a137265acf4bbf7104337785f240388f"
+ },
+ {
+  "id": "warehouse_rope",
+  "file_android": "audio/android/warehouse_rope.ogg",
+  "file_web": "audio/web/warehouse_rope.mp3",
+  "samples": 52800,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.warehouse_rope",
+  "seed": 1853151203,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "bc2a2371708c9aad3c91dc890e590f438e6f0f9239d1332aa84d12fba8f941f6",
+  "sha256_android": "8e4332c037838f43bd689203ea7f570336da5f560304c87192c2d6ace6de3ebc",
+  "sha256_web": "2741ecddf2157fccaac7d8aaffad3c2dc81d4408666dcf9de8f9c75daf0f219c"
+ },
+ {
+  "id": "warehouse_crate",
+  "file_android": "audio/android/warehouse_crate.ogg",
+  "file_web": "audio/web/warehouse_crate.mp3",
+  "samples": 38400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.warehouse_crate",
+  "seed": 1736009320,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "0737c7d3f68c981cd99c01fabd210ac7c8f30e9e3b74d50e528d19547de82e1b",
+  "sha256_android": "9ff497bd61da459190d03e2ea86fb12a8a46d0458fcc0bb20f22491c50b09672",
+  "sha256_web": "97cd6540438b634b08cc015c520854ce6864000b22661199c0c9d665c95598b5"
+ },
+ {
+  "id": "amb_warehouse_state1",
+  "file_android": "audio/android/amb_warehouse_state1.ogg",
+  "file_web": "audio/web/amb_warehouse_state1.mp3",
+  "samples": 2880000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.ambience_warehouse(state=1)",
+  "seed": 3613717903,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "150458eaa18bb5eb052322681d1bf2aa9651e07a5109b1d01568fc0fe2ca60bc",
+  "sha256_android": "8aba2f8f7c5e3ecca81600dac8ea377bd85f07c6355b920848787c4adfaba048",
+  "sha256_web": "4ca1148c94d15f83681a1a9c414c2d976a853097c27d2da79e5567c08df1dcc5"
+ },
+ {
+  "id": "amb_warehouse_state3",
+  "file_android": "audio/android/amb_warehouse_state3.ogg",
+  "file_web": "audio/web/amb_warehouse_state3.mp3",
+  "samples": 2880000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.ambience_warehouse(state=3)",
+  "seed": 963286179,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "6ee69c3b25574027af25a2e1de6c642b7cadfe064717b33b7877c29f1581038a",
+  "sha256_android": "8a0a5bfd3e927a3851b528ae470d50fe4b52320e684bcaeff18b3adef2ca182c",
+  "sha256_web": "25ab432e142b5729163aa57b689ab57cbfdb6a87501b88a740cde4e503ae6796"
+ },
+ {
+  "id": "amb_warehouse_state5",
+  "file_android": "audio/android/amb_warehouse_state5.ogg",
+  "file_web": "audio/web/amb_warehouse_state5.mp3",
+  "samples": 2880000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.ambience_warehouse(state=5)",
+  "seed": 3490263446,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "2dd6458f0e43254de278869d1afd3b81b88ae9fbe9a60a6f1984df813b7870c2",
+  "sha256_android": "b7d64533a4bcd7b007049c8f318c5eaa03b641748dd94ada85885171c853eb38",
+  "sha256_web": "3fabff2286a36d560ad0a05ec3baf35c0d0a67636c56d1ac750cb189b616c629"
+ },
+ {
+  "id": "mus_post_L0",
+  "file_android": "audio/android/mus_post_L0.ogg",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=4).L0",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "7ce6b1ed6136608032dc894b998eeb25bc888fda7a76f57423c1608ddd9cd88d",
+  "sha256_android": "b8c80cfcf02ea5e132fe062f0b9cad4b3a85b51be029f1972fc84f0c72e54c40"
+ },
+ {
+  "id": "mus_post_L1",
+  "file_android": "audio/android/mus_post_L1.ogg",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=4).L1",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "6be607f8cefbb3f545432f48c199fc2406c766acedd91dd5b35ea9d648c9da98",
+  "sha256_android": "a389fa2d157c054b2054cb797edf403a3872a1799d55bfe6e03de0b41bd1b2d0"
+ },
+ {
+  "id": "mus_post_L2",
+  "file_android": "audio/android/mus_post_L2.ogg",
+  "file_web": "audio/web/mus_post_L2.mp3",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=4).L2",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "195117cc1558a263ccb5226dab637f674b4c92816c790be45c6f3d5a8d83bb29",
+  "sha256_android": "794382e6eb34e867e7f9cbb13d72c75ea5beaeadf67103c5c739f737c64e34d8",
+  "sha256_web": "6869215a20a2fba6ed28d8d8a3a23618ef3b0659a52de1044024a7629439170b"
+ },
+ {
+  "id": "mus_post_L3",
+  "file_android": "audio/android/mus_post_L3.ogg",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=4).L3",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "77fda062fa8e49d5a9c83eb6bbb68fee7fa7d733e68f8a107ba9998add89b5b7",
+  "sha256_android": "824b87bda9d211db0dab74bd70b0a57f0d520a252e70e1df39c032ba760c72c5"
+ },
+ {
+  "id": "mus_post_L4",
+  "file_android": "audio/android/mus_post_L4.ogg",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.render_stems(sector=4).L4",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "2b82ce7280b904e10f9aa5b195c6492d2a1d895c884982579f84d35b727875f3",
+  "sha256_android": "b33861501b034afe53e9e9cec43895897f568f5472f16259c132c8471b47d471"
+ },
+ {
+  "id": "mus_post_state1",
+  "file_web": "audio/web/mus_post_state1.mp3",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=4, state=1)",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "5f60c5cb45de365d830f0d90fd17c626e63aa85e9a3b5b1324e0ddd6bb64aeee",
+  "sha256_web": "7700d44228a121d7d752567258c21a340b47071027961ac635a02ce0168dc557"
+ },
+ {
+  "id": "mus_post_state2",
+  "file_web": "audio/web/mus_post_state2.mp3",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=4, state=2)",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "ff337a73bff41e808d1e57c488a227715f8b96b14822d9d4b8fbff2e15d6988f",
+  "sha256_web": "2732951fabad34594f3c3fc5dd19254e2c13a703e210125a1b092b8e0e17f435"
+ },
+ {
+  "id": "mus_post_state3",
+  "file_web": "audio/web/mus_post_state3.mp3",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=4, state=3)",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "79b1c8d0d3071d188dd13d23d5592f4e366ab12bce9af836d730cd49b92e8741",
+  "sha256_web": "355421ed0ae051af5ab8bac41e86fc874154fe6f7f98b620c7a95747d6003de1"
+ },
+ {
+  "id": "mus_post_state4",
+  "file_web": "audio/web/mus_post_state4.mp3",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=4, state=4)",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "1f36789874660ece946f29b0e8c745d269f16e167b00de3ec423630cf0850ec6",
+  "sha256_web": "252a5fa945b4555d70b697852ca8f36093e0afabb76cb92d44b9fd043664a882"
+ },
+ {
+  "id": "mus_post_state5",
+  "file_web": "audio/web/mus_post_state5.mp3",
+  "samples": 3840000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.state_mix(sector=4, state=5)",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "c7d56cbb59c6e0c1f4007284249af1b0c6b65c54a146bdb09e9b121d1359b419",
+  "sha256_web": "17c93f066c17cc18e30fb52afc058fa55c963e755fb227d33ae95eb84872ac5c"
+ },
+ {
+  "id": "stg_post_correct",
+  "file_android": "audio/android/stg_post_correct.ogg",
+  "file_web": "audio/web/stg_post_correct.mp3",
+  "samples": 62400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=4, kind=correct)",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "e23db0d828a0eb2e784ed540f3bdf41285fee06406f55e78693ad7ebb93c2bf5",
+  "sha256_android": "335b91aee15337296f6be5bed968196b6ff6a4b9660d2a09cc714bd69f3f43e2",
+  "sha256_web": "7b8ce64cf376e99ec574c3976121960aab18098078f89cd9e0cb6b63038c0de6"
+ },
+ {
+  "id": "stg_post_streak",
+  "file_android": "audio/android/stg_post_streak.ogg",
+  "file_web": "audio/web/stg_post_streak.mp3",
+  "samples": 86400,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=4, kind=streak)",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "1473f851b4dffc9324d4350299636be81958b1037651a0df6accd24972cc884b",
+  "sha256_android": "236c6c213e2d6cdb803889961efede5c954782284248638720a50f3549c0f248",
+  "sha256_web": "b5c02eedba0d23496e907672ca87802612c037701d4cf36d80554bb28e6a6e94"
+ },
+ {
+  "id": "stg_post_mastery",
+  "file_android": "audio/android/stg_post_mastery.ogg",
+  "file_web": "audio/web/stg_post_mastery.mp3",
+  "samples": 172800,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=4, kind=mastery)",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "29c4f7bcd7f3d09748d54dd04d1ceb773eec65a2a9add2a194a99fcc02dc1156",
+  "sha256_android": "e49b25e4ecd0ddda54418e84e7b6e3e7a6f2c18ff2da3f7ac0e6e951893b451d",
+  "sha256_web": "f1a5ee797d59b613ab832620d1b08a0b8a58f4b7be28fa54e2bb9507c2822e02"
+ },
+ {
+  "id": "stg_post_worldstate",
+  "file_android": "audio/android/stg_post_worldstate.ogg",
+  "file_web": "audio/web/stg_post_worldstate.mp3",
+  "samples": 240000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "music.stinger(sector=4, kind=worldstate)",
+  "seed": 404,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "7f0234482faaa04d5b6c78e742fc8fafab690e9e9f4361cf6e00217ec4030706",
+  "sha256_android": "f9c7704a65167779749b8bc7b3abb783b8ae5a2f74c9ac860e74150d7c79bd38",
+  "sha256_web": "546b32f1d202ea9b2c51e74914c8a347190c82f8d98b9e686b7159145fbb4e38"
+ },
+ {
+  "id": "post_paper",
+  "file_android": "audio/android/post_paper.ogg",
+  "file_web": "audio/web/post_paper.mp3",
+  "samples": 33600,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.post_paper",
+  "seed": 3640782073,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "1a03401e9f2855bd1570ed632008aa764782f1c8d09e89a2ce76276c68685303",
+  "sha256_android": "277a2a8b00832029ee4a94a4a605740ca11296b5ccd52c179e77e44279ae16b7",
+  "sha256_web": "f7cc6ec913e8e0bfa2e7f703e447fd972dd98705f5f4a324f81a97777caf78f9"
+ },
+ {
+  "id": "post_slot",
+  "file_android": "audio/android/post_slot.ogg",
+  "file_web": "audio/web/post_slot.mp3",
+  "samples": 24000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.post_slot",
+  "seed": 1700480876,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "fb8ccfa3ab51a7f9c129248510071217c087da582fd771dbca5879ed8a8c64be",
+  "sha256_android": "c15d64697368402577206838d605046d77cdca9ad508a03e0514c8bff2479f04",
+  "sha256_web": "9f1c8a4f086295f96d209c82c4b63a04c781b38979a58867d7fe161cead1ebc3"
+ },
+ {
+  "id": "post_stamp",
+  "file_android": "audio/android/post_stamp.ogg",
+  "file_web": "audio/web/post_stamp.mp3",
+  "samples": 28800,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.post_stamp",
+  "seed": 3260355559,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "f406e05ca2a49a91d7636455aa66277581baed8811cec57bbc5105600f30fee3",
+  "sha256_android": "b2a4bbf16ef067146acceed5a4b02e67c0754a31a85218f8164961374b72435a",
+  "sha256_web": "b8c00f06165469beee0f7588b91cf433c6d27b10b612eb7973f34007dee969df"
+ },
+ {
+  "id": "amb_post_state1",
+  "file_android": "audio/android/amb_post_state1.ogg",
+  "file_web": "audio/web/amb_post_state1.mp3",
+  "samples": 2880000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.ambience_post(state=1)",
+  "seed": 3318008462,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "1d3854ac5c52f3a07fe32bc1bceb918e447732b890cca0dc56cd51c1ead41d08",
+  "sha256_android": "bb4145d923d37539149b395ec87cda564f11a2b554321d8ccfc5c03f52fb3c68",
+  "sha256_web": "6f444c1305bc901f5f493c8857d1be9d9778527ffa96afd6a417869768944d09"
+ },
+ {
+  "id": "amb_post_state3",
+  "file_android": "audio/android/amb_post_state3.ogg",
+  "file_web": "audio/web/amb_post_state3.mp3",
+  "samples": 2880000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.ambience_post(state=3)",
+  "seed": 734702498,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "d6b9a20d13c2a7a346502b81033d247df6369b80c2163e2853b6c3b4cda905a1",
+  "sha256_android": "726a6c07b453f123dd19430af779bd781b5e90319e0b705f04c149ef7096f746",
+  "sha256_web": "e67c13f6ef618d44e698ae0768693c6ecb65a62172b87bfe10a3b28fc859441d"
+ },
+ {
+  "id": "amb_post_state5",
+  "file_android": "audio/android/amb_post_state5.ogg",
+  "file_web": "audio/web/amb_post_state5.mp3",
+  "samples": 2880000,
+  "source": "synth",
+  "generator": "tools/audio@82244ea",
+  "recipe": "sectors.ambience_post(state=5)",
+  "seed": 3265859223,
+  "license": "saját mű",
+  "libs": {
+   "python": "3.13.14",
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "ffmpeg": "ffmpeg version 6.0-essentials_build-www.gyan.dev"
+  },
+  "sha256_pcm16": "4d1b3bb03865c7e00b9f53851c15226493db8944a8655bb6359cc3d03485844b",
+  "sha256_android": "6569ec73f37c3a256713af8a8f38bc558ca4a118d8379926963536167da447ce",
+  "sha256_web": "4a820f292cd98402b0a3571497ec002bfe1e48af52f5718738df5039abd45184"
  }
 ]

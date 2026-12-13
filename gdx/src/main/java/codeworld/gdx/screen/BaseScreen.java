@@ -6,11 +6,13 @@ import codeworld.gdx.Services;
 import codeworld.gdx.level.Rect;
 import codeworld.gdx.level.ValueMapping;
 import codeworld.gdx.ui.Draw;
+import codeworld.gdx.ui.Lens;
 import codeworld.gdx.ui.Surfaces;
 import codeworld.i18n.Msg;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Align;
@@ -39,6 +41,7 @@ public abstract class BaseScreen extends ScreenAdapter {
     private final Color shadeTo = new Color(0.03f, 0.04f, 0.05f, 0f);
     private final Color vignetteFrom = new Color(0, 0, 0, 1f);
     private final Color vignetteTo = new Color(0, 0, 0, 0);
+    private final Lens lens = new Lens();
     private float time;
 
     protected BaseScreen(CodeWorldGame game) {
@@ -130,6 +133,91 @@ public abstract class BaseScreen extends ScreenAdapter {
         return Math.hypot(p.x - r.cx(), p.y - r.cy()) <= r.w() / 2 + 8;
     }
 
+    /** The magnifier of small screens; its button shows only in the Compact class. */
+    public Lens lens() {
+        return lens;
+    }
+
+    /** Whether the magnifier is offered. */
+    public boolean compact() {
+        int h = screenH();
+        return h > 0 && (services.probing() ? h < Lens.COMPACT_DP : Lens.compact(h, Gdx.graphics.getDensity()));
+    }
+
+    /** Magnifier button at the left edge of the unscaled view. */
+    private Rect lensSpot() {
+        return new Rect(safeL() + 8, 360, 88, 88);
+    }
+
+    /** Whether the screen point hits the magnifier button, which the lens itself does not enlarge. */
+    public boolean lensHit(int screenX, int screenY) {
+        if (!compact()) {
+            return false;
+        }
+        float x = left() + screenX * visibleWidth() / screenW();
+        float y = H - screenY * H / screenH();
+        Rect r = lensSpot();
+        return x >= r.x() && x <= r.right() && y >= r.y() && y <= r.top();
+    }
+
+    /** Switches the magnifier around the middle of the view. */
+    public void toggleLens() {
+        lens.toggle(W / 2, H / 2);
+        aimCamera();
+    }
+
+    /** Drags the enlarged view by a distance in screen pixels. */
+    public void dragLens(int dx, int dy) {
+        float u = visibleWidth() / screenW() / Lens.POWER;
+        lens.drag(dx * u, -dy * u);
+        aimCamera();
+    }
+
+    private void aimCamera() {
+        OrthographicCamera camera = (OrthographicCamera) viewport.getCamera();
+        camera.zoom = lens.zoom();
+        if (lens.on()) {
+            lens.clamp(left(), visibleWidth(), H);
+            camera.position.set(lens.x(), lens.y(), 0);
+        } else {
+            camera.position.set(W / 2, H / 2, 0);
+        }
+        camera.update();
+    }
+
+    /** The whole view again, for what the lens must not enlarge; {@link #aimCamera()} restores it. */
+    private void wholeView() {
+        OrthographicCamera camera = (OrthographicCamera) viewport.getCamera();
+        camera.zoom = 1;
+        camera.position.set(W / 2, H / 2, 0);
+        camera.update();
+    }
+
+    /** Draws the magnifier button over the finished frame. */
+    public void drawLens() {
+        if (!compact()) {
+            return;
+        }
+        wholeView();
+        draw.batch.setProjectionMatrix(viewport.getCamera().combined);
+        draw.shapes.setProjectionMatrix(viewport.getCamera().combined);
+        Rect r = lensSpot();
+        draw.beginShapes();
+        draw.shapes.setColor(0.05f, 0.06f, 0.08f, 0.92f);
+        draw.shapes.circle(r.cx(), r.cy(), r.w() / 2, 40);
+        draw.ring(r.cx(), r.cy(), r.w() / 2, 3, lens.on() ? services.palette.signal : services.palette.textSecondary);
+        Color c = lens.on() ? services.palette.signal : services.palette.text;
+        draw.ring(r.cx() - 6, r.cy() + 6, 18, 4, c);
+        draw.shapes.setColor(c);
+        draw.shapes.rectLine(r.cx() + 7, r.cy() - 7, r.cx() + 24, r.cy() - 24, 7);
+        draw.shapes.rect(r.cx() - 15, r.cy() + 4, 18, 4);
+        if (!lens.on()) {
+            draw.shapes.rect(r.cx() - 8, r.cy() - 3, 4, 18);
+        }
+        draw.endShapes();
+        aimCamera();
+    }
+
     /** Touch coordinates of a point in design units (probes play by touch). */
     public Vector2 toScreen(Vector2 point) {
         Vector2 p = viewport.project(new Vector2(point));
@@ -148,13 +236,15 @@ public abstract class BaseScreen extends ScreenAdapter {
     @Override
     public void resize(int width, int height) {
         viewport.update(width, height, false);
-        viewport.getCamera().position.set(W / 2, H / 2, 0);
-        viewport.getCamera().update();
+        if (!compact()) {
+            lens.off();
+        }
+        aimCamera();
     }
 
     /** Renders the world layer off-screen; {@code world} draws it inside a running batch. */
     protected void renderWorld(Runnable world) {
-        viewport.getCamera().update();
+        wholeView();
         draw.batch.setProjectionMatrix(viewport.getCamera().combined);
         draw.shapes.setProjectionMatrix(viewport.getCamera().combined);
         surfaces.backdrop().begin(services.palette.background);
@@ -163,6 +253,7 @@ public abstract class BaseScreen extends ScreenAdapter {
         draw.batch.end();
         surfaces.backdrop().end();
         surfaces.view(left(), 0, visibleWidth(), H);
+        aimCamera();
     }
 
     /** Clears the screen and draws the sharp world layer; the batch is left running. */

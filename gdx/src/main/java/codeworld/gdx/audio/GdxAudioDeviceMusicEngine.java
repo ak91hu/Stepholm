@@ -17,10 +17,9 @@ import java.util.List;
  * gains come from the director's plan evaluated at the engine's own clock — the same
  * evaluation {@link PlanEvaluator} tests without GL.
  *
- * <p>Sector 1 has five stems ({@code mus_rail_L0}–{@code L4}); the menu theme
- * ({@code mus_menu}) and the other sectors' themes ({@code mus_theme_sN}) are single
- * full-mix beds rendered through the music bus. Stingers reuse the {@code stg_rail_*}
- * buffers on every theme.
+ * <p>Asset ids come from {@link SceneSounds}: five stems and own cues in the recorded
+ * sectors, a single full-mix bed elsewhere. Stems are loaded when their theme starts; a
+ * recorded sector without masters in the build folder falls back to its short theme.
  *
  * <p>When the masters are missing (the {@code tools/audio} build lives in
  * {@code build/audio} and is not versioned) the factory returns a silent engine and logs
@@ -38,7 +37,11 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
     private static final int MAX_VOICES = 12;
 
     private final MusicData data;
-    private final StemBank bank;
+    /** Stems of the current theme. */
+    private StemBank bank;
+    /** Folder of the masters, or null when the bank was given. */
+    private final Path dir;
+    private final AmbiencePlayer ambience = new AmbiencePlayer();
     private final AudioDevice device;
 
     private final Object lock = new Object();
@@ -55,6 +58,11 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
     private Thread mixer;
 
     GdxAudioDeviceMusicEngine(MusicData data, StemBank bank, AudioDevice device) {
+        this(data, bank, device, null);
+    }
+
+    private GdxAudioDeviceMusicEngine(MusicData data, StemBank bank, AudioDevice device, Path dir) {
+        this.dir = dir;
         this.data = data;
         this.bank = bank;
         this.device = device;
@@ -67,26 +75,55 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
      */
     public static MusicEngine create(MusicData data) {
         Path dir = mastersDir();
-        List<String> need = new ArrayList<>(List.of("mus_menu", "stg_rail_correct", "stg_rail_streak",
-                "stg_rail_mastery", "stg_rail_worldstate"));
-        for (int l = 0; l < MusicData.LAYERS; l++) {
-            need.add("mus_rail_L" + l);
-        }
-        if (dir == null || need.stream().anyMatch(id -> !hasWav(dir, id))) {
+        if (dir == null || !hasWav(dir, SceneSounds.bed(SceneSounds.MENU, 1))) {
             log("Music", "WAV masters missing (tools/audio build in build/audio); music is silent.");
             return new SilentMusicEngine();
         }
         try {
-            StemBank bank = WavLoader.load(dir, need);
+            StemBank bank = WavLoader.load(dir, available(dir, SceneSounds.MENU));
             if (bank.sampleRate() != SAMPLE_RATE || Gdx.audio == null) {
                 log("Music", "audio device unavailable; music is silent.");
                 return new SilentMusicEngine();
             }
             AudioDevice device = Gdx.audio.newAudioDevice(SAMPLE_RATE, false);
-            return new GdxAudioDeviceMusicEngine(data, bank, device);
+            return new GdxAudioDeviceMusicEngine(data, bank, device, dir);
         } catch (Exception | OutOfMemoryError e) {
             log("Music", "cannot load WAV masters (" + e.getMessage() + "); music is silent.");
             return new SilentMusicEngine();
+        }
+    }
+
+    /** Ids of a theme that exist as masters: its stems (or its short theme) and its cues. */
+    private static List<String> available(Path dir, String themeKey) {
+        List<String> ids = new ArrayList<>();
+        for (int l = 0; l < MusicData.LAYERS; l++) {
+            String id = SceneSounds.stem(themeKey, l);
+            if (id != null && hasWav(dir, id)) {
+                ids.add(id);
+            }
+        }
+        if (ids.isEmpty()) {
+            ids.add(themeKey.equals(SceneSounds.MENU) ? "mus_menu" : "mus_theme_s" + themeKey.substring(7));
+        }
+        for (String cue : SceneSounds.CUES) {
+            if (hasWav(dir, SceneSounds.cue(themeKey, cue))) {
+                ids.add(SceneSounds.cue(themeKey, cue));
+            }
+        }
+        return ids;
+    }
+
+    private void loadTheme(String key) {
+        if (dir == null) {
+            return;
+        }
+        try {
+            StemBank next = WavLoader.load(dir, available(dir, key));
+            synchronized (lock) {
+                bank = next;
+            }
+        } catch (java.io.IOException | OutOfMemoryError e) {
+            log("Music", key + " cannot be loaded: " + e.getMessage());
         }
     }
 
@@ -116,15 +153,19 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
 
     @Override
     public void startMenu(int worldState) {
-        start("menu", null, worldState, "FREE");
+        start(SceneSounds.MENU, null, worldState, "FREE");
     }
 
     @Override
     public void startSector(int sector, int worldState, String profileId) {
-        start("sector:" + sector, sector, worldState, profileId);
+        start(SceneSounds.key(sector), sector, worldState, profileId);
     }
 
     private void start(String key, Integer sector, int worldState, String profileId) {
+        ambience.play(SceneSounds.ambience(key, worldState));
+        if (!key.equals(themeKey)) {
+            loadTheme(key);
+        }
         synchronized (lock) {
             if (key.equals(themeKey) && director != null) {
                 director.setProfile(profileId, clock);
@@ -155,6 +196,7 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
 
     @Override
     public void setWorldState(int worldState) {
+        ambience.play(SceneSounds.ambience(themeKey, worldState));
         synchronized (lock) {
             if (director != null) {
                 director.setWorldState(worldState, clock);
@@ -201,11 +243,13 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
     @Override
     public void setMusicVolume(float volume) {
         musicVolume = Math.max(0f, Math.min(1f, volume));
+        ambience.setVolume(musicVolume);
     }
 
     @Override
     public void pause() {
         paused = true;
+        ambience.pause();
         if (device != null) {
             try {
                 device.pause();
@@ -225,6 +269,7 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
             }
         }
         paused = false;
+        ambience.resume();
     }
 
     @Override
@@ -249,6 +294,7 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
     @Override
     public void dispose() {
         open = false;
+        ambience.dispose();
         Thread m = mixer;
         mixer = null;
         if (m != null) {
@@ -339,7 +385,7 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
                     break;
                 }
                 cuesApplied++;
-                float[][] buf = bank.stem("stg_rail_" + cue.id());
+                float[][] buf = bank.stem(SceneSounds.cue(themeKey, cue.id()));
                 if (buf == null) {
                     continue;
                 }
@@ -352,23 +398,12 @@ public final class GdxAudioDeviceMusicEngine implements MusicEngine {
         }
     }
 
-    /** Layer audio of the current theme: five stems on sector 1, the single bed on L0 elsewhere. */
+    /** Layer audio of the current theme; without its own stems the short theme plays on layer 0. */
     private float[][] stemFor(int layer) {
-        if (themeKey.startsWith("sector:1")) {
-            return bank.stem("mus_rail_L" + layer);
-        }
-        if (layer != 0) {
-            return null;
-        }
-        if (themeKey.equals("menu")) {
-            return bank.stem("mus_menu");
-        }
-        try {
-            int sector = Integer.parseInt(themeKey.substring("sector:".length()));
-            return bank.stem("mus_theme_s" + sector);
-        } catch (NumberFormatException e) {
-            return null;
-        }
+        String id = SceneSounds.stem(themeKey, layer);
+        float[][] stem = id == null ? null : bank.stem(id);
+        return stem == null && layer == 0 && themeKey.startsWith("sector:")
+                ? bank.stem("mus_theme_s" + themeKey.substring(7)) : stem;
     }
 
     private void ensureMixer() {

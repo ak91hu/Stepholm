@@ -19,6 +19,7 @@ import codeworld.learn.RepeatScheduler;
 import codeworld.learn.SaveCode;
 import codeworld.learn.SaveGame;
 import codeworld.learn.TopicMastery;
+import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.audio.Sound;
@@ -38,6 +39,9 @@ import java.util.Map;
 public final class Services implements Disposable {
 
     private static final String PREFS = "codeworld";
+    private static final String[] TIERS = {"mid", "low", "high"};
+    /** The scene stays behind the interface sounds (−5 dB). */
+    private static final float SCENE_LEVEL = 0.55f;
 
     /** Preference keys owned by the puzzle workshop. */
     private static boolean workshopKey(String key) {
@@ -53,6 +57,8 @@ public final class Services implements Disposable {
     public final BitmapFont mono;
     private final Map<String, Sound> sounds = new HashMap<>();
     private final Map<String, Texture> textures = new HashMap<>();
+    private final Map<String, Sound> sceneSounds = new HashMap<>();
+    private final Map<String, Long> sceneStarts = new HashMap<>();
     private final Preferences prefs;
     private final boolean pseudo;
     private final boolean probing;
@@ -234,6 +240,30 @@ public final class Services implements Disposable {
     }
 
     /**
+     * Plays the diegetic sound of a step (spec 8A.5), if the platform has it; the same one does not start again
+     * within 60 ms.
+     */
+    public void playScene(String id) {
+        if (id == null || volume <= 0 || probing || Gdx.audio == null) {
+            return;
+        }
+        long now = System.nanoTime();
+        Long last = sceneStarts.put(id, now);
+        if (last != null && now - last < 60_000_000L) {
+            return;
+        }
+        if (!sceneSounds.containsKey(id)) {
+            boolean web = Gdx.app.getType() == Application.ApplicationType.WebGL;
+            FileHandle f = Gdx.files.internal(web ? "audio/web/" + id + ".mp3" : "audio/android/" + id + ".ogg");
+            sceneSounds.put(id, f.exists() ? Gdx.audio.newSound(f) : null);
+        }
+        Sound s = sceneSounds.get(id);
+        if (s != null) {
+            s.play(volume * SCENE_LEVEL);
+        }
+    }
+
+    /**
      * Lazily loaded texture, or null if the file does not exist. PNG files with straight alpha
      * (the object sprites) are converted to premultiplied alpha on load; the batch blends premultiplied.
      */
@@ -241,7 +271,7 @@ public final class Services implements Disposable {
         if (textures.containsKey(path)) {
             return textures.get(path);
         }
-        FileHandle f = Gdx.files.internal(path);
+        FileHandle f = available(path);
         Texture t = null;
         if (f.exists()) {
             Pixmap pm = new Pixmap(f);
@@ -255,6 +285,18 @@ public final class Services implements Disposable {
         }
         textures.put(path, t);
         return t;
+    }
+
+    /** The file, or the same plate in another resolution: the web loads only the one that fits its window. */
+    private static FileHandle available(String path) {
+        FileHandle f = Gdx.files.internal(path);
+        for (String tier : TIERS) {
+            if (f.exists()) {
+                return f;
+            }
+            f = Gdx.files.internal(path.replaceFirst("_(low|mid|high)(_blur)?\\.jpg$", "_" + tier + "$2.jpg"));
+        }
+        return f.exists() ? f : Gdx.files.internal(path);
     }
 
     /** Text content of an internal file, or null if it does not exist. */
@@ -359,6 +401,11 @@ public final class Services implements Disposable {
         RepeatScheduler scheduler = scheduler();
         return Arrays.stream(Topic.values()).filter(t -> t.sector() == sector)
                 .mapToInt(t -> scheduler.shownLevel(t.name(), mastery(t.name()).level(), day())).average().orElse(0);
+    }
+
+    /** Whether a completion run of the topic has been finished (the rung before the execution). */
+    public boolean completed(String topic) {
+        return !setting("complete." + topic, "").isEmpty();
     }
 
     /** The forgetting model over the current save. */
@@ -488,6 +535,11 @@ public final class Services implements Disposable {
         }
         for (Sound s : sounds.values()) {
             s.dispose();
+        }
+        for (Sound s : sceneSounds.values()) {
+            if (s != null) {
+                s.dispose();
+            }
         }
         for (Texture t : textures.values()) {
             if (t != null) {

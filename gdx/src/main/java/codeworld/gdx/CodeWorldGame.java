@@ -32,6 +32,7 @@ import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
 import codeworld.gdx.screen.PracticeScreen;
+import codeworld.gdx.screen.WorkshopListScreen;
 import codeworld.gdx.screen.WorkshopScreen;
 import codeworld.gdx.screen.SectorMapScreen;
 import codeworld.gdx.screen.SettingsScreen;
@@ -49,9 +50,6 @@ import codeworld.gdx.ui.UiKit;
 import codeworld.learn.WorldState;
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
-import com.badlogic.gdx.InputAdapter;
-import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Pixmap;
@@ -311,6 +309,23 @@ public class CodeWorldGame extends ApplicationAdapter {
             case "list-view": {
                 showStep(LevelCatalog.byId("T15-L1"), "LIST-INSERT",
                         step -> step instanceof Step.WriteAt w && SentinelList.NEXT.equals(w.array()));
+                break;
+            }
+            case "lens": {
+                openPlayProbe(new String[] {"predict", "T03-L1", "2"});
+                BaseScreen base = (BaseScreen) screen;
+                base.toggleLens();
+                base.dragLens(-120, 60);
+                break;
+            }
+            case "workshop":
+                showWorkshopList();
+                break;
+            case "save-code": {
+                seedProbe();
+                SettingsScreen s = new SettingsScreen(this);
+                show(s);
+                s.exportSave();
                 break;
             }
             case "workshop-plan": {
@@ -605,8 +620,13 @@ public class CodeWorldGame extends ApplicationAdapter {
     /** Play mode of the next rung below level 3. */
     public Mode nextMode(String topic) {
         int level = services.mastery(topic).level();
-        return level == 0 ? Mode.WATCH
-                : level == 2 && LevelCatalog.executable(Topic.valueOf(topic)) ? Mode.EXECUTE : Mode.PREDICT;
+        if (level == 0) {
+            return Mode.WATCH;
+        }
+        if (level == 1 || !LevelCatalog.executable(Topic.valueOf(topic))) {
+            return Mode.PREDICT;
+        }
+        return services.completed(topic) ? Mode.EXECUTE : Mode.COMPLETE;
     }
 
     private void remember(Level level, Mode mode) {
@@ -646,6 +666,13 @@ public class CodeWorldGame extends ApplicationAdapter {
         show(new WorkshopScreen(this, puzzleId));
     }
 
+    /** The puzzles of the workshop. */
+    public void showWorkshopList() {
+        musicLevel = null;
+        musicMode = null;
+        show(new WorkshopListScreen(this));
+    }
+
     /** Drives the music engine from the visible screen (story S2-23); silent in probes. */
     private void pollMusic() {
         MusicWiring.SceneInfo info;
@@ -656,6 +683,13 @@ public class CodeWorldGame extends ApplicationAdapter {
             info = new MusicWiring.SceneInfo(musicLevel, musicMode, s.state(), correct);
         } else if (screen instanceof ChallengeScreen cs && musicLevel != null && musicMode != null) {
             info = new MusicWiring.SceneInfo(musicLevel, musicMode, cs.session().state(), false);
+        } else if (screen instanceof PracticeScreen ps) {
+            PracticeSession.Kind kind = ps.session().kind();
+            info = MusicWiring.SceneInfo.run(Topic.valueOf(ps.session().topic()).sector().number(),
+                    kind == PracticeSession.Kind.SHIFT ? "ENDLESS_SHIFT"
+                            : kind == PracticeSession.Kind.WEEKLY ? "WEEKLY_CHALLENGE" : "PRACTICE_YARD");
+        } else if (screen instanceof QuizScreen) {
+            info = MusicWiring.SceneInfo.run(Sector.RAIL_YARD.number(), "QUIZ");
         } else {
             info = MusicWiring.SceneInfo.menu();
         }
@@ -666,7 +700,7 @@ public class CodeWorldGame extends ApplicationAdapter {
     public void show(Screen next) {
         Screen old = screen;
         screen = next;
-        musicWorld = worldState();
+        musicWorld = musicLevel == null ? worldState() : worldState(musicLevel.topic().sector());
         if (old != null) {
             old.hide();
             old.dispose();
@@ -676,18 +710,12 @@ public class CodeWorldGame extends ApplicationAdapter {
         screen.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
     }
 
-    /** Puts the on-screen back button in front of the screen's own input: a tap on it is Esc. */
+    /** Puts the on-screen back button and the magnifier in front of the screen's own input. */
     private void installBack() {
         InputProcessor own = Gdx.input.getInputProcessor();
-        if (!(screen instanceof BaseScreen base) || own == null) {
-            return;
+        if (screen instanceof BaseScreen base && own != null) {
+            Gdx.input.setInputProcessor(new ScreenInput(base, own));
         }
-        Gdx.input.setInputProcessor(new InputMultiplexer(new InputAdapter() {
-            @Override
-            public boolean touchDown(int x, int y, int pointer, int button) {
-                return base.backHit(x, y) && own.keyDown(Input.Keys.ESCAPE);
-            }
-        }, own));
     }
 
     /** Draws one frame of the current screen with its back button. */
@@ -695,6 +723,7 @@ public class CodeWorldGame extends ApplicationAdapter {
         screen.render(delta);
         if (screen instanceof BaseScreen base) {
             base.drawBack();
+            base.drawLens();
         }
     }
 

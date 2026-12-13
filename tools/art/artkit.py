@@ -3,6 +3,7 @@ anchors projection, sprite rendering (shadow catcher / light-only emission) with
 
 bpy is imported lazily: the orchestrator and the gates import this module without Blender.
 """
+import develop
 import hashlib
 import json
 import math
@@ -179,7 +180,7 @@ def render_mask(path):
 def save_plate_set(src_png, alpha_png, plate_dir, work_dir, name):
     """JPEG q85 progressive in 3 sizes, blurred q80 versions, low-res sky alpha, and the 1600 x 900 16:9 gate view."""
     from PIL import Image, ImageFilter
-    im = Image.open(src_png).convert('RGB')
+    im = develop.plate(Image.open(src_png).convert('RGB'), name)
     outs = []
     for level, size in SIZES.items():
         r = im if im.size == size else im.resize(size, Image.LANCZOS)
@@ -286,6 +287,8 @@ def finish_sprite(png, x0, y0, plate_size, meta_extra, fog=None, dist=0.0, addit
                 plate_size=list(plate_size), premultiplied=not additive, blend='additive' if additive else 'premultiplied',
                 fog_transmittance=round(T, 4))
     meta.update(meta_extra)
+    if 'world' in meta:
+        develop.sprite(png, meta, '%s_w%d' % (os.path.basename(os.path.dirname(png)), meta['world']))
     with open(png[:-4] + '.json', 'w', encoding='utf-8') as f:
         json.dump(meta, f, indent=1)
     return meta

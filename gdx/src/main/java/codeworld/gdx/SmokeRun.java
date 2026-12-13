@@ -12,6 +12,8 @@ import codeworld.gdx.level.TouchPlayer;
 import codeworld.gdx.screen.PracticeScreen;
 import codeworld.gdx.screen.QuizScreen;
 import codeworld.learn.GeneratorRegistry;
+import codeworld.puzzle.PuzzleDefinition;
+import codeworld.puzzle.Puzzles;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import java.util.Set;
@@ -74,6 +76,12 @@ final class SmokeRun {
         }
         game.showToday();
         draw(0.1f);
+        game.showWorkshopList();
+        draw(0.1f);
+        for (PuzzleDefinition d : Puzzles.all()) {
+            game.showWorkshop(d.spec().id());
+            draw(0.1f);
+        }
         game.showSettings();
         draw(0.1f);
         Gdx.app.log("Smoke", runs + " runs, " + frames + " frames");

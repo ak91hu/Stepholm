@@ -37,17 +37,6 @@ public final class SidingLayout {
         return topicName.compareTo("T18") >= 0 && topicName.compareTo("T22") <= 0;
     }
 
-    /**
-     * World state whose plate is shown: the renders that failed the photo gate (too dark) are replaced
-     * by the next brighter one until they are rendered again.
-     */
-    static int plateWorld(String topicName, int world) {
-        if (post(topicName)) {
-            return world == 1 ? 2 : world == 4 ? 5 : world;
-        }
-        return warehouse(topicName) && world == 4 ? 5 : world;
-    }
-
     /** Plate prefix of a topic. */
     public static String prefixFor(String topicName) {
         if (warehouse(topicName)) {
@@ -90,7 +79,7 @@ public final class SidingLayout {
     private static String base(String topicName, int world) {
         String prefix = prefixFor(topicName);
         return "plates/" + (prefix.startsWith("rail") ? "rail" : prefix) + "/" + prefix + "_w"
-                + plateWorld(topicName, world);
+                + world;
     }
 
     /** Plate image path for a topic, world state and tier. */

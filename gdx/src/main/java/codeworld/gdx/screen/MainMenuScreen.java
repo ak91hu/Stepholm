@@ -44,14 +44,15 @@ public final class MainMenuScreen extends MenuScreen {
         }
         item(() -> msg().get("menu.today"), this::todayDetail, game::showToday);
         item(() -> msg().get("menu.shift"), () -> null, game::showShift);
+        item(() -> msg().get("menu.workshop"), () -> null, game::showWorkshopList);
         item(() -> msg().get("menu.settings"), () -> null, game::showSettings);
         item(() -> msg().get("menu.language"), () -> null, () -> services.setLang(services.lang().other()));
         item(() -> msg().get("menu.quit"), () -> null, () -> Gdx.app.exit());
-        panelY = 122;
-        rowH = 78;
+        panelY = 116;
+        rowH = 70;
     }
 
-    /** Seven rows do not fit a glass nine-patch (2.0 stretch gate): the smoke band. */
+    /** Eight rows do not fit a glass nine-patch (2.0 stretch gate): the smoke band. */
     @Override
     protected boolean frostedPanel() {
         return false;

@@ -15,5 +15,4 @@ A 3. sprint követelményei a 4. sprint kumulatív kapujában futnak (`sprintGat
 Külön `sprintGate -Psprint=3` futás nem készült.
 
 ## Ismert korlátok
-- A Diszpécserközpont saját zenéje (A3) hiányzik, a Rendezőpályaudvaré szól.
-- További nyitott pontok: `docs/decisions/0032-spec-review-s1-s4.md`.
+- Nyitott pontok: `docs/decisions/0033-open-points-s1-s4.md`.

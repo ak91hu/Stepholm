@@ -1,0 +1,21 @@
+{
+ "runs": [
+  {"text": "Feladatműhely", "ratio": 9.18, "required": 3.0},
+  {"text": "P01 · Vágányfoglalás", "ratio": 15.14, "required": 3.0},
+  {"text": "0 lépés kész, összesen 5", "ratio": 8.02, "required": 4.5},
+  {"text": "P03 · Levélútvonalak", "ratio": 7.95, "required": 3.0},
+  {"text": "0 lépés kész, összesen 5", "ratio": 8.02, "required": 4.5},
+  {"text": "P05 · Csomagszámok", "ratio": 8.28, "required": 3.0},
+  {"text": "0 lépés kész, összesen 5", "ratio": 8.77, "required": 4.5},
+  {"text": "P06 · Rakodótér", "ratio": 9.07, "required": 3.0},
+  {"text": "0 lépés kész, összesen 5", "ratio": 9.07, "required": 4.5},
+  {"text": "P08 · Fénypanel", "ratio": 9.43, "required": 3.0},
+  {"text": "0 lépés kész, összesen 5", "ratio": 9.26, "required": 4.5},
+  {"text": "Vissza", "ratio": 9.43, "required": 3.0},
+  {"text": "Vágányfoglalás", "ratio": 15.62, "required": 3.0},
+  {"text": "Előfeltétel: T03, T04, T05, T06", "ratio": 9.13, "required": 4.5},
+  {"text": "A rendezőpályaudvar éjszakai vágányzárában 240 foglalt szakasz mellé 1500 tengelyszámlálót telepítettek. Az 1. részben azt kell megmondanod, hány számláló esik foglalt szakaszra. A 2. részben a vonal 400 000 000 000 000 helynyire nő: ekkor a leghosszabb egybefüggő szabad szakasz hosszát kell megmondanod.", "ratio": 15.32, "required": 4.5},
+  {"text": "Fel/le: választás · Enter: indítás · Esc: főmenü", "ratio": 7.58, "required": 4.5}
+ ],
+ "failures": 0
+}

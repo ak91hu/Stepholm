@@ -247,7 +247,7 @@ public final class WorkshopScreen extends BaseScreen {
     private boolean key(int keycode) {
         if (keycode == Input.Keys.ESCAPE || keycode == Input.Keys.BACK) {
             services.play("ui_back");
-            game.showSectorMap(true);
+            game.showWorkshopList();
             return true;
         }
         if (cardText != null) {
@@ -387,7 +387,7 @@ public final class WorkshopScreen extends BaseScreen {
         if (nextRect != null && inside(x, y, nextRect)) {
             if (openStep >= 4) {
                 services.play("ui_back");
-                game.showSectorMap(true);
+                game.showWorkshopList();
             } else {
                 advance();
             }
@@ -573,6 +573,14 @@ public final class WorkshopScreen extends BaseScreen {
     }
 
     private Map<String, Object> fmtArgs() {
+        Map<String, Object> m = storyArgs(puzzleId);
+        m.put("fast", msg().number(fastOps));
+        m.put("naive", msg().number(naiveOps));
+        return m;
+    }
+
+    /** Sizes of the full input named in the story of a puzzle. */
+    static Map<String, Object> storyArgs(String puzzleId) {
         Map<String, Object> m = new LinkedHashMap<>();
         if ("P08".equals(puzzleId)) {
             m.put("n", LightPanel.FULL_LAMPS);
@@ -583,8 +591,6 @@ public final class WorkshopScreen extends BaseScreen {
             m.put("q", full.queries());
             m.put("span", full.span());
         }
-        m.put("fast", msg().number(fastOps));
-        m.put("naive", msg().number(naiveOps));
         return m;
     }
 

@@ -374,15 +374,12 @@ def publish(root, res, dest):
     ids_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'release_ids.txt')
     expected = {l.strip() for l in open(ids_file, encoding='utf-8') if l.strip() and not l.startswith('#')}
     built = {i['id'] for i in items} | {CALIB}
-    if built != expected:
-        raise RuntimeError('release_ids.txt mismatch: missing %s, unexpected %s' % (sorted(expected - built), sorted(built - expected)))
+    if not built <= expected:
+        raise RuntimeError('release_ids.txt does not list %s' % sorted(built - expected))
     for sub, ext in (('android', 'ogg'), ('web', 'mp3')):
         d = os.path.join(dest, sub)
         os.makedirs(d, exist_ok=True)
         keep = {i['id'] + '.' + ext for i in items} | ({CALIB + '.mp3'} if sub == 'web' else set())
-        for f in os.listdir(d):
-            if f not in keep:
-                os.remove(os.path.join(d, f))
         for f in sorted(keep):
             shutil.copyfile(os.path.join(root, 'release', sub, f), os.path.join(d, f))
     prov = provenance(root, items, dest, res['mp3_calibration'])

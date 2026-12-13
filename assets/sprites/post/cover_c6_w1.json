@@ -26,5 +26,6 @@
  "params": {
   "kind": "cover",
   "comp": 6
- }
+ },
+ "develop": 0.6
 }

@@ -27,6 +27,11 @@ android {
         }
     }
 
+    // The browser's MP3 recordings are never played on Android (spec 8A.6).
+    androidResources {
+        ignoreAssetsPatterns += "<dir>web"
+    }
+
     packaging {
         jniLibs {
             // Uncompressed, page-aligned natives (required for 16 KB page size devices).

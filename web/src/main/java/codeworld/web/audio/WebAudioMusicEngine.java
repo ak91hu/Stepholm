@@ -7,6 +7,7 @@ import codeworld.gdx.audio.AutomationEvent;
 import codeworld.gdx.audio.Mp3Calibration;
 import codeworld.gdx.audio.MusicEngine;
 import codeworld.gdx.audio.PlanEvaluator;
+import codeworld.gdx.audio.SceneSounds;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -20,9 +21,10 @@ import org.teavm.jso.JSObject;
  * offset), a gain node per rendered layer and one music-bus gain node. Both curve shapes
  * ride {@code setValueCurveAtTime}.
  *
- * <p>Voice mapping: the Rendezőpályaudvar plays the state bed
- * ({@code mus_rail_stateN}, the music bus) plus the L2 melody stem; the menu and the other
- * sectors play their single full-mix file as the bed. Economy mode
+ * <p>Voice mapping ({@link SceneSounds}): a recorded sector plays the bed of its world state
+ * (the music bus) plus the L2 melody stem and its ambience; the menu and the other sectors
+ * play their single full-mix file as the bed. Files are fetched when their theme starts, and
+ * the buffers of the previous theme are dropped. Economy mode
  * ({@code deviceMemory < 4} or iOS) plays the bed only and ducks the whole music by
  * −3 dB while a decision is open. Nothing starts before the first user gesture (S01):
  * the context resumes on pointer/key, and pending themes wait for it.
@@ -38,6 +40,8 @@ public final class WebAudioMusicEngine implements MusicEngine {
     private static final String CALIB = "calib_impulse";
     private static final String BASE = "assets/audio/web/";
     private static final double LEAD = 0.15;
+    /** Length of every ambience loop (tools/audio). */
+    private static final double AMBIENCE_SECONDS = 60;
 
     private final MusicData data;
     private final boolean economy;
@@ -63,6 +67,8 @@ public final class WebAudioMusicEngine implements MusicEngine {
 
     private final List<BedVoice> beds = new ArrayList<>();
     private boolean l2started;
+    private String ambienceId;
+    private JSObject ambienceSrc;
     private boolean economyDucked;
 
     private double startCtxTime;
@@ -87,18 +93,18 @@ public final class WebAudioMusicEngine implements MusicEngine {
 
     @Override
     public void startMenu(int worldState) {
-        start("menu", null, worldState, "FREE");
+        start(SceneSounds.MENU, null, worldState, "FREE");
     }
 
     @Override
     public void startSector(int sector, int worldState, String profileId) {
-        start("sector:" + sector, sector, worldState, profileId);
+        start(SceneSounds.key(sector), sector, worldState, profileId);
     }
 
     private void start(String key, Integer sector, int worldState, String profileId) {
         if (key.equals(themeKey) && director != null) {
             director.setProfile(profileId, sampleNow());
-            director.setWorldState(worldState, sampleNow());
+            setWorldState(worldState);
             sync();
             return;
         }
@@ -106,7 +112,7 @@ public final class WebAudioMusicEngine implements MusicEngine {
         themeStart = sampleNow();
         scheduledRamps.clear();
         cuesScheduled = 0;
-        beds.clear();
+        stopSources();
         l2started = false;
         graphReady = false;
         lastBedState = -1;
@@ -135,7 +141,7 @@ public final class WebAudioMusicEngine implements MusicEngine {
         }
         director.setWorldState(worldState, sampleNow());
         sync();
-        maybeSwapBed(worldState);
+        requestFiles();
     }
 
     @Override
@@ -223,6 +229,10 @@ public final class WebAudioMusicEngine implements MusicEngine {
             startRequested = false;
             playTheme(now + LEAD);
         }
+        if (graphReady && director.worldState() != lastBedState && bufs.containsKey(bedId(director.worldState()))) {
+            maybeSwapBed(director.worldState());
+        }
+        updateAmbience(now);
     }
 
     @Override
@@ -264,17 +274,42 @@ public final class WebAudioMusicEngine implements MusicEngine {
     }
 
     private boolean fullVoices() {
-        return !economy && themeKey.startsWith("sector:1");
+        return !economy && SceneSounds.layered(themeKey);
+    }
+
+    /** Ends the loops of the previous theme and drops its buffers (32 MB each once decoded). */
+    private void stopSources() {
+        double now = ctx == null ? 0 : JsMusic.currentTime(ctx);
+        for (BedVoice v : beds) {
+            JsMusic.stopAt(v.src, now + 0.05);
+        }
+        beds.clear();
+        for (String id : new ArrayList<>(bufs.keySet())) {
+            if (id.startsWith("mus_") || id.startsWith("stg_")) {
+                bufs.remove(id);
+                JsMusic.forget(id);
+            }
+        }
+    }
+
+    /** Starts the ambience of the scene once its file is there; a world state or sector change replaces it. */
+    private void updateAmbience(double now) {
+        String want = director == null ? null : SceneSounds.ambience(themeKey, director.worldState());
+        if (ambienceId != null && !ambienceId.equals(want)) {
+            JsMusic.stopAt(ambienceSrc, now + 0.05);
+            bufs.remove(ambienceId);
+            JsMusic.forget(ambienceId);
+            ambienceId = null;
+        }
+        if (want != null && ambienceId == null && calibMeasured && bufs.containsKey(want)) {
+            double start = loopStartSeconds(mp3Offset);
+            ambienceSrc = JsMusic.startLoop(ctx, volume, bufs.get(want), now + LEAD, start, start, start + AMBIENCE_SECONDS);
+            ambienceId = want;
+        }
     }
 
     private String bedId(int worldState) {
-        if (themeKey.equals("menu")) {
-            return "mus_menu";
-        }
-        if (themeKey.startsWith("sector:1")) {
-            return "mus_rail_state" + worldState;
-        }
-        return "mus_theme_s" + themeKey.substring("sector:".length());
+        return SceneSounds.bed(themeKey, worldState);
     }
 
     private void requestFiles() {
@@ -285,12 +320,15 @@ public final class WebAudioMusicEngine implements MusicEngine {
         ids.add(CALIB);
         ids.add(bedId(director.worldState()));
         if (fullVoices()) {
-            ids.add("mus_rail_L2");
+            ids.add(SceneSounds.stem(themeKey, 2));
         }
-        ids.add("stg_rail_correct");
-        ids.add("stg_rail_streak");
-        ids.add("stg_rail_mastery");
-        ids.add("stg_rail_worldstate");
+        for (String cue : SceneSounds.CUES) {
+            ids.add(SceneSounds.cue(themeKey, cue));
+        }
+        String around = SceneSounds.ambience(themeKey, director.worldState());
+        if (around != null) {
+            ids.add(around);
+        }
         for (String id : ids) {
             if (!bufs.containsKey(id) && !pending.contains(id)) {
                 pending.add(id);
@@ -327,7 +365,7 @@ public final class WebAudioMusicEngine implements MusicEngine {
         if (!bufs.containsKey(bedId(director.worldState()))) {
             return false;
         }
-        return !fullVoices() || bufs.containsKey("mus_rail_L2");
+        return !fullVoices() || bufs.containsKey(SceneSounds.stem(themeKey, 2));
     }
 
     private void playTheme(double when) {
@@ -345,7 +383,7 @@ public final class WebAudioMusicEngine implements MusicEngine {
                 loopStart, loopEnd);
         beds.add(new BedVoice(src, bedGain));
         if (fullVoices()) {
-            JSObject l2src = JsMusic.startLoop(ctx, l2gain, bufs.get("mus_rail_L2"), when, loopStart,
+            JSObject l2src = JsMusic.startLoop(ctx, l2gain, bufs.get(SceneSounds.stem(themeKey, 2)), when, loopStart,
                     loopStart, loopEnd);
             l2started = true;
             JsMusic.setValue(JsMusic.gainOf(l2gain), 1f, when);
@@ -356,12 +394,6 @@ public final class WebAudioMusicEngine implements MusicEngine {
     }
 
     private void maybeSwapBed(int worldState) {
-        if (!graphReady || worldState == lastBedState || bufs.get(bedId(worldState)) == null) {
-            if (graphReady) {
-                lastBedState = worldState;
-            }
-            return;
-        }
         long phrase = director.nextPhrase(sampleNow());
         double when = toCtxTime(phrase);
         double bars2 = 2 * barSeconds();
@@ -378,25 +410,23 @@ public final class WebAudioMusicEngine implements MusicEngine {
         JsMusic.setCurve(JsMusic.gainOf(bedGain), in, when, bars2);
         JSObject src = JsMusic.startLoop(ctx, bedGain, bufs.get(bedId(worldState)), when, loopStart, loopStart,
                 loopEnd);
-        beds.add(new BedVoice(src, bedGain));
-        BedVoice old = beds.get(0);
+        BedVoice old = beds.set(0, new BedVoice(src, bedGain));
         float[] out = PlanEvaluator.toValueCurve(
                 new AutomationEvent("bed", 0, 1, 0, codeworld.audio.music.MusicDirector.SILENT,
                         MixPlan.Curve.EQUAL_POWER),
                 64);
         JsMusic.setCurve(JsMusic.gainOf(old.gain), out, when, bars2);
         JsMusic.stopAt(old.src, when + bars2 + 0.05);
-        beds.remove(0);
     }
 
     private double barSeconds() {
-        MusicData.Theme theme = themeKey.equals("menu") ? data.menuTheme()
+        MusicData.Theme theme = themeKey.equals(SceneSounds.MENU) ? data.menuTheme()
                 : data.theme(Integer.parseInt(themeKey.substring("sector:".length())));
         return theme.barSeconds();
     }
 
     private long loopSamples() {
-        MusicData.Theme theme = themeKey.equals("menu") ? data.menuTheme()
+        MusicData.Theme theme = themeKey.equals(SceneSounds.MENU) ? data.menuTheme()
                 : data.theme(Integer.parseInt(themeKey.substring("sector:".length())));
         return theme.loopSamples();
     }
@@ -463,7 +493,7 @@ public final class WebAudioMusicEngine implements MusicEngine {
     }
 
     private void scheduleCue(MixPlan.Cue cue) {
-        JSObject buf = bufs.get("stg_rail_" + cue.id());
+        JSObject buf = bufs.get(SceneSounds.cue(themeKey, cue.id()));
         if (buf == null) {
             return;
         }

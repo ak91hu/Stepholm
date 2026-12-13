@@ -29,11 +29,6 @@ a gyakorlópálya rekurziós fája feladatváltás után az előző feladatot mu
 - A nap adagja az ismétlés és az új lépcsőfok; a kihívás kihagyható, a sorozat nélküle is nő. Még nem látott témát a terv
   csak akkor nyit, ha az ismétlések mellett belefér a 15 percbe.
 
-## Nyitva marad
+## Nyitva maradt pontok
 
-- **Kiegészítés lépcsőfok**: a 0008-as döntés szerint nincs `Mode` értéke és story-ja; a jóváhagyott tanítási terv e nélkül érvényes.
-- QR a mentési kódhoz; a Folytatás a pályát nyitja meg, nem a megszakított lépést (S02).
-- Play Asset Delivery: az AAB 162 MB, a 200 MB-os alapkorlát alatt, ezért most nem szükséges.
-- Elrendezési osztályok (9.7): a képernyők egységes, arányosan méretezett vásznat használnak; külön Kompakt elrendezés nincs.
-- A 2–4. szektor a Rendezőpályaudvar zenéjét és ambiensét használja (A3, A4 hangjai hiányoznak).
-- Kvíz: témánként 3 kártya (S2-10) az S12-ben kért 6 helyett. Anyanyelvi átnézés (D3) nyitott.
+Lezárásuk és a végleg nyitott lista: `0033-open-points-s1-s4.md`.

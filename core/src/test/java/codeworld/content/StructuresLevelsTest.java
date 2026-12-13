@@ -82,7 +82,7 @@ class StructuresLevelsTest {
                 if (topic == Topic.T18 || topic == Topic.T20) {
                     assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT);
                 } else {
-                    assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE,
+                    assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE, Mode.EXECUTE,
                             Mode.CHALLENGE);
                 }
                 assertThat(l.executable()).isNotEmpty().isSubsetOf(PlayerAction.executableSteps());

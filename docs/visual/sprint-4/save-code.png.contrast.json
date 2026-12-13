@@ -1,0 +1,15 @@
+{
+ "runs": [
+  {"text": "Beállítások", "ratio": 6.42, "required": 3.0},
+  {"text": "Hangerő: 0 %", "ratio": 14.99, "required": 3.0},
+  {"text": "Rezgés: ki", "ratio": 7.93, "required": 3.0},
+  {"text": "Mozgás: teljes", "ratio": 8.12, "required": 3.0},
+  {"text": "Nyelv: magyar", "ratio": 9.06, "required": 3.0},
+  {"text": "Mentési kód másolása", "ratio": 9.21, "required": 3.0},
+  {"text": "Mentési kód betöltése", "ratio": 9.27, "required": 3.0},
+  {"text": "Vissza", "ratio": 8.74, "required": 3.0},
+  {"text": "A mentési kód a vágólapon van, és fájlba is mentettük.", "ratio": 4.51, "required": 4.5},
+  {"text": "Bal/jobb: érték · Enter: váltás · Esc: vissza", "ratio": 6.52, "required": 4.5}
+ ],
+ "failures": 0
+}

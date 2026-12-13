@@ -48,6 +48,8 @@ public final class LevelSession {
     private int correct;
     private int executed;
     private Integer undoPosition;
+    /** Steps left to the player; computed on first use. */
+    private boolean[] own;
     private int hints;
     private int position;
     private SessionState state = SessionState.PLAYING;
@@ -64,7 +66,7 @@ public final class LevelSession {
         this.mode = mode;
         this.seed = seed;
         this.replayer = new TraceReplayer(trace);
-        if (mode == Mode.EXECUTE) {
+        if (mode.performs()) {
             this.executable = DEFAULT_EXECUTABLE;
             this.buggyModels = List.of();
             this.predictModels = List.of();
@@ -110,7 +112,7 @@ public final class LevelSession {
         if (!mode.isAvailable()) {
             throw new IllegalArgumentException("Mode not available yet: " + mode);
         }
-        if (mode == Mode.EXECUTE) {
+        if (mode.performs()) {
             throw new IllegalArgumentException("EXECUTE sessions need executable step types, not decisions");
         }
         for (DecisionPoint d : questions) {
@@ -160,6 +162,18 @@ public final class LevelSession {
      */
     public LevelSession(String levelId, Trace trace, Set<Class<? extends Step>> executableTypes,
             List<BuggyModel> models, long seed, Object modelInput) {
+        this(levelId, trace, Mode.EXECUTE, executableTypes, models, seed, modelInput);
+    }
+
+    /**
+     * Session in which the player performs steps: all of them in {@link Mode#EXECUTE}, every second one in
+     * {@link Mode#COMPLETE}, where the steps between are given.
+     */
+    public LevelSession(String levelId, Trace trace, Mode mode, Set<Class<? extends Step>> executableTypes,
+            List<BuggyModel> models, long seed, Object modelInput) {
+        if (!mode.performs()) {
+            throw new IllegalArgumentException("The player performs no steps in " + mode);
+        }
         Objects.requireNonNull(executableTypes, "executableTypes");
         if (executableTypes.isEmpty()) {
             throw new IllegalArgumentException("At least one executable step type is required");
@@ -171,7 +185,7 @@ public final class LevelSession {
         }
         this.levelId = levelId;
         this.trace = trace;
-        this.mode = Mode.EXECUTE;
+        this.mode = mode;
         this.seed = seed;
         this.replayer = new TraceReplayer(trace);
         this.executable = Set.copyOf(executableTypes);
@@ -300,7 +314,7 @@ public final class LevelSession {
 
     /** Steps back one step; earlier answers are kept and are not asked again. */
     public void back() {
-        if (mode == Mode.EXECUTE) {
+        if (mode.performs()) {
             throw new IllegalStateException("EXECUTE sessions only take back the last step (undo())");
         }
         if (position > 0) {
@@ -313,7 +327,7 @@ public final class LevelSession {
 
     /** Jumps to step {@code k}; in PREDICT mode not beyond the first unanswered question. */
     public void seek(int k) {
-        if (mode == Mode.EXECUTE) {
+        if (mode.performs()) {
             throw new IllegalStateException("EXECUTE sessions only take back the last step (undo())");
         }
         int limit = trace.size();
@@ -356,7 +370,7 @@ public final class LevelSession {
      * leaves the state unchanged and counts one mistake. Mistakes never end the session.
      */
     public StepJudge.Verdict act(PlayerAction action) {
-        if (mode != Mode.EXECUTE) {
+        if (!mode.performs()) {
             throw new IllegalStateException("act() needs EXECUTE mode (mode " + mode + ")");
         }
         if (state != SessionState.AWAITING_ACTION) {
@@ -383,7 +397,7 @@ public final class LevelSession {
      * kept; only the state moves.
      */
     public void undo() {
-        if (mode != Mode.EXECUTE) {
+        if (!mode.performs()) {
             throw new IllegalStateException("undo() needs EXECUTE mode (mode " + mode + ")");
         }
         if (undoPosition == null) {
@@ -410,7 +424,7 @@ public final class LevelSession {
     }
 
     public int correctAnswers() {
-        return mode == Mode.EXECUTE ? executed : correct;
+        return mode.performs() ? executed : correct;
     }
 
     /** Executed player steps (EXECUTE mode); 0 in the other modes. */
@@ -423,7 +437,7 @@ public final class LevelSession {
         if (state != SessionState.FINISHED) {
             throw new IllegalStateException("Level not finished");
         }
-        if (mode == Mode.EXECUTE) {
+        if (mode.performs()) {
             return new LevelResult(levelId, mode, Scoring.stars(mode, mistakes.size(), hints),
                     Scoring.score(executed), executed, executed + mistakes.size(), hints, mistakes);
         }
@@ -455,13 +469,33 @@ public final class LevelSession {
         return executable.contains(step.getClass()) && !(step instanceof Step.Swap s && s.i() == s.j());
     }
 
+    /** Whether step {@code k} is the player's: an executable one after the setup, and in COMPLETE not a given one. */
+    private boolean mine(int k) {
+        if (own == null) {
+            int setup = Structures.setupEnd(trace);
+            own = new boolean[trace.size()];
+            int last = -1;
+            boolean given = mode == Mode.COMPLETE;
+            for (int i = setup; i < own.length; i++) {
+                if (playable(trace.step(i), executable)) {
+                    own[i] = !given;
+                    given = mode == Mode.COMPLETE && !given;
+                    last = i;
+                }
+            }
+            if (last >= 0) {
+                own[last] = true;
+            }
+        }
+        return own[k];
+    }
+
     /**
      * Auto-plays to the next executable step (EXECUTE mode); the state then waits for an action. The
      * setup of a data structure is never the player's job.
      */
     private void settleExecute() {
-        int setup = Structures.setupEnd(trace);
-        while (position < trace.size() && (position < setup || !playable(trace.step(position), executable))) {
+        while (position < trace.size() && !mine(position)) {
             position++;
         }
         state = position >= trace.size() ? SessionState.FINISHED : SessionState.AWAITING_ACTION;

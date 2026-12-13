@@ -24,6 +24,7 @@ import codeworld.game.SessionState;
 import codeworld.game.StepJudge;
 import codeworld.gdx.CodeWorldGame;
 import codeworld.gdx.Haptics;
+import codeworld.gdx.audio.SceneSounds;
 import codeworld.learn.AdaptiveEngine;
 import codeworld.learn.GeneratorRegistry;
 import codeworld.learn.Structures;
@@ -142,8 +143,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         hud = new Hud(services, draw, surfaces);
         mapping = new ValueMapping(level.input());
         player = new TracePlayer(session, services.tokens().stepSeconds(),
-                !probe && mode != Mode.EXECUTE, this);
-        execute = mode == Mode.EXECUTE;
+                !probe && !mode.performs(), this);
+        execute = mode.performs();
         String topic = level.topic().name();
         structure = StructureView.covers(topic);
         hasDiagram = topic.compareTo("T04") >= 0 && topic.compareTo("T22") <= 0;
@@ -876,7 +877,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             game.showChallenge(level);
             return;
         }
-        if (next == Mode.EXECUTE && !executeUnlocked()) {
+        if (next.performs() && !executeUnlocked()) {
             services.play("ui_error");
             tabsFlash = 1.2f;
             return;
@@ -929,6 +930,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             execCanUndo = true;
             player.playStep(expected, true);
             services.play(soundFor(action));
+            services.playScene(SceneSounds.step(level.topic().sector(), expected));
             services.play("predict_ok");
             services.buzz(Haptics.Effect.CORRECT);
             execToast = TracePlayer.TOAST_SECONDS;
@@ -972,7 +974,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     @Override
     public void stepStarted(Step step, boolean forward) {
-        if (mode == Mode.EXECUTE) {
+        if (mode.performs()) {
             return;
         }
         if (step instanceof Step.CompareValue) {
@@ -980,6 +982,9 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             services.play("step_compare", mapping.pitch(session().current().value(cv.i())));
         } else if (step instanceof Step.Write || step instanceof Step.Store) {
             services.play("step_write");
+        }
+        if (forward) {
+            services.playScene(SceneSounds.step(level.topic().sector(), step));
         }
         focusOption = 0;
     }
@@ -1010,6 +1015,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         services.progress().record(topic, result, LocalDate.now());
         if (mode == Mode.WATCH) {
             services.mastery(topic).watchCompleted();
+        } else if (mode == Mode.COMPLETE) {
+            if (!services.completed(topic)) {
+                services.putSetting("complete." + topic, "1");
+                services.closeBlock("step");
+            }
         } else if (mode == Mode.EXECUTE) {
             services.mastery(topic).executeFinished(level.textbook(), result.errors());
             if (result.stars() >= 3) {
@@ -1111,7 +1121,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             hint = s.state() == SessionState.FEEDBACK && !s.lastVerdict().correct() ? msg().get("help.feedback")
                     : msg().get("help.predict") + " · " + hint;
         } else if (execute) {
-            hint = msg().get("mode.EXECUTE.desc");
+            hint = msg().get("mode." + mode.name() + ".desc");
         }
         hud.timeline(s, player, answers, hint);
         optionRects.clear();
@@ -1408,7 +1418,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             }
             tabRects.add(t);
             boolean lockedTab = practiceTab ? !practiceUnlocked()
-                    : workshopTab ? false : m == Mode.EXECUTE && !executeUnlocked();
+                    : workshopTab ? false : m.performs() && !executeUnlocked();
             if (lockedTab) {
                 locked.add(new Rect(t.cx(), t.top() - 20, 20, 20));
             }
@@ -1443,7 +1453,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             }
         } else {
             Mode shown = tabsFlash > 0 && tabFocus < modes.size() ? modes.get(tabFocus) : mode;
-            boolean shownLocked = shown == Mode.EXECUTE && !executeUnlocked();
+            boolean shownLocked = shown.performs() && !executeUnlocked();
             desc = msg().get(shownLocked ? "mode.locked" : "mode." + shown.name() + ".desc");
         }
         draw.boxText(services.small, desc, r.x() + 34, (extras > 0 ? tabY2 : tabY) - 10, r.w() - 68, 40,

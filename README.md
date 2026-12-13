@@ -29,7 +29,8 @@ P05 Csomagszámok és P06 Rakodótér feladatokkal bővült.
 
 Tanulás a pályákon túl: a **Ma** képernyő napi adagot állít össze (esedékes ismétlés, egy új lépcsőfok, Heti kihívás),
 a **Végtelen műszak** vegyes feladatokat ad három biztonsági ponttal, a **Téma részletei** a tudásszintet, a kötelező
-eseteket és a felejtési görbét mutatja, a **Kvíz** az elméletet kérdezi. A mentés kódként átvihető másik eszközre;
+eseteket és a felejtési görbét mutatja, a **Kvíz** az elméletet kérdezi. A Jóslás és a Végrehajtás között a **Kiegészítés**
+áll: a lépések fele készen van. A mentés kódként átvihető másik eszközre;
 a webes változat az első teljes betöltés után internet nélkül is indul.
 
 | Ma | Téma részletei |
@@ -103,10 +104,10 @@ Windows alatt `gradlew.bat`. VisualProbe (képernyőkép n frame után, majd kil
 
 Kapcsolók: `--probe=<menu|sector-map|settings|level-watch|level-predict|level-feedback|level-correct|level-result|
 level-execute|growth-race|growth-order|growth-claims|growth-t01|practice-yard|workshop-plan|heap-view|merge-view|
-challenge|pq-view|list-view|hash-view|today|topic|quiz|shift|weekly>`, továbbá `smoke` (minden pálya végigjátszása érintéssel),
+challenge|pq-view|list-view|hash-view|today|topic|quiz|shift|weekly|workshop|save-code|lens>`, továbbá `smoke` (minden pálya végigjátszása érintéssel),
 `view.<pálya>.<lépés>[.alt]`, `predict.<pálya>.<kérdés>`, `execute.<pálya>.<lépés>`, `practice.<téma>`,
 `--out=<png>` (a projektgyökérhez képest), `--frames=<n>` (alapértelmezés 30), `--lang=<hu|en>`, `--pseudo`
-(pszeudo-lokalizáció). A probe a képpel együtt `<png>.contrast.json`-t ír: minden szövegfutam kontrasztja a
+(pszeudo-lokalizáció), `--size=<szélesség>x<magasság>`. A `lens` kép a nagyított nézetet mutatja, a kontrasztmérése nem értelmezhető. A probe a képpel együtt `<png>.contrast.json`-t ír: minden szövegfutam kontrasztja a
 valódi (szöveg nélkül renderelt) háttéren, a küszöb 4,5 : 1 (nagy szövegnél 3 : 1).
 
 ## Webes kiadás (GitHub Pages)

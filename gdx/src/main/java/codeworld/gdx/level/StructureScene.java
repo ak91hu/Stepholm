@@ -61,7 +61,7 @@ final class StructureScene implements Disposable {
         this.post = SidingLayout.post(topic);
         this.frame = SidingLayout.frameFor(topic);
         this.plate = services.texture(SidingLayout.plateJpg(topic, world, tier));
-        this.sprites = new SpriteStore(services, frame, SidingLayout.plateWorld(topic, world));
+        this.sprites = new SpriteStore(services, frame, world);
         String anchors = services.text(SidingLayout.anchorsJson(topic, world));
         this.spots = PlateLayout.points(anchors, frame, "slots", post ? "opening" : "key_label");
         this.numbers = post ? PlateLayout.points(anchors, frame, "slots", "index_label") : List.of();

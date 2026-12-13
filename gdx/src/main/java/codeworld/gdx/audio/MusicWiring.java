@@ -24,6 +24,8 @@ public final class MusicWiring {
                 return "OBSERVE";
             case PREDICT:
                 return "PREDICT";
+            case COMPLETE:
+                return "COMPLETE";
             case EXECUTE:
                 return "EXECUTE";
             case CHALLENGE:
@@ -53,12 +55,30 @@ public final class MusicWiring {
         engine.setBetweenTasks(false);
     }
 
+    /** Practice, shift and quiz: the topic's sector theme with the profile of the play mode (spec 8A.4). */
+    public static void enterRun(MusicEngine engine, float volume, int sector, String profileMode, int worldState) {
+        engine.decisionClosed();
+        engine.setMusicVolume(volume);
+        engine.startSector(sector, worldState, MusicData.load().profileForMode(profileMode).id());
+        engine.setBetweenTasks(false);
+    }
+
     /**
      * Per-frame play state of the visible screen for {@link MusicTracker}: a level carries
      * its level, mode, session state and (in feedback) whether the verdict was correct;
      * a menu screen is all nulls.
      */
-    public record SceneInfo(Level level, Mode mode, SessionState play, boolean verdictCorrect) {
+    public record SceneInfo(Level level, Mode mode, SessionState play, boolean verdictCorrect, int sector,
+            String profileMode) {
+
+        public SceneInfo(Level level, Mode mode, SessionState play, boolean verdictCorrect) {
+            this(level, mode, play, verdictCorrect, 0, null);
+        }
+
+        /** A run of generated tasks or a quiz in sector {@code sector}. */
+        public static SceneInfo run(int sector, String profileMode) {
+            return new SceneInfo(null, null, null, false, sector, profileMode);
+        }
 
         /** Menu-like screen: no level, no play state. */
         public static SceneInfo menu() {
@@ -75,17 +95,21 @@ public final class MusicWiring {
     public static final class MusicTracker {
 
         private Object scene;
+        private int sector;
         private boolean question;
         private float volume = Float.NaN;
 
         /** One frame of music tracking; {@code sceneKey} identifies the screen instance. */
         public void track(MusicEngine engine, float vol, int world, Object sceneKey, SceneInfo info) {
-            if (sceneKey != scene) {
+            if (sceneKey != scene || info.sector() != sector) {
                 scene = sceneKey;
+                sector = info.sector();
                 question = false;
                 volume = vol;
                 if (info.level() != null) {
                     enterLevel(engine, vol, info.level(), info.mode(), world);
+                } else if (info.profileMode() != null) {
+                    enterRun(engine, vol, info.sector(), info.profileMode(), world);
                 } else {
                     enterMenu(engine, vol, world);
                 }
