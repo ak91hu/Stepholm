@@ -55,11 +55,6 @@ public final class HeapTreeView {
             draw.shapes.setColor(sorted ? SORTED_FILL : FILL);
             draw.shapes.circle(node.x(), node.y(), node.r(), 32);
         }
-        for (int i = 0; i < n; i++) {
-            HeapLayout.Node node = nodes[i];
-            draw.shapes.setColor(CHIP);
-            draw.shapes.rect(node.x() - 24, node.y() - node.r() - 26, 48, 22);
-        }
         draw.endShapes();
         draw.batch.begin();
         draw.batch.end();
@@ -70,6 +65,11 @@ public final class HeapTreeView {
             boolean hot = i == examined || i == swapA || i == swapB;
             Color ring = sorted ? p.ok : hot ? p.mark(MarkKind.EXAMINED) : EDGE;
             draw.ring(node.x(), node.y(), node.r(), sorted || hot ? 3f : 1.5f, ring);
+        }
+        for (int i = 0; i < n; i++) {
+            HeapLayout.Node node = nodes[i];
+            draw.shapes.setColor(CHIP);
+            draw.shapes.rect(node.x() - 24, node.y() - node.r() - 26, 48, 22);
         }
         draw.endShapes();
         draw.batch.begin();

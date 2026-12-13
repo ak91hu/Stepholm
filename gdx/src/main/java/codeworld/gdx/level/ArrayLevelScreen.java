@@ -747,6 +747,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         if (next == mode) {
             return;
         }
+        if (next == Mode.CHALLENGE) {
+            services.play("ui_click");
+            game.showChallenge(level);
+            return;
+        }
         if (next == Mode.EXECUTE && !executeUnlocked()) {
             services.play("ui_error");
             tabsFlash = 1.2f;

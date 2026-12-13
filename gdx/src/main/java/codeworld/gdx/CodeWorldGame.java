@@ -23,6 +23,7 @@ import codeworld.learn.Task;
 import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
+import codeworld.gdx.level.ChallengeScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
 import codeworld.gdx.screen.PracticeScreen;
@@ -192,6 +193,13 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(s);
                 break;
             }
+            case "challenge": {
+                Level t10 = LevelCatalog.byId("T10-L1");
+                ChallengeScreen s = new ChallengeScreen(this, t10, true);
+                s.fastForward(Math.max(1, t10.trace().size() / 2));
+                show(s);
+                break;
+            }
             case "pq-view": {
                 Level t12 = LevelCatalog.byId("T12-L1");
                 if (t12 != null) {
@@ -352,7 +360,18 @@ public class CodeWorldGame extends ApplicationAdapter {
     public void showLevel(Level level, Mode mode) {
         musicLevel = level;
         musicMode = mode;
+        if (mode == Mode.CHALLENGE) {
+            showChallenge(level);
+            return;
+        }
         show(new ArrayLevelScreen(this, level, mode, false));
+    }
+
+    /** Challenge mode (spec 9.6 S09): the silent frame run with the end summary. */
+    public void showChallenge(Level level) {
+        musicLevel = level;
+        musicMode = Mode.CHALLENGE;
+        show(new ChallengeScreen(this, level, false));
     }
 
     /** The growth laboratory (S2-09): practice screen outside the sectors. */
@@ -384,6 +403,8 @@ public class CodeWorldGame extends ApplicationAdapter {
             boolean correct = s.state() == SessionState.FEEDBACK && s.lastVerdict() != null
                     && s.lastVerdict().correct();
             info = new MusicWiring.SceneInfo(musicLevel, musicMode, s.state(), correct);
+        } else if (screen instanceof ChallengeScreen cs && musicLevel != null && musicMode != null) {
+            info = new MusicWiring.SceneInfo(musicLevel, musicMode, cs.session().state(), false);
         } else {
             info = MusicWiring.SceneInfo.menu();
         }
