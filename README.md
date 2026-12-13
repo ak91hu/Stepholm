@@ -1,5 +1,7 @@
 # Stepholm
 
+**Játék a böngészőben / Play in the browser: https://ak91hu.github.io/Stepholm/**
+
 Lépésről lépésre bejárható város az algoritmusokhoz: végtelen, adaptív oktatójáték az algoritmusok és adatszerkezetek tananyagához (47 téma), fotorealisztikus,
 előre renderelt világban, saját szintézisű hanggal, magyar és angol felülettel. Minden lépés egy determinisztikus
 algoritmus-trace visszajátszása: a képernyő soha nem futtat algoritmust, a játékos döntéseit a `StepJudge`
@@ -113,7 +115,7 @@ valódi (szöveg nélkül renderelt) háttéren, a küszöb 4,5 : 1 (nagy szöve
 ## Webes kiadás (GitHub Pages)
 
 A böngészős változat a `./gradlew :web:webDist` kimenete (`web/build/dist/js/release/webapp/`), és GitHub Pagesen
-fut: https://ak91hu.github.io/stepholm/. A `.github/workflows/pages.yml` minden `main`-re érkező push után JDK 25-tel
+fut: https://ak91hu.github.io/Stepholm/. A `.github/workflows/pages.yml` minden `main`-re érkező push után JDK 25-tel
 lefordítja a webes buildet, és közzéteszi. Egyszeri beállítás a repóban: **Settings → Pages → Source: GitHub Actions**.
 
 Helyi próba: `./gradlew :web:gdx_teavm_web_js_release_run` (helyi szerver, 8080-as port).
