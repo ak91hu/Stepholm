@@ -111,8 +111,11 @@ class WorkshopModelTest {
 
     @Test
     void workshopCoversExpectedTopics() {
-        assertThat(Puzzles.all()).hasSize(2);
+        assertThat(Puzzles.all()).hasSize(5);
         assertThat(Puzzles.p01().spec().topics()).containsExactly("T03", "T04", "T05", "T06");
+        assertThat(Puzzles.p03().spec().topics()).containsExactly("T19", "T23");
+        assertThat(Puzzles.p05().spec().topics()).containsExactly("T19");
+        assertThat(Puzzles.p06().spec().topics()).containsExactly("T14");
         assertThat(Puzzles.p08().spec().topics()).containsExactly("T14");
     }
 

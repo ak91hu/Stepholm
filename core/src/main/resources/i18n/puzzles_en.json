@@ -98,6 +98,129 @@
       },
       "author": "puzzle-designer",
       "reviewer": "pending"
+    },
+    {
+      "id": "P03",
+      "story": "The post-office sorting hall holds 366 machines in twenty-six layers; every belt runs forward from one machine to the next, never in a circle. In part 1 you count every route from the BE gate to the KI gate. In part 2 only the routes count that pass through the customs machine while steering clear of the broken one.",
+      "understand": [
+        {
+          "q": "How many machines does the example input list?",
+          "answer": "8"
+        },
+        {
+          "q": "How many routes run from BE to KI in the example?",
+          "answer": "5"
+        },
+        {
+          "q": "How many routes pass through the customs machine and avoid the broken one?",
+          "answer": "1"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Depth-first counting with memoisation",
+          "explanation": "Starting from BE, you work out each machine's route count once and remember it. Part 2 multiplies two legs: from BE to customs, and from customs to KI, skipping the broken machine: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Listing every route one by one",
+          "explanation": "Walking each route end to end instead of remembering shared subresults means you walk the shared stretches again and again. Without memoisation the search is hopelessly slow.",
+          "correct": false
+        },
+        {
+          "label": "Counting forward to customs only",
+          "explanation": "Counting only from BE to the customs machine leaves every route past customs out of the product. Part 2 needs both legs: getting there and going on.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "A machine's route count is the sum of its followers' counts; KI counts one. The broken machine counts zero.",
+        "strategy": "Part 1 is a memoised count from BE to KI; part 2 multiplies the BE-to-customs count by the customs-to-KI count, skipping the broken machine: {fast} steps instead of {naive}."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
+    },
+    {
+      "id": "P05",
+      "story": "Parcel codes at the post office run twelve digits long; a code counts as valid when it holds no digit the faulty reader cannot see and its digit sum leaves the required remainder. In part 1 you give the number of valid codes. In part 2 only the codes count in which no two equal digits ever stand next to each other.",
+      "understand": [
+        {
+          "q": "How many digits can the faulty reader not see in the example?",
+          "answer": "1"
+        },
+        {
+          "q": "How many valid codes does the example hold?",
+          "answer": "729"
+        },
+        {
+          "q": "How many remain under the stricter rule of part 2 in the example?",
+          "answer": "512"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Generative counting, position by position",
+          "explanation": "You move from one position to the next, remembering only the running remainder and the previous digit. Every valid code is then born exactly once: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Trying the whole value range",
+          "explanation": "Testing all {naive} candidates with a filter does not fit into the time limit. Build the codes straight from the rules, position by position.",
+          "correct": false
+        },
+        {
+          "label": "Grouping first, multiplying later",
+          "explanation": "Grouping codes by digit multiset and multiplying by permutations counts codes with repeated digits several times over. Only position-by-position building counts each code once.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Walk from the first digit to the last; an intermediate state is the triple of position, remainder and previous digit. Forbidden digits never enter the building.",
+        "strategy": "Part 1 is tabulated or memoised counting by remainder; part 2 adds the rule that equal digits never stand side by side: {fast} steps instead of {naive}."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
+    },
+    {
+      "id": "P06",
+      "story": "The loading bay of Warehouse Town stacks crates in forty rows and forty columns. An empty slot gains a crate when at least two of its four side neighbours already hold one; when the round ends, every ripe slot fills at once. In part 1 you tell after how many rounds the bay settles; part 2 asks for the final crate count.",
+      "understand": [
+        {
+          "q": "How many crates does the example bay hold at the start?",
+          "answer": "20"
+        },
+        {
+          "q": "After how many rounds does the example bay settle?",
+          "answer": "2"
+        },
+        {
+          "q": "How many crates does the example bay hold in the end?",
+          "answer": "36"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Two-phase round simulation",
+          "explanation": "In each round you first read the four side neighbours of every slot, and you place crates only when the round ends. Every count then refers to the frozen state: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Counting diagonal neighbours too",
+          "explanation": "A diagonally placed crate is no side neighbour: counting in eight directions marks slots as ripe that the rule never ripens. Only the four side neighbours count.",
+          "correct": false
+        },
+        {
+          "label": "Placing crates mid-round",
+          "explanation": "Putting a crate down at once lets neighbouring slots count it in the same round, so the rounds of part 1 collapse into each other. Always wait for the round to end.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Each round has two phases: first count the neighbouring crates for every empty slot, then fill every slot with at least two at once.",
+        "strategy": "Part 1 is the number of rounds that change anything; part 2 is the final crate count. Always count neighbours in the round's starting state: {fast} steps instead of {naive}."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
     }
   ]
 }

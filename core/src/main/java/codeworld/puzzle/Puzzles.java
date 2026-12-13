@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * Production puzzles of the workshop. Every entry is an original task of the game world (spec
- * 3.12); so far P01 and P08 are implemented (stories S2-F2 and S3-F1).
+ * 3.12); P01 and P08 came from stories S2-F2 and S3-F1, P03/P05/P06 from S4-F1.
  */
 public final class Puzzles {
 
@@ -13,7 +13,7 @@ public final class Puzzles {
 
     /** All production puzzles in registration order. */
     public static List<PuzzleDefinition> all() {
-        return List.of(p01(), p08());
+        return List.of(p01(), p03(), p05(), p06(), p08());
     }
 
     /**
@@ -51,6 +51,122 @@ public final class Puzzles {
             @Override
             public String description() {
                 return "checking every line position against every reservation";
+            }
+        };
+        return new PuzzleDefinition(spec, generator, reference, independent, naive);
+    }
+
+    /**
+     * P03 Levélútvonalak (K11 memoized depth-first search on a DAG, topics T19/T23): belt routes
+     * of the post-office sorting hall. Part 1 counts every route from the BE intake to the KI
+     * dispatch; part 2 counts the routes through the customs machine that avoid the broken one.
+     * The reference is a memoized depth-first search, the independent solution a topological
+     * dynamic program (the spec 3.12 control), and the naive model counts listing every route.
+     */
+    public static PuzzleDefinition p03() {
+        PuzzleSpec spec = new PuzzleSpec("P03", "Postahivatal", List.of("T19", "T23"),
+                List.of("K11"), "Every route from the intake to the dispatch hall",
+                "Routes through customs avoiding the broken sorter");
+        InputGenerator generator = (seed, level) -> MailRoutes.generate("P03", seed, level);
+        ReferenceSolver reference = (input, ops) -> {
+            MailRoutes.Data data = MailRoutes.parse(input.text());
+            String customs = MailRoutes.customsOf(input.seed(), input.level());
+            String broken = MailRoutes.brokenOf(input.seed(), input.level());
+            return new PuzzleAnswer(Long.toString(MailRoutes.part1(data, ops)),
+                    Long.toString(MailRoutes.part2(data, customs, broken, ops)));
+        };
+        IndependentSolver independent = (input, ops) -> {
+            MailRoutes.Data data = MailRoutes.parse(input.text());
+            String customs = MailRoutes.customsOf(input.seed(), input.level());
+            String broken = MailRoutes.brokenOf(input.seed(), input.level());
+            return new PuzzleAnswer(Long.toString(MailRoutes.topoPart1(data, ops)),
+                    Long.toString(MailRoutes.topoPart2(data, customs, broken, ops)));
+        };
+        NaiveModel naive = new NaiveModel() {
+            @Override
+            public long naiveOps(PuzzleInput input) {
+                return MailRoutes.naiveOps(MailRoutes.parse(input.text()));
+            }
+
+            @Override
+            public String description() {
+                return "listing every route one by one without memoisation";
+            }
+        };
+        return new PuzzleDefinition(spec, generator, reference, independent, naive);
+    }
+
+    /**
+     * P05 Csomagszámok (K02 search-space reversal: generation instead of filtering, topics:
+     * T19): valid parcel codes of the post office. Part 1 counts the codes whose digit sum
+     * leaves the required remainder; part 2 keeps only the codes with no two equal adjacent
+     * digits. The reference builds the codes position by position with memoized recursion, the
+     * independent solution counts with a bottom-up table (the spec 3.12 control), and the naive
+     * model counts walking the whole value range.
+     */
+    public static PuzzleDefinition p05() {
+        PuzzleSpec spec = new PuzzleSpec("P05", "Postahivatal", List.of("T19"), List.of("K02"),
+                "Valid parcel codes with the required digit-sum remainder",
+                "Valid codes with no two equal adjacent digits");
+        InputGenerator generator = (seed, level) -> ParcelCodes.generate("P05", seed, level);
+        ReferenceSolver reference = (input, ops) -> {
+            ParcelCodes.Data data = ParcelCodes.parse(input.text());
+            return new PuzzleAnswer(Long.toString(ParcelCodes.part1(data, ops)),
+                    Long.toString(ParcelCodes.part2(data, ops)));
+        };
+        IndependentSolver independent = (input, ops) -> {
+            ParcelCodes.Data data = ParcelCodes.parse(input.text());
+            return new PuzzleAnswer(Long.toString(ParcelCodes.tablePart1(data, ops)),
+                    Long.toString(ParcelCodes.tablePart2(data, ops)));
+        };
+        NaiveModel naive = new NaiveModel() {
+            @Override
+            public long naiveOps(PuzzleInput input) {
+                return ParcelCodes.naiveOps(ParcelCodes.parse(input.text()));
+            }
+
+            @Override
+            public String description() {
+                return "walking the whole value range and testing every candidate";
+            }
+        };
+        return new PuzzleDefinition(spec, generator, reference, independent, naive);
+    }
+
+    /**
+     * P06 Rakodótér (K03 grid modelling with an adjacency rule and a fixpoint simulation,
+     * topics: T14): crates on the loading bay of Warehouse Town. An empty slot fills when at
+     * least two of its four side neighbours hold a crate; every round fills all ripe slots at
+     * once. Part 1 asks after how many rounds the bay settles, part 2 for the final crate
+     * count. The reference scans the whole floor every round, the independent solution
+     * propagates from a frontier worklist (the spec 3.12 control), and the naive model counts
+     * running every round with a full-floor neighbourhood re-scan.
+     */
+    public static PuzzleDefinition p06() {
+        PuzzleSpec spec = new PuzzleSpec("P06", "Raktárváros", List.of("T14"), List.of("K03"),
+                "Rounds until the loading bay settles", "Final crate count of the settled bay");
+        InputGenerator generator = (seed, level) -> LoadingBay.generate("P06", seed, level);
+        ReferenceSolver reference = (input, ops) -> {
+            LoadingBay.Data data = LoadingBay.parse(input.text());
+            LoadingBay.Result result = LoadingBay.simulate(data, ops);
+            return new PuzzleAnswer(Integer.toString(result.rounds()),
+                    Long.toString(result.crates()));
+        };
+        IndependentSolver independent = (input, ops) -> {
+            LoadingBay.Data data = LoadingBay.parse(input.text());
+            LoadingBay.Result result = LoadingBay.propagate(data, ops);
+            return new PuzzleAnswer(Integer.toString(result.rounds()),
+                    Long.toString(result.crates()));
+        };
+        NaiveModel naive = new NaiveModel() {
+            @Override
+            public long naiveOps(PuzzleInput input) {
+                return LoadingBay.naiveOps(LoadingBay.parse(input.text()));
+            }
+
+            @Override
+            public String description() {
+                return "running every round with a full-floor neighbourhood re-scan";
             }
         };
         return new PuzzleDefinition(spec, generator, reference, independent, naive);

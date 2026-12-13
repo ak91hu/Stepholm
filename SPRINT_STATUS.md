@@ -14,7 +14,7 @@ Aktuális sprint: 4 – "Raktárváros és Postahivatal: alapvető adatszerkezet
 | S4-07 | Mutató-nézet (csomópontok + nyilak + memóriatömb) | gdx-engineer | TODO | függ: S4-02, S4-03, S4-04, S4-05 |
 | S4-08 | Postahivatal-nézet (rekeszek, láncok, kipróbálási sorozat) | gdx-engineer | TODO | függ: S4-06 |
 | S4-09 | Szintek, tévhitek, kvíz T13-T22 | content-author | TODO | függ: S4-01 – S4-06 |
-| S4-F1 | P03 Levélútvonalak (K11), P05 Csomagszámok (K02), P06 Rakodótér (K03), HU/EN; arany adatok P03-ra a prototípusból | puzzle-designer | IN_PROGRESS | subagent ses_d91fc98 |
+| S4-F1 | P03 Levélútvonalak (K11), P05 Csomagszámok (K02), P06 Rakodótér (K03), HU/EN; arany adatok P03-ra a prototípusból | puzzle-designer | DONE | puzzleGate 5×10k zöld; `check` zöld |
 | S4-10 | Probe-képek, lefedettségi riport | gdx-engineer | TODO | kapu: list-view, hash-view; T13–T22 = COMPLETE |
 
 Státuszok: TODO, IN_PROGRESS, DONE, BLOCKED (ok a megjegyzésben). A story-k a táblázat sorrendjében (függőségi sorrend) készülnek.

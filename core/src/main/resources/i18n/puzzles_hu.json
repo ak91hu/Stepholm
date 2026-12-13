@@ -98,6 +98,129 @@
       },
       "author": "puzzle-designer",
       "reviewer": "függőben"
+    },
+    {
+      "id": "P03",
+      "story": "A postahivatal géptermében 366 válogatógép áll huszonhat rétegben; a szalagok csak előrefelé visznek, egyik géptől a másikig, körbe soha. Az 1. részben azt kell megmondanod, hányféle útvonal vezet a BE kaputól a KI kapuig. A 2. részben csak azok az útvonalak számítanak, amelyek átmennek a vámgépen, és elkerülik a meghibásodott gépet.",
+      "understand": [
+        {
+          "q": "Hány gép szerepel a példabemenetben?",
+          "answer": "8"
+        },
+        {
+          "q": "Hány útvonal vezet a példában BE-től KI-ig?",
+          "answer": "5"
+        },
+        {
+          "q": "Hány útvonal megy át a vámgépen úgy, hogy elkerüli a hibás gépet?",
+          "answer": "1"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Memoizált mélységi számlálás",
+          "explanation": "A BE-től indulva minden gép útvonalszámát egyszer számolod ki, és megjegyzed. A 2. rész két szorzat: BE-től a vámgépig, és a vámgéptől KI-ig, a hibás gépet kihagyva: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Útvonalak egyenkénti felsorolása",
+          "explanation": "Ha minden útvonalat végigjársz ahelyett, hogy részeredményeket jegyeznél meg, a közös szakaszokat újra meg újra bejárod. Megjegyzés nélkül a keresés reménytelenül lassú.",
+          "correct": false
+        },
+        {
+          "label": "Csak előrefelé számolás a vámgépig",
+          "explanation": "Ha csak a BE-től a vámgépig számolsz, a vámgép utáni szakasz útvonalai hiányoznak a szorzatból. A 2. részhez mindkét láb kell: az odavezető és a továbbhaladó.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Egy gép útvonalszáma a követői útvonalszámainak összege; a KI értéke egy. A hibás gépet nullának veszed.",
+        "strategy": "Az 1. rész memoizált számlálás BE-től KI-ig; a 2. rész a BE-től vámgépig és a vámgéptől KI-ig tartó számlálás szorzata, a hibás gép kihagyásával: {fast} lépés {naive} helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "P05",
+      "story": "A postahivatal csomagszámai tizenkét jegyű kódok; egy kód akkor érvényes, ha nem tartalmaz a hibás olvasó számára láthatatlan jegyet, és a jegyösszege a megadott maradékot adja. Az 1. részben az érvényes kódok számát kell megmondanod. A 2. részben csak azok számítanak, amelyekben két egyforma jegy soha nem áll egymás mellett.",
+      "understand": [
+        {
+          "q": "Hány számjegy olvashatatlan a példában?",
+          "answer": "1"
+        },
+        {
+          "q": "Hány érvényes kód van a példában?",
+          "answer": "729"
+        },
+        {
+          "q": "Hány marad belőlük a 2. rész szigorúbb szabályával a példában?",
+          "answer": "512"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Létrehozó számlálás pozícióról pozícióra",
+          "explanation": "Pozícióról pozícióra haladsz, és csak az épülő maradékot meg az előző jegyet jegyzed meg. Így minden érvényes kód pontosan egyszer születik meg: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "A teljes értéktartomány végigpróbálása",
+          "explanation": "Ha mind a {naive} jelöltet szűréssel próbálod végig, a gépidőbe nem férsz bele. Építsd fel a kódokat közvetlenül a szabályokból, pozícióról pozícióra.",
+          "correct": false
+        },
+        {
+          "label": "Csoportosítás utólagos szorzással",
+          "explanation": "Ha a kódokat jegykészletek szerint csoportosítod, és permutációkkal szorzol, az ismétlődő jegyű kódokat többször számolod. Csak a pozíciónkénti építkezés számol minden kódot egyszer.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Az első jegytől haladj az utolsó felé; egy köztes állapot a pozíció, a maradék és az előző jegy hármasa. A tiltott jegyek már az építkezéskor kimaradnak.",
+        "strategy": "Az 1. rész táblázatos vagy visszalépéses számlálás a maradék szerint; a 2. rész ugyanez azzal a szabállyal, hogy egyforma jegyek nem állhatnak egymás mellett: {fast} lépés {naive} helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "P06",
+      "story": "Raktárváros rakodóterén negyven sorban és negyven oszlopban állnak a ládák. Egy üres helyre akkor kerül láda, ha a négy oldalszomszéd közül legalább kettőn már áll; a forduló végén minden érett helyre egyszerre kerül láda. Az 1. részben azt kell megmondanod, hány forduló alatt áll be a rend; a 2. rész a végső ládaszámot kéri.",
+      "understand": [
+        {
+          "q": "Hány láda áll a példatérben kezdetben?",
+          "answer": "20"
+        },
+        {
+          "q": "Hány forduló alatt áll be a rend a példában?",
+          "answer": "2"
+        },
+        {
+          "q": "Hány láda áll a példatérben a végén?",
+          "answer": "36"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Kétfázisú fordulószimuláció",
+          "explanation": "Minden fordulóban előbb minden celláról leolvasod a négy oldalszomszédot, és csak a forduló végén teszel fel ládákat. Így minden számlálás a rögzített állapotra vonatkozik: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Átlós szomszédok is",
+          "explanation": "Az átlósan álló láda nem oldalszomszéd: ha nyolc irányban számolsz, olyan helyek is érettnek látszanak, amelyek a szabály szerint nem azok. Csak a négy oldalszomszéd számít.",
+          "correct": false
+        },
+        {
+          "label": "Azonnali felrakás menet közben",
+          "explanation": "Ha a ládát a forduló közben azonnal felrakod, a szomszédos cellák még ugyanabban a fordulóban beleszámítják. Ekkor az 1. rész fordulói összecsúsznak: mindig várd meg a forduló végét.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Egy forduló két fázisból áll: előbb minden üres helyre megszámolod az oldalszomszéd ládákat, aztán egyszerre felrakod, ahol legalább kettő van.",
+        "strategy": "Az 1. rész a változást hozó fordulók száma; a 2. rész a végső ládaszám. A szomszédokat mindig a forduló eleji állapotban számold: {fast} lépés {naive} helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
     }
   ]
 }

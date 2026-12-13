@@ -194,7 +194,7 @@ class PuzzlesP08Test {
         for (PuzzleDefinition def : Puzzles.all()) {
             registry.register(def);
         }
-        assertThat(registry.ids()).containsExactly("P01", "P08");
+        assertThat(registry.ids()).containsExactly("P01", "P03", "P05", "P06", "P08");
         assertThat(registry.get("P08").spec().topics()).containsExactly("T14");
         assertThat(registry.get("P08").spec().techniques()).containsExactly("K09", "K10");
         assertThat(registry.get("P08").spec().sector()).isEqualTo("Diszpécserközpont");
