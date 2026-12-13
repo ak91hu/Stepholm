@@ -34,7 +34,7 @@ public final class GeneratorRegistry {
                 new SelectGenerator(), new DynamicSetGenerator(), new StackQueueGenerator(),
                 new ListGenerator(), new HashGenerator("T18"), new HashGenerator("T19"),
                 new HashGenerator("T20"), new HashGenerator("T21"), new HashGenerator("T22"),
-                new ObjectGenerator()));
+                new ObjectGenerator(), new TreeGenerator()));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -79,6 +79,7 @@ public final class GeneratorRegistry {
             case "T14":
             case "T15":
             case "T16":
+            case "T17":
             case "T18":
                 return DecisionType.INDEX_ADDRESS;
             case "T19":
