@@ -8,6 +8,7 @@ import codeworld.algo.trace.RecursionTree;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.TraceReplayer;
 import codeworld.content.Narration;
+import codeworld.content.Operations;
 import codeworld.game.PracticeSession;
 import codeworld.game.StepJudge;
 import codeworld.gdx.CodeWorldGame;
@@ -20,7 +21,6 @@ import codeworld.gdx.level.HeapTreeView;
 import codeworld.algo.sort.HeapSort;
 import codeworld.gdx.level.Hud;
 import codeworld.gdx.level.Motion;
-import codeworld.gdx.level.Motion;
 import codeworld.gdx.level.PracticeCard;
 import codeworld.gdx.level.PracticeModel;
 import codeworld.gdx.level.RecursionLayout;
@@ -28,6 +28,7 @@ import codeworld.gdx.level.RecursionTreeView;
 import codeworld.gdx.level.Rect;
 import codeworld.gdx.level.SidingLayout;
 import codeworld.gdx.level.StepFocus;
+import codeworld.gdx.level.StructureView;
 import codeworld.gdx.level.ValueMapping;
 import codeworld.gdx.level.WorldView;
 import codeworld.gdx.ui.Palette;
@@ -38,7 +39,6 @@ import codeworld.learn.AdaptiveEngine;
 import codeworld.learn.AsymptoticInput;
 import codeworld.learn.CaseId;
 import codeworld.learn.Choice;
-import codeworld.learn.GeneratorRegistry;
 import codeworld.learn.Task;
 import codeworld.learn.TopicMastery;
 import com.badlogic.gdx.Gdx;
@@ -52,6 +52,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 
 /**
  * The practice yard (spec 3.4, stories S2-19, S2-18): endless adaptive tasks of one topic in
@@ -65,11 +66,18 @@ public final class PracticeScreen extends BaseScreen {
     private static final Rect COVER = new Rect(636, 18, 940, 156);
 
     /** Lamp centres of the lamps_level kit strip, as fractions of its width. */
-    private static final float[] LAMP_X = {0.1536f, 0.3217f, 0.4870f, 0.6522f, 0.8174f};
+    static final float[] LAMP_X = {0.1536f, 0.3217f, 0.4870f, 0.6522f, 0.8174f};
 
-    private final String topic;
+    private String topic = "";
     private final PracticeSession session;
-    private final WorldView world;
+    /** Block of the daily plan this run closes, or null. */
+    private final String block;
+    private WorldView world;
+    /** The run is over: its summary is shown. */
+    private boolean over;
+    private boolean newBest;
+    private int flawlessTasks;
+    private boolean flawless = true;
     private final Hud hud;
     private Task task;
     private int decisionIdx;
@@ -95,21 +103,76 @@ public final class PracticeScreen extends BaseScreen {
     private record ExecuteTap(String array, int index) {
     }
 
-    public PracticeScreen(CodeWorldGame game, String topic) {
+    /** A run of tasks; finishing it closes {@code block} of the daily plan (null: none). */
+    public PracticeScreen(CodeWorldGame game, PracticeSession session, String block) {
         super(game);
-        this.topic = topic;
-        this.session = new PracticeSession(topic, GeneratorRegistry.sortingYard(), services.saveGame(),
-                System.currentTimeMillis());
-        world = new WorldView(services, draw, topic, game.worldState(),
-                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()));
+        this.session = session;
+        this.block = block;
         hud = new Hud(services, draw, surfaces);
         nextTask();
     }
 
+    public PracticeSession session() {
+        return session;
+    }
+
+    /** Whether the summary of the finished run is shown. */
+    public boolean over() {
+        return over;
+    }
+
     private void nextTask() {
-        task = session.nextTask(Instant.now());
+        task = session.nextTask(Instant.now(), services.day());
+        treeCache = null;
+        if (!task.topic().equals(topic)) {
+            topic = task.topic();
+            if (world != null) {
+                world.dispose();
+            }
+            world = new WorldView(services, draw, topic, game.worldState(topic),
+                    ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()));
+        }
         decisionIdx = 0;
         setupDecision();
+    }
+
+    /** Ends the run: keeps the record and closes the block of the day. */
+    private void finish() {
+        over = true;
+        lastAnswer = null;
+        animStep = null;
+        if (session.kind() == PracticeSession.Kind.SHIFT) {
+            newBest = session.correct() > Integer.parseInt(services.setting("shift.best", "0"));
+            if (newBest) {
+                services.putSetting("shift.best", Integer.toString(session.correct()));
+            }
+        } else if (session.kind() == PracticeSession.Kind.WEEKLY) {
+            String week = session.seed() + ":";
+            String best = services.setting("weekly.best", "");
+            newBest = !best.startsWith(week) || flawlessTasks > Integer.parseInt(best.substring(week.length()));
+            if (newBest) {
+                services.putSetting("weekly.best", week + flawlessTasks);
+            }
+        }
+        if (block != null) {
+            services.closeBlock(block);
+        }
+        services.save();
+        services.play("level_complete");
+    }
+
+    private void leave() {
+        switch (session.kind()) {
+            case YARD:
+                game.showTopic(topic);
+                break;
+            case SHIFT:
+                game.showMenu();
+                break;
+            default:
+                game.showToday();
+                break;
+        }
     }
 
     private void setupDecision() {
@@ -160,7 +223,13 @@ public final class PracticeScreen extends BaseScreen {
     private boolean key(int keycode) {
         if (keycode == Input.Keys.ESCAPE || keycode == Input.Keys.BACK) {
             services.play("ui_back");
-            game.showSectorMap(true);
+            leave();
+            return true;
+        }
+        if (over) {
+            if (keycode == Input.Keys.ENTER || keycode == Input.Keys.NUMPAD_ENTER || keycode == Input.Keys.SPACE) {
+                leave();
+            }
             return true;
         }
         if (animT < 1 || (lastAnswer != null && !lastAnswer.correct() && cardDelay <= 0)) {
@@ -210,6 +279,12 @@ public final class PracticeScreen extends BaseScreen {
     }
 
     private boolean touch(float x, float y) {
+        if (over) {
+            if (cardCloseRect != null && inside(x, y, cardCloseRect)) {
+                leave();
+            }
+            return true;
+        }
         if (animT < 1) {
             return true;
         }
@@ -251,6 +326,7 @@ public final class PracticeScreen extends BaseScreen {
             services.play("predict_ok");
             services.buzz(Haptics.Effect.CORRECT);
         } else {
+            flawless = false;
             errorTaps = tapsOf(opts.get(choiceIndex).step());
             errorTime = 0;
             cardDelay = 0.2f;
@@ -275,10 +351,17 @@ public final class PracticeScreen extends BaseScreen {
     }
 
     private void advance() {
-        decisionIdx++;
-        if (decisionIdx >= task.decisions().size()) {
+        boolean taskDone = decisionIdx + 1 >= task.decisions().size();
+        if (taskDone) {
+            flawlessTasks += flawless ? 1 : 0;
+            flawless = true;
+        }
+        if (session.over()) {
+            finish();
+        } else if (taskDone) {
             nextTask();
         } else {
+            decisionIdx++;
             setupDecisionKeepAnswer();
         }
     }
@@ -344,6 +427,7 @@ public final class PracticeScreen extends BaseScreen {
         renderWorld(() -> world.drawWorld(draw.batch, frame));
         presentWorld();
         draw.batch.end();
+        boolean structure = StructureView.covers(topic);
         boolean scene = view.size() > 0 && ("T03".equals(topic) || SidingLayout.dispatch(topic));
         if (scene) {
             world.drawMarks(frame);
@@ -358,32 +442,97 @@ public final class PracticeScreen extends BaseScreen {
         drawInfo();
         if (view.size() > 0) {
             surfaces.glass(draw.batch, Hud.STRIP.x(), Hud.STRIP.y(), Hud.STRIP.w(), Hud.STRIP.h(), false, 1f);
-            hud.strip(view, "T09".equals(topic));
+            if (structure) {
+                hud.operations(Operations.of(task.reference()), position);
+            } else {
+                hud.strip(view, "T09".equals(topic));
+            }
         }
         hud.panel(COVER);
         drawCover();
         drawExtra(st);
-        drawQuestion(st);
+        if (over) {
+            drawSummary();
+        } else {
+            drawQuestion(st);
+        }
         draw.batch.end();
+    }
+
+    /** End of a run (spec 9.6 S17): result, topics, misconceptions and what comes back in the daily plan. */
+    private void drawSummary() {
+        Rect r = QUESTION;
+        Palette p = services.palette;
+        surfaces.glass(draw.batch, r.x(), r.y(), r.w(), r.h(), false, 1f);
+        float x = r.x() + 40;
+        float w = r.w() - 80;
+        float y = r.top() - 34;
+        String title = msg().get(session.kind() == PracticeSession.Kind.SHIFT ? "shift.over"
+                : session.kind() == PracticeSession.Kind.WEEKLY ? "weekly.over" : "dose.over");
+        draw.fitText(services.heading, newBest ? title + " · " + msg().get("shift.newBest") : title, x, y, w, p.signal,
+                Align.left);
+        y -= 50;
+        draw.fitText(services.small, msg().get("run.accuracy", "correct", session.correct(), "n", session.answered()) + " · "
+                + msg().get("run.difficulty", "b", Math.round(session.averageDifficulty() * 100) / 100.0), x, y, w, p.text,
+                Align.left);
+        y -= 32;
+        y -= draw.boxText(services.small, msg().get("run.topics", "topics", String.join(", ",
+                new TreeSet<>(session.played()))), x, y, w, 28, p.text, Align.left) + 10;
+        List<String> names = new ArrayList<>();
+        session.misconceptions().keySet().forEach(id -> names.add(msg().get("buggy." + id + ".title")));
+        if (names.isEmpty()) {
+            draw.boxText(services.small, msg().get("run.clean"), x, y, w, 50, p.ok, Align.left);
+        } else {
+            y -= draw.boxText(services.small, msg().get("run.slips", "names", String.join(" · ", names)), x, y, w, 50, p.text,
+                    Align.left) + 8;
+            if (!session.toReview().isEmpty()) {
+                draw.boxText(services.small, msg().get("run.review", "topics", String.join(", ",
+                        new TreeSet<>(session.toReview()))), x, y, w, 28, p.text, Align.left);
+            }
+        }
+        Rect close = new Rect(x, r.y() + 26, w, 56);
+        cardCloseRect = close;
+        surfaces.button(draw.batch, close.x() + 28, close.cy(), 56, "hover", 1f);
+        draw.text(services.body, msg().get("hud.lab.next"), close.x() + 74, close.cy() + 10, p.text);
     }
 
     private void drawInfo() {
         Palette p = services.palette;
         Rect r = INFO;
         TopicMastery mastery = session.mastery();
-        draw.text(services.small, msg().get("hud.lab.practice") + " · " + topic, r.x() + 24, r.top() - 16,
-                r.w() - 48, p.text, Align.left);
-        List<CaseId> mandatory = AdaptiveEngine.mandatoryCases(topic);
-        int covered = 0;
-        for (CaseId id : mandatory) {
-            if (mastery.covered().contains(id)) {
-                covered++;
-            }
+        draw.fitText(services.small, runTitle() + " · " + topic, r.x() + 34, r.top() - 18, r.w() - 210, p.text, Align.left);
+        draw.text(services.mono, PracticeModel.seedText(session.kind() == PracticeSession.Kind.YARD ? task.seed()
+                : session.seed()), r.right() - 160, r.top() - 18, 130, p.textSecondary, Align.right);
+        draw.fitText(services.small, runStatus(mastery), r.x() + 34, r.top() - 52, r.w() - 68, p.signal, Align.left);
+    }
+
+    private String runStatus(TopicMastery mastery) {
+        switch (session.kind()) {
+            case SHIFT:
+                return msg().get("shift.safety", "n", session.safety()) + " · " + msg().get("shift.best", "n",
+                        Integer.parseInt(services.setting("shift.best", "0")));
+            case YARD:
+                return msg().get("topic.cases", "n", PracticeModel.coveredMandatory(topic, mastery.covered()).size(), "max",
+                        AdaptiveEngine.mandatoryCases(topic).size());
+            default:
+                boolean lastAnswered = lastAnswer != null && decisionIdx == task.decisions().size() - 1;
+                return msg().get("run.task", "k", session.tasks() + (over || lastAnswered ? 0 : 1), "n",
+                        session.kind() == PracticeSession.Kind.WEEKLY ? PracticeSession.WEEKLY_TASKS
+                                : session.topics().size());
         }
-        draw.text(services.small, msg().number(covered) + "/" + msg().number(mandatory.size()), r.x() + 230,
-                r.top() - 16, 120, p.text, Align.left);
-        draw.text(services.mono, PracticeModel.seedText(task.seed()), r.right() - 150, r.top() - 16, 130,
-                p.textSecondary, Align.right);
+    }
+
+    private String runTitle() {
+        switch (session.kind()) {
+            case SHIFT:
+                return msg().get("menu.shift");
+            case WEEKLY:
+                return msg().get("today.weekly");
+            case DOSE:
+                return msg().get("step".equals(block) ? "today.step" : "today.reviews");
+            default:
+                return msg().get("topic.yard");
+        }
     }
 
     private void drawCover() {
@@ -413,19 +562,19 @@ public final class PracticeScreen extends BaseScreen {
             if (covered.length() > 0) {
                 covered.append(" · ");
             }
-            covered.append(id.name());
+            covered.append(msg().get("case." + id.name()));
         }
         StringBuilder missing = new StringBuilder();
         for (CaseId id : PracticeModel.missingMandatory(topic, mastery.covered())) {
             if (missing.length() > 0) {
                 missing.append(" · ");
             }
-            missing.append(id.name());
+            missing.append(msg().get("case." + id.name()));
         }
         float y = r.top() - 26;
         if (covered.length() > 0) {
             y -= draw.boxText(services.small, "✓ " + covered, r.x() + 348, y, r.w() - 372, 40, p.text,
-                    Align.left);
+                    Align.left) + 14;
         }
         if (missing.length() > 0) {
             draw.boxText(services.small, "✕ " + missing, r.x() + 348, y, r.w() - 372, 44, p.textSecondary,
@@ -435,6 +584,11 @@ public final class PracticeScreen extends BaseScreen {
 
     private void drawExtra(ArrayState st) {
         int k = position;
+        if (StructureView.covers(topic)) {
+            hud.panel(StructureView.PANEL);
+            StructureView.draw(services, draw, task.reference(), k, st, false);
+            return;
+        }
         Step last = k > 0 ? task.reference().step(k - 1) : null;
         StepFocus.Focus focus = StepFocus.of(last);
         int swapA = -1;
@@ -713,7 +867,7 @@ public final class PracticeScreen extends BaseScreen {
         Rect close = new Rect(r.x() + 40, r.y() + 24, r.w() - 80, 56);
         cardCloseRect = close;
         surfaces.button(draw.batch, close.cx(), close.cy(), close.h(), "hover", 1f);
-        draw.text(services.body, msg().get("settings.back"), close.x() + 24 + close.h(), close.cy() + 13,
+        draw.text(services.body, msg().get("hud.lab.next"), close.x() + 24 + close.h(), close.cy() + 13,
                 close.w() - 40 - close.h(), p.ink, Align.left);
     }
 

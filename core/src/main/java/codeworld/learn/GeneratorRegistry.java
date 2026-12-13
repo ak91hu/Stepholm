@@ -1,6 +1,5 @@
 package codeworld.learn;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -52,7 +51,7 @@ public final class GeneratorRegistry {
 
     /** Topics in canonical order. */
     public List<String> topics() {
-        return new ArrayList<>(generators.keySet());
+        return generators.keySet().stream().sorted().toList();
     }
 
     /**

@@ -4,10 +4,12 @@ import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.RecursionTree;
-import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
 import codeworld.content.Level;
+import codeworld.content.Operations;
+import codeworld.content.StructureText;
+import codeworld.curriculum.Topic;
 import codeworld.game.ChallengeSession;
 import codeworld.game.ChallengeSummary;
 import codeworld.game.LevelResult;
@@ -61,6 +63,8 @@ public final class ChallengeScreen extends BaseScreen {
     private final Vector2 tmp = new Vector2();
     private final List<ExecuteMapper.Tap> taps = new ArrayList<>();
     private final StringBuilder typed = new StringBuilder();
+    private final boolean structure;
+    private final List<Operations.Op> operations;
     private int cursor;
     private ExecuteMapper.Tap dragFrom;
     private float dragX;
@@ -79,12 +83,18 @@ public final class ChallengeScreen extends BaseScreen {
         this.trace = level.trace();
         this.replayer = new TraceReplayer(trace);
         this.probe = probe;
-        world = new WorldView(services, draw, level.topic().name(), game.worldState(),
+        world = new WorldView(services, draw, level.topic().name(), game.worldState(level.topic().sector()),
                 ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()));
         hud = new Hud(services, draw, surfaces);
+        structure = StructureView.covers(level.topic().name());
+        operations = structure ? Operations.of(trace) : List.of();
         recursion = "T12".equals(level.topic().name())
                 ? RecursionTree.of(trace, RandomizedSelect.ID)
                 : null;
+    }
+
+    String algorithmId() {
+        return level.algorithmId();
     }
 
     public ChallengeSession session() {
@@ -216,6 +226,17 @@ public final class ChallengeScreen extends BaseScreen {
                     game.showSectorMap(true);
                     return true;
                 }
+                if (padShown()) {
+                    String key = DigitPad.hit(true, tmp.x, tmp.y);
+                    if (DigitPad.CONFIRM.equals(key)) {
+                        tryAct();
+                        return true;
+                    }
+                    if (key != null) {
+                        DigitPad.type(typed, key);
+                        return true;
+                    }
+                }
                 Rect confirm = confirmSpot();
                 if (confirm != null && inside(tmp.x, tmp.y, confirm)) {
                     tryAct();
@@ -223,9 +244,7 @@ public final class ChallengeScreen extends BaseScreen {
                 }
                 ExecuteMapper.Tap tap = tapAt(tmp.x, tmp.y);
                 if (tap != null) {
-                    List<ExecuteMapper.Tap> next = ExecuteMapper.toggle(taps, tap);
-                    taps.clear();
-                    taps.addAll(next);
+                    select(tap);
                     syncCursorTo(tap);
                     dragFrom = tap;
                     dragX = tmp.x;
@@ -286,8 +305,8 @@ public final class ChallengeScreen extends BaseScreen {
      * Confirm control of the frame: the Spacious watcher-panel button, or the Kompakt
      * bottom-sheet square. Null while the run is over (taps continue to the map).
      */
-    private Rect confirmSpot() {
-        if (session.state() == SessionState.FINISHED) {
+    Rect confirmSpot() {
+        if (session.state() == SessionState.FINISHED || padShown()) {
             return null;
         }
         if (kompakt(Gdx.graphics.getWidth(), Gdx.graphics.getHeight())) {
@@ -297,8 +316,43 @@ public final class ChallengeScreen extends BaseScreen {
         return confirmRect();
     }
 
-    /** Cell tapped at a design point: the main array strip (T10–T12 challenge input). */
+    /** Whether values are typed on the digit pad of the watcher panel (pointer topics). */
+    boolean padShown() {
+        return ArrayLevelScreen.links(level.topic()) && session.state() == SessionState.AWAITING_ACTION
+                && !kompakt(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+    }
+
+    private void select(ExecuteMapper.Tap tap) {
+        List<ExecuteMapper.Tap> next = !structure || level.topic() == Topic.T13 ? ExecuteMapper.toggle(taps, tap)
+                : taps.contains(tap) ? List.of() : List.of(tap);
+        taps.clear();
+        taps.addAll(next);
+    }
+
+    /** The tappable cells: the diagram of a data structure, else the main array strip. */
+    private List<ExecuteMapper.Tap> spots() {
+        List<ExecuteMapper.Tap> out = new ArrayList<>();
+        if (structure) {
+            for (StructureView.Cell c : StructureView.cells(level.algorithmId(), state())) {
+                out.add(new ExecuteMapper.Tap(c.array(), c.index()));
+            }
+            return out;
+        }
+        for (int i = 0; i < view().size(); i++) {
+            out.add(new ExecuteMapper.Tap(ArrayState.MAIN, i));
+        }
+        return out;
+    }
+
     private ExecuteMapper.Tap tapAt(float x, float y) {
+        if (structure) {
+            for (ExecuteMapper.Tap t : spots()) {
+                if (inside(x, y, tapRect(t).grow(2))) {
+                    return t;
+                }
+            }
+            return null;
+        }
         ArrayView v = view();
         for (int c = 0; c < v.size(); c++) {
             if (inside(x, y, Hud.stripCell(v.size(), c))) {
@@ -343,16 +397,18 @@ public final class ChallengeScreen extends BaseScreen {
             return true;
         }
         if (keycode == Input.Keys.LEFT || keycode == Input.Keys.RIGHT) {
-            ArrayView v = view();
-            if (v.size() > 0) {
-                cursor = Math.floorMod(cursor + (keycode == Input.Keys.RIGHT ? 1 : -1), v.size());
+            int n = spots().size();
+            if (n > 0) {
+                cursor = Math.floorMod(cursor + (keycode == Input.Keys.RIGHT ? 1 : -1), n);
                 services.play("ui_hover");
             }
             return true;
         }
         if (keycode == Input.Keys.SPACE) {
             toggleCursorTap();
-            tryAct();
+            if (!structure) {
+                tryAct();
+            }
             return true;
         }
         if (keycode == Input.Keys.ENTER || keycode == Input.Keys.NUMPAD_ENTER) {
@@ -361,7 +417,7 @@ public final class ChallengeScreen extends BaseScreen {
         }
         if (keycode == Input.Keys.BACKSPACE || keycode == Input.Keys.DEL) {
             if (typed.length() > 0) {
-                typed.setLength(typed.length() - 1);
+                DigitPad.type(typed, DigitPad.DELETE);
                 services.play("ui_hover");
             } else if (!taps.isEmpty()) {
                 taps.clear();
@@ -369,12 +425,15 @@ public final class ChallengeScreen extends BaseScreen {
             }
             return true;
         }
+        if (keycode == Input.Keys.N && ArrayLevelScreen.links(level.topic())) {
+            DigitPad.type(typed, DigitPad.NIL);
+            services.play("ui_click");
+            return true;
+        }
         int digit = digitOf(keycode);
         if (digit >= 0) {
-            if (typed.length() < 4) {
-                typed.append(digit);
-                services.play("ui_click");
-            }
+            DigitPad.type(typed, Integer.toString(digit));
+            services.play("ui_click");
             return true;
         }
         return false;
@@ -391,22 +450,17 @@ public final class ChallengeScreen extends BaseScreen {
     }
 
     private void toggleCursorTap() {
-        ArrayView v = view();
-        if (v.size() == 0) {
+        List<ExecuteMapper.Tap> spots = spots();
+        if (spots.isEmpty()) {
             return;
         }
-        cursor = Math.max(0, Math.min(cursor, v.size() - 1));
-        ExecuteMapper.Tap tap = new ExecuteMapper.Tap(ArrayState.MAIN, cursor);
-        List<ExecuteMapper.Tap> next = ExecuteMapper.toggle(taps, tap);
-        taps.clear();
-        taps.addAll(next);
+        cursor = Math.max(0, Math.min(cursor, spots.size() - 1));
+        select(spots.get(cursor));
         services.play("ui_click");
     }
 
     private void syncCursorTo(ExecuteMapper.Tap tap) {
-        if (ArrayState.MAIN.equals(tap.array())) {
-            cursor = tap.index();
-        }
+        cursor = Math.max(0, spots().indexOf(tap));
     }
 
     /**
@@ -418,9 +472,7 @@ public final class ChallengeScreen extends BaseScreen {
         if (session.state() != SessionState.AWAITING_ACTION) {
             return false;
         }
-        Step expected = session.nextStep();
-        Integer typedValue = typed.length() == 0 ? null : Integer.parseInt(typed.toString());
-        PlayerAction action = ExecuteMapper.actionFor(expected, taps, typedValue, state());
+        PlayerAction action = action();
         if (action == null) {
             return false;
         }
@@ -484,8 +536,13 @@ public final class ChallengeScreen extends BaseScreen {
         }
         saved = true;
         String topic = level.topic().name();
+        int before = services.mastery(topic).level();
         services.progress().record(topic, result, LocalDate.now());
         services.mastery(topic).executeFinished(level.textbook(), result.errors());
+        services.recordPlay(topic, result.errors() == 0, services.day());
+        if (services.mastery(topic).level() > before) {
+            services.closeBlock("step");
+        }
         if (result.stars() >= 3) {
             services.buzz(Haptics.Effect.STARS);
         } else if (result.stars() >= 1) {
@@ -515,9 +572,13 @@ public final class ChallengeScreen extends BaseScreen {
         hud.panels(true, false);
         hud.header(level, Mode.CHALLENGE);
         framePanel();
-        hud.strip(v, "T09".equals(level.topic().name()));
-        extraViews(v);
-        drawSelection(v);
+        if (structure) {
+            hud.operations(operations, session.position());
+        } else {
+            hud.strip(v, "T09".equals(level.topic().name()));
+        }
+        extraViews();
+        drawSelection();
         if (session.state() == SessionState.FINISHED) {
             summaryPanel(compact);
         } else {
@@ -590,13 +651,18 @@ public final class ChallengeScreen extends BaseScreen {
                 out.append(" + ");
             }
             ExecuteMapper.Tap t = taps.get(i);
-            out.append(t.array()).append("[").append(msg().number(t.index() + 1)).append("]");
+            out.append(structure ? StructureText.cell(msg(), level.algorithmId(), state(), t.array(), t.index())
+                    : t.array() + "[" + msg().number(t.index() + 1) + "]");
         }
         return out.toString();
     }
 
     /** Spacious palette in the watcher panel: the silent confirm button with a ✓ mark. */
     private void palette() {
+        if (padShown()) {
+            DigitPad.draw(services, draw, surfaces, true);
+            return;
+        }
         Rect confirm = confirmRect();
         Palette p = services.palette;
         boolean complete = completeSelection();
@@ -617,8 +683,14 @@ public final class ChallengeScreen extends BaseScreen {
         if (session.state() != SessionState.AWAITING_ACTION) {
             return false;
         }
-        Integer typedValue = typed.length() == 0 ? null : Integer.parseInt(typed.toString());
-        return ExecuteMapper.actionFor(session.nextStep(), taps, typedValue, state()) != null;
+        return action() != null;
+    }
+
+    /** The action of the current selection, or null while it is incomplete. */
+    private PlayerAction action() {
+        Integer typedValue = DigitPad.value(typed, level.algorithmId());
+        return structure ? ExecuteMapper.structureAction(level.algorithmId(), taps, typedValue, state())
+                : ExecuteMapper.actionFor(session.nextStep(), taps, typedValue, state());
     }
 
     /**
@@ -691,10 +763,10 @@ public final class ChallengeScreen extends BaseScreen {
         }
         draw.endShapes();
         draw.batch.begin();
-        draw.fitText(services.body, msg().get("result.stars", "stars", res.stars(), "max", 3), r.x() + 230,
-                y - 2, r.w() - 264, p.text, Align.left);
-        y -= draw.boxText(services.small, msg().get("result.errors", "n", s.invalidAttempts()),
-                r.x() + 34, y - 52, r.w() - 68, 30, p.textSecondary, Align.left) + 34;
+        draw.fitText(services.body, msg().get("result.stars", "stars", res.stars(), "max", 3) + " · "
+                + msg().get("result.errors", "n", s.invalidAttempts()), r.x() + 230, y - 2, r.w() - 264, p.text,
+                Align.left);
+        y -= 62;
         float half = (r.w() - 68 - 16) / 2;
         float leftX = r.x() + 34;
         float rightX = leftX + half + 16;
@@ -717,7 +789,7 @@ public final class ChallengeScreen extends BaseScreen {
     private List<String> labels(List<PlayerAction> actions) {
         List<String> out = new ArrayList<>(actions.size());
         for (PlayerAction a : actions) {
-            out.add(opLabel(a, msg()));
+            out.add(structure ? StructureText.action(msg(), level.algorithmId(), state(), a) : opLabel(a, msg()));
         }
         return out;
     }
@@ -757,7 +829,7 @@ public final class ChallengeScreen extends BaseScreen {
     }
 
     /** Selection and cursor frames (silently: no correct/incorrect marks mid-run). */
-    private void drawSelection(ArrayView v) {
+    private void drawSelection() {
         if (session.state() == SessionState.FINISHED) {
             return;
         }
@@ -765,16 +837,21 @@ public final class ChallengeScreen extends BaseScreen {
         draw.batch.end();
         draw.beginShapes();
         for (ExecuteMapper.Tap tap : ExecuteMapper.highlight(taps)) {
-            Rect cell = tapRect(tap, v);
+            Rect cell = tapRect(tap);
             if (cell != null) {
                 draw.roundFrame(cell.x(), cell.y(), cell.w(), cell.h(), 7, 3f,
                         p.mark(MarkKind.EXAMINED));
             }
         }
-        if (v.size() > 0) {
-            cursor = Math.max(0, Math.min(cursor, v.size() - 1));
-            Rect cell = Hud.stripCell(v.size(), cursor);
-            draw.ring(cell.cx(), cell.cy(), Math.max(cell.w(), cell.h()) / 2 + 7, 3f, p.signal);
+        List<ExecuteMapper.Tap> spots = spots();
+        if (!spots.isEmpty()) {
+            cursor = Math.max(0, Math.min(cursor, spots.size() - 1));
+            Rect cell = tapRect(spots.get(cursor));
+            if (structure) {
+                draw.roundFrame(cell.x() - 3, cell.y() - 3, cell.w() + 6, cell.h() + 6, 9, 2f, p.info);
+            } else {
+                draw.ring(cell.cx(), cell.cy(), Math.max(cell.w(), cell.h()) / 2 + 7, 3f, p.signal);
+            }
         }
         if (dragging && dragFrom != null) {
             draw.shapes.setColor(0.05f, 0.06f, 0.08f, 0.9f);
@@ -784,9 +861,13 @@ public final class ChallengeScreen extends BaseScreen {
         draw.batch.begin();
     }
 
-    private Rect tapRect(ExecuteMapper.Tap tap, ArrayView v) {
-        if (ArrayState.MAIN.equals(tap.array()) && tap.index() >= 0 && tap.index() < v.size()) {
-            return Hud.stripCell(v.size(), tap.index());
+    Rect tapRect(ExecuteMapper.Tap tap) {
+        if (structure) {
+            return StructureView.cell(level.algorithmId(), state(), tap.array(), tap.index());
+        }
+        int n = view().size();
+        if (ArrayState.MAIN.equals(tap.array()) && tap.index() >= 0 && tap.index() < n) {
+            return Hud.stripCell(n, tap.index());
         }
         return null;
     }
@@ -796,9 +877,14 @@ public final class ChallengeScreen extends BaseScreen {
      * select call tree with the rank display — refreshed from the trace state only, with
      * no highlight of the last action (the run stays silent).
      */
-    private void extraViews(ArrayView v) {
+    private void extraViews() {
         String topic = level.topic().name();
         ArrayState st = state();
+        if (structure) {
+            hud.panel(StructureView.PANEL);
+            StructureView.draw(services, draw, trace, session.position(), st, true);
+            return;
+        }
         switch (topic) {
             case "T10":
                 hud.panel(Hud.EXTRA);

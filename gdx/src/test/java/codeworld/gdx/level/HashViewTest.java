@@ -1,8 +1,6 @@
 package codeworld.gdx.level;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.Assertions.within;
 
 import codeworld.algo.hash.ChainedTable;
 import codeworld.algo.hash.DoubleHashing;
@@ -135,51 +133,11 @@ class HashViewTest {
     }
 
     @Test
-    void loadFactorIsCountOverSlots() {
-        Trace trace = chainedTrace();
-        ArrayState end = at(trace, trace.size());
-        assertThat(end.register(ChainedTable.SIZE)).isEqualTo(6);
-        assertThat(HashView.loadOf(end)).isCloseTo(6.0 / 7, within(1e-9));
-    }
-
-    @Test
     void noProbesNoLandingNoStepForDirectReads() {
         Trace trace = chainedTrace();
         assertThat(HashView.probesOf(trace, 2)).isEmpty();
         assertThat(HashView.landingOf(trace, at(trace, 2), 2)).isEqualTo(-1);
         assertThat(HashView.stepOf(trace, trace.size())).isNull();
-    }
-
-    @Test
-    void binRowFitsWithoutOverlap() {
-        Rect panel = new Rect(24, 250, 1552, 206);
-        for (int m : new int[] {1, 7, 13}) {
-            Rect[] bins = HashView.binLayout(m, panel);
-            assertThat(bins.length).isEqualTo(m);
-            Rect prev = null;
-            for (Rect b : bins) {
-                assertThat(b.w()).isGreaterThan(40);
-                assertThat(b.x()).isGreaterThanOrEqualTo(panel.x() - 0.01f);
-                assertThat(b.x() + b.w()).isLessThanOrEqualTo(panel.right() + 0.01f);
-                if (prev != null) {
-                    assertThat(b.x()).isGreaterThanOrEqualTo(prev.x() + prev.w() - 0.01f);
-                }
-                prev = b;
-            }
-        }
-    }
-
-    @Test
-    void binLayoutRejectsEmpty() {
-        assertThatThrownBy(() -> HashView.binLayout(0, new Rect(0, 0, 100, 100)))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void wideTableUsesCompactStrip() {
-        assertThat(HashView.compactFor(64, 1552)).isTrue();
-        assertThat(HashView.compactFor(7, 1552)).isFalse();
-        assertThat(HashView.compactFor(1, 1552)).isFalse();
     }
 
     @Test

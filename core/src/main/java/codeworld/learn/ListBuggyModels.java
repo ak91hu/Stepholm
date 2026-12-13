@@ -48,7 +48,10 @@ public final class ListBuggyModels {
         return a.size() == b.size() ? -1 : n;
     }
 
-    /** LIST_REVERSED_RELINK: DELETE rewires the successor link before the predecessor link. */
+    /**
+     * LIST_REVERSED_RELINK: INSERT moves the head pointer first, so the old head is read back as the new
+     * node itself. The rest of the list is lost and the run ends there.
+     */
     static final class ReversedRelink implements BuggyModel {
         @Override
         public String misconceptionId() {
@@ -86,7 +89,7 @@ public final class ListBuggyModels {
 
     /**
      * Runs the scenario like {@link SentinelList} with one change: {@code atTail} inserts
-     * at the tail, {@code reversed} rewires deletions successor-first.
+     * at the tail, {@code reversed} moves the head pointer before the new node points at the old head.
      */
     static Trace runScenario(SentinelList.Scenario input, boolean atTail, boolean reversed) {
         int[] keys = distinct(input.keys());
@@ -106,7 +109,9 @@ public final class ListBuggyModels {
         a.call(SentinelList.ID, 0, cap - 1);
         Runner list = new Runner(a, rec, keys, atTail, reversed);
         for (Operation op : input.ops()) {
-            list.execute(op);
+            if (!list.broken) {
+                list.execute(op);
+            }
         }
         a.ret(SentinelList.ID, 0, cap - 1);
         return rec.finish("LIST-BUGGY", 0, padded);
@@ -133,6 +138,7 @@ public final class ListBuggyModels {
         private final boolean reversed;
         private int size;
         private int free;
+        private boolean broken;
 
         Runner(TracedIntArray a, TraceRecorder rec, int[] keys, boolean atTail, boolean reversed) {
             this.a = a;
@@ -202,6 +208,10 @@ public final class ListBuggyModels {
                 prev.set(x, tail);
                 prev.set(SentinelList.NIL, x);
                 next.set(x, SentinelList.NIL);
+            } else if (reversed) {
+                next.set(SentinelList.NIL, x);
+                next.set(x, next.get(SentinelList.NIL));
+                broken = true;
             } else {
                 int head = next.get(SentinelList.NIL);
                 next.set(x, head);
@@ -227,13 +237,8 @@ public final class ListBuggyModels {
             }
             int p = prev.get(x);
             int n = next.get(x);
-            if (reversed) {
-                prev.set(n, p);
-                next.set(p, n);
-            } else {
-                next.set(p, n);
-                prev.set(n, p);
-            }
+            next.set(p, n);
+            prev.set(n, p);
             a.setRegister(SentinelList.SIZE, size - 1);
             size--;
             card(new Operation.Delete(key), 1);

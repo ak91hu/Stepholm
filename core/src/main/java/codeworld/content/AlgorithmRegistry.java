@@ -139,7 +139,7 @@ public final class AlgorithmRegistry {
         return new PlayableAlgorithm(ArrayStack.ID, LevelInput.StackOps.class, (input, seed) -> {
             LevelInput.StackOps ops = (LevelInput.StackOps) input;
             return ArrayStack.run(ops.capacity(), new ArrayStack.Scenario(ops.ops()), seed);
-        }, QuestionSelector.decoyBacked(StackQueueBuggyModels.all(), (input, trace) -> {
+        }, QuestionSelector.nextStep(StackQueueBuggyModels.all(), (input, trace) -> {
             LevelInput.StackOps ops = (LevelInput.StackOps) input;
             return new StackQueueBuggyModels.StackInput(ops.capacity(), ops.ops());
         }));
@@ -150,7 +150,7 @@ public final class AlgorithmRegistry {
         return new PlayableAlgorithm(ArrayQueue.ID, LevelInput.QueueOps.class, (input, seed) -> {
             LevelInput.QueueOps ops = (LevelInput.QueueOps) input;
             return ArrayQueue.run(ops.capacity(), new ArrayQueue.Scenario(ops.ops()), seed);
-        }, QuestionSelector.decoyBacked(StackQueueBuggyModels.all(), (input, trace) -> {
+        }, QuestionSelector.nextStep(StackQueueBuggyModels.all(), (input, trace) -> {
             LevelInput.QueueOps ops = (LevelInput.QueueOps) input;
             return new StackQueueBuggyModels.QueueInput(ops.capacity(), ops.ops());
         }));
@@ -160,7 +160,7 @@ public final class AlgorithmRegistry {
     private static PlayableAlgorithm sentinelList() {
         return new PlayableAlgorithm(SentinelList.ID, LevelInput.ListOps.class, (input, seed) ->
                 SentinelList.run(((LevelInput.ListOps) input).scenario(), seed),
-                QuestionSelector.decoyBacked(ListBuggyModels.all(),
+                QuestionSelector.nextStep(ListBuggyModels.all(),
                         (input, trace) -> ((LevelInput.ListOps) input).scenario()));
     }
 
@@ -168,7 +168,7 @@ public final class AlgorithmRegistry {
     private static PlayableAlgorithm arrayObjects() {
         return new PlayableAlgorithm(ArrayObjects.ID, LevelInput.ObjectOps.class, (input, seed) ->
                 ArrayObjects.run(((LevelInput.ObjectOps) input).scenario(), seed),
-                QuestionSelector.decoyBacked(ObjectBuggyModels.all(),
+                QuestionSelector.nextStep(ObjectBuggyModels.all(),
                         (input, trace) -> ((LevelInput.ObjectOps) input).scenario()));
     }
 
@@ -177,7 +177,7 @@ public final class AlgorithmRegistry {
         return new PlayableAlgorithm(LeftChildRightSibling.ID, LevelInput.TreeOps.class,
                 (input, seed) ->
                         LeftChildRightSibling.run(((LevelInput.TreeOps) input).scenario(), seed),
-                QuestionSelector.decoyBacked(TreeBuggyModels.all(),
+                QuestionSelector.nextStep(TreeBuggyModels.all(),
                         (input, trace) -> ((LevelInput.TreeOps) input).scenario()));
     }
 
@@ -202,7 +202,7 @@ public final class AlgorithmRegistry {
         return new PlayableAlgorithm(DivisionHash.ID, LevelInput.HashQueryOps.class, (input, seed) -> {
             LevelInput.HashQueryOps query = (LevelInput.HashQueryOps) input;
             return DivisionHash.demo(query.key(), query.m(), seed);
-        }, QuestionSelector.all());
+        }, hashQuestions());
     }
 
     /** Multiplication-method runner (T20): one residue computation from the level input. */
@@ -211,7 +211,12 @@ public final class AlgorithmRegistry {
                 (input, seed) -> {
                     LevelInput.HashQueryOps query = (LevelInput.HashQueryOps) input;
                     return MultiplicationHash.demo(query.key(), query.s(), query.w(), query.p(), seed);
-                }, QuestionSelector.all());
+                }, hashQuestions());
+    }
+
+    private static QuestionSelector hashQuestions() {
+        return QuestionSelector.nextStep(HashBuggyModels.forTopic("T20"),
+                (input, trace) -> ((LevelInput.HashQueryOps) input).query());
     }
 
     /** Linear-probing runner (T21): the slot count, the keys and the operations come from the input. */

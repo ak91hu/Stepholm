@@ -82,7 +82,7 @@ class StructuresLevelsTest {
                 if (topic == Topic.T18 || topic == Topic.T20) {
                     assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT);
                 } else {
-                    assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE,
+                    assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE, Mode.EXECUTE,
                             Mode.CHALLENGE);
                 }
                 assertThat(l.executable()).isNotEmpty().isSubsetOf(PlayerAction.executableSteps());
@@ -333,12 +333,42 @@ class StructuresLevelsTest {
         }
     }
 
+    /** T14–T17 and T20 record no decisions: they ask for the next step wherever a buggy model differs. */
     @Test
-    void levelsWithoutTraceDecisionsAskNothing() {
+    void operationLevelsAskForTheNextStep() {
         for (Topic topic : List.of(Topic.T14, Topic.T15, Topic.T16, Topic.T17, Topic.T20)) {
             for (Level level : LevelCatalog.forTopic(topic)) {
-                assertThat(level.trace().decisions()).as(level.id()).isEmpty();
-                assertThat(level.session(Mode.PREDICT).askedDecisions()).as(level.id()).isEmpty();
+                LevelSession s = level.session(Mode.PREDICT);
+                assertThat(s.askedDecisions()).as(level.id()).isNotEmpty();
+                while (s.state() != SessionState.FINISHED) {
+                    if (s.state() == SessionState.AWAITING_PREDICTION) {
+                        PredictionSet set = s.prediction();
+                        assertThat(set.options()).as(level.id()).hasSizeBetween(2, 4);
+                        PredictionSet.Option right = set.options().get(set.correctIndex());
+                        assertThat(set.stepOf(right)).isEqualTo(s.nextStep());
+                        for (PredictionSet.Option o : set.options()) {
+                            assertThat(o.correct()).isEqualTo(o.equals(right));
+                            assertThat(StructureText.step(Msg.load(Lang.HU), level.algorithmId(), s.current(),
+                                    set.stepOf(o))).as(level.id()).isNotBlank();
+                        }
+                        assertThat(s.answer(set.correctIndex()).correct()).isTrue();
+                    }
+                    s.advance();
+                }
+                assertThat(s.result().stars()).isEqualTo(3);
+            }
+        }
+    }
+
+    /** The player performs operations only: building the initial content is never asked for. */
+    @Test
+    void setupIsNeverThePlayersJob() {
+        for (Topic topic : EXECUTABLE) {
+            for (Level level : LevelCatalog.forTopic(topic)) {
+                int setup = codeworld.learn.Structures.setupEnd(level.trace());
+                assertThat(setup).as(level.id()).isPositive();
+                assertThat(level.session(Mode.EXECUTE).position()).as(level.id()).isGreaterThan(setup);
+                assertThat(level.challenge().position()).as(level.id()).isGreaterThan(setup);
             }
         }
     }
@@ -408,7 +438,7 @@ class StructuresLevelsTest {
                 continue;
             }
             int at = -1;
-            for (int p = 0; p < ref.size(); p++) {
+            for (int p = codeworld.learn.Structures.setupEnd(ref); p < ref.size(); p++) {
                 if (level.executable().contains(ref.step(p).getClass()) && !action.matches(ref.step(p))) {
                     at = p;
                     break;
@@ -494,7 +524,7 @@ class StructuresLevelsTest {
         assertThat(t20.steps()).contains(new Step.Note(DivisionHash.NOTE, 10, 8, 2));
         Trace t20b = LevelCatalog.byId("T20-L2").trace();
         assertThat(t20b.steps())
-                .contains(new Step.Note(MultiplicationHash.NOTE, 123, 77, 8, 3, 255, 7));
+                .contains(new Step.Note(MultiplicationHash.NOTE, 123, 159, 8, 3, 101, 3));
         assertThat(insertAnswers(LevelCatalog.byId("T21-L1").trace())).containsExactly(1);
         assertThat(insertAnswers(LevelCatalog.byId("T22-L1").trace())).containsExactly(5);
     }
@@ -541,6 +571,53 @@ class StructuresLevelsTest {
             assertThat(msg.format("feedback.correct.INSERT_POSITION", Map.of("key", 13, "pos", 4)))
                     .doesNotContain("[");
             assertThat(msg.format("opt.position", Map.of("pos", 4))).doesNotContain("[");
+        }
+    }
+
+    /** Playing the levels of the topics in curriculum order unlocks every practice yard. */
+    @Test
+    void everyTopicCanBeUnlockedByPlaying() {
+        Map<String, codeworld.learn.TopicMastery> mastery = new HashMap<>();
+        List<String> waiting = new ArrayList<>(codeworld.learn.GeneratorRegistry.sortingYard().topics());
+        for (int round = 0; round < Topic.values().length && !waiting.isEmpty(); round++) {
+            for (String name : List.copyOf(waiting)) {
+                if (!codeworld.learn.AdaptiveEngine.unlocked(name, mastery)) {
+                    continue;
+                }
+                Topic topic = Topic.valueOf(name);
+                codeworld.learn.MasteryTracker m = new codeworld.learn.MasteryTracker(name);
+                m.watchCompleted();
+                for (Level l : LevelCatalog.forTopic(topic)) {
+                    if (l.modes().contains(Mode.PREDICT)) {
+                        int asked = l.session(Mode.PREDICT).askedDecisions().size();
+                        m.predictFinished(asked, asked);
+                    }
+                }
+                if (LevelCatalog.executable(topic)) {
+                    m.executeFinished(true, 0);
+                } else {
+                    m.masteredWithoutExecute();
+                }
+                assertThat(m.level()).as(name).isEqualTo(3);
+                mastery.put(name, m.snapshot());
+                waiting.remove(name);
+            }
+        }
+        assertThat(waiting).isEmpty();
+        assertThat(LevelCatalog.executable(Topic.T01)).isFalse();
+        assertThat(LevelCatalog.executable(Topic.T20)).isFalse();
+        assertThat(LevelCatalog.executable(Topic.T13)).isTrue();
+    }
+
+    @Test
+    void everyMandatoryCaseHasAName() {
+        for (Lang lang : Lang.values()) {
+            Msg msg = Msg.load(lang);
+            for (String topic : codeworld.learn.GeneratorRegistry.sortingYard().topics()) {
+                for (codeworld.learn.CaseId id : codeworld.learn.AdaptiveEngine.mandatoryCases(topic)) {
+                    assertThat(msg.has("case." + id.name())).as(id.toString()).isTrue();
+                }
+            }
         }
     }
 }

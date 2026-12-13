@@ -1,7 +1,9 @@
 package codeworld.gdx.level;
 
+import codeworld.algo.objects.ArrayObjects;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.Step;
+import codeworld.content.StructureText;
 import codeworld.game.PlayerAction;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,7 +63,9 @@ public final class ExecuteMapper {
             return swapFor((Step.Swap) expected, taps);
         }
         if (expected instanceof Step.Write) {
-            return singleA(taps, a -> new PlayerAction.Write(a, a > 0 ? state.value(a - 1) : 0));
+            Step.Write s = (Step.Write) expected;
+            return singleA(taps, a -> new PlayerAction.Write(a, a == s.index() ? s.newValue()
+                    : a > 0 ? state.value(a - 1) : 0));
         }
         if (expected instanceof Step.Load) {
             Step.Load s = (Step.Load) expected;
@@ -98,6 +102,30 @@ public final class ExecuteMapper {
             return bucketFor((Step.BucketAppend) expected, taps);
         }
         return null;
+    }
+
+    /**
+     * Action on a data structure (T13–T22): two taps move a value, one tap writes the tapped cell. A
+     * pointer gets the typed value, any other cell the key of the operation. Whatever cell was tapped is
+     * judged; null only while the gesture is incomplete.
+     */
+    public static PlayerAction structureAction(String id, List<Tap> taps, Integer typed, ArrayState state) {
+        if (taps.size() == 2) {
+            Tap from = taps.get(0);
+            Tap to = taps.get(1);
+            return new PlayerAction.Copy(from.array(), from.index(), to.array(), to.index());
+        }
+        if (taps.size() != 1) {
+            return null;
+        }
+        Tap t = taps.get(0);
+        boolean link = StructureText.link(id, state, t.array(), t.index());
+        if (link && typed == null) {
+            return null;
+        }
+        int value = link ? typed : state.register(ArrayObjects.ID.equals(id) ? ArrayObjects.KEY : 0);
+        return ArrayState.MAIN.equals(t.array()) ? new PlayerAction.Write(t.index(), value)
+                : new PlayerAction.WriteAt(t.array(), t.index(), value);
     }
 
     private interface IntAction {

@@ -39,8 +39,15 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         Set<Class<? extends Step>> executable) {
 
     public Level {
-        modes = List.copyOf(modes);
+        modes = modes.contains(Mode.EXECUTE) && !modes.contains(Mode.COMPLETE) ? withCompletion(modes) : List.copyOf(modes);
         executable = Set.copyOf(executable);
+    }
+
+    /** The completion rung stands before the execution wherever there is one (spec 3.3). */
+    private static List<Mode> withCompletion(List<Mode> modes) {
+        List<Mode> out = new ArrayList<>(modes);
+        out.add(out.indexOf(Mode.EXECUTE), Mode.COMPLETE);
+        return List.copyOf(out);
     }
 
     /** Level without a per-level EXECUTE configuration (the player performs every step type). */
@@ -146,7 +153,7 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         if (topic == Topic.T17) {
             return TreeBuggyModels.all();
         }
-        if (topic == Topic.T18 || topic == Topic.T19 || topic == Topic.T21 || topic == Topic.T22) {
+        if (topic.ordinal() >= Topic.T18.ordinal() && topic.ordinal() <= Topic.T22.ordinal()) {
             return HashBuggyModels.forTopic(topic.name());
         }
         if (topic.ordinal() < Topic.T04.ordinal() || topic.ordinal() > Topic.T09.ordinal()) {
@@ -163,8 +170,8 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
     /** A new session of this level in {@code mode}; the algorithm and its question selection come from {@code registry}. */
     public LevelSession session(Mode mode, AlgorithmRegistry registry) {
         Trace t = trace(registry);
-        if (mode == Mode.EXECUTE) {
-            return new LevelSession(id, t, executable, predictModels(topic), seed, modelInput(seed));
+        if (mode.performs()) {
+            return new LevelSession(id, t, mode, executable, predictModels(topic), seed, modelInput(seed));
         }
         return new LevelSession(id, t, mode, registry.get(algorithmId).questions().select(levelInput, t),
                 seed, predictModels(topic), modelInput(seed));
@@ -221,6 +228,9 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         }
         if (levelInput instanceof LevelInput.ChainedOps ops) {
             return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.HashQueryOps query) {
+            return query.query();
         }
         if (levelInput instanceof LevelInput.LinearOps ops) {
             return ops.scenario();

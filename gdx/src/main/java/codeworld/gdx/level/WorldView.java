@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  * The photographic world of a topic, whichever plate it plays on: the marshalling yard with its main
- * track, sidings and buckets, or the dispatch centre. Every object shown comes from the trace state.
+ * track, sidings and buckets, the dispatch centre, the warehouse or the post office. Every object shown comes from the trace state.
  */
 public final class WorldView implements Disposable {
 
@@ -50,6 +50,7 @@ public final class WorldView implements Disposable {
     private final Draw draw;
     private final boolean fractions;
     private final DispatchScene dispatch;
+    private final StructureScene structure;
     private final LayeredCompositor compositor;
     private final SlotView slots;
 
@@ -58,7 +59,11 @@ public final class WorldView implements Disposable {
         this.draw = draw;
         this.fractions = "T09".equals(topic);
         this.slots = new SlotView(services, draw);
-        if (SidingLayout.dispatch(topic)) {
+        structure = StructureView.covers(topic) ? new StructureScene(services, draw, topic, world, tier) : null;
+        if (structure != null) {
+            dispatch = null;
+            compositor = null;
+        } else if (SidingLayout.dispatch(topic)) {
             dispatch = new DispatchScene(services, draw, topic, world, tier);
             compositor = null;
         } else {
@@ -86,6 +91,10 @@ public final class WorldView implements Disposable {
 
     /** The world layer (inside the off-screen pass, batch running). */
     public void drawWorld(SpriteBatch batch, Frame f) {
+        if (structure != null) {
+            structure.drawWorld(batch, f);
+            return;
+        }
         if (dispatch != null) {
             dispatch.drawWorld(batch, f.view());
             return;
@@ -107,6 +116,10 @@ public final class WorldView implements Disposable {
 
     /** State frames and chips (shapes phase, batch not running). */
     public void drawMarks(Frame f) {
+        if (structure != null) {
+            structure.drawMarks(f);
+            return;
+        }
         if (dispatch != null) {
             dispatch.drawMarks(f.view());
             return;
@@ -137,6 +150,10 @@ public final class WorldView implements Disposable {
 
     /** Vector texts of the world (batch running). */
     public void drawLabels(Frame f) {
+        if (structure != null) {
+            structure.drawLabels(f);
+            return;
+        }
         if (dispatch != null) {
             dispatch.drawLabels(f.view());
             return;
@@ -203,7 +220,9 @@ public final class WorldView implements Disposable {
 
     @Override
     public void dispose() {
-        if (dispatch != null) {
+        if (structure != null) {
+            structure.dispose();
+        } else if (dispatch != null) {
             dispatch.dispose();
         } else {
             compositor.dispose();

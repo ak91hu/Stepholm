@@ -1,0 +1,22 @@
+{
+ "runs": [
+  {"text": "T03 · Rendezőpályaudvar", "ratio": 5.43, "required": 4.5},
+  {"text": "Beszúró rendezés", "ratio": 8.38, "required": 3.0},
+  {"text": "Gyakorlópálya", "ratio": 14.83, "required": 3.0},
+  {"text": "Végtelen feladatok a te szinteden", "ratio": 8.11, "required": 4.5},
+  {"text": "Kvíz", "ratio": 8.77, "required": 3.0},
+  {"text": "Öt kérdés az elméletből", "ratio": 9.00, "required": 4.5},
+  {"text": "Vissza", "ratio": 9.07, "required": 3.0},
+  {"text": "Tudásszint: 3", "ratio": 10.17, "required": 4.5},
+  {"text": "A végrehajtás megvan: gyakorold be az összes kötelező esetet.", "ratio": 7.62, "required": 4.5},
+  {"text": "A külső ciklus elején a kulcs előtti elemek ugyanazok, mint eredetileg, csak már rendezve.", "ratio": 15.19, "required": 4.5},
+  {"text": "Kötelező esetek: 2 / 5", "ratio": 9.02, "required": 4.5},
+  {"text": "✕ Helyben maradó elem   ✕ Egyenlő kulcsok   ✕ Kulcs az elejére   ✓ Fordított sorrend   ✓ Rendezett eleje", "ratio": 15.17, "required": 4.5},
+  {"text": "Felejtési görbe", "ratio": 9.91, "required": 4.5},
+  {"text": "Felidézés ma: 26% · felezési idő: 1,5 nap", "ratio": 17.22, "required": 4.5},
+  {"text": "Következő ismétlés: ma", "ratio": 16.45, "required": 4.5},
+  {"text": "Előfeltétel: T01 · Erre épül: T04, T05, T06, T09", "ratio": 8.35, "required": 4.5},
+  {"text": "Fel/le: választás · Enter: indítás · Esc: térkép", "ratio": 8.47, "required": 4.5}
+ ],
+ "failures": 0
+}

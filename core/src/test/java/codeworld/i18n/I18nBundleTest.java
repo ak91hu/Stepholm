@@ -183,7 +183,7 @@ class I18nBundleTest {
         for (String lang : List.of("hu", "en")) {
             @SuppressWarnings("unchecked")
             List<Object> items = (List<Object>) codeworld.util.Json.object(Resources.text("i18n/misconceptions_" + lang + ".json")).get("items");
-            assertThat(items).hasSize(56);
+            assertThat(items).hasSize(60);
             for (Object o : items) {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> item = (Map<String, Object>) o;
@@ -256,7 +256,7 @@ class I18nBundleTest {
         Map<String, Object> args = new java.util.HashMap<>();
         for (String name : List.of("key", "value", "j", "to", "pos", "n", "k", "total", "count", "stars", "max", "correct",
                 "asked", "compares", "shifts", "speed", "pct", "level", "topic", "title", "name", "testLine", "shiftLine", "first",
-                "line", "line2", "formula", "a", "b")) {
+                "line", "line2", "formula", "a", "b", "chapter", "days", "theta", "names", "topics", "avg", "need", "sector")) {
             args.put(name, 5);
         }
         for (Msg m : List.of(hu, en, new Msg(Lang.EN, Pseudo.localize(Map.of("x", en.pattern("narr.end")))))) {

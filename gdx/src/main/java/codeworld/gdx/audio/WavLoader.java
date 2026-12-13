@@ -5,7 +5,6 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,36 +58,19 @@ public final class WavLoader {
         int data = chunk(b, 12, riff("data"));
         int bytes = b.getInt(data + 4);
         int pos = data + 8;
-        List<Float> left = new ArrayList<>();
-        List<Float> right = new ArrayList<>();
-        if (format == 1) {
-            int frames = bytes / (2 * channels);
-            for (int f = 0; f < frames; f++) {
-                float l = b.getShort(pos + f * 2 * channels) / 32768f;
-                float r = channels > 1 ? b.getShort(pos + f * 2 * channels + 2) / 32768f : l;
-                left.add(l);
-                right.add(r);
-            }
-        } else if (format == 3) {
-            int frames = bytes / (4 * channels);
-            for (int f = 0; f < frames; f++) {
-                float l = b.getFloat(pos + f * 4 * channels);
-                float r = channels > 1 ? b.getFloat(pos + f * 4 * channels + 4) : l;
-                left.add(l);
-                right.add(r);
-            }
-        } else {
+        if (format != 1 && format != 3) {
             throw new IOException("unsupported WAV format: " + format);
         }
-        return new float[][] {toArray(left), toArray(right)};
-    }
-
-    private static float[] toArray(List<Float> l) {
-        float[] a = new float[l.size()];
-        for (int i = 0; i < a.length; i++) {
-            a[i] = l.get(i);
+        int width = format == 1 ? 2 : 4;
+        int frames = bytes / (width * channels);
+        float[][] out = new float[2][frames];
+        for (int i = 0; i < frames; i++) {
+            for (int c = 0; c < 2; c++) {
+                int at = pos + (i * channels + Math.min(c, channels - 1)) * width;
+                out[c][i] = format == 1 ? b.getShort(at) / 32768f : b.getFloat(at);
+            }
         }
-        return a;
+        return out;
     }
 
     private static int riff(String fourcc) {

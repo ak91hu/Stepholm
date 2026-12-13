@@ -6,6 +6,8 @@ public enum Mode {
     WATCH(true),
     /** Predict: the run stops at decision points. */
     PREDICT(true),
+    /** Complete: every second step of the execution is given, the player adds the missing ones (spec 3.3). */
+    COMPLETE(true),
     /** Execute: the player performs every step (Sprint 2). */
     EXECUTE(true),
     /** Challenge: weighted operation budget (Sprint 3); offered only by the levels S3-07 marks. */
@@ -15,6 +17,11 @@ public enum Mode {
 
     Mode(boolean available) {
         this.available = available;
+    }
+
+    /** Whether the player performs steps in this mode. */
+    public boolean performs() {
+        return this == COMPLETE || this == EXECUTE;
     }
 
     /** False for modes that are planned but not implemented yet. */

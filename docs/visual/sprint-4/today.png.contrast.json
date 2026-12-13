@@ -1,0 +1,23 @@
+{
+ "runs": [
+  {"text": "Ma", "ratio": 14.05, "required": 3.0},
+  {"text": "Becsült idő: 14 perc", "ratio": 6.60, "required": 4.5},
+  {"text": "Ismétlés", "ratio": 14.83, "required": 3.0},
+  {"text": "T07 · T03", "ratio": 7.92, "required": 4.5},
+  {"text": "Új lépcsőfok", "ratio": 8.02, "required": 3.0},
+  {"text": "T05 · Jóslás", "ratio": 8.04, "required": 4.5},
+  {"text": "Heti kihívás", "ratio": 8.69, "required": 3.0},
+  {"text": "Tíz feladat, mindenkinek ugyanaz", "ratio": 8.97, "required": 4.5},
+  {"text": "Kvíz", "ratio": 9.07, "required": 3.0},
+  {"text": "Öt kérdés az elméletből", "ratio": 9.27, "required": 4.5},
+  {"text": "Vissza", "ratio": 9.26, "required": 3.0},
+  {"text": "Következő fényállapot: Rendezőpályaudvar", "ratio": 16.58, "required": 4.5},
+  {"text": "Átlagos tudásszint: 1,1, kell hozzá: 2", "ratio": 9.18, "required": 4.5},
+  {"text": "Sorozat: 0 nap", "ratio": 10.23, "required": 4.5},
+  {"text": "Tudáspont: 240", "ratio": 10.29, "required": 4.5},
+  {"text": "Fagyasztás a héten: 2", "ratio": 9.44, "required": 4.5},
+  {"text": "Az ismétlés és az új lépcsőfok adja a nap adagját. A többi ráadás.", "ratio": 9.05, "required": 4.5},
+  {"text": "Fel/le: választás · Enter: indítás · Esc: főmenü", "ratio": 7.83, "required": 4.5}
+ ],
+ "failures": 0
+}

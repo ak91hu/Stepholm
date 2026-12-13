@@ -280,8 +280,24 @@
     }
   }
 
+  // The offline cache has to control the page before the download starts; without it the game still runs.
+  async function offlineCache() {
+    if (!("serviceWorker" in navigator)) { return; }
+    try {
+      await navigator.serviceWorker.register("sw.js");
+      if (!navigator.serviceWorker.controller) {
+        await Promise.race([
+          new Promise(function (ok) { navigator.serviceWorker.addEventListener("controllerchange", ok, { once: true }); }),
+          new Promise(function (ok) { setTimeout(ok, 2000); })
+        ]);
+      }
+    } catch (e) {
+      console.warn("[loader] no offline cache:", e);
+    }
+  }
+
   retry.addEventListener("click", start);
-  window.addEventListener("load", start);
+  window.addEventListener("load", function () { offlineCache().then(start); });
 })();
 </script>
 </body>

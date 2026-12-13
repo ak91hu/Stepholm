@@ -104,6 +104,9 @@ final class JsMusic {
                     + " var s = R.status[key]; return (s === undefined) ? 0 : s;")
     static native int status(String key);
 
+    @JSBody(params = {"key"}, script = "var R = window.__cwAudio; if (R) { delete R.bufs[key]; delete R.status[key]; }")
+    static native void forget(String key);
+
     @JSBody(params = {"key"}, script = "return window.__cwAudio.bufs[key];")
     static native JSObject take(String key);
 

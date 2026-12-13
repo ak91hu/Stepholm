@@ -13,10 +13,12 @@ import android.media.MediaFormat;
 import codeworld.audio.music.MixPlan;
 import codeworld.audio.music.MusicData;
 import codeworld.audio.music.MusicDirector;
+import codeworld.gdx.audio.AmbiencePlayer;
 import codeworld.gdx.audio.AndroidMixer;
 import codeworld.gdx.audio.AutomationEvent;
 import codeworld.gdx.audio.MusicEngine;
 import codeworld.gdx.audio.PlanEvaluator;
+import codeworld.gdx.audio.SceneSounds;
 import com.badlogic.gdx.Gdx;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -30,9 +32,9 @@ import java.util.List;
  * the director's plan evaluated with {@link PlanEvaluator} — the same maths the JVM
  * tests pin down in {@code AndroidMixerTest}.
  *
- * <p>Looping follows the manifest ({@code mus_rail_L*} and the single beds are rendered
+ * <p>Looping follows the manifest (the stems and the single beds are rendered
  * exactly {@code loopSamples} long, so the loop is {@code [0, loopSamples)}). Short
- * stinger sounds ({@code stg_rail_*}) play through libGDX {@code Sound}; a missing
+ * stinger sounds play through libGDX {@code Sound}; a missing
  * stinger degrades to the music-bus duck alone, never to a failure. The master limiter
  * caps at −1 dBTP (spec 8A.2); at most 5 layer voices plus stinger sounds stay far below
  * the 12-voice budget.
@@ -63,6 +65,7 @@ public final class AudioTrackMusicEngine implements MusicEngine {
     private volatile boolean paused;
     private volatile boolean released;
 
+    private final AmbiencePlayer ambience = new AmbiencePlayer();
     private AudioTrack track;
     private Thread mixer;
     private final StemDecoder[] stems = new StemDecoder[MusicData.LAYERS];
@@ -79,15 +82,16 @@ public final class AudioTrackMusicEngine implements MusicEngine {
 
     @Override
     public void startMenu(int worldState) {
-        start("menu", null, worldState, "FREE");
+        start(SceneSounds.MENU, null, worldState, "FREE");
     }
 
     @Override
     public void startSector(int sector, int worldState, String profileId) {
-        start("sector:" + sector, sector, worldState, profileId);
+        start(SceneSounds.key(sector), sector, worldState, profileId);
     }
 
     private void start(String key, Integer sector, int worldState, String profileId) {
+        ambience.play(SceneSounds.ambience(key, worldState));
         synchronized (lock) {
             if (key.equals(themeKey) && director != null) {
                 director.setProfile(profileId, clock);
@@ -120,6 +124,7 @@ public final class AudioTrackMusicEngine implements MusicEngine {
 
     @Override
     public void setWorldState(int worldState) {
+        ambience.play(SceneSounds.ambience(themeKey, worldState));
         synchronized (lock) {
             if (director != null) {
                 director.setWorldState(worldState, clock);
@@ -166,11 +171,13 @@ public final class AudioTrackMusicEngine implements MusicEngine {
     @Override
     public void setMusicVolume(float volume) {
         musicVolume = Math.max(0f, Math.min(1f, volume));
+        ambience.setVolume(musicVolume);
     }
 
     @Override
     public void pause() {
         paused = true;
+        ambience.pause();
         AudioTrack t = track;
         if (t != null) {
             try {
@@ -192,6 +199,7 @@ public final class AudioTrackMusicEngine implements MusicEngine {
             }
         }
         paused = false;
+        ambience.resume();
     }
 
     @Override
@@ -212,6 +220,7 @@ public final class AudioTrackMusicEngine implements MusicEngine {
     @Override
     public void dispose() {
         released = true;
+        ambience.dispose();
         open = false;
         abandonFocus();
         Thread m = mixer;
@@ -246,29 +255,10 @@ public final class AudioTrackMusicEngine implements MusicEngine {
         }
     }
 
-    /** Asset id of the layer stem for the current theme (5 stems on sector 1, one bed elsewhere). */
-    private String stemIdLocked(int layer) {
-        if (themeKey.startsWith("sector:1")) {
-            return "mus_rail_L" + layer;
-        }
-        if (layer != 0) {
-            return null;
-        }
-        if (themeKey.equals("menu")) {
-            return "mus_menu";
-        }
-        try {
-            int sector = Integer.parseInt(themeKey.substring("sector:".length()));
-            return "mus_theme_s" + sector;
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
     private void openStemsLocked() {
         closeStemsLocked();
         for (int l = 0; l < MusicData.LAYERS; l++) {
-            String id = stemIdLocked(l);
+            String id = SceneSounds.stem(themeKey, l);
             if (id == null) {
                 continue;
             }
@@ -416,12 +406,13 @@ public final class AudioTrackMusicEngine implements MusicEngine {
                     break;
                 }
                 cuesApplied++;
+                String id = SceneSounds.cue(themeKey, cue.id());
                 try {
-                    com.badlogic.gdx.audio.Sound s = stingers.get(cue.id());
+                    com.badlogic.gdx.audio.Sound s = stingers.get(id);
                     if (s == null && Gdx.audio != null) {
                         s = Gdx.audio.newSound(
-                                Gdx.files.internal("audio/android/stg_rail_" + cue.id() + ".ogg"));
-                        stingers.put(cue.id(), s);
+                                Gdx.files.internal("audio/android/" + id + ".ogg"));
+                        stingers.put(id, s);
                     }
                     if (s != null) {
                         s.play(Math.max(0f, Math.min(1f, volume)));

@@ -1,6 +1,6 @@
 # 0030 – S4-09 tartalmi konvenciók T13–T22: nincs-végrehajtható jelzés, INSERT-dekoy, kihívás
 
-- Állapot: Jóváhagyva (implementáció kész)
+- Állapot: Jóváhagyva; a 4. pontot és a `CodeTrack`-következményt a 0031 felülírja
 - Story: S4-09; spec 2. (PLAYABLE/COMPLETE), 3.11, 12. fejezet T13–T22 sorai, C. függelék
 
 ## Döntés

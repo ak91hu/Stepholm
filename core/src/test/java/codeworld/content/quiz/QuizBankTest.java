@@ -543,7 +543,7 @@ class QuizBankTest {
                         new QueueOperation.Enqueue(2), new QueueOperation.Enqueue(9))),
                 0);
         assertThat(t.finalState().register(ArrayQueue.TAIL)).isZero();
-        checkNumber("T14-Q3", "0", "0");
+        checkNumber("T14-Q3", "1", "1"); // index 0 is place 1 on the screen
     }
 
     @Test
@@ -708,10 +708,10 @@ class QuizBankTest {
 
     @Test
     void multiplicationIsMeasured() {
-        assertThat(MultiplicationHash.hash(123, 77, 8, 3)).isEqualTo(7);
-        assertThat(MultiplicationHash.demo(123, 77, 8, 3, 0).steps()).contains(
-                new Step.Note(MultiplicationHash.NOTE, 123, 77, 8, 3, 255, 7));
-        checkNumber("T20-Q3", "7", "7");
+        assertThat(MultiplicationHash.hash(123, 159, 8, 3)).isEqualTo(3);
+        assertThat(MultiplicationHash.demo(123, 159, 8, 3, 0).steps()).contains(
+                new Step.Note(MultiplicationHash.NOTE, 123, 159, 8, 3, 101, 3));
+        checkNumber("T20-Q3", "3", "3");
     }
 
     @Test

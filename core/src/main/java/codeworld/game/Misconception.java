@@ -67,6 +67,8 @@ public enum Misconception {
     SET_APPEND(true),
     /** DYNAMIC-SET INSERT always lands at the front, without scanning for the right place. */
     SET_PREPEND(true),
+    /** DYNAMIC-SET DELETE leaves the gap open: only the size drops. */
+    SET_DELETE_GAP(true),
     /** PUSH never advances the top index: later pushes overwrite the top element. */
     STACK_OVERWRITE(true),
     /** POP zeroes the cell on the way out. */
@@ -75,7 +77,7 @@ public enum Misconception {
     QUEUE_OVERWRITE(true),
     /** DEQUEUE zeroes the cell on the way out. */
     QUEUE_CLEAR_ON_DEQUEUE(true),
-    /** LIST-DELETE rewires the successor link before the predecessor link. */
+    /** LIST-INSERT moves the head pointer to the new node before the new node points at the old head. */
     LIST_REVERSED_RELINK(true),
     /** LIST-INSERT appends at the tail instead of the head. */
     LIST_INSERT_TAIL(true),
@@ -95,6 +97,12 @@ public enum Misconception {
     CHAIN_SHIFTED(true),
     /** CHAINED-TABLE INSERT appends at the tail of the chain instead of its head. */
     CHAIN_TAIL(true),
+    /** The division method takes the quotient instead of the remainder. */
+    DIVISION_QUOTIENT(true),
+    /** The division method counts the slots from one: remainder plus one. */
+    DIVISION_FROM_ONE(true),
+    /** The multiplication method takes the lower bits of r0 instead of the upper ones. */
+    MULTIPLICATION_LOWER_BITS(true),
     /** LINEAR-PROBING INSERT passes the first empty slot and takes the second. */
     LINEAR_OVERSHOOT(true),
     /** QUADRATIC-PROBING walks with a linear step instead of the quadratic one. */

@@ -256,140 +256,168 @@
     {
       "key": "buggy.SET_APPEND",
       "title": "Always appending at the end",
-      "explain": "The search fixes the insert position (line {line}): the key travels while it meets larger elements. Parking it at the end every time breaks the order.",
+      "explain": "Line {line} finds the place of the key: just before the first larger key. If it always goes to the end, the set does not stay sorted.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.SET_PREPEND",
       "title": "Always landing at the front",
-      "explain": "The search fixes the insert position (line {line}): smaller elements need no shifting. Parking every key at the front breaks the order.",
+      "explain": "Line {line} finds the place of the key: the smaller keys stay in front of it. If it always goes to the front, the set does not stay sorted.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SET_DELETE_GAP",
+      "title": "Leaving the gap open",
+      "explain": "On a deletion the later keys move one place to the left (lines {line} and {line2}), and only then does the size drop. Without the shift the deleted key stays and the last one is lost.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.STACK_OVERWRITE",
       "title": "The top never moves on",
-      "explain": "After a push, line {line} moves the top one place up. If the top stays, the next push lands on the previous value.",
+      "explain": "Line {line} moves the top up after every push. If the top stays where it is, the next value overwrites the previous one.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.STACK_CLEAR_ON_POP",
-      "title": "A stack pop zeroes the cell",
-      "explain": "On a pop, line {line} hands back the top value and the top steps down. The cell needs no zeroing: below the top is no longer the stack.",
+      "title": "Clearing the cell on a pop",
+      "explain": "Line {line} only moves the top down. There is no need to clear the cell: whatever lies above the top is no longer part of the stack.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.QUEUE_OVERWRITE",
       "title": "The tail never moves on",
-      "explain": "On an enqueue, line {line} moves the tail one place forward. If the tail stays, the next arrival lands on the previous value.",
+      "explain": "Line {line} or {line2} moves the tail on after every arrival. If it stays where it is, the next value overwrites the previous one.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.QUEUE_CLEAR_ON_DEQUEUE",
-      "title": "A queue dequeue zeroes the cell",
-      "explain": "On a dequeue, line {line} hands back the head value and the head steps forward. The cell needs no zeroing: past the head is no longer the queue.",
+      "title": "Clearing the cell on a dequeue",
+      "explain": "Line {line} or {line2} only moves the head on. There is no need to clear the cell: the place the head has left is no longer part of the queue.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.LIST_REVERSED_RELINK",
-      "title": "Rewiring in reverse order",
-      "explain": "On a delete, line {line} links the predecessor first, and only then line {line2} the successor. Reversed, the splice briefly breaks: the successor drops out of reach.",
+      "title": "Moving the head too early",
+      "explain": "On an insertion line {line} first points the new node at the old head, and only line {line2} moves the head. The other way round the new node points at itself, and the list is lost.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.LIST_INSERT_TAIL",
       "title": "Inserting at the tail",
-      "explain": "On an insert, line {line} splices the new node right behind the sentinel, at the head. Splicing it at the tail builds the list backwards.",
+      "explain": "Lines {line} and {line2} link the new node right behind the sentinel, at the front. The tail would give a valid list too, but this procedure inserts at the front.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.OBJECT_ALLOC_TAIL",
       "title": "Allocating from the end of the free list",
-      "explain": "On an allocate, line {line} pops the head of the free list. The free list is a stack: taking from the end breaks its order.",
+      "explain": "Line {line} hands out the head of the free list. The free list is a stack: it gives from the front, so there is no need to walk along it.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.OBJECT_FREE_APPEND",
       "title": "Freeing to the end of the list",
-      "explain": "On a free, line {line} pushes the cell onto the head of the free list. Appending it at the end stops the list working as a stack.",
+      "explain": "Lines {line} and {line2} put the cell back at the front of the free list. Adding it at the end would mean walking along the whole list.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.LCRS_SWAPPED",
       "title": "Swapping the two pointers",
-      "explain": "On an encode, line {line} takes the first child and line {line2} the sibling. Swapping them walks the tree in a different order.",
+      "explain": "Line {line} stores the first child and line {line2} the next sibling. Swapping them mixes up the levels of the tree.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.LCRS_REVERSED",
-      "title": "Encoding the children backwards",
-      "explain": "On an encode, line {line} keeps the order of the children: the first child stays first. Splicing them backwards reverses the walk.",
+      "title": "Starting with the last child",
+      "explain": "Line {line} points at the first child, and the others follow along the siblings. Starting with the last one would reverse the children.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.DIRECT_SHIFTED",
       "title": "Parking one slot off",
-      "explain": "With direct addressing the key belongs in its own slot (line {line}): the slot number is the key itself. Parking it one slot off hides it from the search.",
+      "explain": "Line {line} puts the key into the slot with its own number. One slot further on the search would not find it.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.DIRECT_PROBE",
       "title": "Walking on at a collision",
-      "explain": "With direct addressing there is no probing (line {line}): an occupied slot means a repeated key, not a collision. Walking on stores the key twice.",
+      "explain": "Line {line} stops if the slot is taken: only this very key can be there. There are no collisions, so there is nowhere to move on to.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.CHAIN_SHIFTED",
       "title": "Linking into the next chain",
-      "explain": "On an insert, line {line} links onto the head of the hashed slot's chain. Linking into the next slot sends the search down the wrong chain.",
+      "explain": "Line {line} changes the chain of slot h(k). In the next chain the search would look for the key in the wrong place.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.CHAIN_TAIL",
       "title": "Appending at the tail of the chain",
-      "explain": "On an insert, line {line} links the new node onto the head of the chain: chains grow at the front. Appending at the tail buries the newest element last.",
+      "explain": "Lines {line} and {line2} link at the front of the chain, so it takes constant time. Linking at the end would mean walking along the chain.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.LINEAR_OVERSHOOT",
       "title": "Overshooting the first empty slot",
-      "explain": "On an insert, line {line} parks the key in the first empty slot: the search stops at the first empty too. Walking past it parks the key off the search path.",
+      "explain": "Line {line} stops at the first empty slot, and the search gives up there too. If you walk on, the key cannot be found later.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.QUADRATIC_LINEAR",
       "title": "Stepping linearly instead of quadratically",
-      "explain": "With quadratic probing, line {line} grows the step quadratically. Linear steps reach different slots, and clustering comes back.",
+      "explain": "The formula behind line {line} contains the square of i, so the distance grows faster and faster. Moving one by one brings the clusters back.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.DOUBLE_LINEAR_STEP",
       "title": "Stepping by one",
-      "explain": "With double hashing, line {line} walks in the steps of the second hash. Stepping by one walks the same probe run again.",
+      "explain": "Line {line} moves in steps of h₂(k). If you always move by one, all colliding keys take the same path, and clusters grow.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "key": "buggy.DOUBLE_DOUBLE_STEP",
       "title": "Stepping by twice the hash",
-      "explain": "With double hashing, line {line} steps by exactly the second hash value. Doubling the step touches different slots, and the run stops covering the table.",
+      "explain": "The step behind line {line} is exactly h₂(k). With twice that step you try other slots than the search does, so the key would be lost.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DIVISION_QUOTIENT",
+      "title": "Taking the quotient instead of the remainder",
+      "explain": "In line {line} mod means the remainder. The quotient of a large key would run off the table, the remainder is always below the modulus.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DIVISION_FROM_ONE",
+      "title": "Numbering the slots from one",
+      "explain": "The remainder in line {line} is the slot number itself: the numbering starts at zero. Adding one pushes the largest remainder off the table.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.MULTIPLICATION_LOWER_BITS",
+      "title": "Taking the low bits instead of the top ones",
+      "explain": "Line {line} takes the top bits of r₀, because every bit of the key affects them. The low bits depend only on the low bits of the key.",
       "author": "content-author",
       "reviewer": "pending"
     }

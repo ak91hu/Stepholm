@@ -13,6 +13,7 @@ import codeworld.algo.stack.StackOperation;
 import codeworld.algo.trace.Hundredths;
 import codeworld.algo.trace.SeededInputs;
 import codeworld.algo.tree.LeftChildRightSibling;
+import codeworld.learn.HashGenerator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -477,6 +478,12 @@ public sealed interface LevelInput permits LevelInput.IntArray, LevelInput.Fract
 
     /** Hash-function level input (T20): one division or multiplication computation. */
     record HashQueryOps(boolean multiplication, int key, int m, int s, int w, int p) implements LevelInput {
+
+        /** The computation as the buggy models replay it. */
+        public HashGenerator.HashQuery query() {
+            return new HashGenerator.HashQuery(multiplication, key, m, s, w, p);
+        }
+
         @Override
         public int[] values() {
             return new int[] {key};

@@ -3,6 +3,8 @@ package codeworld.game;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
+import codeworld.algo.trace.Step;
+import codeworld.learn.Choice;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -22,10 +24,32 @@ public final class PredictionSet {
 
     private final DecisionPoint decision;
     private final List<Option> options;
+    private final List<Choice> steps;
 
     private PredictionSet(DecisionPoint decision, List<Option> options) {
+        this(decision, options, List.of());
+    }
+
+    private PredictionSet(DecisionPoint decision, List<Option> options, List<Choice> steps) {
         this.decision = decision;
         this.options = List.copyOf(options);
+        this.steps = List.copyOf(steps);
+    }
+
+    /** The step option {@code o} of a NEXT_STEP question plays, or null for every other kind. */
+    public Step stepOf(Option o) {
+        return steps.isEmpty() ? null : steps.get(o.answer()).step();
+    }
+
+    /** Options of a NEXT_STEP question: answer i is {@code steps.get(i)}, the first one is correct. */
+    public static PredictionSet ofSteps(DecisionPoint d, long seed, List<Choice> steps) {
+        List<Option> list = new ArrayList<>();
+        for (int i = 0; i < Math.min(4, steps.size()); i++) {
+            String id = steps.get(i).misconceptionId();
+            list.add(new Option(i, id == null ? null : Misconception.valueOf(id)));
+        }
+        shuffle(list, d, seed);
+        return new PredictionSet(d, list, steps);
     }
 
     public DecisionPoint decision() {

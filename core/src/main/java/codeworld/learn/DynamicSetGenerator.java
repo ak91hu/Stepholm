@@ -5,8 +5,6 @@ import codeworld.algo.set.Operation;
 import codeworld.algo.set.OperationCard;
 import codeworld.algo.set.SortedArraySet;
 import codeworld.algo.trace.ArrayState;
-import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
@@ -136,15 +134,8 @@ public final class DynamicSetGenerator implements TaskGenerator {
         if (callSites.size() != ops.size()) {
             return null;
         }
-        int cap = Math.max(1, d.decisions());
-        List<DecisionPoint> decisions = new ArrayList<>();
-        List<List<Choice>> choices = new ArrayList<>();
-        for (int k = 0; k < callSites.size() && decisions.size() < cap; k++) {
-            int stepIndex = callSites.get(k);
-            decisions.add(new DecisionPoint(stepIndex, DecisionKind.NEXT_STEP, 0, List.of(0)));
-            choices.add(List.of(new Choice(ref.step(stepIndex), null)));
-        }
-        if (decisions.isEmpty()) {
+        StepQuestions.Asked asked = StepQuestions.ask(ref, SetBuggyModels.all(), scenario, seed, d.decisions());
+        if (asked == null) {
             return null;
         }
         Set<CaseId> coveredIds = new HashSet<>();
@@ -153,7 +144,8 @@ public final class DynamicSetGenerator implements TaskGenerator {
         }
         double b = AdaptiveModel.difficulty(Stage.ENDLESS_PRACTICE, DecisionType.COMPARE_SHIFT_SWAP,
                 keys.length, N0, !must.isEmpty());
-        return new Task(topic(), seed, version(), scenario, ref, decisions, coveredIds, b, choices);
+        return new Task(topic(), seed, version(), scenario, ref, asked.decisions(), coveredIds, b,
+                asked.choices());
     }
 
     /** n = 6–12 distinct keys (6–8 when the set must drain, so the drain fits 8–12 operations). */

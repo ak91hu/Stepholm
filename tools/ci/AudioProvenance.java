@@ -19,8 +19,8 @@ import java.util.stream.Stream;
  * <p>Használat: {@code java tools/ci/AudioProvenance.java <assets mappa> <várt azonosítók listája>} vagy
  * {@code java tools/ci/AudioProvenance.java --self-test}. Az {@code <assets>/audio/provenance.json} azonosítói pontosan
  * a listában (soronként egy, {@code #} megjegyzés; {@code tools/audio/release_ids.txt}) szereplők; minden tételnek
- * Android- és web-fájlja is van ({@code file_android}, {@code file_web}; az útvonal az assets mappához képest), kivéve
- * a csak webes {@code calib_impulse}-t; a fájlok léteznek, SHA-256-juk egyezik a {@code sha256_android} /
+ * megvan minden fájlja, amelyet a platform lejátszik ({@code file_android}, {@code file_web}; az útvonal az assets
+ * mappához képest; lásd {@link #played}); a fájlok léteznek, SHA-256-juk egyezik a {@code sha256_android} /
  * {@code sha256_web} értékkel; az {@code <assets>/audio} alatti minden {@code .ogg} és {@code .mp3} szerepel a
  * nyilvántartásban; a tétel forrása, licence, receptje és seedje kitöltött.
  * Kilépési kód: 0 rendben, 1 eltérés, 2 hiba.
@@ -29,8 +29,18 @@ public final class AudioProvenance {
 
     private static final String[][] FILE_KEYS = {{"file_android", "sha256_android"}, {"file_web", "sha256_web"}};
     private static final String[] REQUIRED = {"id", "source", "license", "recipe", "seed", "sha256_pcm16"};
-    /** The web loader's calibration impulse (spec 8A.6) has no Android file. */
-    private static final String WEB_ONLY = "calib_impulse";
+
+    /**
+     * Whether the platform plays the item (spec 8A.6): Android mixes the five layers, the web plays the bed of the
+     * world state with the melody layer, and only the web measures the calibration impulse.
+     */
+    static boolean played(String id, String fileKey) {
+        boolean web = fileKey.equals("file_web");
+        if (id.equals("calib_impulse") || id.matches("mus_[a-z]+_state\\d")) {
+            return web;
+        }
+        return !web || !id.matches("mus_[a-z]+_L[0134]");
+    }
 
     private AudioProvenance() {
     }
@@ -107,7 +117,7 @@ public final class AudioProvenance {
             }
             for (String[] fk : FILE_KEYS) {
                 if (!e.containsKey(fk[0])) {
-                    if (!(id.equals(WEB_ONLY) && fk[0].equals("file_android"))) {
+                    if (played(id, fk[0])) {
                         errors.add(id + ": missing " + fk[0]);
                     }
                     continue;

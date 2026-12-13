@@ -14,6 +14,8 @@ dependencies {
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.assertj.core)
     testImplementation(libs.archunit)
+    // Independent decoder for the QR code of the save code (tests only).
+    testImplementation(libs.zxing.core)
     testRuntimeOnly(libs.junit.platform.launcher)
 }
 

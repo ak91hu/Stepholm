@@ -1,17 +1,15 @@
 package codeworld.gdx;
 
-import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.hash.DoubleHashing;
 import codeworld.algo.list.SentinelList;
 import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.QuickSort;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
-import codeworld.algo.trace.TraceReplayer;
 import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
 import codeworld.content.LevelInput;
+import codeworld.content.Operations;
 import codeworld.curriculum.Sector;
 import codeworld.curriculum.Topic;
 import codeworld.audio.music.MusicData;
@@ -22,23 +20,27 @@ import codeworld.gdx.audio.GdxAudioDeviceMusicEngine;
 import codeworld.gdx.audio.MusicEngine;
 import codeworld.learn.CaseId;
 import codeworld.learn.Difficulty;
-import codeworld.learn.HashGenerator;
-import codeworld.learn.ListGenerator;
 import codeworld.learn.SelectGenerator;
+import codeworld.learn.GeneratorRegistry;
+import codeworld.learn.MasteryTracker;
 import codeworld.learn.Task;
 import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
-import codeworld.gdx.level.HashView;
-import codeworld.gdx.level.ListView;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
 import codeworld.gdx.screen.PracticeScreen;
+import codeworld.gdx.screen.WorkshopListScreen;
 import codeworld.gdx.screen.WorkshopScreen;
 import codeworld.gdx.screen.SectorMapScreen;
 import codeworld.gdx.screen.SettingsScreen;
+import codeworld.gdx.screen.QuizScreen;
+import codeworld.gdx.screen.TodayScreen;
+import codeworld.gdx.screen.TopicScreen;
+import codeworld.game.PracticeSession;
+import codeworld.learn.RepeatScheduler;
 import codeworld.gdx.ui.Backdrop;
 import codeworld.gdx.ui.Contrast;
 import codeworld.gdx.ui.Draw;
@@ -48,9 +50,6 @@ import codeworld.gdx.ui.UiKit;
 import codeworld.learn.WorldState;
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
-import com.badlogic.gdx.InputAdapter;
-import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Pixmap;
@@ -64,6 +63,8 @@ import java.util.Set;
 
 /** Application entry shared by all platforms; owns the current screen. */
 public class CodeWorldGame extends ApplicationAdapter {
+
+    private static final String LAST_LEVEL = "last.level";
 
     private final LaunchOptions options;
     private final Haptics haptics;
@@ -83,6 +84,9 @@ public class CodeWorldGame extends ApplicationAdapter {
     private Level musicLevel;
     private Mode musicMode;
     private Level lastLevel;
+    private Mode lastMode = Mode.WATCH;
+    /** World state behind the music, taken when a screen opens. */
+    private int musicWorld = 1;
     /** World state of the probes (the reference light unless the smoke run changes it). */
     private int probeWorld = 3;
 
@@ -122,6 +126,7 @@ public class CodeWorldGame extends ApplicationAdapter {
         draw = new Draw();
         backdrop = new Backdrop();
         surfaces = new Surfaces(skin, backdrop, kit, services.tokens());
+        recall();
         if (options.probing()) {
             openProbe(options.probe());
         } else {
@@ -135,8 +140,13 @@ public class CodeWorldGame extends ApplicationAdapter {
             openViewProbe(probe.split("\\."));
             return;
         }
+        if (probe.startsWith("execute.") || probe.startsWith("challenge.") || probe.startsWith("predict.")) {
+            openPlayProbe(probe.split("\\."));
+            return;
+        }
         if (probe.startsWith("practice.")) {
-            show(new PracticeScreen(this, probe.substring(9)));
+            unlockPractice();
+            showPractice(probe.substring(9));
             return;
         }
         if (probe.equals("smoke")) {
@@ -148,6 +158,24 @@ public class CodeWorldGame extends ApplicationAdapter {
         switch (probe) {
             case "menu":
                 showMenu();
+                break;
+            case "today":
+                seedProbe();
+                showToday();
+                break;
+            case "shift":
+                unlockPractice();
+                showShift();
+                break;
+            case "weekly":
+                showWeekly();
+                break;
+            case "quiz":
+                showQuiz(Set.of(Topic.T04), this::showMenu);
+                break;
+            case "topic":
+                seedProbe();
+                showTopic("T03");
                 break;
             case "settings":
                 show(new SettingsScreen(this));
@@ -275,19 +303,29 @@ public class CodeWorldGame extends ApplicationAdapter {
                 break;
             }
             case "practice-yard": {
-                show(new PracticeScreen(this, "T01"));
+                showPractice("T01");
                 break;
             }
             case "list-view": {
-                Task task = new ListGenerator().generate(LIST_VIEW_SEED, new Difficulty(5, 20, 8, false),
-                        Set.of(new CaseId("T15", "SINGLE_ELEMENT")));
-                Trace trace = task.reference();
-                Level probeLevel = new Level("T15-L1", Topic.T15, SentinelList.ID,
-                        new LevelInput.IntArray(trace.initial()), LIST_VIEW_SEED, List.of(Mode.WATCH));
-                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
-                        new LevelSession("T15-L1", trace, Mode.WATCH, LIST_VIEW_SEED), Mode.WATCH, true);
-                advanceListView(s);
+                showStep(LevelCatalog.byId("T15-L1"), "LIST-INSERT",
+                        step -> step instanceof Step.WriteAt w && SentinelList.NEXT.equals(w.array()));
+                break;
+            }
+            case "lens": {
+                openPlayProbe(new String[] {"predict", "T03-L1", "2"});
+                BaseScreen base = (BaseScreen) screen;
+                base.toggleLens();
+                base.dragLens(-120, 60);
+                break;
+            }
+            case "workshop":
+                showWorkshopList();
+                break;
+            case "save-code": {
+                seedProbe();
+                SettingsScreen s = new SettingsScreen(this);
                 show(s);
+                s.exportSave();
                 break;
             }
             case "workshop-plan": {
@@ -295,20 +333,63 @@ public class CodeWorldGame extends ApplicationAdapter {
                 break;
             }
             case "hash-view": {
-                HashGenerator gen = new HashGenerator("T22");
-                Task task = gen.generate(HASH_VIEW_SEED, new Difficulty(5, 20, 8, false),
-                        Set.of(new CaseId("T22", "BIG_STEP")));
-                Trace trace = task.reference();
-                Level probeLevel = new Level("T22-L1", Topic.T22, DoubleHashing.ID,
-                        new LevelInput.IntArray(trace.initial()), HASH_VIEW_SEED, List.of(Mode.WATCH));
-                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
-                        new LevelSession("T22-L1", trace, Mode.WATCH, HASH_VIEW_SEED), Mode.WATCH, true);
-                advanceHashView(s);
-                show(s);
+                showStep(LevelCatalog.byId("T21-L1"), "HASH-INSERT", step -> step instanceof Step.Write);
                 break;
             }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
+        }
+    }
+
+    /** {@code execute.<level>.<n>}, {@code challenge.<level>.<n>}: after n player steps; {@code predict.…}: question n. */
+    private void openPlayProbe(String[] parts) {
+        Level level = LevelCatalog.byId(parts[1]);
+        int n = Integer.parseInt(parts[2]);
+        if ("challenge".equals(parts[0])) {
+            ChallengeScreen c = new ChallengeScreen(this, level, true);
+            show(c);
+            for (int i = 0; i < n && c.session().state() != SessionState.FINISHED; i++) {
+                c.session().act(codeworld.game.PlayerAction.from(c.session().nextStep()));
+            }
+            return;
+        }
+        if ("execute".equals(parts[0])) {
+            ArrayLevelScreen s = new ArrayLevelScreen(this, level, Mode.EXECUTE, true);
+            show(s);
+            for (int i = 0; i < n && s.session().state() != SessionState.FINISHED; i++) {
+                s.session().act(codeworld.game.PlayerAction.from(s.session().nextStep()));
+            }
+            s.snap();
+            return;
+        }
+        ArrayLevelScreen s = new ArrayLevelScreen(this, level, Mode.PREDICT, true);
+        int[] left = {n};
+        s.fastForward(ss -> ss.state() == SessionState.AWAITING_PREDICTION && left[0]-- == 0);
+        show(s);
+    }
+
+    /** Learner state of the daily-plan and topic probes: the first rungs climbed, one topic due. */
+    private void seedProbe() {
+        for (String topic : List.of("T01", "T03", "T07")) {
+            MasteryTracker m = services.mastery(topic);
+            m.watchCompleted();
+            m.predictFinished(1, 1);
+            m.executeFinished(true, 0);
+        }
+        services.mastery("T05").watchCompleted();
+        services.mastery("T03").cover(Set.of(new CaseId("T03", "REVERSED"), new CaseId("T03", "SORTED_PREFIX")));
+        services.recordPlay("T03", true, services.day().minusDays(3));
+        services.recordPlay("T07", false, services.day().minusDays(1));
+        services.putSetting(PracticeSession.POINTS, "240");
+    }
+
+    /** Opens every practice yard (probes only: they never write the player's save). */
+    void unlockPractice() {
+        for (String topic : GeneratorRegistry.sortingYard().topics()) {
+            MasteryTracker m = services.mastery(topic);
+            m.watchCompleted();
+            m.predictFinished(1, 1);
+            m.executeFinished(true, 0);
         }
     }
 
@@ -326,78 +407,22 @@ public class CodeWorldGame extends ApplicationAdapter {
     /** Fixed seed of the pq-view probe (a T12 generator task with repeated right moves). */
     private static final long PQ_VIEW_SEED = 20261212L;
 
-    /** Fixed seed of the list-view probe (a T15 generator task that hits the tail delete). */
-    private static final long LIST_VIEW_SEED = 20261507L;
-
-    /** Fixed seed of the hash-view probe (a T22 generator task with a wrapping landed insert). */
-    private static final long HASH_VIEW_SEED = 20262207L;
-
-    /**
-     * S4-08 probe set-up: just after the landing write of the first wrapping probe run, so the
-     * numbered probes, the wraparound leg, the h2 step and the freshly marked target bin are all
-     * on screen at once.
-     */
-    private static void advanceHashView(ArrayLevelScreen s) {
+    /** Shows the diagram of {@code level} right after the first {@code match} in an operation {@code proc}. */
+    private void showStep(Level level, String proc, java.util.function.Predicate<Step> match) {
+        ArrayLevelScreen s = new ArrayLevelScreen(this, level, Mode.WATCH, true);
         Trace trace = s.session().trace();
-        TraceReplayer replayer = new TraceReplayer(trace);
-        int target = trace.size();
-        for (int k = 1; k <= trace.size(); k++) {
-            List<HashView.Probe> run = HashView.probesOf(trace, k);
-            if (run.size() >= 2 && HashView.wrapped(run)
-                    && HashView.landingOf(trace, replayer.stateAt(k), k) >= 0) {
-                target = k;
-                break;
-            }
-        }
-        s.session().seek(target);
-        s.snap();
-    }
-
-    /**
-     * S4-07 probe set-up: just after the first pointer relink inside an operation frame whose
-     * slot is already on the chain, so the rewritten box carries the amber frame with the
-     * struck old value.
-     */
-    private static void advanceListView(ArrayLevelScreen s) {
-        Trace trace = s.session().trace();
-        TraceReplayer replayer = new TraceReplayer(trace);
-        int target = trace.size();
-        int depth = 0;
-        for (int k = 0; k < trace.size(); k++) {
-            Step step = trace.step(k);
-            if (step instanceof Step.Call) {
-                depth++;
-                continue;
-            }
-            if (step instanceof Step.Return) {
-                depth--;
-                continue;
-            }
-            if (depth < 2 || !(step instanceof Step.WriteAt)) {
-                continue;
-            }
-            Step.WriteAt w = (Step.WriteAt) step;
-            if (!SentinelList.NEXT.equals(w.array()) && !SentinelList.PREV.equals(w.array())) {
-                continue;
-            }
-            if (w.oldValue() == w.newValue()) {
-                continue;
-            }
-            boolean shown = false;
-            ArrayState probe = replayer.stateAt(k + 1);
-            for (ListView.Node n : ListView.nodesOf(probe, ListView.schemeFor("T15", probe))) {
-                if (n.slot() == w.index()) {
-                    shown = true;
-                    break;
+        for (Operations.Op op : Operations.of(trace)) {
+            for (int k = op.from(); k < op.to() && op.proc().equals(proc); k++) {
+                if (match.test(trace.step(k))) {
+                    s.session().seek(k + 1);
+                    s.snap();
+                    s.toggleView();
+                    show(s);
+                    return;
                 }
             }
-            if (shown) {
-                target = k + 1;
-                break;
-            }
         }
-        s.session().seek(target);
-        s.snap();
+        throw new IllegalStateException("No such step in " + level.id());
     }
 
     /**
@@ -442,18 +467,19 @@ public class CodeWorldGame extends ApplicationAdapter {
         return options.probing();
     }
 
-    /** World state 1–5 of the Marshalling Yard from the mastery of its topics (spec 9.3); 3 in probes. */
+    /** World state 1–5 of the Marshalling Yard, the scene of the menus; 3 in probes. */
     public int worldState() {
-        if (options.probing()) {
-            return probeWorld;
-        }
-        List<Integer> levels = new ArrayList<>();
-        for (Topic t : Topic.values()) {
-            if (t.sector() == Sector.RAIL_YARD) {
-                levels.add(services.mastery(t.name()).level());
-            }
-        }
-        return WorldState.of(Sector.RAIL_YARD, levels).state();
+        return worldState(Sector.RAIL_YARD);
+    }
+
+    /** World state 1–5 of a sector from the mastery of its topics (spec 9.3); 3 in probes. */
+    public int worldState(Sector sector) {
+        return options.probing() ? probeWorld : WorldState.of(sector, services.sectorMastery(sector)).state();
+    }
+
+    /** World state of the sector a topic belongs to. */
+    public int worldState(String topic) {
+        return worldState(Topic.valueOf(topic).sector());
     }
 
     /** The platform music engine (silent in the VisualProbe and before the web unlock). */
@@ -493,12 +519,17 @@ public class CodeWorldGame extends ApplicationAdapter {
         show(new SectorMapScreen(this, levelsOpen));
     }
 
+    /** The map opened at {@code topic}. */
+    public void showSectorMap(Topic topic) {
+        show(new SectorMapScreen(this, true, LevelCatalog.forTopic(topic).get(0)));
+    }
+
     public void showSettings() {
         show(new SettingsScreen(this));
     }
 
     public void showLevel(Level level, Mode mode) {
-        lastLevel = level;
+        remember(level, mode);
         musicLevel = level;
         musicMode = mode;
         if (mode == Mode.CHALLENGE) {
@@ -510,7 +541,7 @@ public class CodeWorldGame extends ApplicationAdapter {
 
     /** Challenge mode (spec 9.6 S09): the silent frame run with the end summary. */
     public void showChallenge(Level level) {
-        lastLevel = level;
+        remember(level, Mode.CHALLENGE);
         musicLevel = level;
         musicMode = Mode.CHALLENGE;
         show(new ChallengeScreen(this, level, false));
@@ -525,9 +556,107 @@ public class CodeWorldGame extends ApplicationAdapter {
 
     /** The practice yard of a topic (S2-19): endless adaptive tasks. */
     public void showPractice(String topic) {
+        run(new PracticeSession(topic, GeneratorRegistry.sortingYard(), services.saveGame(), newSeed()), null);
+    }
+
+    /** The Endless Shift (spec 9.6 S17). */
+    public void showShift() {
+        run(PracticeSession.shift(GeneratorRegistry.sortingYard(), services.saveGame(), newSeed()), null);
+    }
+
+    /** The Weekly Challenge (spec 3.4): its seed is the week, so everyone plays the same tasks. */
+    public void showWeekly() {
+        run(PracticeSession.weekly(GeneratorRegistry.sortingYard(), services.saveGame(),
+                RepeatScheduler.weeklySeed(services.day()) & 0xFFFFFFL), null);
+    }
+
+    /** One task per topic of the daily plan; finishing them closes {@code block}. */
+    public void showDose(List<String> topics, String block) {
+        run(PracticeSession.dose(topics, GeneratorRegistry.sortingYard(), services.saveGame(), newSeed()), block);
+    }
+
+    private void run(PracticeSession session, String block) {
         musicLevel = null;
         musicMode = null;
-        show(new PracticeScreen(this, topic));
+        show(new PracticeScreen(this, session, block));
+    }
+
+    private long newSeed() {
+        return options.probing() ? 1 : System.currentTimeMillis() & 0xFFFFFFL;
+    }
+
+    /** The daily plan (spec 9.6 S18). */
+    public void showToday() {
+        show(new TodayScreen(this));
+    }
+
+    /** Mastery, forgetting curve and practice of a topic (spec 9.6 S20). */
+    public void showTopic(String topic) {
+        show(new TopicScreen(this, Topic.valueOf(topic)));
+    }
+
+    /** A theory quiz (spec 9.6 S12) on {@code topics}; {@code back} leads out of it. */
+    public void showQuiz(Set<Topic> topics, Runnable back) {
+        show(new QuizScreen(this, topics, back));
+    }
+
+    /**
+     * The next rung of the ladder for a topic (spec 3.3): observe, predict, then execute its textbook level; from
+     * level 3 on three practice tasks.
+     */
+    public void showNextStep(String topic) {
+        int level = services.mastery(topic).level();
+        if (level >= 3) {
+            showDose(List.of(topic, topic, topic), "step");
+            return;
+        }
+        Mode mode = nextMode(topic);
+        List<Level> levels = LevelCatalog.forTopic(Topic.valueOf(topic));
+        showLevel(levels.stream().filter(l -> l.textbook() && l.modes().contains(mode)).findFirst()
+                .orElseGet(() -> levels.stream().filter(l -> l.modes().contains(mode)).findFirst()
+                        .orElse(levels.get(0))), mode);
+    }
+
+    /** Play mode of the next rung below level 3. */
+    public Mode nextMode(String topic) {
+        int level = services.mastery(topic).level();
+        if (level == 0) {
+            return Mode.WATCH;
+        }
+        if (level == 1 || !LevelCatalog.executable(Topic.valueOf(topic))) {
+            return Mode.PREDICT;
+        }
+        return services.completed(topic) ? Mode.EXECUTE : Mode.COMPLETE;
+    }
+
+    private void remember(Level level, Mode mode) {
+        lastLevel = level;
+        lastMode = mode;
+        if (!options.probing()) {
+            services.putPrefString(LAST_LEVEL, level.id() + " " + mode.name());
+        }
+    }
+
+    /** Restores the level played last, for the Continue row of the menu. */
+    private void recall() {
+        String[] last = services.prefString(LAST_LEVEL, "").split(" ");
+        if (!options.probing() && last.length == 2 && LevelCatalog.exists(last[0])) {
+            lastLevel = LevelCatalog.byId(last[0]);
+            lastMode = Mode.valueOf(last[1]);
+        }
+    }
+
+    /** Drops what was remembered of the save that an imported one has replaced. */
+    public void reloadSave() {
+        lastLevel = null;
+        lastMode = Mode.WATCH;
+        services.putPrefString(LAST_LEVEL, "");
+        music.setMusicVolume(services.volume());
+    }
+
+    /** Mode of {@link #lastLevel()}. */
+    public Mode lastMode() {
+        return lastMode;
     }
 
     /** The puzzle workshop (S2-31): Pólya steps around the player's own input. */
@@ -535,6 +664,13 @@ public class CodeWorldGame extends ApplicationAdapter {
         musicLevel = null;
         musicMode = null;
         show(new WorkshopScreen(this, puzzleId));
+    }
+
+    /** The puzzles of the workshop. */
+    public void showWorkshopList() {
+        musicLevel = null;
+        musicMode = null;
+        show(new WorkshopListScreen(this));
     }
 
     /** Drives the music engine from the visible screen (story S2-23); silent in probes. */
@@ -547,16 +683,24 @@ public class CodeWorldGame extends ApplicationAdapter {
             info = new MusicWiring.SceneInfo(musicLevel, musicMode, s.state(), correct);
         } else if (screen instanceof ChallengeScreen cs && musicLevel != null && musicMode != null) {
             info = new MusicWiring.SceneInfo(musicLevel, musicMode, cs.session().state(), false);
+        } else if (screen instanceof PracticeScreen ps) {
+            PracticeSession.Kind kind = ps.session().kind();
+            info = MusicWiring.SceneInfo.run(Topic.valueOf(ps.session().topic()).sector().number(),
+                    kind == PracticeSession.Kind.SHIFT ? "ENDLESS_SHIFT"
+                            : kind == PracticeSession.Kind.WEEKLY ? "WEEKLY_CHALLENGE" : "PRACTICE_YARD");
+        } else if (screen instanceof QuizScreen) {
+            info = MusicWiring.SceneInfo.run(Sector.RAIL_YARD.number(), "QUIZ");
         } else {
             info = MusicWiring.SceneInfo.menu();
         }
-        musicTracker.track(music, services.volume(), worldState(), screen, info);
+        musicTracker.track(music, services.volume(), musicWorld, screen, info);
     }
 
     /** Replaces the current screen and disposes the old one. */
     public void show(Screen next) {
         Screen old = screen;
         screen = next;
+        musicWorld = musicLevel == null ? worldState() : worldState(musicLevel.topic().sector());
         if (old != null) {
             old.hide();
             old.dispose();
@@ -566,18 +710,12 @@ public class CodeWorldGame extends ApplicationAdapter {
         screen.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
     }
 
-    /** Puts the on-screen back button in front of the screen's own input: a tap on it is Esc. */
+    /** Puts the on-screen back button and the magnifier in front of the screen's own input. */
     private void installBack() {
         InputProcessor own = Gdx.input.getInputProcessor();
-        if (!(screen instanceof BaseScreen base) || own == null) {
-            return;
+        if (screen instanceof BaseScreen base && own != null) {
+            Gdx.input.setInputProcessor(new ScreenInput(base, own));
         }
-        Gdx.input.setInputProcessor(new InputMultiplexer(new InputAdapter() {
-            @Override
-            public boolean touchDown(int x, int y, int pointer, int button) {
-                return base.backHit(x, y) && own.keyDown(Input.Keys.ESCAPE);
-            }
-        }, own));
     }
 
     /** Draws one frame of the current screen with its back button. */
@@ -585,7 +723,13 @@ public class CodeWorldGame extends ApplicationAdapter {
         screen.render(delta);
         if (screen instanceof BaseScreen base) {
             base.drawBack();
+            base.drawLens();
         }
+    }
+
+    /** The visible screen (probes). */
+    Screen screen() {
+        return screen;
     }
 
     /** The level played last, so the map reopens at its topic; null at the start. */

@@ -3,8 +3,6 @@ package codeworld.learn;
 import codeworld.algo.list.SentinelList;
 import codeworld.algo.set.DynamicSet;
 import codeworld.algo.set.Operation;
-import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
@@ -127,15 +125,8 @@ public final class ListGenerator implements TaskGenerator {
         if (callSites.size() != ops.size()) {
             return null;
         }
-        int cap = Math.max(1, d.decisions());
-        List<DecisionPoint> decisions = new ArrayList<>();
-        List<List<Choice>> choices = new ArrayList<>();
-        for (int k = 0; k < callSites.size() && decisions.size() < cap; k++) {
-            int stepIndex = callSites.get(k);
-            decisions.add(new DecisionPoint(stepIndex, DecisionKind.NEXT_STEP, 0, List.of(0)));
-            choices.add(List.of(new Choice(ref.step(stepIndex), null)));
-        }
-        if (decisions.isEmpty()) {
+        StepQuestions.Asked asked = StepQuestions.ask(ref, ListBuggyModels.all(), scenario, seed, d.decisions());
+        if (asked == null) {
             return null;
         }
         Set<CaseId> coveredIds = new HashSet<>();
@@ -144,7 +135,8 @@ public final class ListGenerator implements TaskGenerator {
         }
         double b = AdaptiveModel.difficulty(Stage.ENDLESS_PRACTICE, DecisionType.INDEX_ADDRESS,
                 keys.length, N0, !must.isEmpty());
-        return new Task(topic(), seed, version(), scenario, ref, decisions, coveredIds, b, choices);
+        return new Task(topic(), seed, version(), scenario, ref, asked.decisions(), coveredIds, b,
+                asked.choices());
     }
 
     /** n = 3–8 distinct keys (the drain always fits the 4–8 operation budget). */

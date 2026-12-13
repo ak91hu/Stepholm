@@ -2,8 +2,6 @@ package codeworld.learn;
 
 import codeworld.algo.objects.ArrayObjects;
 import codeworld.algo.set.DynamicSet;
-import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.util.SeededRandom;
@@ -64,7 +62,7 @@ public final class ObjectGenerator implements TaskGenerator {
             new ArrayObjects.Scenario(8, ArrayObjects.Layout.SINGLE, new int[] {1, 2, 3},
                     new int[] {4, 5, 6, 7},
                     List.of(new ArrayObjects.Op.Alloc(1, 8), new ArrayObjects.Op.Alloc(2, 9),
-                            new ArrayObjects.Op.Search(9), new ArrayObjects.Op.Search(1))),
+                            new ArrayObjects.Op.Free(1), new ArrayObjects.Op.Free(4))),
             new ArrayObjects.Scenario(9, ArrayObjects.Layout.SINGLE, new int[] {6, 3},
                     new int[] {8},
                     List.of(new ArrayObjects.Op.Search(6), new ArrayObjects.Op.Free(3),
@@ -72,7 +70,8 @@ public final class ObjectGenerator implements TaskGenerator {
             new ArrayObjects.Scenario(9, ArrayObjects.Layout.MULTI, new int[] {1, 2, 3, 4},
                     new int[] {5, 6, 7, 8},
                     List.of(new ArrayObjects.Op.Alloc(1, 9), new ArrayObjects.Op.Search(9),
-                            new ArrayObjects.Op.Free(4), new ArrayObjects.Op.Alloc(2, 10))));
+                            new ArrayObjects.Op.Free(4), new ArrayObjects.Op.Alloc(2, 10),
+                            new ArrayObjects.Op.Free(1), new ArrayObjects.Op.Free(2))));
 
     private int fallbackUses;
 
@@ -146,15 +145,8 @@ public final class ObjectGenerator implements TaskGenerator {
         if (callSites.size() != ops.size()) {
             return null;
         }
-        int cap = Math.max(1, d.decisions());
-        List<DecisionPoint> decisions = new ArrayList<>();
-        List<List<Choice>> choices = new ArrayList<>();
-        for (int k = 0; k < callSites.size() && decisions.size() < cap; k++) {
-            int stepIndex = callSites.get(k);
-            decisions.add(new DecisionPoint(stepIndex, DecisionKind.NEXT_STEP, 0, List.of(0)));
-            choices.add(List.of(new Choice(ref.step(stepIndex), null)));
-        }
-        if (decisions.isEmpty()) {
+        StepQuestions.Asked asked = StepQuestions.ask(ref, ObjectBuggyModels.all(), scenario, seed, d.decisions());
+        if (asked == null) {
             return null;
         }
         Set<CaseId> coveredIds = new HashSet<>();
@@ -163,7 +155,8 @@ public final class ObjectGenerator implements TaskGenerator {
         }
         double b = AdaptiveModel.difficulty(Stage.ENDLESS_PRACTICE, DecisionType.INDEX_ADDRESS, m,
                 N0, !must.isEmpty());
-        return new Task(topic(), seed, version(), scenario, ref, decisions, coveredIds, b, choices);
+        return new Task(topic(), seed, version(), scenario, ref, asked.decisions(), coveredIds, b,
+                asked.choices());
     }
 
     /**
@@ -192,7 +185,8 @@ public final class ObjectGenerator implements TaskGenerator {
     /**
      * Forced OUT_OF_STORAGE: all but one cell live (split over both lists), then an
      * allocation filling the last cell and one more answering NIL; an optional adjacent
-     * free-then-allocate pair covers REALLOCATE_SAME_SLOT too.
+     * free-then-allocate pair covers REALLOCATE_SAME_SLOT too. Two releases at the end rebuild the
+     * free list, so the task always asks how it works.
      */
     private static Drawn drawExhausting(SeededRandom r, Difficulty d, int m, Set<Case> must) {
         int range = Math.max(m, Math.min(99, d.valueRange()));
@@ -212,9 +206,8 @@ public final class ObjectGenerator implements TaskGenerator {
             ops.add(new ArrayObjects.Op.Free(keys1[0]));
             ops.add(new ArrayObjects.Op.Alloc(2, fresh + 2 * FRESH_GAP));
         }
-        while (ops.size() < MIN_OPS) {
-            ops.add(new ArrayObjects.Op.Search(1 + r.nextInt(range)));
-        }
+        ops.add(new ArrayObjects.Op.Free(keys2[0]));
+        ops.add(new ArrayObjects.Op.Free(fresh));
         if (ops.size() > MAX_OPS) {
             return null;
         }

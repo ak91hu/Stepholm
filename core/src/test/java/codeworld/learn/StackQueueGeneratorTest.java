@@ -8,8 +8,6 @@ import codeworld.algo.stack.ArrayStack;
 import codeworld.algo.stack.QueueOperation;
 import codeworld.algo.stack.StackOperation;
 import codeworld.algo.trace.ArrayState;
-import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
@@ -65,18 +63,7 @@ class StackQueueGeneratorTest {
             assertThat(new TraceReplayer(ref).stateAt(ref.size()).sameContent(ref.finalState())).isTrue();
             assertVesselAtOpBoundaries(ref);
             assertThat(casesOf(t)).isEqualTo(t.covered());
-            assertThat(t.decisions()).hasSize(3).hasSameSizeAs(t.choices());
-            for (int k = 0; k < t.decisions().size(); k++) {
-                DecisionPoint dp = t.decisions().get(k);
-                assertThat(dp.kind()).isEqualTo(DecisionKind.NEXT_STEP);
-                assertThat(dp.correctAnswer()).isZero();
-                assertThat(dp.candidates()).containsExactly(0);
-                assertThat(t.choices().get(k)).hasSize(1);
-                assertThat(t.choices().get(k).get(0).correct()).isTrue();
-                assertThat(t.choices().get(k).get(0).misconceptionId()).isNull();
-                assertThat(t.choices().get(k).get(0).step()).isEqualTo(ref.step(dp.stepIndex()));
-                assertThat(ref.step(dp.stepIndex())).isInstanceOf(Step.Call.class);
-            }
+            StepQuestionAssert.assertRealQuestions(t, 3);
             assertThat(t.b()).isEqualTo(AdaptiveModel.difficulty(Stage.ENDLESS_PRACTICE,
                     DecisionType.INDEX_ADDRESS, cap, StackQueueGenerator.N0, false));
             if (seed % 1000 == 0) {

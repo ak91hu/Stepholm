@@ -13,3 +13,4 @@ radix-sort      # full CLRS procedure name with hyphen
 randomized-select  # full CLRS procedure name with hyphen
 coprime         # spec 12/T22 term (relatively prime step)
 quadratically   # in QUADRATIC probing texts
+pseudocode      # standard term for the textbook listing

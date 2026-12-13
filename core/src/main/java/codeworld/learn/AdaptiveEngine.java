@@ -43,8 +43,7 @@ public final class AdaptiveEngine {
     private static final int MAX_DECISIONS = 3;
 
     /**
-     * Prerequisites of T01–T12 (spec 12, "Előfeltétel"). The T15 prerequisite of T09 is
-     * waived until Sprint 4 delivers linked lists; see docs/decisions/0018-adaptive.md.
+     * Prerequisites of T01–T22 (spec 12, "Előfeltétel").
      */
     private static final Map<String, List<String>> PREREQUISITES = Map.ofEntries(
             Map.entry("T01", List.of()),
@@ -55,10 +54,20 @@ public final class AdaptiveEngine {
             Map.entry("T06", List.of("T03")),
             Map.entry("T07", List.of("T01")),
             Map.entry("T08", List.of("T07")),
-            Map.entry("T09", List.of("T03")),
+            Map.entry("T09", List.of("T03", "T15")),
             Map.entry("T10", List.of("T05")),
             Map.entry("T11", List.of("T01")),
-            Map.entry("T12", List.of("T06")));
+            Map.entry("T12", List.of("T06")),
+            Map.entry("T13", List.of()),
+            Map.entry("T14", List.of("T13")),
+            Map.entry("T15", List.of("T13")),
+            Map.entry("T16", List.of("T15")),
+            Map.entry("T17", List.of("T15")),
+            Map.entry("T18", List.of("T13")),
+            Map.entry("T19", List.of("T15", "T18")),
+            Map.entry("T20", List.of("T19")),
+            Map.entry("T21", List.of("T19", "T20")),
+            Map.entry("T22", List.of("T21")));
 
     /**
      * Mandatory cases in canonical order (spec 12, "Kötelező esetek", plus the enforceable
@@ -125,9 +134,7 @@ public final class AdaptiveEngine {
     }
 
     /**
-     * Prerequisites of the topic in canonical order (spec 12). The T15 prerequisite of
-     * T09 is waived until Sprint 4 delivers linked lists; see
-     * docs/decisions/0018-adaptive.md.
+     * Prerequisites of the topic in canonical order (spec 12).
      */
     public static List<String> prerequisites(String topic) {
         return PREREQUISITES.getOrDefault(topic, List.of());
@@ -135,8 +142,7 @@ public final class AdaptiveEngine {
 
     /**
      * True if the topic is unlocked: every prerequisite reached mastery level 3 (spec 3.3).
-     * Unknown prerequisites (a later sprint's topic) count as missing, except where
-     * {@link #PREREQUISITES} waives them.
+     * Unknown prerequisites (a later sprint's topic) count as missing.
      */
     public static boolean unlocked(String topic, Map<String, TopicMastery> mastery) {
         for (String pre : PREREQUISITES.getOrDefault(topic, List.of())) {
@@ -228,13 +234,30 @@ public final class AdaptiveEngine {
         return best.selection;
     }
 
+    /** Fixed difficulty of step {@code i} out of {@code last}: the input grows from the smallest to the largest size. */
+    public static Difficulty difficultyAt(String topic, int i, int last) {
+        Ladder ladder = LADDERS.get(topic);
+        if (ladder == null) {
+            throw new IllegalArgumentException("No ladder for topic " + topic);
+        }
+        int n = ladder.minN() + (ladder.maxN() - ladder.minN()) * i / last;
+        return new Difficulty(n, ladder.valueRange(), MAX_DECISIONS, false);
+    }
+
+    /** Topics that name {@code topic} as a prerequisite, in canonical order. */
+    public static List<String> dependents(String topic) {
+        return PREREQUISITES.entrySet().stream().filter(e -> e.getValue().contains(topic)).map(Map.Entry::getKey)
+                .sorted().toList();
+    }
+
     /** Canonical hash of the task input: the same task never counts twice in the window. */
     public static long inputHash(Task task) {
         long content;
         Object in = task.input();
         if (in instanceof int[] a) {
             content = java.util.Arrays.hashCode(a);
-        } else if (in instanceof PriorityQueue.Scenario || in instanceof SelectGenerator.Input) {
+        } else if (in instanceof PriorityQueue.Scenario || in instanceof SelectGenerator.Input
+                || Structures.covers(task.reference().algorithmId())) {
             // these records hold arrays, whose own hash is their identity: the recorded run is canonical
             content = 31L * java.util.Arrays.hashCode(task.reference().initial()) + task.reference().steps().hashCode();
         } else {

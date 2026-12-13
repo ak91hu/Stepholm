@@ -2,23 +2,28 @@ package codeworld.gdx;
 
 import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
+import codeworld.curriculum.Topic;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
-import codeworld.game.PlayerAction;
 import codeworld.game.SessionState;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
+import codeworld.gdx.level.TouchPlayer;
 import codeworld.gdx.screen.PracticeScreen;
+import codeworld.gdx.screen.QuizScreen;
 import codeworld.learn.GeneratorRegistry;
-import codeworld.learn.MasteryTracker;
+import codeworld.puzzle.PuzzleDefinition;
+import codeworld.puzzle.Puzzles;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import java.util.Set;
 import java.util.function.IntConsumer;
 
 /**
  * Plays the whole game once (probe {@code smoke}): every level in every mode it offers and the
  * practice yard of every topic, each in a different world state, drawing the screen after every step
- * in the middle of its animation and at rest. Any missing asset, index or text stops the run.
+ * in the middle of its animation and at rest. The player's steps are made by touch only. Any missing
+ * asset, index or text, and any step that cannot be made by hand, stops the run.
  */
 final class SmokeRun {
 
@@ -48,21 +53,63 @@ final class SmokeRun {
         }
         for (String topic : GeneratorRegistry.sortingYard().topics()) {
             world.accept(runs++ % 5 + 1);
-            for (String t : GeneratorRegistry.sortingYard().topics()) {
-                MasteryTracker m = game.services().mastery(t);
-                m.watchCompleted();
-                m.predictFinished(1, 1);
-                m.executeFinished(true, 0);
-            }
-            PracticeScreen s = new PracticeScreen(game, topic);
-            game.show(s);
+            game.unlockPractice();
+            game.showPractice(topic);
             for (int k = 0; k < PRACTICE_KEYS; k++) {
                 Gdx.input.getInputProcessor().keyDown(k % 3 == 0 ? Input.Keys.DOWN : Input.Keys.ENTER);
                 draw(0.05f);
                 draw(0.5f);
             }
         }
+        game.showWeekly();
+        run((PracticeScreen) game.screen());
+        game.showShift();
+        run((PracticeScreen) game.screen());
+        game.showDose(GeneratorRegistry.sortingYard().topics(), "rep");
+        run((PracticeScreen) game.screen());
+        for (Topic topic : Topic.values()) {
+            if (!LevelCatalog.forTopic(topic).isEmpty()) {
+                game.showTopic(topic.name());
+                draw(0.1f);
+                quiz(topic);
+            }
+        }
+        game.showToday();
+        draw(0.1f);
+        game.showWorkshopList();
+        draw(0.1f);
+        for (PuzzleDefinition d : Puzzles.all()) {
+            game.showWorkshop(d.spec().id());
+            draw(0.1f);
+        }
+        game.showSettings();
+        draw(0.1f);
         Gdx.app.log("Smoke", runs + " runs, " + frames + " frames");
+    }
+
+    /** Answers until the run is over: mostly the first option, sometimes the second, so every ending is reached. */
+    private void run(PracticeScreen s) {
+        runs++;
+        for (int k = 0; k < 3000 && !s.over(); k++) {
+            Gdx.input.getInputProcessor().keyDown(k % 5 == 0 ? Input.Keys.DOWN : Input.Keys.ENTER);
+            draw(0.05f);
+            draw(0.5f);
+        }
+        if (!s.over()) {
+            throw new IllegalStateException(s.session().kind() + " run did not finish");
+        }
+        draw(0f);
+    }
+
+    private void quiz(Topic topic) {
+        runs++;
+        QuizScreen s = new QuizScreen(game, Set.of(topic), game::showToday);
+        game.show(s);
+        for (int k = 0; !s.session().finished(); k++) {
+            Gdx.input.getInputProcessor().keyDown(k % 3 == 0 ? Input.Keys.H : Input.Keys.ENTER);
+            draw(0.1f);
+        }
+        draw(0f);
     }
 
     private void draw(float delta) {
@@ -82,7 +129,7 @@ final class SmokeRun {
                 draw(0.3f);
                 s.player().confirm();
             } else if (session.state() == SessionState.AWAITING_ACTION) {
-                session.act(PlayerAction.from(session.nextStep()));
+                TouchPlayer.act(s);
             } else {
                 s.player().next();
             }
@@ -102,8 +149,9 @@ final class SmokeRun {
     private void challenge(Level level) {
         ChallengeScreen s = new ChallengeScreen(game, level, true);
         game.show(s);
-        for (int k = 1; k <= s.session().size() && s.session().state() != SessionState.FINISHED; k++) {
-            s.fastForward(k);
+        draw(0f);
+        for (int k = 0; k <= s.session().size() && s.session().state() != SessionState.FINISHED; k++) {
+            TouchPlayer.act(s);
             draw(0.1f);
         }
         if (s.session().state() != SessionState.FINISHED) {

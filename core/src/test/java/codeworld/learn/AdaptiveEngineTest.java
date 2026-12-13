@@ -145,8 +145,10 @@ class AdaptiveEngineTest {
         Map<String, TopicMastery> locked = Map.of("T01", new TopicMastery("T01", 0, Set.of()));
         assertThatThrownBy(() -> engine.next(skills, locked, List.of("T04", "T09"), T0))
                 .isInstanceOf(IllegalStateException.class);
-        // T15 is waived until Sprint 4 (decision 0018): T03 at level 3 unlocks T09.
-        Map<String, TopicMastery> open = Map.of("T03", new TopicMastery("T03", 3, Set.of()));
+        // Spec 12: T09 builds on insertion sort and on linked lists.
+        assertThat(AdaptiveEngine.unlocked("T09", Map.of("T03", new TopicMastery("T03", 3, Set.of())))).isFalse();
+        Map<String, TopicMastery> open = Map.of("T03", new TopicMastery("T03", 3, Set.of()),
+                "T15", new TopicMastery("T15", 3, Set.of()));
         assertThat(AdaptiveEngine.unlocked("T09", open)).isTrue();
         AdaptiveEngine.Selection sel = engine.next(skills, open, List.of("T09"), T0);
         assertThat(sel.topic()).isEqualTo("T09");

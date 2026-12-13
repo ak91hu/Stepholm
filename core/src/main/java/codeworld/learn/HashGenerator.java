@@ -10,8 +10,6 @@ import codeworld.algo.hash.OpenAddressTable;
 import codeworld.algo.hash.QuadraticProbing;
 import codeworld.algo.set.Operation;
 import codeworld.algo.trace.ArrayState;
-import codeworld.algo.trace.DecisionKind;
-import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.util.SeededRandom;
@@ -110,7 +108,7 @@ public final class HashGenerator implements TaskGenerator {
                             new Operation.Delete(0), new Operation.Maximum())));
     static final List<Object> FALLBACK_T20 = List.of(
             new HashQuery(false, 10, 8, 0, 0, 0),
-            new HashQuery(true, 123, 8, 77, 8, 3));
+            new HashQuery(true, 123, 8, 159, 8, 3));
     static final List<Object> FALLBACK_T21 = List.of(
             new LinearProbing.Scenario(11, new int[] {10, 21, 5, 6, 7},
                     List.of(new Operation.Search(21), new Operation.Search(4),
@@ -224,15 +222,8 @@ public final class HashGenerator implements TaskGenerator {
         if (callSites.isEmpty()) {
             return null;
         }
-        int cap = Math.max(1, d.decisions());
-        List<DecisionPoint> decisions = new ArrayList<>();
-        List<List<Choice>> choices = new ArrayList<>();
-        for (int k = 0; k < callSites.size() && decisions.size() < cap; k++) {
-            int stepIndex = callSites.get(k);
-            decisions.add(new DecisionPoint(stepIndex, DecisionKind.NEXT_STEP, 0, List.of(0)));
-            choices.add(List.of(new Choice(ref.step(stepIndex), null)));
-        }
-        if (decisions.isEmpty()) {
+        StepQuestions.Asked asked = StepQuestions.ask(ref, HashBuggyModels.forTopic(topic), input, seed, d.decisions());
+        if (asked == null) {
             return null;
         }
         Set<CaseId> coveredIds = new HashSet<>();
@@ -241,7 +232,8 @@ public final class HashGenerator implements TaskGenerator {
         }
         double b = AdaptiveModel.difficulty(Stage.ENDLESS_PRACTICE, decisionType(), inputSize(input),
                 n0(), !must.isEmpty());
-        return new Task(topic, seed, version(), input, ref, decisions, coveredIds, b, choices);
+        return new Task(topic, seed, version(), input, ref, asked.decisions(), coveredIds, b,
+                asked.choices());
     }
 
     /** Reference trace of any supported input. */

@@ -5,6 +5,7 @@ import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Trace;
 import codeworld.game.BuggyDecoys;
 import codeworld.learn.BuggyModel;
+import codeworld.learn.StepQuestions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -63,5 +64,12 @@ public interface QuestionSelector {
             }
             return l;
         };
+    }
+
+    /** "What is the next step?" wherever a model runs the same operation differently (T14–T17, T20). */
+    static QuestionSelector nextStep(List<BuggyModel> models, BiFunction<LevelInput, Trace, Object> inputs) {
+        List<BuggyModel> copy = List.copyOf(models);
+        return (input, trace) -> StepQuestions.of(trace, copy, inputs.apply(input, trace)).stream()
+                .map(StepQuestions.Question::decision).toList();
     }
 }

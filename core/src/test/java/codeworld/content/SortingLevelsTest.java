@@ -50,7 +50,7 @@ class SortingLevelsTest {
             for (int i = 0; i < 3; i++) {
                 Level l = levels.get(i);
                 assertThat(l.id()).isEqualTo(topic.name() + "-L" + (i + 1));
-                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE);
+                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE, Mode.EXECUTE);
                 assertThat(l.executable()).isNotEmpty().isSubsetOf(PlayerAction.executableSteps());
             }
             assertThat(levels.get(0).textbook()).isTrue();

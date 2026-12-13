@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -47,6 +46,7 @@ public final class RepeatScheduler {
     private static final int MAX_DOSE_MINUTES = 15;
     private static final int MAX_REFRESHERS = 3;
     private static final double DEFAULT_STABILITY_DAYS = 1.0;
+    private static final int PRACTICE_LEVEL = 3;
 
     private static final String KEY_FREEZES = "sched.freezes";
     private static final String KEY_FREEZE_WEEK = "sched.freezeWeek";
@@ -183,6 +183,64 @@ public final class RepeatScheduler {
         }
     }
 
+    /**
+     * Review at the end of a task: the first one of a day moves the stability ({@link #recordReview}),
+     * later ones would only inflate it. A successful {@code repetition} of the daily plan also clears the
+     * armed mini-tasks, whenever it happens.
+     */
+    public void reviewToday(String topic, boolean ok, LocalDate today, boolean repetition) {
+        TopicState state = stateOf(topic);
+        if (!today.equals(state.last)) {
+            Set<DecisionType> failed = EnumSet.noneOf(DecisionType.class);
+            failed.addAll(state.failed);
+            Map<String, Integer> counters = new HashMap<>(state.misconceptions);
+            recordReview(topic, ok, today);
+            if (ok && !repetition) {
+                state.failed.addAll(failed);
+                state.misconceptions.putAll(counters);
+            }
+        } else if (ok && repetition) {
+            resetMisconceptions(topic);
+        }
+    }
+
+    /** Last review day of the topic, or null. */
+    public LocalDate lastReview(String topic) {
+        TopicState state = states.get(topic);
+        return state == null ? null : state.last;
+    }
+
+    /** Stability S of the topic in days (spec 3.5). */
+    public double stability(String topic) {
+        TopicState state = states.get(topic);
+        return state == null ? DEFAULT_STABILITY_DAYS : state.stability;
+    }
+
+    /** First day on which the topic is due, or null when it was never reviewed. */
+    public LocalDate dueDate(String topic) {
+        LocalDate day = lastReview(topic);
+        if (day == null) {
+            return null;
+        }
+        long days = (long) Math.floor(-Math.log(DUE_THRESHOLD) * stability(topic)) + 1;
+        return day.plusDays(days);
+    }
+
+    /**
+     * Mastery level shown for the topic (spec 3.3): one less once a due repetition has waited for 7 days. The
+     * earned level itself is kept, so one successful review brings it back and nothing built on it locks.
+     */
+    public int shownLevel(String topic, int level, LocalDate today) {
+        LocalDate due = dueDate(topic);
+        boolean overdue = due != null && ChronoUnit.DAYS.between(due, today) >= MAINTENANCE_DAYS;
+        return overdue && level > 0 ? level - 1 : level;
+    }
+
+    /** True if the dose of {@code day} has been completed. */
+    public boolean completedOn(LocalDate day) {
+        return day.equals(lastActive);
+    }
+
     /** Clears the misconception counters of the topic (call when it reaches a new level). */
     public void resetMisconceptions(String topic) {
         TopicState state = states.get(topic);
@@ -317,7 +375,8 @@ public final class RepeatScheduler {
             long daysSince = state == null || state.last == null ? 0
                     : ChronoUnit.DAYS.between(state.last, today);
             boolean maintenance = due && daysSince >= MAINTENANCE_DAYS;
-            if (due || failed) {
+            // A topic that was never watched is a new step, not a review.
+            if ((due || failed) && levelOf(mastery, topic) > 0) {
                 candidates.add(new Candidate(topic, recall, maintenance));
             }
         }
@@ -326,8 +385,10 @@ public final class RepeatScheduler {
             return cmp != 0 ? cmp : a.topic.compareTo(b.topic);
         });
         boolean challenge = !known.isEmpty();
+        boolean opensTopic = candidates.size() * REPETITION_MINUTES + NEW_STEP_MINUTES + CHALLENGE_MINUTES
+                <= MAX_DOSE_MINUTES;
         boolean newPossible = false;
-        for (String topic : known) {
+        for (String topic : stepTopics(known, mastery, opensTopic)) {
             if (isNewStepEligible(topic, mastery)) {
                 newPossible = true;
                 break;
@@ -347,7 +408,7 @@ public final class RepeatScheduler {
         Optional<TopicDose> newStep = Optional.empty();
         String best = null;
         int bestLevel = Integer.MAX_VALUE;
-        for (String topic : known) {
+        for (String topic : stepTopics(known, mastery, opensTopic)) {
             if (inDose.contains(topic) || !isNewStepEligible(topic, mastery)) {
                 continue;
             }
@@ -421,6 +482,29 @@ public final class RepeatScheduler {
         }
         return new Dose(today, repetitions, refresher, newStep, challenge, weeklySeed(today), total,
                 noDue, maintenance, observation, streak, freezesLeft);
+    }
+
+    /**
+     * Topics the new step may come from: the ones in progress (below level 3); without any, the first unlocked
+     * topic not met yet (if the due reviews leave time for it: {@code opensTopic}); and only then the known
+     * ones, which go on with practice.
+     */
+    private List<String> stepTopics(List<String> known, Map<String, TopicMastery> mastery, boolean opensTopic) {
+        List<String> inProgress = new ArrayList<>();
+        for (String topic : known) {
+            if (levelOf(mastery, topic) < PRACTICE_LEVEL && isNewStepEligible(topic, mastery)) {
+                inProgress.add(topic);
+            }
+        }
+        if (!inProgress.isEmpty()) {
+            return inProgress;
+        }
+        for (String topic : registry.topics()) {
+            if (opensTopic && levelOf(mastery, topic) == 0 && isNewStepEligible(topic, mastery)) {
+                return List.of(topic);
+            }
+        }
+        return known;
     }
 
     private TopicDose itemOf(LocalDate today, Map<String, TopicMastery> mastery, Candidate c,
@@ -513,7 +597,7 @@ public final class RepeatScheduler {
                 misc.add(m.getKey() + "=" + m.getValue());
             }
             sb.append(e.getKey()).append(':').append(s.last).append(':')
-                    .append(String.format(Locale.US, "%.9f", s.stability)).append(':')
+                    .append(s.stability).append(':')
                     .append(String.join("+", failed)).append(':').append(String.join("+", misc))
                     .append(';');
         }

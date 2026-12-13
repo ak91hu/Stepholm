@@ -1,20 +1,8 @@
 package codeworld.content;
 
-import codeworld.algo.hash.ChainedTable;
-import codeworld.algo.hash.DirectTable;
-import codeworld.algo.hash.DivisionHash;
-import codeworld.algo.hash.DoubleHashing;
-import codeworld.algo.hash.LinearProbing;
-import codeworld.algo.hash.MultiplicationHash;
-import codeworld.algo.hash.QuadraticProbing;
 import codeworld.algo.heap.PriorityQueue;
-import codeworld.algo.list.SentinelList;
-import codeworld.algo.objects.ArrayObjects;
 import codeworld.algo.select.MinMax;
 import codeworld.algo.select.RandomizedSelect;
-import codeworld.algo.set.SortedArraySet;
-import codeworld.algo.stack.ArrayQueue;
-import codeworld.algo.stack.ArrayStack;
 import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
@@ -26,7 +14,7 @@ import codeworld.algo.sort.RandomizedQuickSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
-import codeworld.algo.tree.LeftChildRightSibling;
+import codeworld.learn.Structures;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -68,7 +56,7 @@ public final class CodeTrack {
 
         /** Number of code lines of the procedure. */
         public int lines() {
-            return LINES.get(proc);
+            return LINES.containsKey(proc) ? LINES.get(proc) : StructureTrack.LINES.get(proc);
         }
     }
 
@@ -82,12 +70,7 @@ public final class CodeTrack {
             Map.entry(RandomizedQuickSort.ID, 4), Map.entry(CountingSort.ID, 11), Map.entry(RadixSort.ID, 2),
             Map.entry(BucketSort.ID, 6), Map.entry(PriorityQueue.MAXIMUM, 1), Map.entry(PriorityQueue.EXTRACT, 7),
             Map.entry(PriorityQueue.INCREASE, 6), Map.entry(PriorityQueue.INSERT, 3), Map.entry(MIN_MAX, 3),
-            Map.entry(RandomizedSelect.ID, 6), Map.entry(SortedArraySet.ID, 1),
-            Map.entry(ArrayStack.ID, 1), Map.entry(ArrayQueue.ID, 1), Map.entry(SentinelList.ID, 1),
-            Map.entry(ArrayObjects.ID, 1), Map.entry(LeftChildRightSibling.ID, 1),
-            Map.entry(DirectTable.ID, 1), Map.entry(ChainedTable.ID, 1), Map.entry(DivisionHash.ID, 1),
-            Map.entry(MultiplicationHash.ID, 1), Map.entry(LinearProbing.ID, 1),
-            Map.entry(QuadraticProbing.ID, 1), Map.entry(DoubleHashing.ID, 1));
+            Map.entry(RandomizedSelect.ID, 6));
 
     /** One active procedure call. */
     private static final class Active {
@@ -121,6 +104,10 @@ public final class CodeTrack {
     /** The positions of every state of {@code trace}. */
     public static CodeTrack of(Trace trace) {
         CodeTrack track = new CodeTrack();
+        if (Structures.covers(trace.algorithmId())) {
+            track.positions.addAll(StructureTrack.of(trace));
+            return track;
+        }
         ArrayState state = new ArrayState(trace.initial());
         List<Active> stack = new ArrayList<>();
         Active root = new Active(trace.algorithmId(), 0, trace.initial().length - 1);

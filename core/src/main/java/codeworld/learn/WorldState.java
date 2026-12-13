@@ -12,7 +12,11 @@ public record WorldState(Sector sector, int state) {
         for (int l : levels) {
             avg += l;
         }
-        avg = levels.isEmpty() ? 0 : avg / levels.size();
+        return of(sector, levels.isEmpty() ? 0 : avg / levels.size());
+    }
+
+    /** State for an average mastery level. */
+    public static WorldState of(Sector sector, double avg) {
         int s;
         if (avg < 1) {
             s = 1;
@@ -26,5 +30,10 @@ public record WorldState(Sector sector, int state) {
             s = 5;
         }
         return new WorldState(sector, s);
+    }
+
+    /** Average mastery level that opens the state after this one; NaN for the last state. */
+    public double nextAt() {
+        return state == 5 ? Double.NaN : state == 4 ? 4.5 : state;
     }
 }

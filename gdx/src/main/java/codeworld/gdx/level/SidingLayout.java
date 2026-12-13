@@ -2,7 +2,8 @@ package codeworld.gdx.level;
 
 /**
  * Which plate a topic plays on and how it is framed (decision 0010: sidings and buckets share the
- * {@code rail_sort} plate; T10–T12 play in the dispatch centre). GL-free.
+ * {@code rail_sort} plate; T10–T12 play in the dispatch centre, T13–T17 in the warehouse and T18–T22 in
+ * the post office). GL-free.
  */
 public final class SidingLayout {
 
@@ -15,6 +16,9 @@ public final class SidingLayout {
     /** The card row of the ranking board (T11, T12). */
     private static final SceneFrame CARDS = new SceneFrame(0.8f, 30f);
 
+    /** The pigeonholes with the whole cord below them (T19). */
+    private static final SceneFrame CORDS = new SceneFrame(0.9f, 46f);
+
     private SidingLayout() {
     }
 
@@ -23,8 +27,24 @@ public final class SidingLayout {
         return "T10".equals(topicName) || "T11".equals(topicName) || "T12".equals(topicName);
     }
 
+    /** Whether the topic plays in the warehouse (T13–T17). */
+    static boolean warehouse(String topicName) {
+        return topicName.compareTo("T13") >= 0 && topicName.compareTo("T17") <= 0;
+    }
+
+    /** Whether the topic plays in the post office (T18–T22). */
+    static boolean post(String topicName) {
+        return topicName.compareTo("T18") >= 0 && topicName.compareTo("T22") <= 0;
+    }
+
     /** Plate prefix of a topic. */
     public static String prefixFor(String topicName) {
+        if (warehouse(topicName)) {
+            return "warehouse";
+        }
+        if (post(topicName)) {
+            return "post";
+        }
         if (dispatch(topicName)) {
             return "dispatch";
         }
@@ -49,6 +69,8 @@ public final class SidingLayout {
             case "T11":
             case "T12":
                 return CARDS;
+            case "T19":
+                return CORDS;
             default:
                 return SceneFrame.FULL;
         }
@@ -56,7 +78,8 @@ public final class SidingLayout {
 
     private static String base(String topicName, int world) {
         String prefix = prefixFor(topicName);
-        return "plates/" + (dispatch(topicName) ? "dispatch/" : "rail/") + prefix + "_w" + world;
+        return "plates/" + (prefix.startsWith("rail") ? "rail" : prefix) + "/" + prefix + "_w"
+                + world;
     }
 
     /** Plate image path for a topic, world state and tier. */

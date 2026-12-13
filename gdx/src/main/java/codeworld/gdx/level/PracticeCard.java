@@ -5,9 +5,11 @@ import codeworld.algo.trace.Hundredths;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.TracedIntArray;
 import codeworld.content.Narration;
+import codeworld.content.StructureText;
 import codeworld.game.PlayerAction;
 import codeworld.i18n.Lang;
 import codeworld.i18n.Msg;
+import codeworld.learn.Structures;
 import java.util.Objects;
 
 /**
@@ -41,12 +43,11 @@ public final class PracticeCard {
         String key = msg.get("var.key");
         if (action instanceof PlayerAction.Swap) {
             PlayerAction.Swap s = (PlayerAction.Swap) action;
-            return cell(msg, ArrayState.MAIN, s.i()) + " + " + cell(msg, ArrayState.MAIN, s.j());
+            return cell(msg, ArrayState.MAIN, s.i()) + " ↔ " + cell(msg, ArrayState.MAIN, s.j());
         }
         if (action instanceof PlayerAction.Write) {
             PlayerAction.Write s = (PlayerAction.Write) action;
-            int from = Math.max(0, s.index() - 1);
-            return cell(msg, ArrayState.MAIN, s.index()) + " ← " + TracedIntArray.label(state.value(from));
+            return cell(msg, ArrayState.MAIN, s.index()) + " ← " + TracedIntArray.label(s.value());
         }
         if (action instanceof PlayerAction.Load) {
             PlayerAction.Load s = (PlayerAction.Load) action;
@@ -86,6 +87,17 @@ public final class PracticeCard {
     /** Display text of a raw reference-or-decoy {@code step} (non-player steps included). */
     public static String stepText(Msg msg, String topic, ArrayState state, Step step) {
         Objects.requireNonNull(step, "step");
+        String structure = Structures.idOf(state);
+        String own = structure.isEmpty() ? null : StructureText.step(msg, structure, state, step);
+        if (own != null) {
+            return own;
+        }
+        if (step instanceof Step.Return) {
+            return msg.get("opt.opEnd");
+        }
+        if (step instanceof Step.SetRegister s) {
+            return msg.get("var.heapSize") + " ← " + msg.number(s.newValue());
+        }
         try {
             return text(msg, topic, state, PlayerAction.from(step));
         } catch (IllegalArgumentException e) {

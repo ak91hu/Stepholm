@@ -25,6 +25,11 @@ public final class BucketStripView {
     /** Rows shown per pad before the overflow ellipsis. */
     public static final int ROWS = 6;
 
+    /** Columns of the strip: one per bucket, at least ten. */
+    public static int pads(int buckets) {
+        return Math.max(PADS, buckets);
+    }
+
     /** Top label row of the pads. */
     public static float headY(Rect panel) {
         return panel.top() - 20;
@@ -35,10 +40,11 @@ public final class BucketStripView {
      * newest key; or null when the point is on no pad. Points below the keys still belong
      * to the pad (row grows past the list end).
      */
-    public static int[] padHit(Rect panel, float x, float y) {
-        float col = panel.w() / PADS;
+    public static int[] padHit(Rect panel, int buckets, float x, float y) {
+        int pads = pads(buckets);
+        float col = panel.w() / pads;
         int b = (int) Math.floor((x - panel.x()) / col);
-        if (b < 0 || b >= PADS) {
+        if (b < 0 || b >= pads) {
             return null;
         }
         int row = (int) Math.floor((headY(panel) - 34 - y) / ROW_H);
@@ -65,15 +71,16 @@ public final class BucketStripView {
     }
 
     /**
-     * Draws the ten pads of {@code buckets} in {@code panel}; {@code focus} is the
+     * Draws a pad for each of {@code buckets} in {@code panel}; {@code focus} is the
      * appended pad or −1.
      */
     public static void draw(Services services, Draw draw, Rect panel, int[][] buckets, int focus) {
         Palette p = services.palette;
         char sep = separator(services);
-        float col = panel.w() / PADS;
+        int pads = pads(buckets.length);
+        float col = panel.w() / pads;
         float head = headY(panel);
-        for (int b = 0; b < PADS; b++) {
+        for (int b = 0; b < pads; b++) {
             float x = panel.x() + b * col;
             boolean hot = b == focus;
             draw.text(services.heading, services.msg().number(b), x, head, col,
