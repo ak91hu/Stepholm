@@ -3,8 +3,10 @@ package codeworld.game;
 /**
  * Misconceptions behind wrong Predict-mode options. The first four are the hand-mapped insertion-sort
  * traps (spec 3.6 and S1-06); the next fourteen are the runnable T04–T09 models of
- * {@code codeworld.learn.SortingBuggyModels} (spec 3.6, stories S2-14 and S2-11); the last eight
- * are the runnable T10–T12 models (priority queue, min-max, select; story S3-07). A buggy constant
+ * {@code codeworld.learn.SortingBuggyModels} (spec 3.6, stories S2-14 and S2-11); the next eight
+ * are the runnable T10–T12 models (priority queue, min-max, select; story S3-07); the last
+ * twenty are the runnable T13–T22 models (dynamic set, stack and queue, sentinel list,
+ * array objects, rooted trees and the hashing tables; story S4-09). A buggy constant
  * explains with the model's own {@code buggy.<ID>.explain} text, so a wrong option always carries
  * the explanation of the real buggy step it came from, never a hand-written one.
  */
@@ -60,7 +62,47 @@ public enum Misconception {
     /** RANDOMIZED-SELECT uses k = q − p instead of q − p + 1. */
     SELECT_OFF_BY_ONE(true),
     /** RANDOMIZED-SELECT keeps searching on the left when the pivot is the answer. */
-    SELECT_MISSES_FOUND(true);
+    SELECT_MISSES_FOUND(true),
+    /** DYNAMIC-SET INSERT always appends at the end, without scanning for the right place. */
+    SET_APPEND(true),
+    /** DYNAMIC-SET INSERT always lands at the front, without scanning for the right place. */
+    SET_PREPEND(true),
+    /** PUSH never advances the top index: later pushes overwrite the top element. */
+    STACK_OVERWRITE(true),
+    /** POP zeroes the cell on the way out. */
+    STACK_CLEAR_ON_POP(true),
+    /** ENQUEUE never advances the tail index: later arrivals overwrite the tail. */
+    QUEUE_OVERWRITE(true),
+    /** DEQUEUE zeroes the cell on the way out. */
+    QUEUE_CLEAR_ON_DEQUEUE(true),
+    /** LIST-DELETE rewires the successor link before the predecessor link. */
+    LIST_REVERSED_RELINK(true),
+    /** LIST-INSERT appends at the tail instead of the head. */
+    LIST_INSERT_TAIL(true),
+    /** ALLOCATE-OBJECT takes the last free cell instead of the free-list head. */
+    OBJECT_ALLOC_TAIL(true),
+    /** FREE-OBJECT appends the cell at the end of the free list instead of its head. */
+    OBJECT_FREE_APPEND(true),
+    /** The first child goes to the sibling link and the next sibling to the child link. */
+    LCRS_SWAPPED(true),
+    /** The children encode back to front: the last child becomes the first. */
+    LCRS_REVERSED(true),
+    /** DIRECT-TABLE INSERT lands one slot to the right of the key. */
+    DIRECT_SHIFTED(true),
+    /** DIRECT-TABLE INSERT walks right on collision like open addressing. */
+    DIRECT_PROBE(true),
+    /** CHAINED-TABLE INSERT links into the bucket after the hashed one. */
+    CHAIN_SHIFTED(true),
+    /** CHAINED-TABLE INSERT appends at the tail of the chain instead of its head. */
+    CHAIN_TAIL(true),
+    /** LINEAR-PROBING INSERT passes the first empty slot and takes the second. */
+    LINEAR_OVERSHOOT(true),
+    /** QUADRATIC-PROBING walks with a linear step instead of the quadratic one. */
+    QUADRATIC_LINEAR(true),
+    /** DOUBLE-HASHING ignores the second hash and walks by one. */
+    DOUBLE_LINEAR_STEP(true),
+    /** DOUBLE-HASHING steps by twice the second hash. */
+    DOUBLE_DOUBLE_STEP(true);
 
     private final String prefix;
 

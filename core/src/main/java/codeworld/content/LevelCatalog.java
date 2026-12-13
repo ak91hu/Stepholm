@@ -1,8 +1,33 @@
 package codeworld.content;
 
 import codeworld.algo.heap.PriorityQueue;
+import codeworld.algo.hash.ChainedTable;
+import codeworld.algo.hash.DirectTable;
+import codeworld.algo.hash.DivisionHash;
+import codeworld.algo.hash.DoubleHashing;
+import codeworld.algo.hash.LinearProbing;
+import codeworld.algo.hash.MultiplicationHash;
+import codeworld.algo.hash.QuadraticProbing;
+import codeworld.algo.list.SentinelList;
+import codeworld.algo.objects.ArrayObjects;
 import codeworld.algo.select.MinMax;
 import codeworld.algo.select.RandomizedSelect;
+import codeworld.algo.set.Operation;
+import codeworld.algo.set.SortedArraySet;
+import codeworld.algo.sort.BucketSort;
+import codeworld.algo.sort.CountingSort;
+import codeworld.algo.sort.HeapSort;
+import codeworld.algo.sort.InsertionSort;
+import codeworld.algo.sort.MergeSort;
+import codeworld.algo.sort.QuickSort;
+import codeworld.algo.sort.RadixSort;
+import codeworld.algo.stack.ArrayQueue;
+import codeworld.algo.stack.ArrayStack;
+import codeworld.algo.stack.QueueOperation;
+import codeworld.algo.stack.StackOperation;
+import codeworld.algo.trace.SeededInputs;
+import codeworld.algo.trace.Step;
+import codeworld.algo.tree.LeftChildRightSibling;
 import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
@@ -66,8 +91,50 @@ public final class LevelCatalog {
     public static final long SEED_T12_2 = 121_006L;
     /** Fixed seed of T12-L3: the pivot seed of the run that moves right twice. */
     public static final long SEED_T12_3 = 121_004L;
+    /** Fixed seed of T13-L2 (six keys, mixed operations with a missing key). */
+    public static final long SEED_T13_2 = 131_002L;
+    /** Fixed seed of T13-L3 (ten keys, two interior inserts and a missing key). */
+    public static final long SEED_T13_3 = 131_003L;
+    /** Fixed seed of T14-L2 (stack overflow and underflow). */
+    public static final long SEED_T14_2 = 141_002L;
+    /** Fixed seed of T14-L3 (queue wraparound with overflow and underflow). */
+    public static final long SEED_T14_3 = 141_003L;
+    /** Fixed seed of T15-L2 (six keys, mixed operations). */
+    public static final long SEED_T15_2 = 151_002L;
+    /** Fixed seed of T15-L3 (two keys drained to one, then tail delete). */
+    public static final long SEED_T15_3 = 151_003L;
+    /** Fixed seed of T16-L2 (single layout, store operations). */
+    public static final long SEED_T16_2 = 161_002L;
+    /** Fixed seed of T16-L3 (multi layout with free and reallocate). */
+    public static final long SEED_T16_3 = 161_003L;
+    /** Fixed seed of T17-L2 (eight nodes with single-child cases). */
+    public static final long SEED_T17_2 = 171_002L;
+    /** Fixed seed of T17-L3 (seven nodes, chained single children). */
+    public static final long SEED_T17_3 = 171_003L;
+    /** Fixed seed of T18-L2 (neutral universe and key set). */
+    public static final long SEED_T18_2 = 181_002L;
+    /** Fixed seed of T18-L3 (dense table). */
+    public static final long SEED_T18_3 = 181_003L;
+    /** Fixed seed of T19-L2 (short chains with an empty bucket). */
+    public static final long SEED_T19_2 = 191_002L;
+    /** Fixed seed of T19-L3 (long chain on the wider table). */
+    public static final long SEED_T19_3 = 191_003L;
+    /** Fixed seed of T20-L2 (multiplication method). */
+    public static final long SEED_T20_2 = 201_002L;
+    /** Fixed seed of T20-L3 (division with a good modulus). */
+    public static final long SEED_T20_3 = 201_003L;
+    /** Fixed seed of T21-L2 (quadratic probing with wraparound). */
+    public static final long SEED_T21_2 = 211_002L;
+    /** Fixed seed of T21-L3 (linear probing, wraparound on the small table). */
+    public static final long SEED_T21_3 = 211_003L;
+    /** Fixed seed of T22-L2 (double hashing on the medium table). */
+    public static final long SEED_T22_2 = 221_002L;
+    /** Fixed seed of T22-L3 (double hashing with a big step on the wide table). */
+    public static final long SEED_T22_3 = 221_003L;
 
     private static final List<Mode> ALL_PLAY = List.of(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE);
+    /** T18 and T20 have no executable algorithm (decision 0027 pattern): WATCH and PREDICT only. */
+    private static final List<Mode> WATCH_PREDICT = List.of(Mode.WATCH, Mode.PREDICT);
     /** T10–T12 levels additionally offer the S3-03 challenge with the level's frame. */
     private static final List<Mode> ALL_PLAY_CHALLENGE =
             List.of(Mode.WATCH, Mode.PREDICT, Mode.EXECUTE, Mode.CHALLENGE);
@@ -86,6 +153,22 @@ public final class LevelCatalog {
             Step.LoadAt.class, Step.StoreAt.class, Step.WriteAt.class, Step.Copy.class);
     /** EXECUTE steps of the priority queue (T10): moves and float-up/sift-down exchanges. */
     private static final Set<Class<? extends Step>> PQ_STEPS = Set.of(Step.Swap.class, Step.Write.class);
+    /** EXECUTE steps of the dynamic set (T13): shifting copies and the key placement. */
+    private static final Set<Class<? extends Step>> SET_STEPS = Set.of(Step.Copy.class, Step.Write.class);
+    /** EXECUTE steps of the stack and the queue (T14): the vessel placements. */
+    private static final Set<Class<? extends Step>> VESSEL_STEPS = Set.of(Step.Write.class);
+    /** EXECUTE steps of the sentinel list and the array objects (T15–T16): key and link writes. */
+    private static final Set<Class<? extends Step>> LINK_STEPS =
+            Set.of(Step.Write.class, Step.WriteAt.class);
+    /** EXECUTE steps of the rooted-tree encoding (T17): the left and right link writes. */
+    private static final Set<Class<? extends Step>> TREE_STEPS = Set.of(Step.WriteAt.class);
+    /** EXECUTE steps of the direct table (T18): the slot writes. */
+    private static final Set<Class<? extends Step>> DIRECT_STEPS = Set.of(Step.Write.class);
+    /** EXECUTE steps of the chained table (T19): directory, node and link writes. */
+    private static final Set<Class<? extends Step>> CHAIN_STEPS =
+            Set.of(Step.Write.class, Step.WriteAt.class);
+    /** EXECUTE steps of open addressing and double hashing (T21–T22): the slot writes. */
+    private static final Set<Class<? extends Step>> PROBE_STEPS = Set.of(Step.Write.class);
     /** EXECUTE steps of MINIMUM-AND-MAXIMUM (T11): lifting the candidates into the registers. */
     private static final Set<Class<? extends Step>> MINMAX_STEPS = Set.of(Step.Load.class);
     /** EXECUTE steps of RANDOMIZED-SELECT (T12): the partition exchanges. */
@@ -198,11 +281,341 @@ public final class LevelCatalog {
         l.add(new Level("T12-L3", Topic.T12, RandomizedSelect.ID,
                 new LevelInput.SelectQuery(new int[] {23, 6, 13, 7, 11, 26, 17, 24, 30, 28, 25, 15}, 12),
                 SEED_T12_3, ALL_PLAY_CHALLENGE, SELECT_STEPS));
+        l.add(t13l1());
+        l.add(t13l2());
+        l.add(t13l3());
+        l.add(t14l1());
+        l.add(t14l2());
+        l.add(t14l3());
+        l.add(t15l1());
+        l.add(t15l2());
+        l.add(t15l3());
+        l.add(t16l1());
+        l.add(t16l2());
+        l.add(t16l3());
+        l.add(t17l1());
+        l.add(t17l2());
+        l.add(t17l3());
+        l.add(t18l1());
+        l.add(t18l2());
+        l.add(t18l3());
+        l.add(t19l1());
+        l.add(t19l2());
+        l.add(t19l3());
+        l.add(t20l1());
+        l.add(t20l2());
+        l.add(t20l3());
+        l.add(t21l1());
+        l.add(t21l2());
+        l.add(t21l3());
+        l.add(t22l1());
+        l.add(t22l2());
+        l.add(t22l3());
         return List.copyOf(l);
     }
 
     private static Level array(String id, Topic topic, String algorithmId, int[] input, long seed) {
         return new Level(id, topic, algorithmId, new LevelInput.IntArray(input), seed, ALL_PLAY);
+    }
+
+    /** T13-L1: the golden keys with a missing-key search and a full drain to the empty set. */
+    private static Level t13l1() {
+        return new Level("T13-L1", Topic.T13, SortedArraySet.ID,
+                new LevelInput.DynamicSetOps(new int[] {3, 7, 12, 18, 21, 26, 33, 41},
+                        List.of(new Operation.Search(13), new Operation.Insert(13),
+                                new Operation.Delete(3), new Operation.Delete(7),
+                                new Operation.Delete(12), new Operation.Delete(13),
+                                new Operation.Delete(18), new Operation.Delete(21),
+                                new Operation.Delete(26), new Operation.Delete(33),
+                                new Operation.Delete(41), new Operation.Minimum())),
+                0, ALL_PLAY_CHALLENGE, SET_STEPS);
+    }
+
+    /** T13-L2: six keys with a missing key and an interior insert. */
+    private static Level t13l2() {
+        return new Level("T13-L2", Topic.T13, SortedArraySet.ID,
+                new LevelInput.DynamicSetOps(new int[] {5, 14, 2, 29, 11, 36},
+                        List.of(new Operation.Search(14), new Operation.Insert(20),
+                                new Operation.Predecessor(15), new Operation.Successor(15),
+                                new Operation.Delete(2), new Operation.Maximum(),
+                                new Operation.Insert(1), new Operation.Search(99),
+                                new Operation.Minimum())),
+                SEED_T13_2, ALL_PLAY_CHALLENGE, SET_STEPS);
+    }
+
+    /** T13-L3: ten keys with two interior inserts and a missing key. */
+    private static Level t13l3() {
+        return new Level("T13-L3", Topic.T13, SortedArraySet.ID,
+                new LevelInput.DynamicSetOps(new int[] {4, 9, 15, 22, 27, 31, 38, 44, 50, 57},
+                        List.of(new Operation.Search(15), new Operation.Insert(25),
+                                new Operation.Insert(60), new Operation.Delete(4),
+                                new Operation.Predecessor(23), new Operation.Search(100),
+                                new Operation.Successor(56), new Operation.Maximum(),
+                                new Operation.Delete(57), new Operation.Minimum())),
+                SEED_T13_3, ALL_PLAY_CHALLENGE, SET_STEPS);
+    }
+
+    /** T14-L1: the golden stack demo. */
+    private static Level t14l1() {
+        return new Level("T14-L1", Topic.T14, ArrayStack.ID,
+                new LevelInput.StackOps(6,
+                        List.of(new StackOperation.Push(4), new StackOperation.Push(1),
+                                new StackOperation.Push(7), new StackOperation.Pop(),
+                                new StackOperation.Push(3), new StackOperation.Pop(),
+                                new StackOperation.Pop(), new StackOperation.StackEmpty())),
+                0, ALL_PLAY_CHALLENGE, VESSEL_STEPS);
+    }
+
+    /** T14-L2: a seeded stack run with overflow and underflow. */
+    private static Level t14l2() {
+        return new Level("T14-L2", Topic.T14, ArrayStack.ID,
+                new LevelInput.StackOps(6,
+                        List.of(new StackOperation.Push(4), new StackOperation.Push(9),
+                                new StackOperation.Push(2), new StackOperation.Push(7),
+                                new StackOperation.Push(5), new StackOperation.Push(1),
+                                new StackOperation.Push(8), new StackOperation.Pop(),
+                                new StackOperation.Pop(), new StackOperation.Pop(),
+                                new StackOperation.Pop(), new StackOperation.Pop(),
+                                new StackOperation.Pop(), new StackOperation.Pop())),
+                SEED_T14_2, ALL_PLAY_CHALLENGE, VESSEL_STEPS);
+    }
+
+    /** T14-L3: a seeded queue run with wraparound, overflow and underflow. */
+    private static Level t14l3() {
+        return new Level("T14-L3", Topic.T14, ArrayQueue.ID,
+                new LevelInput.QueueOps(5,
+                        List.of(new QueueOperation.Enqueue(3), new QueueOperation.Enqueue(1),
+                                new QueueOperation.Enqueue(7), new QueueOperation.Enqueue(2),
+                                new QueueOperation.Enqueue(9), new QueueOperation.Enqueue(5),
+                                new QueueOperation.Dequeue(), new QueueOperation.Dequeue(),
+                                new QueueOperation.Dequeue(), new QueueOperation.Dequeue(),
+                                new QueueOperation.Dequeue(), new QueueOperation.Dequeue())),
+                SEED_T14_3, ALL_PLAY_CHALLENGE, VESSEL_STEPS);
+    }
+
+    /** T15-L1: the golden keys with a search, an insert and a tail delete. */
+    private static Level t15l1() {
+        return new Level("T15-L1", Topic.T15, SentinelList.ID,
+                new LevelInput.ListOps(new int[] {5, 2, 8, 1, 7},
+                        List.of(new Operation.Search(2), new Operation.Insert(9),
+                                new Operation.Delete(7), new Operation.Search(9),
+                                new Operation.Minimum(), new Operation.Maximum())),
+                0, ALL_PLAY_CHALLENGE, LINK_STEPS);
+    }
+
+    /** T15-L2: six keys with mixed operations. */
+    private static Level t15l2() {
+        return new Level("T15-L2", Topic.T15, SentinelList.ID,
+                new LevelInput.ListOps(new int[] {3, 1, 8, 6, 2, 7},
+                        List.of(new Operation.Search(8), new Operation.Insert(4),
+                                new Operation.Delete(6), new Operation.Search(4),
+                                new Operation.Delete(8), new Operation.Maximum())),
+                SEED_T15_2, ALL_PLAY_CHALLENGE, LINK_STEPS);
+    }
+
+    /** T15-L3: two keys drained to one, then operations on the single-element list. */
+    private static Level t15l3() {
+        return new Level("T15-L3", Topic.T15, SentinelList.ID,
+                new LevelInput.ListOps(new int[] {4, 9},
+                        List.of(new Operation.Delete(4), new Operation.Search(9),
+                                new Operation.Insert(5), new Operation.Delete(5),
+                                new Operation.Delete(9))),
+                SEED_T15_3, ALL_PLAY_CHALLENGE, LINK_STEPS);
+    }
+
+    /** T16-L1: the golden keys on the multi-array layout with a free and reallocate. */
+    private static Level t16l1() {
+        return new Level("T16-L1", Topic.T16, ArrayObjects.ID,
+                new LevelInput.ObjectOps(8, ArrayObjects.Layout.MULTI, new int[] {5, 2, 8},
+                        new int[] {1, 7},
+                        List.of(new ArrayObjects.Op.Search(5), new ArrayObjects.Op.Free(2),
+                                new ArrayObjects.Op.Alloc(1, 4), new ArrayObjects.Op.Search(4),
+                                new ArrayObjects.Op.Free(8), new ArrayObjects.Op.Alloc(2, 6))),
+                0, ALL_PLAY_CHALLENGE, LINK_STEPS);
+    }
+
+    /** T16-L2: the single layout with store operations. */
+    private static Level t16l2() {
+        return new Level("T16-L2", Topic.T16, ArrayObjects.ID,
+                new LevelInput.ObjectOps(9, ArrayObjects.Layout.SINGLE, new int[] {1, 2, 3},
+                        new int[] {4, 5},
+                        List.of(new ArrayObjects.Op.Search(3), new ArrayObjects.Op.Alloc(1, 8),
+                                new ArrayObjects.Op.Search(8), new ArrayObjects.Op.Free(1),
+                                new ArrayObjects.Op.Alloc(2, 9))),
+                SEED_T16_2, ALL_PLAY_CHALLENGE, LINK_STEPS);
+    }
+
+    /** T16-L3: the multi layout with a free, a reallocate and a second free. */
+    private static Level t16l3() {
+        return new Level("T16-L3", Topic.T16, ArrayObjects.ID,
+                new LevelInput.ObjectOps(9, ArrayObjects.Layout.MULTI, new int[] {6, 3},
+                        new int[] {8},
+                        List.of(new ArrayObjects.Op.Search(6), new ArrayObjects.Op.Free(3),
+                                new ArrayObjects.Op.Alloc(1, 4), new ArrayObjects.Op.Search(4),
+                                new ArrayObjects.Op.Free(6), new ArrayObjects.Op.Alloc(2, 7),
+                                new ArrayObjects.Op.Search(7))),
+                SEED_T16_3, ALL_PLAY_CHALLENGE, LINK_STEPS);
+    }
+
+    /** T17-L1: the golden tree with leaves and a single child. */
+    private static Level t17l1() {
+        return new Level("T17-L1", Topic.T17, LeftChildRightSibling.ID,
+                new LevelInput.TreeOps(new int[] {5, 2, 8, 1, 7, 3},
+                        List.of(List.of(2, 3), List.of(4), List.of(5, 6), List.of(), List.of(),
+                                List.of())),
+                0, ALL_PLAY_CHALLENGE, TREE_STEPS);
+    }
+
+    /** T17-L2: eight nodes with single-child cases. */
+    private static Level t17l2() {
+        return new Level("T17-L2", Topic.T17, LeftChildRightSibling.ID,
+                new LevelInput.TreeOps(new int[] {4, 1, 9, 6, 2, 7, 3, 8},
+                        List.of(List.of(2, 3, 4), List.of(5), List.of(6, 7), List.of(8), List.of(),
+                                List.of(), List.of(), List.of())),
+                SEED_T17_2, ALL_PLAY_CHALLENGE, TREE_STEPS);
+    }
+
+    /** T17-L3: seven chained nodes with single children and leaves. */
+    private static Level t17l3() {
+        return new Level("T17-L3", Topic.T17, LeftChildRightSibling.ID,
+                new LevelInput.TreeOps(new int[] {3, 8, 1, 6, 2, 9, 4},
+                        List.of(List.of(2), List.of(3), List.of(4, 5), List.of(6), List.of(7),
+                                List.of(), List.of())),
+                SEED_T17_3, ALL_PLAY_CHALLENGE, TREE_STEPS);
+    }
+
+    /** T18-L1: the wasteful table (few keys in a wide universe). */
+    private static Level t18l1() {
+        return new Level("T18-L1", Topic.T18, DirectTable.ID,
+                new LevelInput.DirectOps(64, new int[] {3, 17, 42},
+                        List.of(new Operation.Search(17), new Operation.Search(5),
+                                new Operation.Insert(5), new Operation.Minimum(),
+                                new Operation.Maximum(), new Operation.Delete(3))),
+                0, WATCH_PREDICT);
+    }
+
+    /** T18-L2: a neutral universe and key set with a duplicate insert. */
+    private static Level t18l2() {
+        return new Level("T18-L2", Topic.T18, DirectTable.ID,
+                new LevelInput.DirectOps(12, new int[] {1, 2, 4, 10},
+                        List.of(new Operation.Search(2), new Operation.Insert(6),
+                                new Operation.Insert(1), new Operation.Delete(10),
+                                new Operation.Minimum(), new Operation.Maximum())),
+                SEED_T18_2, WATCH_PREDICT);
+    }
+
+    /** T18-L3: the dense table with a freed slot for the last insert. */
+    private static Level t18l3() {
+        return new Level("T18-L3", Topic.T18, DirectTable.ID,
+                new LevelInput.DirectOps(8, new int[] {0, 1, 2, 3, 4, 5, 6},
+                        List.of(new Operation.Search(6), new Operation.Delete(0),
+                                new Operation.Insert(7), new Operation.Search(7),
+                                new Operation.Maximum(), new Operation.Minimum())),
+                SEED_T18_3, WATCH_PREDICT);
+    }
+
+    /** T19-L1: the long chain with empty buckets. */
+    private static Level t19l1() {
+        return new Level("T19-L1", Topic.T19, ChainedTable.ID,
+                new LevelInput.ChainedOps(7, new int[] {1, 8, 15, 22, 3, 9},
+                        List.of(new Operation.Search(15), new Operation.Search(5),
+                                new Operation.Insert(29), new Operation.Delete(8),
+                                new Operation.Minimum(), new Operation.Maximum())),
+                0, ALL_PLAY_CHALLENGE, CHAIN_STEPS);
+    }
+
+    /** T19-L2: short chains with an empty bucket. */
+    private static Level t19l2() {
+        return new Level("T19-L2", Topic.T19, ChainedTable.ID,
+                new LevelInput.ChainedOps(7, new int[] {0, 1, 2},
+                        List.of(new Operation.Search(2), new Operation.Search(6),
+                                new Operation.Insert(7), new Operation.Minimum(),
+                                new Operation.Delete(0), new Operation.Maximum())),
+                SEED_T19_2, ALL_PLAY_CHALLENGE, CHAIN_STEPS);
+    }
+
+    /** T19-L3: the long chain on the wider table. */
+    private static Level t19l3() {
+        return new Level("T19-L3", Topic.T19, ChainedTable.ID,
+                new LevelInput.ChainedOps(11, new int[] {2, 13, 24, 35, 5, 8},
+                        List.of(new Operation.Search(24), new Operation.Insert(46),
+                                new Operation.Delete(13), new Operation.Minimum(),
+                                new Operation.Maximum(), new Operation.Search(100))),
+                SEED_T19_3, ALL_PLAY_CHALLENGE, CHAIN_STEPS);
+    }
+
+    /** T20-L1: the division trap (the modulus is a power of two). */
+    private static Level t20l1() {
+        return new Level("T20-L1", Topic.T20, DivisionHash.ID,
+                new LevelInput.HashQueryOps(false, 10, 8, 0, 0, 0), 0, WATCH_PREDICT);
+    }
+
+    /** T20-L2: the multiplication method (the slot is the upper bits). */
+    private static Level t20l2() {
+        return new Level("T20-L2", Topic.T20, MultiplicationHash.ID,
+                new LevelInput.HashQueryOps(true, 123, 8, 77, 8, 3), SEED_T20_2, WATCH_PREDICT);
+    }
+
+    /** T20-L3: division with a good modulus. */
+    private static Level t20l3() {
+        return new Level("T20-L3", Topic.T20, DivisionHash.ID,
+                new LevelInput.HashQueryOps(false, 46, 7, 0, 0, 0), SEED_T20_3, WATCH_PREDICT);
+    }
+
+    /** T21-L1: linear probing with wraparound and a cluster. */
+    private static Level t21l1() {
+        return new Level("T21-L1", Topic.T21, LinearProbing.ID,
+                new LevelInput.LinearOps(11, new int[] {10, 21, 5, 6, 7},
+                        List.of(new Operation.Search(21), new Operation.Search(4),
+                                new Operation.Insert(32), new Operation.Minimum(),
+                                new Operation.Maximum())),
+                0, ALL_PLAY_CHALLENGE, PROBE_STEPS);
+    }
+
+    /** T21-L2: quadratic probing with wraparound. */
+    private static Level t21l2() {
+        return new Level("T21-L2", Topic.T21, QuadraticProbing.ID,
+                new LevelInput.QuadraticOps(11, 1, 1, new int[] {10, 21, 5, 6, 7},
+                        List.of(new Operation.Search(21), new Operation.Insert(32),
+                                new Operation.Minimum(), new Operation.Maximum())),
+                SEED_T21_2, ALL_PLAY_CHALLENGE, PROBE_STEPS);
+    }
+
+    /** T21-L3: linear probing with wraparound on the small table. */
+    private static Level t21l3() {
+        return new Level("T21-L3", Topic.T21, LinearProbing.ID,
+                new LevelInput.LinearOps(7, new int[] {6, 13, 2, 9, 16},
+                        List.of(new Operation.Search(13), new Operation.Insert(23),
+                                new Operation.Minimum(), new Operation.Maximum())),
+                SEED_T21_3, ALL_PLAY_CHALLENGE, PROBE_STEPS);
+    }
+
+    /** T22-L1: double hashing with a big step crossing the boundary. */
+    private static Level t22l1() {
+        return new Level("T22-L1", Topic.T22, DoubleHashing.ID,
+                new LevelInput.DoubleOps(7, new int[] {6, 13, 2},
+                        List.of(new Operation.Search(13), new Operation.Search(4),
+                                new Operation.Insert(20), new Operation.Minimum(),
+                                new Operation.Maximum())),
+                0, ALL_PLAY_CHALLENGE, PROBE_STEPS);
+    }
+
+    /** T22-L2: double hashing on the medium table. */
+    private static Level t22l2() {
+        return new Level("T22-L2", Topic.T22, DoubleHashing.ID,
+                new LevelInput.DoubleOps(11, new int[] {10, 22, 4},
+                        List.of(new Operation.Search(22), new Operation.Insert(21),
+                                new Operation.Minimum(), new Operation.Maximum())),
+                SEED_T22_2, ALL_PLAY_CHALLENGE, PROBE_STEPS);
+    }
+
+    /** T22-L3: double hashing with a big step on the wide table. */
+    private static Level t22l3() {
+        return new Level("T22-L3", Topic.T22, DoubleHashing.ID,
+                new LevelInput.DoubleOps(13, new int[] {12, 25, 3},
+                        List.of(new Operation.Search(25), new Operation.Insert(38),
+                                new Operation.Minimum(), new Operation.Maximum())),
+                SEED_T22_3, ALL_PLAY_CHALLENGE, PROBE_STEPS);
     }
 
     public static List<Level> forTopic(Topic topic) {

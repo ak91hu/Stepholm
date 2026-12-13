@@ -12,3 +12,8 @@ pivot           # a magyar kiadás szóhasználata (a spec 12. fejezete is így 
 párok           # a „pár” többes száma (a ragozott alakot a spylls nem bontja)
 párokban        # „Tíz szám, párokban” (a ragozott alakot a spylls nem bontja)
 tagjai          # „a pár tagjai” (a ragozott alakot a spylls nem bontja)
+őket            # személyes névmás tárgyesetben („keresd meg őket”)
+alulcsordulással  # „túl- és alulcsordulással” (a ragozott alakot a spylls nem bontja)
+ürességet       # „jelzi az ürességet” (a ragozott alakot a spylls nem bontja)
+rákövetkező     # szakszó a magyar kiadásból (MEGELŐZŐ/RÁKÖVETKEZŐ)
+mod             # matematikai jelölés („{key} mod {n}”, osztó módszer)

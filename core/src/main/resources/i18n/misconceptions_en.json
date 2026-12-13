@@ -252,6 +252,146 @@
       "explain": "The fastest-growing term sets the growth of a sum. For large n the other terms become negligible next to it.",
       "author": "content-author",
       "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SET_APPEND",
+      "title": "Always appending at the end",
+      "explain": "The search fixes the insert position (line {line}): the key travels while it meets larger elements. Parking it at the end every time breaks the order.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.SET_PREPEND",
+      "title": "Always landing at the front",
+      "explain": "The search fixes the insert position (line {line}): smaller elements need no shifting. Parking every key at the front breaks the order.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.STACK_OVERWRITE",
+      "title": "The top never moves on",
+      "explain": "After a push, line {line} moves the top one place up. If the top stays, the next push lands on the previous value.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.STACK_CLEAR_ON_POP",
+      "title": "A stack pop zeroes the cell",
+      "explain": "On a pop, line {line} hands back the top value and the top steps down. The cell needs no zeroing: below the top is no longer the stack.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.QUEUE_OVERWRITE",
+      "title": "The tail never moves on",
+      "explain": "On an enqueue, line {line} moves the tail one place forward. If the tail stays, the next arrival lands on the previous value.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.QUEUE_CLEAR_ON_DEQUEUE",
+      "title": "A queue dequeue zeroes the cell",
+      "explain": "On a dequeue, line {line} hands back the head value and the head steps forward. The cell needs no zeroing: past the head is no longer the queue.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LIST_REVERSED_RELINK",
+      "title": "Rewiring in reverse order",
+      "explain": "On a delete, line {line} links the predecessor first, and only then line {line2} the successor. Reversed, the splice briefly breaks: the successor drops out of reach.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LIST_INSERT_TAIL",
+      "title": "Inserting at the tail",
+      "explain": "On an insert, line {line} splices the new node right behind the sentinel, at the head. Splicing it at the tail builds the list backwards.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.OBJECT_ALLOC_TAIL",
+      "title": "Allocating from the end of the free list",
+      "explain": "On an allocate, line {line} pops the head of the free list. The free list is a stack: taking from the end breaks its order.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.OBJECT_FREE_APPEND",
+      "title": "Freeing to the end of the list",
+      "explain": "On a free, line {line} pushes the cell onto the head of the free list. Appending it at the end stops the list working as a stack.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LCRS_SWAPPED",
+      "title": "Swapping the two pointers",
+      "explain": "On an encode, line {line} takes the first child and line {line2} the sibling. Swapping them walks the tree in a different order.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LCRS_REVERSED",
+      "title": "Encoding the children backwards",
+      "explain": "On an encode, line {line} keeps the order of the children: the first child stays first. Splicing them backwards reverses the walk.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DIRECT_SHIFTED",
+      "title": "Parking one slot off",
+      "explain": "With direct addressing the key belongs in its own slot (line {line}): the slot number is the key itself. Parking it one slot off hides it from the search.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DIRECT_PROBE",
+      "title": "Walking on at a collision",
+      "explain": "With direct addressing there is no probing (line {line}): an occupied slot means a repeated key, not a collision. Walking on stores the key twice.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.CHAIN_SHIFTED",
+      "title": "Linking into the next chain",
+      "explain": "On an insert, line {line} links onto the head of the hashed slot's chain. Linking into the next slot sends the search down the wrong chain.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.CHAIN_TAIL",
+      "title": "Appending at the tail of the chain",
+      "explain": "On an insert, line {line} links the new node onto the head of the chain: chains grow at the front. Appending at the tail buries the newest element last.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.LINEAR_OVERSHOOT",
+      "title": "Overshooting the first empty slot",
+      "explain": "On an insert, line {line} parks the key in the first empty slot: the search stops at the first empty too. Walking past it parks the key off the search path.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.QUADRATIC_LINEAR",
+      "title": "Stepping linearly instead of quadratically",
+      "explain": "With quadratic probing, line {line} grows the step quadratically. Linear steps reach different slots, and clustering comes back.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DOUBLE_LINEAR_STEP",
+      "title": "Stepping by one",
+      "explain": "With double hashing, line {line} walks in the steps of the second hash. Stepping by one walks the same probe run again.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.DOUBLE_DOUBLE_STEP",
+      "title": "Stepping by twice the hash",
+      "explain": "With double hashing, line {line} steps by exactly the second hash value. Doubling the step touches different slots, and the run stops covering the table.",
+      "author": "content-author",
+      "reviewer": "pending"
     }
   ]
 }

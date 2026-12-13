@@ -4,9 +4,23 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import codeworld.algo.Algorithm;
+import codeworld.algo.hash.ChainedTable;
+import codeworld.algo.hash.DirectTable;
+import codeworld.algo.hash.DivisionHash;
+import codeworld.algo.hash.DoubleHashing;
+import codeworld.algo.hash.LinearProbing;
+import codeworld.algo.hash.MultiplicationHash;
+import codeworld.algo.hash.QuadraticProbing;
 import codeworld.algo.heap.PriorityQueue;
+import codeworld.algo.list.SentinelList;
+import codeworld.algo.objects.ArrayObjects;
 import codeworld.algo.select.MinMax;
 import codeworld.algo.select.RandomizedSelect;
+import codeworld.algo.set.Operation;
+import codeworld.algo.set.SortedArraySet;
+import codeworld.algo.stack.ArrayQueue;
+import codeworld.algo.stack.ArrayStack;
+import codeworld.algo.tree.LeftChildRightSibling;
 import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
@@ -95,7 +109,10 @@ class LevelGeneralizationTest {
         assertThat(r.ids()).containsExactly(InsertionSort.ID, MergeSort.ID, HeapSort.ID, QuickSort.ID,
                 RandomizedQuickSort.ID, CountingSort.ID, RadixSort.ID, BucketSort.ID,
                 PriorityQueue.ID, MinMax.ID, RandomizedSelect.ID, GrowthQuestions.STEP_COUNT_RACE,
-                GrowthQuestions.ORDER_CLASS_RACE);
+                GrowthQuestions.ORDER_CLASS_RACE, SortedArraySet.ID, ArrayStack.ID, ArrayQueue.ID,
+                SentinelList.ID, ArrayObjects.ID, LeftChildRightSibling.ID, DirectTable.ID,
+                ChainedTable.ID, DivisionHash.ID, MultiplicationHash.ID, LinearProbing.ID,
+                QuadraticProbing.ID, DoubleHashing.ID);
         int[] whole = {329, 457, 657, 839, 436, 720, 355};
         int[] sorted = whole.clone();
         Arrays.sort(sorted);
@@ -197,5 +214,110 @@ class LevelGeneralizationTest {
         assertThat(copy.values()).containsExactly(1, 2);
         assertThatThrownBy(() -> new LevelInput.Fractions(new int[] {100})).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> new LevelInput.Fractions(new int[] {-1})).isInstanceOf(IllegalArgumentException.class);
+        LevelInput.DynamicSetOps setOps = new LevelInput.DynamicSetOps(new int[] {3, 7},
+                List.of(new Operation.Search(3)));
+        assertThat(setOps).isEqualTo(new LevelInput.DynamicSetOps(new int[] {3, 7},
+                List.of(new Operation.Search(3))));
+        assertThat(setOps).hasSameHashCodeAs(new LevelInput.DynamicSetOps(new int[] {3, 7},
+                List.of(new Operation.Search(3))));
+        assertThat(setOps).isNotEqualTo(new LevelInput.DynamicSetOps(new int[] {7, 3},
+                List.of(new Operation.Search(3))));
+        assertThat(setOps.values()).containsExactly(3, 7);
+        assertThat(setOps.scenario().keys()).containsExactly(3, 7);
+        assertThat(setOps.toString()).startsWith("DynamicSetOps");
+        LevelInput.StackOps stackOps = new LevelInput.StackOps(6,
+                List.of(new codeworld.algo.stack.StackOperation.Push(4)));
+        assertThat(stackOps).isEqualTo(new LevelInput.StackOps(6,
+                List.of(new codeworld.algo.stack.StackOperation.Push(4))));
+        assertThat(stackOps).hasSameHashCodeAs(new LevelInput.StackOps(6,
+                List.of(new codeworld.algo.stack.StackOperation.Push(4))));
+        assertThat(stackOps.values()).isEmpty();
+        assertThat(stackOps.toString()).startsWith("StackOps");
+        assertThatThrownBy(() -> new LevelInput.StackOps(0, List.of())).isInstanceOf(IllegalArgumentException.class);
+        LevelInput.QueueOps queueOps = new LevelInput.QueueOps(5,
+                List.of(new codeworld.algo.stack.QueueOperation.Enqueue(1)));
+        assertThat(queueOps).isEqualTo(new LevelInput.QueueOps(5,
+                List.of(new codeworld.algo.stack.QueueOperation.Enqueue(1))));
+        assertThat(queueOps).hasSameHashCodeAs(new LevelInput.QueueOps(5,
+                List.of(new codeworld.algo.stack.QueueOperation.Enqueue(1))));
+        assertThat(queueOps.values()).isEmpty();
+        assertThat(queueOps.toString()).startsWith("QueueOps");
+        LevelInput.ListOps listOps = new LevelInput.ListOps(new int[] {5, 2},
+                List.of(new Operation.Insert(9)));
+        assertThat(listOps).isEqualTo(
+                new LevelInput.ListOps(new int[] {5, 2}, List.of(new Operation.Insert(9))));
+        assertThat(listOps).hasSameHashCodeAs(
+                new LevelInput.ListOps(new int[] {5, 2}, List.of(new Operation.Insert(9))));
+        assertThat(listOps.values()).containsExactly(5, 2);
+        assertThat(listOps.scenario().keys()).containsExactly(5, 2);
+        assertThat(listOps.toString()).startsWith("ListOps");
+        LevelInput.ObjectOps objectOps = new LevelInput.ObjectOps(8, ArrayObjects.Layout.MULTI,
+                new int[] {5}, new int[] {1}, List.of());
+        assertThat(objectOps).isEqualTo(new LevelInput.ObjectOps(8, ArrayObjects.Layout.MULTI,
+                new int[] {5}, new int[] {1}, List.of()));
+        assertThat(objectOps).hasSameHashCodeAs(new LevelInput.ObjectOps(8,
+                ArrayObjects.Layout.MULTI, new int[] {5}, new int[] {1}, List.of()));
+        assertThat(objectOps).isNotEqualTo(new LevelInput.ObjectOps(8, ArrayObjects.Layout.SINGLE,
+                new int[] {5}, new int[] {1}, List.of()));
+        assertThat(objectOps.values()).containsExactly(5, 1);
+        assertThat(objectOps.scenario().keys1()).containsExactly(5);
+        assertThat(objectOps.toString()).startsWith("ObjectOps");
+        LevelInput.TreeOps treeOps = new LevelInput.TreeOps(new int[] {5, 2},
+                List.of(List.of(2), List.of()));
+        assertThat(treeOps).isEqualTo(
+                new LevelInput.TreeOps(new int[] {5, 2}, List.of(List.of(2), List.of())));
+        assertThat(treeOps).hasSameHashCodeAs(
+                new LevelInput.TreeOps(new int[] {5, 2}, List.of(List.of(2), List.of())));
+        assertThat(treeOps.values()).containsExactly(5, 2);
+        assertThat(treeOps.toString()).startsWith("TreeOps");
+        LevelInput.DirectOps directOps =
+                new LevelInput.DirectOps(8, new int[] {3}, List.of(new Operation.Search(3)));
+        assertThat(directOps).isEqualTo(
+                new LevelInput.DirectOps(8, new int[] {3}, List.of(new Operation.Search(3))));
+        assertThat(directOps).hasSameHashCodeAs(
+                new LevelInput.DirectOps(8, new int[] {3}, List.of(new Operation.Search(3))));
+        assertThat(directOps.scenario().keys()).containsExactly(3);
+        assertThat(directOps.toString()).startsWith("DirectOps");
+        assertThatThrownBy(() -> new LevelInput.DirectOps(0, new int[] {3}, List.of()))
+                .isInstanceOf(IllegalArgumentException.class);
+        LevelInput.ChainedOps chainedOps =
+                new LevelInput.ChainedOps(7, new int[] {1}, List.of(new Operation.Search(1)));
+        assertThat(chainedOps).isEqualTo(
+                new LevelInput.ChainedOps(7, new int[] {1}, List.of(new Operation.Search(1))));
+        assertThat(chainedOps).hasSameHashCodeAs(
+                new LevelInput.ChainedOps(7, new int[] {1}, List.of(new Operation.Search(1))));
+        assertThat(chainedOps.scenario().keys()).containsExactly(1);
+        assertThat(chainedOps.toString()).startsWith("ChainedOps");
+        LevelInput.HashQueryOps queryOps = new LevelInput.HashQueryOps(false, 10, 8, 0, 0, 0);
+        assertThat(queryOps).isEqualTo(new LevelInput.HashQueryOps(false, 10, 8, 0, 0, 0));
+        assertThat(queryOps).hasSameHashCodeAs(new LevelInput.HashQueryOps(false, 10, 8, 0, 0, 0));
+        assertThat(queryOps.values()).containsExactly(10);
+        assertThat(queryOps.toString()).startsWith("HashQueryOps");
+        LevelInput.LinearOps linearOps =
+                new LevelInput.LinearOps(11, new int[] {10}, List.of(new Operation.Search(10)));
+        assertThat(linearOps).isEqualTo(
+                new LevelInput.LinearOps(11, new int[] {10}, List.of(new Operation.Search(10))));
+        assertThat(linearOps).hasSameHashCodeAs(
+                new LevelInput.LinearOps(11, new int[] {10}, List.of(new Operation.Search(10))));
+        assertThat(linearOps.scenario().keys()).containsExactly(10);
+        assertThat(linearOps.toString()).startsWith("LinearOps");
+        LevelInput.QuadraticOps quadraticOps = new LevelInput.QuadraticOps(11, 1, 1, new int[] {10},
+                List.of(new Operation.Search(10)));
+        assertThat(quadraticOps).isEqualTo(new LevelInput.QuadraticOps(11, 1, 1, new int[] {10},
+                List.of(new Operation.Search(10))));
+        assertThat(quadraticOps).hasSameHashCodeAs(new LevelInput.QuadraticOps(11, 1, 1,
+                new int[] {10}, List.of(new Operation.Search(10))));
+        assertThat(quadraticOps).isNotEqualTo(new LevelInput.QuadraticOps(11, 1, 2, new int[] {10},
+                List.of(new Operation.Search(10))));
+        assertThat(quadraticOps.scenario().keys()).containsExactly(10);
+        assertThat(quadraticOps.toString()).startsWith("QuadraticOps");
+        LevelInput.DoubleOps doubleOps =
+                new LevelInput.DoubleOps(7, new int[] {6}, List.of(new Operation.Search(6)));
+        assertThat(doubleOps).isEqualTo(
+                new LevelInput.DoubleOps(7, new int[] {6}, List.of(new Operation.Search(6))));
+        assertThat(doubleOps).hasSameHashCodeAs(
+                new LevelInput.DoubleOps(7, new int[] {6}, List.of(new Operation.Search(6))));
+        assertThat(doubleOps.scenario().keys()).containsExactly(6);
+        assertThat(doubleOps.toString()).startsWith("DoubleOps");
     }
 }

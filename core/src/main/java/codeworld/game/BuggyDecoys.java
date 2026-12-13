@@ -60,7 +60,27 @@ public final class BuggyDecoys {
             Map.entry("MINMAX_REVERSED", new int[] {3, 3}),
             Map.entry("SELECT_NO_UPDATE", new int[] {6, 6}),
             Map.entry("SELECT_OFF_BY_ONE", new int[] {3, 3}),
-            Map.entry("SELECT_MISSES_FOUND", new int[] {4, 4}));
+            Map.entry("SELECT_MISSES_FOUND", new int[] {4, 4}),
+            Map.entry("SET_APPEND", new int[] {4, 1}),
+            Map.entry("SET_PREPEND", new int[] {4, 1}),
+            Map.entry("STACK_OVERWRITE", new int[] {1, 2}),
+            Map.entry("STACK_CLEAR_ON_POP", new int[] {3, 2}),
+            Map.entry("QUEUE_OVERWRITE", new int[] {1, 2}),
+            Map.entry("QUEUE_CLEAR_ON_DEQUEUE", new int[] {2, 1}),
+            Map.entry("LIST_REVERSED_RELINK", new int[] {1, 2}),
+            Map.entry("LIST_INSERT_TAIL", new int[] {1, 3}),
+            Map.entry("OBJECT_ALLOC_TAIL", new int[] {1, 2}),
+            Map.entry("OBJECT_FREE_APPEND", new int[] {1, 2}),
+            Map.entry("LCRS_SWAPPED", new int[] {1, 2}),
+            Map.entry("LCRS_REVERSED", new int[] {1, 2}),
+            Map.entry("DIRECT_SHIFTED", new int[] {1, 1}),
+            Map.entry("DIRECT_PROBE", new int[] {1, 1}),
+            Map.entry("CHAIN_SHIFTED", new int[] {2, 1}),
+            Map.entry("CHAIN_TAIL", new int[] {2, 2}),
+            Map.entry("LINEAR_OVERSHOOT", new int[] {1, 1}),
+            Map.entry("QUADRATIC_LINEAR", new int[] {2, 1}),
+            Map.entry("DOUBLE_LINEAR_STEP", new int[] {2, 1}),
+            Map.entry("DOUBLE_DOUBLE_STEP", new int[] {2, 1}));
 
     private BuggyDecoys() {
     }
@@ -118,6 +138,8 @@ public final class BuggyDecoys {
 
     private static Integer derive(DecisionPoint d, Trace ref, Trace buggy, ArrayState pre, int s, String model) {
         switch (d.kind()) {
+            case INSERT_POSITION:
+                return insertPosition(d, ref, buggy);
             case MERGE_SOURCE:
                 return mergeSource(ref, buggy, pre, s);
             case HEAP_LARGEST:
@@ -145,6 +167,39 @@ public final class BuggyDecoys {
             default:
                 return null;
         }
+    }
+
+    /**
+     * INSERT_POSITION: the buggy run's answer to the j-th placement question (the j-th
+     * INSERT_POSITION decision of its own trace), following the sequence rule of
+     * {@link #heapBuildNext} and {@link #bucketIndex}. Set, direct, chained and open-address
+     * inserts all answer their own landing slot, so a model landing elsewhere yields a decoy.
+     */
+    private static Integer insertPosition(DecisionPoint d, Trace ref, Trace buggy) {
+        List<Integer> buggyAnswers = new ArrayList<>();
+        for (DecisionPoint o : buggy.decisions()) {
+            if (o.kind() == DecisionKind.INSERT_POSITION) {
+                buggyAnswers.add(o.correctAnswer());
+            }
+        }
+        int j = 0;
+        for (DecisionPoint other : ref.decisions()) {
+            if (other.kind() != DecisionKind.INSERT_POSITION) {
+                continue;
+            }
+            if (other.equals(d)) {
+                break;
+            }
+            j++;
+        }
+        if (j >= buggyAnswers.size()) {
+            return null;
+        }
+        int answer = buggyAnswers.get(j);
+        if (answer == d.correctAnswer() || !d.candidates().contains(answer)) {
+            return null;
+        }
+        return answer;
     }
 
     /** The replayed state of {@code trace} before step {@code s} (clamped to the trace end). */

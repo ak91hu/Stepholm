@@ -14,11 +14,17 @@ import codeworld.game.Mode;
 import codeworld.game.OpKind;
 import codeworld.game.PlayerAction;
 import codeworld.learn.BuggyModel;
+import codeworld.learn.HashBuggyModels;
+import codeworld.learn.ListBuggyModels;
 import codeworld.learn.MinMaxBuggyModels;
+import codeworld.learn.ObjectBuggyModels;
 import codeworld.learn.PriorityQueueBuggyModels;
 import codeworld.learn.SelectBuggyModels;
 import codeworld.learn.SelectGenerator;
+import codeworld.learn.SetBuggyModels;
 import codeworld.learn.SortingBuggyModels;
+import codeworld.learn.StackQueueBuggyModels;
+import codeworld.learn.TreeBuggyModels;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -114,7 +120,7 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         return result;
     }
 
-    /** Buggy models behind the Predict decoys and the EXECUTE judging of T04–T12 (empty elsewhere). */
+    /** Buggy models behind the Predict decoys and the EXECUTE judging of T04–T22 (empty elsewhere). */
     public static List<BuggyModel> predictModels(Topic topic) {
         if (topic == Topic.T10) {
             return PriorityQueueBuggyModels.all();
@@ -124,6 +130,24 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         }
         if (topic == Topic.T12) {
             return SelectBuggyModels.all();
+        }
+        if (topic == Topic.T13) {
+            return SetBuggyModels.all();
+        }
+        if (topic == Topic.T14) {
+            return StackQueueBuggyModels.all();
+        }
+        if (topic == Topic.T15) {
+            return ListBuggyModels.all();
+        }
+        if (topic == Topic.T16) {
+            return ObjectBuggyModels.all();
+        }
+        if (topic == Topic.T17) {
+            return TreeBuggyModels.all();
+        }
+        if (topic == Topic.T18 || topic == Topic.T19 || topic == Topic.T21 || topic == Topic.T22) {
+            return HashBuggyModels.forTopic(topic.name());
         }
         if (topic.ordinal() < Topic.T04.ordinal() || topic.ordinal() > Topic.T09.ordinal()) {
             return List.of();
@@ -163,7 +187,9 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
 
     /**
      * The input the EXECUTE judging replays the buggy models on: scenarios carry their own
-     * operations and select queries their own rank and pivot seed, plain arrays replay as they are.
+     * operations, select queries their own rank and pivot seed, stack and queue inputs their
+     * vessel capacity and operations, hash queries their own computation; plain arrays replay
+     * as they are.
      */
     private Object modelInput(long seed) {
         if (levelInput instanceof LevelInput.HeapOps ops) {
@@ -171,6 +197,39 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         }
         if (levelInput instanceof LevelInput.SelectQuery query) {
             return new SelectGenerator.Input(query.values(), query.rank(), seed);
+        }
+        if (levelInput instanceof LevelInput.DynamicSetOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.StackOps ops) {
+            return new StackQueueBuggyModels.StackInput(ops.capacity(), ops.ops());
+        }
+        if (levelInput instanceof LevelInput.QueueOps ops) {
+            return new StackQueueBuggyModels.QueueInput(ops.capacity(), ops.ops());
+        }
+        if (levelInput instanceof LevelInput.ListOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.ObjectOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.TreeOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.DirectOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.ChainedOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.LinearOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.QuadraticOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.DoubleOps ops) {
+            return ops.scenario();
         }
         return levelInput.values();
     }

@@ -1,9 +1,14 @@
 package codeworld.gdx.level;
 
 import codeworld.algo.heap.PriorityQueue;
-import codeworld.algo.select.MinMax;
-import codeworld.algo.select.RandomizedSelect;
+import codeworld.algo.sort.BucketSort;
+import codeworld.algo.sort.CountingSort;
+import codeworld.algo.sort.HeapSort;
 import codeworld.algo.sort.InsertionSort;
+import codeworld.algo.sort.MergeSort;
+import codeworld.algo.sort.QuickSort;
+import codeworld.algo.sort.RadixSort;
+import codeworld.algo.sort.RandomizedQuickSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.Step;
@@ -43,10 +48,24 @@ public record ArrayView(int[] values, int hole, boolean keyHeld, int key, int ex
             return insertion(t, s, k, last, next, finished);
         }
         boolean queue = PriorityQueue.ID.equals(t.algorithmId());
-        boolean sorts = !queue && !MinMax.ID.equals(t.algorithmId()) && !RandomizedSelect.ID.equals(t.algorithmId());
+        boolean sorts = sorts(t.algorithmId());
         int used = queue && k >= 2 ? Math.min(s.size(), s.register(PriorityQueue.HEAP_SIZE)) : s.size();
         return new ArrayView(s.values(), -1, false, 0, cells[0], cells[1], finished && sorts ? s.size() : 0, used,
                 finished);
+    }
+
+    /**
+     * Whether the run ends with every cell in its final place: only the sorting runs (and the
+     * growth races over them) do. Structure operations and selection never build a sorted
+     * front, whatever their final array looks like.
+     */
+    private static boolean sorts(String algorithmId) {
+        return InsertionSort.ID.equals(algorithmId) || MergeSort.ID.equals(algorithmId)
+                || HeapSort.ID.equals(algorithmId) || QuickSort.ID.equals(algorithmId)
+                || RandomizedQuickSort.ID.equals(algorithmId) || CountingSort.ID.equals(algorithmId)
+                || RadixSort.ID.equals(algorithmId) || BucketSort.ID.equals(algorithmId)
+                || codeworld.growth.GrowthQuestions.STEP_COUNT_RACE.equals(algorithmId)
+                || codeworld.growth.GrowthQuestions.ORDER_CLASS_RACE.equals(algorithmId);
     }
 
     private static ArrayView insertion(Trace t, ArrayState s, int k, Step last, Step next, boolean finished) {

@@ -132,99 +132,115 @@ class CurriculumTest {
         assertThat(t12.generatorTestClass()).isEqualTo("codeworld.learn.SelectGeneratorTest");
         assertThat(t12.executeLevelIds()).containsExactly("T12-L1", "T12-L2", "T12-L3");
         Evidence t13 = r.entry(Topic.T13).evidence();
-        assertThat(r.level(Topic.T13)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T13)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t13.algorithmClass()).isEqualTo("codeworld.algo.set.SortedArraySet");
         assertThat(t13.testClasses()).containsExactlyInAnyOrder("codeworld.algo.set.DynamicSetTest",
+                "codeworld.learn.StructuresBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.StructuresLevelsTest",
                 "codeworld.learn.DynamicSetGeneratorTest");
-        assertThat(t13.levelIds()).isEmpty();
+        assertThat(t13.levelIds()).containsExactly("T13-L1", "T13-L2", "T13-L3");
         assertThat(t13.generatorClass()).isEqualTo("codeworld.learn.DynamicSetGenerator");
         assertThat(t13.generatorTestClass()).isEqualTo("codeworld.learn.DynamicSetGeneratorTest");
-        assertThat(t13.executeLevelIds()).isEmpty();
+        assertThat(t13.executeLevelIds()).containsExactly("T13-L1", "T13-L2", "T13-L3");
         Evidence t14 = r.entry(Topic.T14).evidence();
-        assertThat(r.level(Topic.T14)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T14)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t14.algorithmClass()).isEqualTo("codeworld.algo.stack.ArrayStack");
         assertThat(t14.testClasses()).containsExactlyInAnyOrder(
-                "codeworld.algo.stack.ArrayStackQueueTest",
+                "codeworld.algo.stack.ArrayStackQueueTest", "codeworld.learn.StructuresBuggyModelsTest",
+                "codeworld.content.LevelCatalogTest", "codeworld.content.StructuresLevelsTest",
                 "codeworld.learn.StackQueueGeneratorTest");
-        assertThat(t14.levelIds()).isEmpty();
+        assertThat(t14.levelIds()).containsExactly("T14-L1", "T14-L2", "T14-L3");
         assertThat(t14.generatorClass()).isEqualTo("codeworld.learn.StackQueueGenerator");
         assertThat(t14.generatorTestClass()).isEqualTo(
                 "codeworld.learn.StackQueueGeneratorTest");
-        assertThat(t14.executeLevelIds()).isEmpty();
+        assertThat(t14.executeLevelIds()).containsExactly("T14-L1", "T14-L2", "T14-L3");
         Evidence t15 = r.entry(Topic.T15).evidence();
-        assertThat(r.level(Topic.T15)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T15)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t15.algorithmClass()).isEqualTo("codeworld.algo.list.SentinelList");
-        assertThat(t15.testClasses()).containsExactlyInAnyOrder("codeworld.algo.list.SentinelListTest",
-                "codeworld.learn.ListGeneratorTest");
-        assertThat(t15.levelIds()).isEmpty();
+        assertThat(t15.testClasses()).containsExactlyInAnyOrder(
+                "codeworld.algo.list.SentinelListTest",
+                "codeworld.learn.StructuresBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.StructuresLevelsTest", "codeworld.learn.ListGeneratorTest");
+        assertThat(t15.levelIds()).containsExactly("T15-L1", "T15-L2", "T15-L3");
         assertThat(t15.generatorClass()).isEqualTo("codeworld.learn.ListGenerator");
         assertThat(t15.generatorTestClass()).isEqualTo("codeworld.learn.ListGeneratorTest");
-        assertThat(t15.executeLevelIds()).isEmpty();
+        assertThat(t15.executeLevelIds()).containsExactly("T15-L1", "T15-L2", "T15-L3");
         Evidence t16 = r.entry(Topic.T16).evidence();
-        assertThat(r.level(Topic.T16)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T16)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t16.algorithmClass()).isEqualTo("codeworld.algo.objects.ArrayObjects");
         assertThat(t16.testClasses()).containsExactlyInAnyOrder(
                 "codeworld.algo.objects.ArrayObjectsTest",
-                "codeworld.learn.ObjectGeneratorTest");
-        assertThat(t16.levelIds()).isEmpty();
+                "codeworld.learn.StructuresBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.StructuresLevelsTest", "codeworld.learn.ObjectGeneratorTest");
+        assertThat(t16.levelIds()).containsExactly("T16-L1", "T16-L2", "T16-L3");
         assertThat(t16.generatorClass()).isEqualTo("codeworld.learn.ObjectGenerator");
         assertThat(t16.generatorTestClass()).isEqualTo("codeworld.learn.ObjectGeneratorTest");
-        assertThat(t16.executeLevelIds()).isEmpty();
+        assertThat(t16.executeLevelIds()).containsExactly("T16-L1", "T16-L2", "T16-L3");
         Evidence t17 = r.entry(Topic.T17).evidence();
-        assertThat(r.level(Topic.T17)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T17)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t17.algorithmClass()).isEqualTo("codeworld.algo.tree.LeftChildRightSibling");
         assertThat(t17.testClasses()).containsExactlyInAnyOrder(
                 "codeworld.algo.tree.LeftChildRightSiblingTest",
-                "codeworld.learn.TreeGeneratorTest");
-        assertThat(t17.levelIds()).isEmpty();
+                "codeworld.learn.StructuresBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.StructuresLevelsTest", "codeworld.learn.TreeGeneratorTest");
+        assertThat(t17.levelIds()).containsExactly("T17-L1", "T17-L2", "T17-L3");
         assertThat(t17.generatorClass()).isEqualTo("codeworld.learn.TreeGenerator");
         assertThat(t17.generatorTestClass()).isEqualTo("codeworld.learn.TreeGeneratorTest");
-        assertThat(t17.executeLevelIds()).isEmpty();
+        assertThat(t17.executeLevelIds()).containsExactly("T17-L1", "T17-L2", "T17-L3");
         Evidence t18 = r.entry(Topic.T18).evidence();
-        assertThat(r.level(Topic.T18)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T18)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t18.algorithmClass()).isEqualTo("codeworld.algo.hash.DirectTable");
         assertThat(t18.testClasses()).containsExactlyInAnyOrder("codeworld.algo.hash.DirectTableTest",
-                "codeworld.learn.HashGeneratorTest");
-        assertThat(t18.levelIds()).isEmpty();
+                "codeworld.learn.StructuresBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.StructuresLevelsTest", "codeworld.learn.HashGeneratorTest");
+        assertThat(t18.levelIds()).containsExactly("T18-L1", "T18-L2", "T18-L3");
         assertThat(t18.generatorClass()).isEqualTo("codeworld.learn.HashGenerator");
         assertThat(t18.generatorTestClass()).isEqualTo("codeworld.learn.HashGeneratorTest");
         assertThat(t18.executeLevelIds()).isEmpty();
         Evidence t19 = r.entry(Topic.T19).evidence();
-        assertThat(r.level(Topic.T19)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T19)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t19.algorithmClass()).isEqualTo("codeworld.algo.hash.ChainedTable");
-        assertThat(t19.testClasses()).containsExactlyInAnyOrder("codeworld.algo.hash.ChainedTableTest",
-                "codeworld.learn.HashGeneratorTest");
-        assertThat(t19.levelIds()).isEmpty();
+        assertThat(t19.testClasses()).containsExactlyInAnyOrder(
+                "codeworld.algo.hash.ChainedTableTest",
+                "codeworld.learn.StructuresBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.StructuresLevelsTest", "codeworld.learn.HashGeneratorTest");
+        assertThat(t19.levelIds()).containsExactly("T19-L1", "T19-L2", "T19-L3");
         assertThat(t19.generatorClass()).isEqualTo("codeworld.learn.HashGenerator");
         assertThat(t19.generatorTestClass()).isEqualTo("codeworld.learn.HashGeneratorTest");
-        assertThat(t19.executeLevelIds()).isEmpty();
+        assertThat(t19.executeLevelIds()).containsExactly("T19-L1", "T19-L2", "T19-L3");
         Evidence t20 = r.entry(Topic.T20).evidence();
-        assertThat(r.level(Topic.T20)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T20)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t20.algorithmClass()).isEqualTo("codeworld.algo.hash.DivisionHash");
-        assertThat(t20.testClasses()).containsExactlyInAnyOrder("codeworld.algo.hash.HashFunctionTest",
-                "codeworld.learn.HashGeneratorTest");
-        assertThat(t20.levelIds()).isEmpty();
+        assertThat(t20.testClasses()).containsExactlyInAnyOrder(
+                "codeworld.algo.hash.HashFunctionTest",
+                "codeworld.learn.StructuresBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.StructuresLevelsTest", "codeworld.learn.HashGeneratorTest");
+        assertThat(t20.levelIds()).containsExactly("T20-L1", "T20-L2", "T20-L3");
         assertThat(t20.generatorClass()).isEqualTo("codeworld.learn.HashGenerator");
         assertThat(t20.generatorTestClass()).isEqualTo("codeworld.learn.HashGeneratorTest");
         assertThat(t20.executeLevelIds()).isEmpty();
         Evidence t21 = r.entry(Topic.T21).evidence();
-        assertThat(r.level(Topic.T21)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T21)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t21.algorithmClass()).isEqualTo("codeworld.algo.hash.LinearProbing");
-        assertThat(t21.testClasses()).containsExactlyInAnyOrder("codeworld.algo.hash.OpenAddressingTest",
-                "codeworld.learn.HashGeneratorTest");
-        assertThat(t21.levelIds()).isEmpty();
+        assertThat(t21.testClasses()).containsExactlyInAnyOrder(
+                "codeworld.algo.hash.OpenAddressingTest",
+                "codeworld.learn.StructuresBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.StructuresLevelsTest", "codeworld.learn.HashGeneratorTest");
+        assertThat(t21.levelIds()).containsExactly("T21-L1", "T21-L2", "T21-L3");
         assertThat(t21.generatorClass()).isEqualTo("codeworld.learn.HashGenerator");
         assertThat(t21.generatorTestClass()).isEqualTo("codeworld.learn.HashGeneratorTest");
-        assertThat(t21.executeLevelIds()).isEmpty();
+        assertThat(t21.executeLevelIds()).containsExactly("T21-L1", "T21-L2", "T21-L3");
         Evidence t22 = r.entry(Topic.T22).evidence();
-        assertThat(r.level(Topic.T22)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(r.level(Topic.T22)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(t22.algorithmClass()).isEqualTo("codeworld.algo.hash.DoubleHashing");
-        assertThat(t22.testClasses()).containsExactlyInAnyOrder("codeworld.algo.hash.OpenAddressingTest",
-                "codeworld.learn.HashGeneratorTest");
-        assertThat(t22.levelIds()).isEmpty();
+        assertThat(t22.testClasses()).containsExactlyInAnyOrder(
+                "codeworld.algo.hash.OpenAddressingTest",
+                "codeworld.learn.StructuresBuggyModelsTest", "codeworld.content.LevelCatalogTest",
+                "codeworld.content.StructuresLevelsTest", "codeworld.learn.HashGeneratorTest");
+        assertThat(t22.levelIds()).containsExactly("T22-L1", "T22-L2", "T22-L3");
         assertThat(t22.generatorClass()).isEqualTo("codeworld.learn.HashGenerator");
         assertThat(t22.generatorTestClass()).isEqualTo("codeworld.learn.HashGeneratorTest");
-        assertThat(t22.executeLevelIds()).isEmpty();
+        assertThat(t22.executeLevelIds()).containsExactly("T22-L1", "T22-L2", "T22-L3");
         for (Topic t : Topic.values()) {
             if (t != Topic.T03 && t != Topic.T01 && t != Topic.T02 && t != Topic.T10 && t != Topic.T11
                     && t != Topic.T12 && t != Topic.T13 && t != Topic.T14 && t != Topic.T15
@@ -260,8 +276,8 @@ class CurriculumTest {
         assertThat(md).contains("szintek: T04-L1, T04-L2, T04-L3");
         assertThat(md).contains("szintek: T09-L1, T09-L2, T09-L3");
         assertThat(md).contains("| T10 |").contains("COMPLETE");
-        assertThat(md).contains("| T47 |").contains("- NONE: 25").contains("- ENGINE: 10")
-                .contains("- COMPLETE: 12");
+        assertThat(md).contains("| T47 |").contains("- NONE: 25").contains("- ENGINE: 0")
+                .contains("- COMPLETE: 22");
         Path out = dir.resolve("sub/coverage.md");
         WriteCoverageReport.main(new String[] {out.toString()});
         assertThat(Files.readString(out, StandardCharsets.UTF_8)).isEqualTo(md);

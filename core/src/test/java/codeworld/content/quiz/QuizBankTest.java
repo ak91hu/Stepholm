@@ -5,14 +5,32 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import codeworld.algo.heap.PriorityQueue;
 import codeworld.algo.heap.PriorityQueue.Op;
+import codeworld.algo.hash.ChainedTable;
+import codeworld.algo.hash.DirectTable;
+import codeworld.algo.hash.DivisionHash;
+import codeworld.algo.hash.DoubleHashing;
+import codeworld.algo.hash.LinearProbing;
+import codeworld.algo.hash.MultiplicationHash;
+import codeworld.algo.hash.OpenAddressTable;
+import codeworld.algo.list.SentinelList;
+import codeworld.algo.objects.ArrayObjects;
 import codeworld.algo.select.MinMax;
 import codeworld.algo.select.RandomizedSelect;
+import codeworld.algo.set.Operation;
+import codeworld.algo.set.OperationCard;
+import codeworld.algo.set.SortedArraySet;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
 import codeworld.algo.sort.InsertionSort;
 import codeworld.algo.sort.MergeSort;
 import codeworld.algo.sort.QuickSort;
 import codeworld.algo.sort.RadixSort;
+import codeworld.algo.stack.ArrayQueue;
+import codeworld.algo.stack.ArrayStack;
+import codeworld.algo.stack.QueueCard;
+import codeworld.algo.stack.QueueOperation;
+import codeworld.algo.stack.StackCard;
+import codeworld.algo.stack.StackOperation;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
@@ -21,7 +39,12 @@ import codeworld.algo.trace.SeededInputs;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
+import codeworld.algo.trace.TracedIntArray;
+import codeworld.algo.trace.TraceRecorder;
+import codeworld.algo.tree.LeftChildRightSibling;
+import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
+import codeworld.content.LevelInput;
 import codeworld.content.Narration;
 import codeworld.curriculum.Topic;
 import codeworld.growth.AsymptoticOrder;
@@ -29,6 +52,7 @@ import codeworld.growth.GrowthFunction;
 import codeworld.growth.GrowthRace;
 import codeworld.i18n.Lang;
 import codeworld.i18n.Numerals;
+import codeworld.learn.HashGenerator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
@@ -58,9 +82,9 @@ class QuizBankTest {
 
     @Test
     void threeQuestionsPerTopicInBothLanguages() {
-        assertThat(HU.questions()).hasSize(36);
-        assertThat(EN.questions()).hasSize(36);
-        for (int t = 1; t <= 12; t++) {
+        assertThat(HU.questions()).hasSize(66);
+        assertThat(EN.questions()).hasSize(66);
+        for (int t = 1; t <= 22; t++) {
             Topic topic = Topic.valueOf(String.format("T%02d", t));
             assertThat(HU.count(topic)).as("hu " + topic).isGreaterThanOrEqualTo(3);
             assertThat(EN.count(topic)).as("en " + topic).isGreaterThanOrEqualTo(3);
@@ -86,7 +110,7 @@ class QuizBankTest {
             for (QuizQuestion q : bank.questions()) {
                 Matcher id = ID.matcher(q.id());
                 assertThat(id.matches()).as(q.id()).isTrue();
-                assertThat(Integer.parseInt(id.group(1))).isBetween(1, 12);
+                assertThat(Integer.parseInt(id.group(1))).isBetween(1, 22);
                 assertThat(q.topic()).isEqualTo(Topic.valueOf("T" + id.group(1)));
                 assertThat(q.options()).hasSize(4);
                 assertThat(q.answer().misconception()).isBlank();
@@ -441,6 +465,307 @@ class QuizBankTest {
         checkNumber("T12-Q1", "7", "7");
     }
 
+    @Test
+    void setInsertScanIsMeasured() {
+        int[] input = intsIn(HU.byId("T13-Q1").stem());
+        Trace t = SortedArraySet.run(
+                new SortedArraySet.Scenario(input, List.of(new Operation.Insert(13))), 0);
+        assertThat(t.metrics().compares()).isEqualTo(4);
+        checkNumber("T13-Q1", "4", "4");
+    }
+
+    @Test
+    void setPredecessorIsMeasured() {
+        int[] input = intsIn(HU.byId("T13-Q1").stem());
+        Trace t = SortedArraySet.run(
+                new SortedArraySet.Scenario(input, List.of(new Operation.Predecessor(20))), 0);
+        assertThat(OperationCard.cardsOf(t)).hasSize(1);
+        assertThat(OperationCard.cardsOf(t).get(0).result()).isEqualTo(18);
+        checkNumber("T13-Q2", "18", "18");
+    }
+
+    @Test
+    void setShiftsAreMeasured() {
+        int[] input = intsIn(HU.byId("T13-Q1").stem());
+        Trace t = SortedArraySet.run(
+                new SortedArraySet.Scenario(input, List.of(new Operation.Insert(13))), 0);
+        int copies = 0;
+        for (Step step : t.steps()) {
+            if (step instanceof Step.Copy) {
+                copies++;
+            }
+        }
+        assertThat(copies).isEqualTo(5);
+        checkNumber("T13-Q3", "5", "5");
+    }
+
+    @Test
+    void stackPopIsMeasured() {
+        Trace t = ArrayStack.run(6,
+                new ArrayStack.Scenario(List.of(new StackOperation.Push(4), new StackOperation.Push(1),
+                        new StackOperation.Push(7), new StackOperation.Pop(), new StackOperation.Push(3),
+                        new StackOperation.Pop(), new StackOperation.Pop(),
+                        new StackOperation.StackEmpty())),
+                0);
+        List<Integer> pops = new ArrayList<>();
+        for (StackCard card : StackCard.cardsOf(t)) {
+            if (ArrayStack.POP.equals(card.op())) {
+                pops.add(card.result());
+            }
+        }
+        assertThat(pops).containsExactly(7, 3, 1);
+        checkNumber("T14-Q1", "7", "7");
+    }
+
+    @Test
+    void queueOrderIsMeasured() {
+        Trace t = ArrayQueue.run(6,
+                new ArrayQueue.Scenario(List.of(new QueueOperation.Enqueue(4),
+                        new QueueOperation.Enqueue(1), new QueueOperation.Dequeue(),
+                        new QueueOperation.Enqueue(7), new QueueOperation.Enqueue(2),
+                        new QueueOperation.Dequeue())),
+                0);
+        List<Integer> outs = new ArrayList<>();
+        for (QueueCard card : QueueCard.cardsOf(t)) {
+            if (ArrayQueue.DEQUEUE.equals(card.op())) {
+                outs.add(card.result());
+            }
+        }
+        assertThat(outs).containsExactly(4, 1);
+        checkNumber("T14-Q2", "1", "1");
+    }
+
+    @Test
+    void queueTailWrapsAround() {
+        Trace t = ArrayQueue.run(5,
+                new ArrayQueue.Scenario(List.of(new QueueOperation.Enqueue(3),
+                        new QueueOperation.Enqueue(1), new QueueOperation.Enqueue(7),
+                        new QueueOperation.Enqueue(2), new QueueOperation.Enqueue(9))),
+                0);
+        assertThat(t.finalState().register(ArrayQueue.TAIL)).isZero();
+        checkNumber("T14-Q3", "0", "0");
+    }
+
+    @Test
+    void listDeleteRewiresTwoLinks() {
+        int[] input = intsIn(HU.byId("T15-Q1").stem());
+        Trace t = SentinelList.run(
+                new SentinelList.Scenario(input, List.of(new Operation.Delete(2))), 0);
+        assertThat(writeAtsInDelete(t)).isEqualTo(2);
+        checkNumber("T15-Q1", "2", "2");
+    }
+
+    @Test
+    void listInsertLandsAtHead() {
+        int[] input = intsIn(HU.byId("T15-Q1").stem());
+        Trace t = SentinelList.run(
+                new SentinelList.Scenario(input, List.of(new Operation.Insert(9))), 0);
+        assertThat(SentinelList.orderOf(t.finalState())).startsWith(9);
+        checkNumber("T15-Q2", "9", "9");
+    }
+
+    @Test
+    void listMissingSearchIsNil() {
+        int[] input = intsIn(HU.byId("T15-Q1").stem());
+        Trace t = SentinelList.run(
+                new SentinelList.Scenario(input, List.of(new Operation.Search(100))), 0);
+        assertThat(OperationCard.cardsOf(t)).hasSize(1);
+        assertThat(OperationCard.cardsOf(t).get(0).isNil()).isTrue();
+        checkToken(HU, "T15-Q3", "NIL");
+        checkToken(EN, "T15-Q3", "NIL");
+    }
+
+    @Test
+    void objectsReallocReusesCell() {
+        Trace t = ArrayObjects.run(new ArrayObjects.Scenario(8, ArrayObjects.Layout.MULTI,
+                new int[] {5, 2, 8}, new int[] {1, 7},
+                List.of(new ArrayObjects.Op.Free(2), new ArrayObjects.Op.Alloc(1, 4))), 0);
+        assertThat(t.finalState().register(ArrayObjects.L1)).isEqualTo(2);
+        checkNumber("T16-Q1", "2", "2");
+    }
+
+    @Test
+    void objectsFreeHeadIsMeasured() {
+        Trace t = ArrayObjects.run(new ArrayObjects.Scenario(8, ArrayObjects.Layout.MULTI,
+                new int[] {5, 2, 8}, new int[] {1, 7},
+                List.of(new ArrayObjects.Op.Search(5), new ArrayObjects.Op.Free(2),
+                        new ArrayObjects.Op.Alloc(1, 4), new ArrayObjects.Op.Search(4),
+                        new ArrayObjects.Op.Free(8), new ArrayObjects.Op.Alloc(2, 6))),
+                0);
+        assertThat(t.finalState().register(ArrayObjects.FREE)).isEqualTo(6);
+        checkNumber("T16-Q2", "6", "6");
+    }
+
+    @Test
+    void objectsSingleCellIsMeasured() {
+        Trace t = ArrayObjects.run(new ArrayObjects.Scenario(9, ArrayObjects.Layout.SINGLE,
+                new int[] {1, 2, 3}, new int[] {4, 5}, List.of(new ArrayObjects.Op.Search(3))), 0);
+        assertThat(t.finalState().value(ArrayObjects.WORDS * 3)).isEqualTo(3);
+        checkNumber("T16-Q3", "9", "9");
+    }
+
+    @Test
+    void treeFirstChildIsMeasured() {
+        Level level = LevelCatalog.byId("T17-L1");
+        LevelInput.TreeOps ops = (LevelInput.TreeOps) level.levelInput();
+        Trace t = level.trace();
+        assertThat(LeftChildRightSibling.encodingOk(t.finalState(), ops.scenario())).isTrue();
+        assertThat(t.finalState().array(LeftChildRightSibling.LEFT)[2]).isEqualTo(4);
+        checkToken(HU, "T17-Q1", "negyedik");
+        checkToken(EN, "T17-Q1", "fourth");
+    }
+
+    @Test
+    void treeRootHasNoSibling() {
+        Trace t = LevelCatalog.byId("T17-L1").trace();
+        assertThat(t.finalState().array(LeftChildRightSibling.RIGHT)[1])
+                .isEqualTo(LeftChildRightSibling.NIL);
+        checkToken(HU, "T17-Q2", "NIL");
+        checkToken(EN, "T17-Q2", "NIL");
+    }
+
+    @Test
+    void treeLeafHasNoChild() {
+        Trace t = LevelCatalog.byId("T17-L1").trace();
+        assertThat(t.finalState().array(LeftChildRightSibling.LEFT)[4])
+                .isEqualTo(LeftChildRightSibling.NIL);
+        checkToken(HU, "T17-Q3", "NIL");
+        checkToken(EN, "T17-Q3", "NIL");
+    }
+
+    @Test
+    void directWasteIsFlagged() {
+        assertThat(DirectTable.isWasteful(3, 64)).isTrue();
+        Level level = LevelCatalog.byId("T18-L1");
+        assertThat(level.trace().steps())
+                .contains(new Step.Note(DirectTable.WASTE_NOTE, 3, 64));
+        checkToken(HU, "T18-Q1", "kevés kulcs");
+        checkToken(EN, "T18-Q1", "few keys");
+    }
+
+    @Test
+    void directSearchMissIsNil() {
+        Trace t = DirectTable.run(new DirectTable.Scenario(8, new int[] {0, 1, 2, 3, 4, 5, 6},
+                List.of(new Operation.Search(7))), 0);
+        List<OperationCard> cards = OperationCard.cardsOf(t);
+        assertThat(cards.get(0).isNil()).isTrue();
+        checkToken(HU, "T18-Q2", "NIL");
+        checkToken(EN, "T18-Q2", "NIL");
+    }
+
+    @Test
+    void directSlotIsMeasured() {
+        Trace t = DirectTable.run(new DirectTable.Scenario(8, new int[] {0, 1, 2, 3, 4, 5, 6},
+                List.of(new Operation.Insert(7))), 0);
+        assertThat(insertDecision(t)).isEqualTo(7);
+        checkNumber("T18-Q3", "7", "7");
+    }
+
+    @Test
+    void chainLengthIsMeasured() {
+        Level level = LevelCatalog.byId("T19-L1");
+        LevelInput.ChainedOps ops = (LevelInput.ChainedOps) level.levelInput();
+        Trace t = level.trace();
+        assertThat(HashGenerator.cases(ops.scenario(), t)).contains(HashGenerator.Case.LONG_CHAIN);
+        assertThat(chainLength(t.finalState(), 1)).isEqualTo(4);
+        checkNumber("T19-Q1", "1", "1");
+    }
+
+    @Test
+    void chainInsertBucketIsMeasured() {
+        Trace t = ChainedTable.run(new ChainedTable.Scenario(7, new int[] {0, 1, 2},
+                List.of(new Operation.Insert(7))), 0);
+        assertThat(insertDecision(t)).isZero();
+        checkNumber("T19-Q2", "0", "0");
+    }
+
+    @Test
+    void chainDeleteThenMiss() {
+        Trace t = ChainedTable.run(new ChainedTable.Scenario(7, new int[] {1, 8, 15, 22, 3, 9},
+                List.of(new Operation.Delete(8), new Operation.Search(8))), 0);
+        List<OperationCard> cards = OperationCard.cardsOf(t);
+        assertThat(cards.get(cards.size() - 1).isNil()).isTrue();
+        checkToken(HU, "T19-Q3", "NIL");
+        checkToken(EN, "T19-Q3", "NIL");
+    }
+
+    @Test
+    void divisionIsMeasured() {
+        assertThat(DivisionHash.hash(10, 8)).isEqualTo(2);
+        assertThat(DivisionHash.demo(10, 8, 0).steps())
+                .contains(new Step.Note(DivisionHash.NOTE, 10, 8, 2));
+        checkNumber("T20-Q1", "2", "2");
+    }
+
+    @Test
+    void divisionTrapIsFlagged() {
+        assertThat(DivisionHash.isTrap(8)).isTrue();
+        assertThat(LevelCatalog.byId("T20-L1").trace().steps())
+                .contains(new Step.Note(DivisionHash.TRAP_NOTE, 10, 8));
+        checkToken(HU, "T20-Q2", "csapda");
+        checkToken(EN, "T20-Q2", "trap");
+    }
+
+    @Test
+    void multiplicationIsMeasured() {
+        assertThat(MultiplicationHash.hash(123, 77, 8, 3)).isEqualTo(7);
+        assertThat(MultiplicationHash.demo(123, 77, 8, 3, 0).steps()).contains(
+                new Step.Note(MultiplicationHash.NOTE, 123, 77, 8, 3, 255, 7));
+        checkNumber("T20-Q3", "7", "7");
+    }
+
+    @Test
+    void linearLandingIsMeasured() {
+        assertThat(insertDecision(LevelCatalog.byId("T21-L1").trace())).isEqualTo(1);
+        checkNumber("T21-Q1", "1", "1");
+    }
+
+    @Test
+    void linearSearchStopsAtEmpty() {
+        Trace t = LinearProbing.run(new LinearProbing.Scenario(11, new int[] {10, 21, 5, 6, 7},
+                List.of(new Operation.Search(4))), 0);
+        assertThat(probeNotesInSearch(t)).isEqualTo(1);
+        checkNumber("T21-Q2", "1", "1");
+    }
+
+    @Test
+    void linearFirstProbeIsMeasured() {
+        int[] empty = new int[11];
+        Arrays.fill(empty, OpenAddressTable.EMPTY);
+        LinearProbing table = new LinearProbing(new TracedIntArray(empty, new TraceRecorder()),
+                new TraceRecorder());
+        assertThat(table.probeSequence(21).get(0)).isEqualTo(10);
+        checkNumber("T21-Q3", "10", "10");
+    }
+
+    @Test
+    void doubleLandingIsMeasured() {
+        assertThat(insertDecision(LevelCatalog.byId("T22-L1").trace())).isEqualTo(5);
+        checkNumber("T22-Q1", "5", "5");
+    }
+
+    @Test
+    void doubleSecondHashIsMeasured() {
+        int[] empty = new int[7];
+        Arrays.fill(empty, OpenAddressTable.EMPTY);
+        DoubleHashing table =
+                new DoubleHashing(new TracedIntArray(empty, new TraceRecorder()), new TraceRecorder());
+        assertThat(table.secondHash(20)).isEqualTo(3);
+        checkNumber("T22-Q2", "3", "3");
+    }
+
+    @Test
+    void doubleRunCoversTable() {
+        int[] empty = new int[13];
+        Arrays.fill(empty, OpenAddressTable.EMPTY);
+        DoubleHashing table =
+                new DoubleHashing(new TracedIntArray(empty, new TraceRecorder()), new TraceRecorder());
+        java.util.Set<Integer> seen = new java.util.HashSet<>(table.probeSequence(38));
+        assertThat(seen).hasSize(13);
+        assertThat(table.coprime(table.secondHash(38))).isTrue();
+        checkNumber("T22-Q3", "7", "7");
+    }
+
     // Language gates -------------------------------------------------------------
 
     @Test
@@ -577,6 +902,73 @@ class QuizBankTest {
             values[i] = Integer.parseInt(parts[i].trim());
         }
         return values;
+    }
+
+    /** Landing slot of the single framed insert of a hash-table trace. */
+    private static int insertDecision(Trace t) {
+        List<Integer> answers = new ArrayList<>();
+        for (DecisionPoint d : t.decisions()) {
+            if (d.kind() == DecisionKind.INSERT_POSITION) {
+                answers.add(d.correctAnswer());
+            }
+        }
+        assertThat(answers).hasSize(1);
+        return answers.get(0);
+    }
+
+    /** Length of one bucket chain in a replayed chained-table state. */
+    private static int chainLength(ArrayState state, int bucket) {
+        int len = 0;
+        int node = state.value(bucket);
+        int[] keys = state.array(ChainedTable.KEYS);
+        int[] next = state.array(ChainedTable.NEXT);
+        java.util.Set<Integer> visited = new java.util.HashSet<>();
+        while (node != ChainedTable.NIL) {
+            if (!visited.add(node)) {
+                throw new IllegalStateException("cycle in chain " + bucket);
+            }
+            len++;
+            node = next[node];
+            if (len > keys.length + 1) {
+                throw new IllegalStateException("chain overruns node room");
+            }
+        }
+        return len;
+    }
+
+    /** WriteAt steps inside the DELETE frame of a sentinel-list trace. */
+    private static int writeAtsInDelete(Trace t) {
+        int depth = 0;
+        int writes = 0;
+        for (Step step : t.steps()) {
+            if (step instanceof Step.Call c && codeworld.algo.set.DynamicSet.DELETE.equals(c.proc())) {
+                depth++;
+            } else if (step instanceof Step.Return r
+                    && codeworld.algo.set.DynamicSet.DELETE.equals(r.proc())) {
+                depth--;
+            } else if (depth > 0 && step instanceof Step.WriteAt) {
+                writes++;
+            }
+        }
+        return writes;
+    }
+
+    /** Probe notes inside the SEARCH frame of an open-addressing trace. */
+    private static int probeNotesInSearch(Trace t) {
+        int depth = 0;
+        int probes = 0;
+        for (Step step : t.steps()) {
+            if (step instanceof Step.Call c && codeworld.algo.set.DynamicSet.SEARCH.equals(c.proc())) {
+                depth++;
+            } else if (step instanceof Step.Return r
+                    && codeworld.algo.set.DynamicSet.SEARCH.equals(r.proc())) {
+                depth--;
+            } else if (depth > 0 && step instanceof Step.Note n
+                    && codeworld.algo.hash.OpenAddressTable.PROBE_NOTE.equals(n.messageKey())) {
+                probes++;
+            }
+        }
+        return probes;
     }
 
     private static ArrayState stateBeforeFirstCopy(Trace t) {

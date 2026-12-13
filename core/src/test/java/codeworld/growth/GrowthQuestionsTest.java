@@ -154,7 +154,7 @@ class GrowthQuestionsTest {
                 .containsExactly("T01-L1", "T01-L2", "T01-L3");
         assertThat(LevelCatalog.forTopic(Topic.T02)).extracting(Level::id)
                 .containsExactly("T02-L1", "T02-L2", "T02-L3");
-        assertThat(LevelCatalog.all()).hasSize(36);
+        assertThat(LevelCatalog.all()).hasSize(66);
         assertThat(LevelCatalog.byId("T01-L1").topic()).isEqualTo(Topic.T01);
         assertThat(LevelCatalog.byId("T02-L3").topic()).isEqualTo(Topic.T02);
         assertThat(LevelCatalog.byId("T01-L1").modes()).containsExactly(Mode.WATCH);
@@ -195,6 +195,9 @@ class GrowthQuestionsTest {
                 int[] sorted = level.input().clone();
                 Arrays.sort(sorted);
                 assertThat(level.trace().finalValues()).containsExactlyInAnyOrder(sorted);
+            } else if (level.topic().ordinal() >= Topic.T13.ordinal()) {
+                assertThat(level.trace().size()).isPositive();
+                assertThat(level.trace().finalState()).isNotNull();
             } else {
                 int[] sorted = level.input().clone();
                 Arrays.sort(sorted);

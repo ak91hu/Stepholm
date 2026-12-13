@@ -252,6 +252,146 @@
       "explain": "Egy összeg növekedését a leggyorsabban növő tagja adja. A többi tag nagy n-re elhanyagolható mellette.",
       "author": "content-author",
       "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.SET_APPEND",
+      "title": "Mindig a végére szúr be",
+      "explain": "A beszúrás helyét a KERES adja meg (a(z) {line}. sor): a kulcs addig halad, amíg nagyobb elemet talál. Ha mindig a végére teszed, a sorrend felborul.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.SET_PREPEND",
+      "title": "Mindig az elejére szúr be",
+      "explain": "A beszúrás helyét a KERES adja meg (a(z) {line}. sor): ami kisebb, az elé nem kell tolni. Ha mindig az elejére teszed, a sorrend felborul.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.STACK_OVERWRITE",
+      "title": "A tető nem lép tovább",
+      "explain": "Amikor beteszel egy elemet, a(z) {line}. sor a tetőt egy hellyel feljebb viszi. Ha a tető marad, a következő elem az előző helyére kerül.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.STACK_CLEAR_ON_POP",
+      "title": "A verem kivétele kinullázza a cellát",
+      "explain": "Kivételkor a(z) {line}. sor visszaadja a felső elemet, és a tető lép lejjebb. A cellát nem kell kinullázni: a tető alatti rész már nem tartozik a veremhez.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.QUEUE_OVERWRITE",
+      "title": "A farok nem lép tovább",
+      "explain": "Sorba tételkor a(z) {line}. sor a farkat egy hellyel tovább viszi. Ha a farok marad, a következő elem az előző helyére kerül.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.QUEUE_CLEAR_ON_DEQUEUE",
+      "title": "A sor kivétele kinullázza a cellát",
+      "explain": "Kivételkor a(z) {line}. sor visszaadja az első elemet, és a fej lép tovább. A cellát nem kell kinullázni: a fejen túli rész már nem tartozik a sorhoz.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.LIST_REVERSED_RELINK",
+      "title": "Fordított sorrendben köt át",
+      "explain": "Törléskor a(z) {line}. sor köti át az elődöt, és csak utána a(z) {line2}. sor az utódot. Fordítva az átkötés pillanatnyilag szakad: az utód elérhetetlenné válik.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.LIST_INSERT_TAIL",
+      "title": "A végére szúr be",
+      "explain": "Beszúráskor az új elem az őrszem mögé, a fej elé kerül (a(z) {line}. sor). Ha a végére fűzöd, a lista fordított sorrendben épül.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.OBJECT_ALLOC_TAIL",
+      "title": "A szabad lista végéről foglal",
+      "explain": "Foglaláskor a(z) {line}. sor a szabad lista fejét veszi el. A szabad lista verem: ha a végéről veszel el, a sorrend felborul.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.OBJECT_FREE_APPEND",
+      "title": "A szabad lista végére teszi",
+      "explain": "Felszabadításkor a(z) {line}. sor a cellát a szabad lista fejére teszi. Ha a végére fűzöd, a lista már nem veremként működik.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.LCRS_SWAPPED",
+      "title": "Felcseréli a két mutatót",
+      "explain": "Átíráskor a(z) {line}. sorba az első gyerek, a(z) {line2}. sorba a testvér kerül. Ha felcseréled őket, a bejárás más sorrendet ad.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.LCRS_REVERSED",
+      "title": "Fordítva kódolja a gyerekeket",
+      "explain": "Átíráskor a(z) {line}. sor őrzi meg a gyerekek sorrendjét: az első gyerek marad az első. Ha fordítva fűzöd fel őket, a bejárás sorrendje megfordul.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.DIRECT_SHIFTED",
+      "title": "Eggyel odébb teszi",
+      "explain": "Közvetlen címzésnél a kulcs a saját rekeszébe kerül (a(z) {line}. sor): a rekesz sorszáma maga a kulcs. Ha eggyel odébb teszed, a keresés nem találja meg.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.DIRECT_PROBE",
+      "title": "Ütközésnél továbbmegy",
+      "explain": "Közvetlen címzésnél nincs kipróbálás (a(z) {line}. sor): a foglalt rekesz ismételt kulcsot jelent, nem ütközést. Ha továbbmész, duplán tárolod a kulcsot.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.CHAIN_SHIFTED",
+      "title": "A szomszéd láncba fűzi",
+      "explain": "Beszúráskor a(z) {line}. sor a maradék szerinti rekesz láncának fejére fűz. Ha a szomszéd rekeszbe teszed, a keresés rossz láncban jár.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.CHAIN_TAIL",
+      "title": "A lánc végére fűzi",
+      "explain": "Beszúráskor a(z) {line}. sor az új csomópontot a lánc fejére fűzi: a lánc elöl nő. Ha a végére teszed, a legfrissebb elem kerül leghátra.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.LINEAR_OVERSHOOT",
+      "title": "Túllő az első üres rekeszen",
+      "explain": "Beszúráskor a(z) {line}. sor az első üres rekeszbe teszi a kulcsot: a keresés is az első üresnél áll meg. Ha továbbmész, a kulcs nem a keresés helyén lesz.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.QUADRATIC_LINEAR",
+      "title": "Négyzetes helyett lineárisan lép",
+      "explain": "Négyzetes kipróbálásnál a(z) {line}. sor négyzetesen növeli a lépést. Lineáris léptekkel más rekeszekbe jutsz, és a csomósodás is visszatér.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.DOUBLE_LINEAR_STEP",
+      "title": "Egyesével lépked",
+      "explain": "Dupla hasításnál a(z) {line}. sor a második hasítófüggvény lépteivel halad. Ha mindig egyet lépsz, az egyik próbasorozatot járod be újra.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.DOUBLE_DOUBLE_STEP",
+      "title": "Kétszeres lépésközzel halad",
+      "explain": "Dupla hasításnál a(z) {line}. sor pontosan a második hasítófüggvény értékével lép. Kétszeres lépéssel más rekeszeket érintesz, és a sorozat nem fedi le a táblát.",
+      "author": "content-author",
+      "reviewer": "függőben"
     }
   ]
 }

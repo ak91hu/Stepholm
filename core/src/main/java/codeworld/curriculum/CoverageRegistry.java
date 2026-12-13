@@ -88,76 +88,36 @@ public final class CoverageRegistry {
                 List.of("T12-L1", "T12-L2", "T12-L3"),
                 "codeworld.learn.SelectGenerator", "codeworld.learn.SelectGeneratorTest",
                 List.of("T12-L1", "T12-L2", "T12-L3"))));
-        map.put(Topic.T13, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.set.SortedArraySet",
-                List.of("codeworld.algo.set.DynamicSetTest",
-                        "codeworld.learn.DynamicSetGeneratorTest"),
-                List.of(),
-                "codeworld.learn.DynamicSetGenerator", "codeworld.learn.DynamicSetGeneratorTest",
-                List.of())));
-        map.put(Topic.T14, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.stack.ArrayStack",
-                List.of("codeworld.algo.stack.ArrayStackQueueTest",
-                        "codeworld.learn.StackQueueGeneratorTest"),
-                List.of(),
-                "codeworld.learn.StackQueueGenerator", "codeworld.learn.StackQueueGeneratorTest",
-                List.of())));
-        map.put(Topic.T15, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.list.SentinelList",
-                List.of("codeworld.algo.list.SentinelListTest",
-                        "codeworld.learn.ListGeneratorTest"),
-                List.of(),
-                "codeworld.learn.ListGenerator", "codeworld.learn.ListGeneratorTest",
-                List.of())));
-        map.put(Topic.T16, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.objects.ArrayObjects",
-                List.of("codeworld.algo.objects.ArrayObjectsTest",
-                        "codeworld.learn.ObjectGeneratorTest"),
-                List.of(),
-                "codeworld.learn.ObjectGenerator", "codeworld.learn.ObjectGeneratorTest",
-                List.of())));
-        map.put(Topic.T17, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.tree.LeftChildRightSibling",
-                List.of("codeworld.algo.tree.LeftChildRightSiblingTest",
-                        "codeworld.learn.TreeGeneratorTest"),
-                List.of(),
-                "codeworld.learn.TreeGenerator", "codeworld.learn.TreeGeneratorTest",
-                List.of())));
-        map.put(Topic.T18, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.hash.DirectTable",
-                List.of("codeworld.algo.hash.DirectTableTest",
-                        "codeworld.learn.HashGeneratorTest"),
-                List.of(),
-                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
-                List.of())));
-        map.put(Topic.T19, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.hash.ChainedTable",
-                List.of("codeworld.algo.hash.ChainedTableTest",
-                        "codeworld.learn.HashGeneratorTest"),
-                List.of(),
-                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
-                List.of())));
-        map.put(Topic.T20, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.hash.DivisionHash",
-                List.of("codeworld.algo.hash.HashFunctionTest",
-                        "codeworld.learn.HashGeneratorTest"),
-                List.of(),
-                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
-                List.of())));
-        map.put(Topic.T21, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.hash.LinearProbing",
-                List.of("codeworld.algo.hash.OpenAddressingTest",
-                        "codeworld.learn.HashGeneratorTest"),
-                List.of(),
-                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
-                List.of())));
-        map.put(Topic.T22, new Entry(CoverageLevel.ENGINE, new Evidence(
-                "codeworld.algo.hash.DoubleHashing",
-                List.of("codeworld.algo.hash.OpenAddressingTest",
-                        "codeworld.learn.HashGeneratorTest"),
-                List.of(),
-                "codeworld.learn.HashGenerator", "codeworld.learn.HashGeneratorTest",
-                List.of())));
+        map.put(Topic.T13, complete("codeworld.algo.set.SortedArraySet",
+                "codeworld.algo.set.DynamicSetTest", "T13", "codeworld.learn.DynamicSetGenerator",
+                "codeworld.learn.DynamicSetGeneratorTest"));
+        map.put(Topic.T14, complete("codeworld.algo.stack.ArrayStack",
+                "codeworld.algo.stack.ArrayStackQueueTest", "T14",
+                "codeworld.learn.StackQueueGenerator", "codeworld.learn.StackQueueGeneratorTest"));
+        map.put(Topic.T15, complete("codeworld.algo.list.SentinelList",
+                "codeworld.algo.list.SentinelListTest", "T15", "codeworld.learn.ListGenerator",
+                "codeworld.learn.ListGeneratorTest"));
+        map.put(Topic.T16, complete("codeworld.algo.objects.ArrayObjects",
+                "codeworld.algo.objects.ArrayObjectsTest", "T16", "codeworld.learn.ObjectGenerator",
+                "codeworld.learn.ObjectGeneratorTest"));
+        map.put(Topic.T17, complete("codeworld.algo.tree.LeftChildRightSibling",
+                "codeworld.algo.tree.LeftChildRightSiblingTest", "T17",
+                "codeworld.learn.TreeGenerator", "codeworld.learn.TreeGeneratorTest"));
+        map.put(Topic.T18, noExecute("codeworld.algo.hash.DirectTable",
+                "codeworld.algo.hash.DirectTableTest", "T18", "codeworld.learn.HashGenerator",
+                "codeworld.learn.HashGeneratorTest"));
+        map.put(Topic.T19, complete("codeworld.algo.hash.ChainedTable",
+                "codeworld.algo.hash.ChainedTableTest", "T19", "codeworld.learn.HashGenerator",
+                "codeworld.learn.HashGeneratorTest"));
+        map.put(Topic.T20, noExecute("codeworld.algo.hash.DivisionHash",
+                "codeworld.algo.hash.HashFunctionTest", "T20", "codeworld.learn.HashGenerator",
+                "codeworld.learn.HashGeneratorTest"));
+        map.put(Topic.T21, complete("codeworld.algo.hash.LinearProbing",
+                "codeworld.algo.hash.OpenAddressingTest", "T21", "codeworld.learn.HashGenerator",
+                "codeworld.learn.HashGeneratorTest"));
+        map.put(Topic.T22, complete("codeworld.algo.hash.DoubleHashing",
+                "codeworld.algo.hash.OpenAddressingTest", "T22", "codeworld.learn.HashGenerator",
+                "codeworld.learn.HashGeneratorTest"));
         return new CoverageRegistry(map);
     }
 
@@ -171,6 +131,38 @@ public final class CoverageRegistry {
                 "codeworld.learn." + generator + "Generator",
                 "codeworld.learn." + generator + "GeneratorTest",
                 List.of(topic + "-L1", topic + "-L2", topic + "-L3")));
+    }
+
+    /**
+     * COMPLETE entry of a warehouse/post-office topic (story S4-09): the engine test, the
+     * structure buggy models and the level tests, the generator with its 10k-seed test class,
+     * and the EXECUTE levels of the catalog.
+     */
+    private static Entry complete(String algorithmClass, String algoTest, String topic,
+            String generatorClass, String generatorTestClass) {
+        return new Entry(CoverageLevel.COMPLETE, new Evidence(algorithmClass,
+                List.of(algoTest, "codeworld.learn.StructuresBuggyModelsTest",
+                        "codeworld.content.LevelCatalogTest", "codeworld.content.StructuresLevelsTest",
+                        generatorTestClass),
+                List.of(topic + "-L1", topic + "-L2", topic + "-L3"),
+                generatorClass, generatorTestClass,
+                List.of(topic + "-L1", topic + "-L2", topic + "-L3")));
+    }
+
+    /**
+     * COMPLETE entry of a topic with no executable algorithm (T01/T02 pattern, decision
+     * 0027/7; T18/T20 in story S4-09): the evidence carries empty EXECUTE levels and the
+     * catalog offers WATCH and PREDICT only, which the gate checks on both sides.
+     */
+    private static Entry noExecute(String algorithmClass, String algoTest, String topic,
+            String generatorClass, String generatorTestClass) {
+        return new Entry(CoverageLevel.COMPLETE, new Evidence(algorithmClass,
+                List.of(algoTest, "codeworld.learn.StructuresBuggyModelsTest",
+                        "codeworld.content.LevelCatalogTest", "codeworld.content.StructuresLevelsTest",
+                        generatorTestClass),
+                List.of(topic + "-L1", topic + "-L2", topic + "-L3"),
+                generatorClass, generatorTestClass,
+                List.of()));
     }
 
     /** PLAYABLE entry of a sorting topic: engine tests plus the level and Predict/Execute tests. */

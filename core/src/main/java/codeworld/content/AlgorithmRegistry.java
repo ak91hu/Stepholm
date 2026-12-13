@@ -1,8 +1,21 @@
 package codeworld.content;
 
+import codeworld.algo.hash.ChainedTable;
+import codeworld.algo.hash.DirectTable;
+import codeworld.algo.hash.DivisionHash;
+import codeworld.algo.hash.DoubleHashing;
+import codeworld.algo.hash.LinearProbing;
+import codeworld.algo.hash.MultiplicationHash;
+import codeworld.algo.hash.QuadraticProbing;
 import codeworld.algo.heap.PriorityQueue;
+import codeworld.algo.list.SentinelList;
+import codeworld.algo.objects.ArrayObjects;
 import codeworld.algo.select.MinMax;
 import codeworld.algo.select.RandomizedSelect;
+import codeworld.algo.set.SortedArraySet;
+import codeworld.algo.stack.ArrayQueue;
+import codeworld.algo.stack.ArrayStack;
+import codeworld.algo.tree.LeftChildRightSibling;
 import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
@@ -13,11 +26,17 @@ import codeworld.algo.sort.RadixSort;
 import codeworld.algo.sort.RandomizedQuickSort;
 import codeworld.algo.trace.Trace;
 import codeworld.growth.GrowthQuestions;
+import codeworld.learn.HashBuggyModels;
+import codeworld.learn.ListBuggyModels;
 import codeworld.learn.MinMaxBuggyModels;
+import codeworld.learn.ObjectBuggyModels;
 import codeworld.learn.PriorityQueueBuggyModels;
 import codeworld.learn.SelectBuggyModels;
 import codeworld.learn.SelectGenerator;
+import codeworld.learn.SetBuggyModels;
 import codeworld.learn.SortingBuggyModels;
+import codeworld.learn.StackQueueBuggyModels;
+import codeworld.learn.TreeBuggyModels;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,7 +62,9 @@ public final class AlgorithmRegistry {
             PlayableAlgorithm.ofArray(new BucketSort(), LevelInput.Fractions.class,
                     QuestionSelector.decoyBacked(SortingBuggyModels.forTopic("T09"))),
             priorityQueue(), minMax(), randomizedSelect(),
-            stepCountRace(), orderClassRace()));
+            stepCountRace(), orderClassRace(), dynamicSet(), arrayStack(), arrayQueue(), sentinelList(),
+            arrayObjects(), lcrs(), directTable(), chainedTable(), divisionHash(), multiplicationHash(),
+            linearProbing(), quadraticProbing(), doubleHashing()));
 
     private final Map<String, PlayableAlgorithm> byId;
 
@@ -103,6 +124,119 @@ public final class AlgorithmRegistry {
         }, QuestionSelector.decoyBacked(SelectBuggyModels.all(),
                 (input, trace) -> new SelectGenerator.Input(((LevelInput.SelectQuery) input).values(),
                         ((LevelInput.SelectQuery) input).rank(), trace.seed())));
+    }
+
+    /** Dynamic-set runner (T13): the keys and the operations come from the level input. */
+    private static PlayableAlgorithm dynamicSet() {
+        return new PlayableAlgorithm(SortedArraySet.ID, LevelInput.DynamicSetOps.class, (input, seed) ->
+                SortedArraySet.run(((LevelInput.DynamicSetOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(SetBuggyModels.all(),
+                        (input, trace) -> ((LevelInput.DynamicSetOps) input).scenario()));
+    }
+
+    /** Stack runner (T14): the vessel capacity and the operations come from the level input. */
+    private static PlayableAlgorithm arrayStack() {
+        return new PlayableAlgorithm(ArrayStack.ID, LevelInput.StackOps.class, (input, seed) -> {
+            LevelInput.StackOps ops = (LevelInput.StackOps) input;
+            return ArrayStack.run(ops.capacity(), new ArrayStack.Scenario(ops.ops()), seed);
+        }, QuestionSelector.decoyBacked(StackQueueBuggyModels.all(), (input, trace) -> {
+            LevelInput.StackOps ops = (LevelInput.StackOps) input;
+            return new StackQueueBuggyModels.StackInput(ops.capacity(), ops.ops());
+        }));
+    }
+
+    /** Queue runner (T14): the vessel capacity and the operations come from the level input. */
+    private static PlayableAlgorithm arrayQueue() {
+        return new PlayableAlgorithm(ArrayQueue.ID, LevelInput.QueueOps.class, (input, seed) -> {
+            LevelInput.QueueOps ops = (LevelInput.QueueOps) input;
+            return ArrayQueue.run(ops.capacity(), new ArrayQueue.Scenario(ops.ops()), seed);
+        }, QuestionSelector.decoyBacked(StackQueueBuggyModels.all(), (input, trace) -> {
+            LevelInput.QueueOps ops = (LevelInput.QueueOps) input;
+            return new StackQueueBuggyModels.QueueInput(ops.capacity(), ops.ops());
+        }));
+    }
+
+    /** Sentinel-list runner (T15): the keys and the operations come from the level input. */
+    private static PlayableAlgorithm sentinelList() {
+        return new PlayableAlgorithm(SentinelList.ID, LevelInput.ListOps.class, (input, seed) ->
+                SentinelList.run(((LevelInput.ListOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(ListBuggyModels.all(),
+                        (input, trace) -> ((LevelInput.ListOps) input).scenario()));
+    }
+
+    /** Array-objects runner (T16): the pool and the store operations come from the level input. */
+    private static PlayableAlgorithm arrayObjects() {
+        return new PlayableAlgorithm(ArrayObjects.ID, LevelInput.ObjectOps.class, (input, seed) ->
+                ArrayObjects.run(((LevelInput.ObjectOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(ObjectBuggyModels.all(),
+                        (input, trace) -> ((LevelInput.ObjectOps) input).scenario()));
+    }
+
+    /** Rooted-tree runner (T17): the node keys and the child lists come from the level input. */
+    private static PlayableAlgorithm lcrs() {
+        return new PlayableAlgorithm(LeftChildRightSibling.ID, LevelInput.TreeOps.class,
+                (input, seed) ->
+                        LeftChildRightSibling.run(((LevelInput.TreeOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(TreeBuggyModels.all(),
+                        (input, trace) -> ((LevelInput.TreeOps) input).scenario()));
+    }
+
+    /** Direct-table runner (T18): the universe, the keys and the operations come from the input. */
+    private static PlayableAlgorithm directTable() {
+        return new PlayableAlgorithm(DirectTable.ID, LevelInput.DirectOps.class, (input, seed) ->
+                DirectTable.run(((LevelInput.DirectOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(HashBuggyModels.forTopic("T18"),
+                        (input, trace) -> ((LevelInput.DirectOps) input).scenario()));
+    }
+
+    /** Chained-table runner (T19): the slot count, the keys and the operations come from the input. */
+    private static PlayableAlgorithm chainedTable() {
+        return new PlayableAlgorithm(ChainedTable.ID, LevelInput.ChainedOps.class, (input, seed) ->
+                ChainedTable.run(((LevelInput.ChainedOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(HashBuggyModels.forTopic("T19"),
+                        (input, trace) -> ((LevelInput.ChainedOps) input).scenario()));
+    }
+
+    /** Division-method runner (T20): one residue computation from the level input. */
+    private static PlayableAlgorithm divisionHash() {
+        return new PlayableAlgorithm(DivisionHash.ID, LevelInput.HashQueryOps.class, (input, seed) -> {
+            LevelInput.HashQueryOps query = (LevelInput.HashQueryOps) input;
+            return DivisionHash.demo(query.key(), query.m(), seed);
+        }, QuestionSelector.all());
+    }
+
+    /** Multiplication-method runner (T20): one residue computation from the level input. */
+    private static PlayableAlgorithm multiplicationHash() {
+        return new PlayableAlgorithm(MultiplicationHash.ID, LevelInput.HashQueryOps.class,
+                (input, seed) -> {
+                    LevelInput.HashQueryOps query = (LevelInput.HashQueryOps) input;
+                    return MultiplicationHash.demo(query.key(), query.s(), query.w(), query.p(), seed);
+                }, QuestionSelector.all());
+    }
+
+    /** Linear-probing runner (T21): the slot count, the keys and the operations come from the input. */
+    private static PlayableAlgorithm linearProbing() {
+        return new PlayableAlgorithm(LinearProbing.ID, LevelInput.LinearOps.class, (input, seed) ->
+                LinearProbing.run(((LevelInput.LinearOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(HashBuggyModels.forTopic("T21"),
+                        (input, trace) -> ((LevelInput.LinearOps) input).scenario()));
+    }
+
+    /** Quadratic-probing runner (T21): the slot count, c1/c2, the keys and the ops come from the input. */
+    private static PlayableAlgorithm quadraticProbing() {
+        return new PlayableAlgorithm(QuadraticProbing.ID, LevelInput.QuadraticOps.class,
+                (input, seed) ->
+                        QuadraticProbing.run(((LevelInput.QuadraticOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(HashBuggyModels.forTopic("T21"),
+                        (input, trace) -> ((LevelInput.QuadraticOps) input).scenario()));
+    }
+
+    /** Double-hashing runner (T22): the prime slot count, the keys and the ops come from the input. */
+    private static PlayableAlgorithm doubleHashing() {
+        return new PlayableAlgorithm(DoubleHashing.ID, LevelInput.DoubleOps.class, (input, seed) ->
+                DoubleHashing.run(((LevelInput.DoubleOps) input).scenario(), seed),
+                QuestionSelector.decoyBacked(HashBuggyModels.forTopic("T22"),
+                        (input, trace) -> ((LevelInput.DoubleOps) input).scenario()));
     }
 
     /** Race runner asking the measured step count: one race run plus a STEP_COUNT question. */
