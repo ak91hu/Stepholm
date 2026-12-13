@@ -16,6 +16,7 @@ import codeworld.gdx.ui.Palette;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.utils.Align;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -240,17 +241,13 @@ public final class DispatcherView {
     }
 
     /**
-     * T10: the heap with the heap-size register of the trace, like the T05 branch (the cells
-     * past it are out of the heap, the examined cell and the exchanged cells amber-ringed).
+     * T10: the heap with the heap-size register of the trace, like the T05 branch (cells past
+     * it are not drawn, the examined cell and the exchanged cells are amber-ringed).
      */
     public static void drawHeap(Services services, Draw draw, Rect panel, ArrayState st, int examined,
-            int swapA, int swapB, boolean finished) {
-        int n = st.size();
-        int hs = st.register(HeapSort.HEAP_SIZE);
-        if (hs <= 0 || hs > n) {
-            hs = n;
-        }
-        HeapTreeView.draw(services, draw, panel, st.values(), hs, examined, swapA, swapB, finished);
+            int swapA, int swapB) {
+        int hs = Math.max(0, Math.min(st.size(), st.register(HeapSort.HEAP_SIZE)));
+        HeapTreeView.draw(services, draw, panel, Arrays.copyOf(st.values(), hs), hs, examined, swapA, swapB, false);
     }
 
     /**

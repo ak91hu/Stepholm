@@ -217,4 +217,31 @@ class AdaptiveEngineTest {
             assertThat(AdaptiveEngine.uncoveredCases(topic, covered)).isEmpty();
         }
     }
+
+    /** Every topic with a generator can be practised: the engine finds tasks for it, again and again. */
+    @Test
+    void everyRegisteredTopicCanBePractised() {
+        GeneratorRegistry registry = GeneratorRegistry.sortingYard();
+        Map<String, TopicMastery> mastered = new java.util.LinkedHashMap<>();
+        for (String topic : registry.topics()) {
+            mastered.put(topic, new TopicMastery(topic, 3, Set.of()));
+        }
+        for (String topic : registry.topics()) {
+            codeworld.game.PracticeSession session = new codeworld.game.PracticeSession(topic, registry,
+                    new SaveGame(mastered, Map.of(), Map.of(), 0, Map.of()), 7L);
+            for (int i = 0; i < 20; i++) {
+                Task task = session.nextTask(java.time.Instant.EPOCH.plusSeconds(60L * i));
+                assertThat(task.topic()).isEqualTo(topic);
+                assertThat(task.decisions()).isNotEmpty();
+            }
+        }
+    }
+
+    /** Spec 12: the dispatch topics build on heaps, on efficiency and on quicksort. */
+    @Test
+    void dispatchTopicsHaveTheirPrerequisites() {
+        assertThat(AdaptiveEngine.prerequisites("T10")).containsExactly("T05");
+        assertThat(AdaptiveEngine.prerequisites("T11")).containsExactly("T01");
+        assertThat(AdaptiveEngine.prerequisites("T12")).containsExactly("T06");
+    }
 }

@@ -7,9 +7,7 @@ import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.RecursionTree;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.TraceReplayer;
-import codeworld.algo.trace.TracedIntArray;
 import codeworld.content.Narration;
-import codeworld.game.BuggyDecoys;
 import codeworld.game.PracticeSession;
 import codeworld.game.StepJudge;
 import codeworld.gdx.CodeWorldGame;
@@ -21,7 +19,6 @@ import codeworld.gdx.level.HeapLayout;
 import codeworld.gdx.level.HeapTreeView;
 import codeworld.algo.sort.HeapSort;
 import codeworld.gdx.level.Hud;
-import codeworld.gdx.level.LayeredCompositor;
 import codeworld.gdx.level.Motion;
 import codeworld.gdx.level.Motion;
 import codeworld.gdx.level.PracticeCard;
@@ -30,9 +27,9 @@ import codeworld.gdx.level.RecursionLayout;
 import codeworld.gdx.level.RecursionTreeView;
 import codeworld.gdx.level.Rect;
 import codeworld.gdx.level.SidingLayout;
-import codeworld.gdx.level.SlotView;
 import codeworld.gdx.level.StepFocus;
 import codeworld.gdx.level.ValueMapping;
+import codeworld.gdx.level.WorldView;
 import codeworld.gdx.ui.Palette;
 import codeworld.gdx.ui.Surfaces;
 import codeworld.growth.Claim;
@@ -72,9 +69,8 @@ public final class PracticeScreen extends BaseScreen {
 
     private final String topic;
     private final PracticeSession session;
-    private final LayeredCompositor compositor;
+    private final WorldView world;
     private final Hud hud;
-    private final SlotView slots;
     private Task task;
     private int decisionIdx;
     private TraceReplayer replayer;
@@ -104,10 +100,9 @@ public final class PracticeScreen extends BaseScreen {
         this.topic = topic;
         this.session = new PracticeSession(topic, GeneratorRegistry.sortingYard(), services.saveGame(),
                 System.currentTimeMillis());
-        compositor = new LayeredCompositor(services, SidingLayout.prefixFor(topic), game.worldState(),
-                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()), services.tokens().ease());
+        world = new WorldView(services, draw, topic, game.worldState(),
+                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()));
         hud = new Hud(services, draw, surfaces);
-        slots = new SlotView(services, draw);
         nextTask();
     }
 
@@ -119,13 +114,19 @@ public final class PracticeScreen extends BaseScreen {
 
     private void setupDecision() {
         replayer = new TraceReplayer(task.reference());
-        position = task.decisions().get(decisionIdx).stepIndex();
+        position = shownPosition();
         animStep = null;
         animT = 1;
         focusOption = 0;
         lastAnswer = null;
         cardDelay = -1;
         errorTime = -1;
+    }
+
+    /** State shown with the open question: a count is asked about the untouched input, not the result. */
+    private int shownPosition() {
+        DecisionPoint d = decision();
+        return d.kind() == DecisionKind.EFF_COUNT ? 0 : Math.min(d.stepIndex(), task.reference().size());
     }
 
     private ArrayState state() {
@@ -283,7 +284,7 @@ public final class PracticeScreen extends BaseScreen {
     }
 
     private void setupDecisionKeepAnswer() {
-        position = task.decisions().get(decisionIdx).stepIndex();
+        position = shownPosition();
         animStep = null;
         animT = 1;
         focusOption = 0;
@@ -308,14 +309,13 @@ public final class PracticeScreen extends BaseScreen {
         return out;
     }
 
-    private Map<String, Object> cardArgs(String key) {
-        Map<String, Object> m = new LinkedHashMap<>(Narration.codeArgs());
-        if (key != null && key.startsWith("buggy.") && key.endsWith(".explain")) {
-            int[] lines = BuggyDecoys.lines(key.substring("buggy.".length(), key.length() - ".explain".length()));
-            m.put("line", lines[0]);
-            m.put("line2", lines[1]);
-        }
-        return m;
+    private static Map<String, Object> cardArgs(String key) {
+        return Narration.explanationArgs(key);
+    }
+
+    @Override
+    public Rect backSpot() {
+        return new Rect(38, 806, 60, 60);
     }
 
     @Override
@@ -337,29 +337,28 @@ public final class PracticeScreen extends BaseScreen {
         if (cardDelay > 0) {
             cardDelay -= dt;
         }
-        renderWorld(() -> {
-            ArrayView view = ArrayView.of(replayer, position);
-            Motion motion = animStep != null && animT < 1 ? Motion.of(animStep) : null;
-            compositor.drawPlate(draw.batch, W, H);
-            compositor.drawContainers(draw.batch, view, motion, animT, -1, 0);
-        });
+        ArrayView view = ArrayView.of(replayer, position);
+        ArrayState st = state();
+        Motion motion = animStep != null && animT < 1 ? Motion.of(animStep, task.reference().algorithmId()) : null;
+        WorldView.Frame frame = new WorldView.Frame(view, motion, null, animT, -1, 0, 1f, task.reference(), position, st);
+        renderWorld(() -> world.drawWorld(draw.batch, frame));
         presentWorld();
         draw.batch.end();
-        ArrayView view = ArrayView.of(replayer, position);
-        Motion motion = animStep != null && animT < 1 ? Motion.of(animStep) : null;
-        slots.drawMarks(compositor, new SlotView.State(view, motion, animT, -1, 0, 1f));
+        boolean scene = view.size() > 0 && ("T03".equals(topic) || SidingLayout.dispatch(topic));
+        if (scene) {
+            world.drawMarks(frame);
+        }
         leftShade(0.85f, 0.7f);
         vignette(0.35f);
         draw.batch.begin();
-        if (view.size() > 0) {
-            slots.drawLabels(compositor, view);
+        if (scene) {
+            world.drawLabels(frame);
         }
-        ArrayState st = state();
         surfaces.glass(draw.batch, INFO.x(), INFO.y(), INFO.w(), INFO.h(), true, 1f);
         drawInfo();
         if (view.size() > 0) {
             surfaces.glass(draw.batch, Hud.STRIP.x(), Hud.STRIP.y(), Hud.STRIP.w(), Hud.STRIP.h(), false, 1f);
-            hud.strip(view);
+            hud.strip(view, "T09".equals(topic));
         }
         hud.panel(COVER);
         drawCover();
@@ -551,7 +550,7 @@ public final class PracticeScreen extends BaseScreen {
         Palette p = services.palette;
         surfaces.glass(draw.batch, r.x(), r.y(), r.w(), r.h(), false, 1f);
         DecisionPoint d = decision();
-        draw.text(services.body, questionText(st, d), r.x() + 34, r.top() - 30, r.w() - 68, p.text, Align.left);
+        draw.boxText(services.body, questionText(st, d), r.x() + 34, r.top() - 30, r.w() - 68, 64, p.text, Align.left);
         optionRects.clear();
         claimBtns.clear();
         if (d.kind() == DecisionKind.ASY_CLAIM) {
@@ -579,9 +578,9 @@ public final class PracticeScreen extends BaseScreen {
         }
         List<Choice> opts = task.choices().get(decisionIdx);
         int n = opts.size();
-        float rowH = Math.min(64, (r.h() - 150) / n);
+        float rowH = Math.min(64, (r.h() - 118) / n - 8);
         for (int i = 0; i < n; i++) {
-            Rect o = new Rect(r.x() + 34, r.top() - 130 - (i + 1) * (rowH + 8), r.w() - 68, rowH);
+            Rect o = new Rect(r.x() + 34, r.top() - 98 - (i + 1) * (rowH + 8), r.w() - 68, rowH);
             optionRects.add(o);
             hud.panel(o);
             draw.batch.end();
@@ -613,16 +612,6 @@ public final class PracticeScreen extends BaseScreen {
         switch (d.kind()) {
             case NEXT_STEP:
                 return msg().get("q.NEXT_STEP");
-            case MERGE_SOURCE: {
-                String left = st.hasArray("L") && st.array("L").length > 0
-                        ? TracedIntArray.label(st.array("L")[0]) : "∞";
-                String right = st.hasArray("R") && st.array("R").length > 0
-                        ? TracedIntArray.label(st.array("R")[0]) : "∞";
-                Map<String, Object> args = new LinkedHashMap<>();
-                args.put("value", left);
-                args.put("key", right);
-                return msg().format("q.MERGE_SOURCE", args);
-            }
             case EFF_COUNT: {
                 Choice correct = correctChoice(d);
                 String key = correct != null && correct.step() instanceof Step.Note
@@ -645,7 +634,9 @@ public final class PracticeScreen extends BaseScreen {
                 return in.first().formula() + " " + kindLabel(kind) + " " + in.second().formula();
             }
             default:
-                return msg().get("q.NEXT_STEP");
+                Step next = position < task.reference().size() ? task.reference().step(position) : null;
+                Narration.Line q = Narration.question(d, st, next);
+                return msg().format(q.key(), q.args());
         }
     }
 
@@ -654,9 +645,9 @@ public final class PracticeScreen extends BaseScreen {
             case O:
                 return "O";
             case THETA:
-                return "Th";
+                return "Θ";
             default:
-                return "Om";
+                return "Ω";
         }
     }
 
@@ -728,5 +719,6 @@ public final class PracticeScreen extends BaseScreen {
 
     @Override
     public void dispose() {
+        world.dispose();
     }
 }

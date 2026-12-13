@@ -203,6 +203,55 @@
       "explain": "Line {line} says that when i equals k, the pivot is the answer: you stop. Heading left instead searches on for no reason.",
       "author": "content-author",
       "reviewer": "pending"
+    },
+    {
+      "key": "buggy.EFF_SHIFTS_ONLY",
+      "title": "You counted the shifts",
+      "explain": "A comparison and a shift are two separate operations. When the key stops at an element that is not larger, no shift follows that last comparison, so the two counts differ.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.EFF_ALWAYS_WORST",
+      "title": "Always the worst case",
+      "explain": "The count n(n − 1)/2 belongs to input in decreasing order only. On other inputs the key stops earlier: count, round by round, how many elements it passes.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.EFF_OFF_BY_ONE",
+      "title": "One too many",
+      "explain": "The first element is sorted on its own, so the outer loop runs only n − 1 rounds. Counting a step for the first element as well gives one too many.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ASY_LOGBASE",
+      "title": "A larger base grows faster",
+      "explain": "Changing the base of a logarithm only multiplies it by a constant. So all logarithms grow at the same rate, whatever their base.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ASY_CONSTFACTOR",
+      "title": "A larger factor grows faster",
+      "explain": "A constant factor does not change the order of growth. If the leading terms of two functions differ only in their factor, both belong to the same class.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ASY_NEAREXP",
+      "title": "n · lg n beats the power",
+      "explain": "A logarithm grows more slowly than any positive power of n. So n · lg n falls behind every power of n with an exponent above one, however close to one it is.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ASY_LOWERTERM",
+      "title": "The smaller term decided",
+      "explain": "The fastest-growing term sets the growth of a sum. For large n the other terms become negligible next to it.",
+      "author": "content-author",
+      "reviewer": "pending"
     }
   ]
 }

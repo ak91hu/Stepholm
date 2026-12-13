@@ -1,69 +1,71 @@
 package codeworld.gdx.level;
 
 /**
- * Siding and bucket anchors of a plate (spec 9.4, S2-07): the L/R siding lanes of T04/T07
- * and the ten bucket pads of T08/T09, derived from the plate's slot anchors until the
- * variant plates (S2-25, S2-26) land with their own anchors. The abstract lane and bucket
- * strips always show the same state, so the scene markers below are schematic state
- * decals in the 9.4 state language, never the source of truth. GL-free.
+ * Which plate a topic plays on and how it is framed (decision 0010: sidings and buckets share the
+ * {@code rail_sort} plate; T10–T12 play in the dispatch centre). GL-free.
  */
 public final class SidingLayout {
 
-    /** Vertical offset of siding lane 0 above a slot base (design units). */
-    public static final float LANE_DY = 150f;
-
-    /** Vertical gap between the two siding lanes (design units). */
-    public static final float LANE_GAP = 70f;
-
-    /** Vertical offset of the bucket pads above a slot base (design units). */
-    public static final float BUCKET_DY = 170f;
+    /** Sidings (T04, T07, T08) and the main track between the side panels and the bottom row. */
+    private static final SceneFrame SIDINGS = new SceneFrame(0.8f, -22f);
+    /** The main track and the ten buckets (T09). */
+    private static final SceneFrame BUCKETS = new SceneFrame(0.8f, 122f);
+    /** The lamp tree of the priority queue (T10). */
+    private static final SceneFrame LAMPS = new SceneFrame(0.8f, -42f);
+    /** The card row of the ranking board (T11, T12). */
+    private static final SceneFrame CARDS = new SceneFrame(0.8f, 30f);
 
     private SidingLayout() {
     }
 
-    /**
-     * Anchor of siding {@code slot} on {@code lane} (0 = upper/L, 1 = lower/R): the slot
-     * base shifted up into the siding field, clamped into the design view.
-     */
-    public static float[] sidingAnchor(PlateLayout layout, int lane, int slot) {
-        float[] base = layout.base(slot);
-        float y = Math.max(30, Math.min(870, base[1] + LANE_DY + lane * LANE_GAP));
-        return new float[] {base[0], y};
+    /** Whether the topic plays in the dispatch centre. */
+    public static boolean dispatch(String topicName) {
+        return "T10".equals(topicName) || "T11".equals(topicName) || "T12".equals(topicName);
     }
 
-    /**
-     * Anchor of bucket pad {@code bucket} (0–9): spread across the slot field at bucket
-     * height, clamped into the design view.
-     */
-    public static float[] bucketAnchor(PlateLayout layout, int bucket) {
-        if (bucket < 0 || bucket > 9) {
-            throw new IllegalArgumentException("bucket = " + bucket);
-        }
-        int slots = layout.slots();
-        float pos = slots <= 1 ? 0 : bucket * (slots - 1f) / 9f;
-        float[] base = layout.baseAt(pos);
-        float y = Math.max(30, Math.min(870, base[1] + BUCKET_DY));
-        return new float[] {base[0], y};
-    }
-
-    /** Plate prefix of a topic: sidings for T04/T07, buckets for T08/T09, game otherwise. */
+    /** Plate prefix of a topic. */
     public static String prefixFor(String topicName) {
-        if ("T04".equals(topicName) || "T07".equals(topicName)) {
-            return "rail_sidings";
+        if (dispatch(topicName)) {
+            return "dispatch";
         }
-        if ("T08".equals(topicName) || "T09".equals(topicName)) {
-            return "rail_buckets";
+        if ("T04".equals(topicName) || "T07".equals(topicName) || "T08".equals(topicName)
+                || "T09".equals(topicName)) {
+            return "rail_sort";
         }
         return "rail_game";
     }
 
-    /** Plate image path for a topic, world state and tier (before the fallback check). */
-    public static String plateJpg(String topicName, int world, String tier) {
-        return "plates/rail/" + prefixFor(topicName) + "_w" + world + "_" + tier + ".jpg";
+    /** Framing of the plate of a topic. */
+    public static SceneFrame frameFor(String topicName) {
+        switch (topicName) {
+            case "T04":
+            case "T07":
+            case "T08":
+                return SIDINGS;
+            case "T09":
+                return BUCKETS;
+            case "T10":
+                return LAMPS;
+            case "T11":
+            case "T12":
+                return CARDS;
+            default:
+                return SceneFrame.FULL;
+        }
     }
 
-    /** Anchors path for a topic and world state (before the fallback check). */
+    private static String base(String topicName, int world) {
+        String prefix = prefixFor(topicName);
+        return "plates/" + (dispatch(topicName) ? "dispatch/" : "rail/") + prefix + "_w" + world;
+    }
+
+    /** Plate image path for a topic, world state and tier. */
+    public static String plateJpg(String topicName, int world, String tier) {
+        return base(topicName, world) + "_" + tier + ".jpg";
+    }
+
+    /** Anchors path for a topic and world state. */
     public static String anchorsJson(String topicName, int world) {
-        return "plates/rail/" + prefixFor(topicName) + "_w" + world + ".anchors.json";
+        return base(topicName, world) + ".anchors.json";
     }
 }

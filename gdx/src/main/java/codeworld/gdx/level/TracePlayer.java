@@ -216,7 +216,7 @@ public final class TracePlayer {
     private void start(Step step, boolean forward) {
         animStep = step;
         animForward = forward;
-        Motion m = Motion.of(step);
+        Motion m = Motion.of(step, session.trace().algorithmId());
         motion = m == null ? null : forward ? m : m.reversed();
         anim = 0f;
         listener.stepStarted(step, forward);

@@ -1,75 +1,81 @@
 package codeworld.gdx.level;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** Siding and bucket anchors stay in the design view and spread with the slots (S2-07). */
+/** Every topic plays on its rendered plate, framed into the free band of the HUD (S2-07, S3-05). */
 class SidingLayoutTest {
 
-    private static final String ANCHORS = "{"
-            + "\"size\": [2000, 900],"
-            + "\"slots\": ["
-            + "{\"base\": [200, 450], \"top\": [200, 550], \"index_label\": [200, 410]},"
-            + "{\"base\": [600, 450], \"top\": [600, 550], \"index_label\": [600, 410]},"
-            + "{\"base\": [1000, 450], \"top\": [1000, 550], \"index_label\": [1000, 410]},"
-            + "{\"base\": [1400, 450], \"top\": [1400, 550], \"index_label\": [1400, 410]},"
-            + "{\"base\": [1800, 450], \"top\": [1800, 550], \"index_label\": [1800, 410]}"
-            + "]}";
+    private static final Path ASSETS = Path.of("..", "assets");
+    private static final List<String> TOPICS = List.of("T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09",
+            "T10", "T11", "T12");
 
-    private static void inside(float[] p) {
-        assertThat(p[0]).isBetween(0f, 1600f);
-        assertThat(p[1]).isBetween(0f, 900f);
+    private static String text(String path) throws IOException {
+        return Files.readString(ASSETS.resolve(path), StandardCharsets.UTF_8);
+    }
+
+    /** The scene is never a silent fallback: every plate and anchor file a topic asks for is rendered. */
+    @Test
+    void everyTopicHasItsPlateInEveryWorld() {
+        for (String topic : TOPICS) {
+            for (int world = 1; world <= 5; world++) {
+                for (String tier : List.of("low", "mid", "high")) {
+                    assertThat(ASSETS.resolve(SidingLayout.plateJpg(topic, world, tier))).exists();
+                }
+                assertThat(ASSETS.resolve(SidingLayout.anchorsJson(topic, world))).exists();
+            }
+        }
+        assertThat(SidingLayout.prefixFor("T04")).isEqualTo("rail_sort");
+        assertThat(SidingLayout.prefixFor("T06")).isEqualTo("rail_game");
+        assertThat(SidingLayout.prefixFor("T10")).isEqualTo("dispatch");
+    }
+
+    /** What a topic plays on lies in the free band between the HUD rows. */
+    @Test
+    void framedSceneLiesBetweenThePanels() throws IOException {
+        String sort = text(SidingLayout.anchorsJson("T04", 3));
+        SceneFrame sidings = SidingLayout.frameFor("T04");
+        PlateLayout track = PlateLayout.parse(sort, sidings);
+        PlateLayout both = PlateLayout.parseSidings(sort, sidings, "LR");
+        assertThat(both.slots()).isEqualTo(10);
+        for (int i = 0; i < track.slots(); i++) {
+            assertThat(track.base(i)[1]).isGreaterThan(Hud.STRIP.top());
+        }
+        for (int i = 0; i < both.slots(); i++) {
+            assertThat(both.top(i)[1]).isLessThan(Hud.CODE.y() + 10);
+        }
+        List<float[]> bins = PlateLayout.points(text(SidingLayout.anchorsJson("T09", 3)), SidingLayout.frameFor("T09"),
+                "bins", "opening");
+        assertThat(bins).hasSize(10).allSatisfy(p -> assertThat(p[1]).isBetween(Hud.STRIP.top(), Hud.CODE.y()));
+        List<float[]> tags = PlateLayout.points(text(SidingLayout.anchorsJson("T10", 3)), SidingLayout.frameFor("T10"),
+                "tree", "tag");
+        assertThat(tags).hasSize(15).allSatisfy(p -> assertThat(p[1]).isGreaterThan(Hud.STRIP.top()));
+        List<float[]> cards = PlateLayout.points(text(SidingLayout.anchorsJson("T12", 3)), SidingLayout.frameFor("T12"),
+                "slots", "card");
+        assertThat(cards).hasSize(15).allSatisfy(p -> assertThat(p[1]).isBetween(Hud.STRIP.top(), Hud.CODE.y()));
     }
 
     @Test
-    void sidingAnchorsInsideAndAboveSlots() {
-        PlateLayout layout = PlateLayout.parse(ANCHORS);
-        float[] prev = null;
-        for (int s = 0; s < layout.slots(); s++) {
-            for (int lane = 0; lane < 2; lane++) {
-                float[] a = SidingLayout.sidingAnchor(layout, lane, s);
-                inside(a);
-                assertThat(a[1]).isGreaterThan(layout.base(s)[1]);
-                if (lane == 1) {
-                    assertThat(a[1]).isGreaterThan(SidingLayout.sidingAnchor(layout, 0, s)[1]);
+    void everySceneSpriteIsRendered() {
+        for (int slot = 1; slot <= 5; slot++) {
+            for (String side : List.of("L", "R")) {
+                assertThat(ASSETS.resolve("sprites/rail_sort/sid" + side + slot + "_inf.png")).exists();
+                for (int v = 1; v <= LayeredCompositor.VALUES; v++) {
+                    assertThat(ASSETS.resolve("sprites/rail_sort/sid" + side + slot + "_v" + v + ".json")).exists();
                 }
             }
-            float[] upper = SidingLayout.sidingAnchor(layout, 0, s);
-            if (prev != null) {
-                assertThat(upper[0]).isGreaterThan(prev[0]);
-            }
-            prev = upper;
         }
-    }
-
-    @Test
-    void bucketAnchorsSpreadMonotonically() {
-        PlateLayout layout = PlateLayout.parse(ANCHORS);
-        float[] prev = null;
-        for (int b = 0; b < 10; b++) {
-            float[] a = SidingLayout.bucketAnchor(layout, b);
-            inside(a);
-            if (prev != null) {
-                assertThat(a[0]).isGreaterThan(prev[0]);
+        for (int i = 1; i <= 15; i++) {
+            for (String kind : List.of("bulb_p", "glow_p", "card_c")) {
+                assertThat(ASSETS.resolve("sprites/dispatch/" + kind + i + ".json")).exists();
             }
-            prev = a;
         }
-        assertThatThrownBy(() -> SidingLayout.bucketAnchor(layout, 10))
-                .isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
-    void platePrefixByTopic() {
-        assertThat(SidingLayout.prefixFor("T04")).isEqualTo("rail_sidings");
-        assertThat(SidingLayout.prefixFor("T07")).isEqualTo("rail_sidings");
-        assertThat(SidingLayout.prefixFor("T08")).isEqualTo("rail_buckets");
-        assertThat(SidingLayout.prefixFor("T09")).isEqualTo("rail_buckets");
-        assertThat(SidingLayout.prefixFor("T05")).isEqualTo("rail_game");
-        assertThat(SidingLayout.prefixFor("T06")).isEqualTo("rail_game");
-        assertThat(SidingLayout.plateJpg("T04", 3, "mid")).isEqualTo("plates/rail/rail_sidings_w3_mid.jpg");
-        assertThat(SidingLayout.anchorsJson("T09", 2)).isEqualTo("plates/rail/rail_buckets_w2.anchors.json");
     }
 
     @Test

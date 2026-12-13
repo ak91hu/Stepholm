@@ -20,6 +20,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Align;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -37,7 +39,10 @@ public final class SectorMapScreen extends BaseScreen {
     private static final float ROW = 44;
     private static final float MODE_BTN = 56;
 
-    private final List<Level> levels;
+    /** Topics with levels of the focused sector, the shown one and its levels. */
+    private List<Topic> topicList = List.of();
+    private int topicFocus;
+    private List<Level> levels = List.of();
     private final Vector2 tmp = new Vector2();
     private final Color chipFill = new Color(0.04f, 0.05f, 0.07f, 0.95f);
     /** Dome rise animation and the open set it has already seen (unlock detection). */
@@ -55,12 +60,125 @@ public final class SectorMapScreen extends BaseScreen {
     public SectorMapScreen(CodeWorldGame game, boolean levelsOpen) {
         super(game);
         this.levelsOpen = levelsOpen;
-        this.levels = LevelCatalog.forTopic(Topic.T03);
+        Level last = game.lastLevel();
+        if (last != null) {
+            focus = last.topic().sector().ordinal();
+        }
+        for (int i = 0; i < seenOpen.length; i++) {
+            seenOpen[i] = open(Sector.values()[i]);
+        }
+        openSector();
+        if (last != null && topicList.contains(last.topic())) {
+            showTopic(topicList.indexOf(last.topic()), 0);
+            for (int i = 0; i < levels.size(); i++) {
+                if (levels.get(i).id().equals(last.id())) {
+                    levelFocus = i;
+                }
+            }
+        }
     }
 
-    /** Whether a sector can be entered (Sprint 1: the Marshalling Yard only). */
+    /** Whether a sector can be entered: it has levels to play. */
     public static boolean open(Sector s) {
-        return s == Sector.RAIL_YARD;
+        return !playable(s).isEmpty();
+    }
+
+    /** Topics of a sector that have levels, in curriculum order. */
+    static List<Topic> playable(Sector s) {
+        List<Topic> out = new ArrayList<>();
+        for (Level l : LevelCatalog.all()) {
+            if (l.topic().sector() == s && !out.contains(l.topic())) {
+                out.add(l.topic());
+            }
+        }
+        Collections.sort(out);
+        return out;
+    }
+
+    /** Loads the topics of the focused sector. */
+    private void openSector() {
+        topicList = playable(Sector.values()[focus]);
+        topicFocus = 0;
+        levels = List.of();
+        if (!topicList.isEmpty()) {
+            showTopic(0, 0);
+        }
+    }
+
+    /** Shows topic {@code i} (wrapping around) with its level {@code level} focused. */
+    private void showTopic(int i, int level) {
+        topicFocus = Math.floorMod(i, topicList.size());
+        levels = LevelCatalog.forTopic(topicList.get(topicFocus));
+        levelFocus = Math.floorMod(level, levels.size());
+    }
+
+    /** Moves the level focus; past the ends it continues in the neighbouring topic. */
+    private void moveLevel(int d) {
+        int next = levelFocus + d;
+        if (next < 0) {
+            showTopic(topicFocus - 1, -1);
+        } else if (next >= levels.size()) {
+            showTopic(topicFocus + 1, 0);
+        } else {
+            levelFocus = next;
+        }
+    }
+
+    /** The selected mode, or the first one the level offers. */
+    private Mode modeOf(Level level) {
+        return level.modes().contains(MODES[modeFocus]) ? MODES[modeFocus] : level.modes().get(0);
+    }
+
+    private void start(int i) {
+        services.play("ui_click");
+        game.showLevel(levels.get(i), modeOf(levels.get(i)));
+    }
+
+    private static boolean inside(float x, float y, Rect r) {
+        return x >= r.x() && x <= r.right() && y >= r.y() && y <= r.top();
+    }
+
+    private Rect topicArrow(int side) {
+        return new Rect(side < 0 ? DETAIL.x() + 24 : DETAIL.right() - 76, levelsY + 4, 52, 52);
+    }
+
+    private Rect levelRow(int i) {
+        return new Rect(DETAIL.x() + 24, levelsY - 24 - i * ROW - ROW / 2, DETAIL.w() - 48, ROW);
+    }
+
+    private Rect modeSpot(int m) {
+        float w = (DETAIL.w() - 72) / 2;
+        return new Rect(DETAIL.x() + 36 + m * w, modeY - MODE_BTN, w - 8, MODE_BTN);
+    }
+
+    /** Taps in the detail panel: topic arrows, levels (start) and modes. */
+    private boolean detailTouch(float x, float y) {
+        if (levels.isEmpty()) {
+            return false;
+        }
+        for (int side = -1; side <= 1; side += 2) {
+            if (inside(x, y, topicArrow(side).grow(6))) {
+                showTopic(topicFocus + side, 0);
+                levelsOpen = true;
+                services.play("ui_hover");
+                return true;
+            }
+        }
+        for (int i = 0; i < levels.size(); i++) {
+            if (inside(x, y, levelRow(i))) {
+                start(i);
+                return true;
+            }
+        }
+        for (int m = 0; m < MODES.length; m++) {
+            if (inside(x, y, modeSpot(m))) {
+                modeFocus = m;
+                levelsOpen = true;
+                services.play("ui_hover");
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Label chip rect of a sector for the current visible crop, kept out of the detail panel. */
@@ -132,6 +250,7 @@ public final class SectorMapScreen extends BaseScreen {
                         } else {
                             focus = i;
                             levelsOpen = false;
+                            openSector();
                             services.play("ui_hover");
                         }
                         return true;
@@ -142,7 +261,7 @@ public final class SectorMapScreen extends BaseScreen {
                     game.showLab();
                     return true;
                 }
-                return false;
+                return detailTouch(tmp.x, tmp.y);
             }
         });
     }
@@ -156,10 +275,16 @@ public final class SectorMapScreen extends BaseScreen {
         if (levelsOpen) {
             switch (keycode) {
                 case Input.Keys.UP:
-                    levelFocus = Math.floorMod(levelFocus - 1, levels.size());
+                    moveLevel(-1);
                     break;
                 case Input.Keys.DOWN:
-                    levelFocus = Math.floorMod(levelFocus + 1, levels.size());
+                    moveLevel(1);
+                    break;
+                case Input.Keys.PAGE_UP:
+                    showTopic(topicFocus - 1, 0);
+                    break;
+                case Input.Keys.PAGE_DOWN:
+                    showTopic(topicFocus + 1, 0);
                     break;
                 case Input.Keys.LEFT:
                 case Input.Keys.RIGHT:
@@ -168,8 +293,7 @@ public final class SectorMapScreen extends BaseScreen {
                 case Input.Keys.ENTER:
                 case Input.Keys.NUMPAD_ENTER:
                 case Input.Keys.SPACE:
-                    services.play("ui_click");
-                    game.showLevel(levels.get(levelFocus), MODES[modeFocus]);
+                    start(levelFocus);
                     return true;
                 case Input.Keys.ESCAPE:
                 case Input.Keys.BACK:
@@ -208,6 +332,7 @@ public final class SectorMapScreen extends BaseScreen {
             default:
                 return false;
         }
+        openSector();
         services.play("ui_hover");
         return true;
     }
@@ -221,6 +346,11 @@ public final class SectorMapScreen extends BaseScreen {
             services.play("ui_error");
             lockedFlash = 1.2f;
         }
+    }
+
+    @Override
+    public Rect backSpot() {
+        return new Rect(38, 806, 60, 60);
     }
 
     @Override
@@ -344,7 +474,7 @@ public final class SectorMapScreen extends BaseScreen {
     private void layout(Sector s) {
         float desc = draw.height(services.small, msg().get("sector." + s.key() + ".desc"), DETAIL.w() - 72);
         levelsY = DETAIL.top() - 128 - desc - 22 - INFO_H - 30;
-        modeY = levelsY - levels.size() * ROW - 6;
+        modeY = levelsY - 3 * ROW - 6;
     }
 
     /** Info line height under the description (topics, stars, progress of the sector). */
@@ -355,18 +485,23 @@ public final class SectorMapScreen extends BaseScreen {
         Rect r = DETAIL;
         float x = r.x() + 36;
         float w = r.w() - 72;
-        draw.text(services.small, msg().get("map.title").toUpperCase(java.util.Locale.ROOT) + " · " + s.number(), x, r.top() - 30, p.signal);
+        draw.text(services.small, msg().get("map.topics", "count", topics(s)) + " · "
+                + msg().get("map.stars", "stars", stars(s), "max", maxStars(s)), x, r.top() - 30, p.signal);
         String name = msg().get("sector." + s.key() + ".name");
         draw.fitText(services.large, name, x, r.top() - 56, w, p.text, Align.left);
         draw.text(services.small, msg().get("sector." + s.key() + ".desc"), x, r.top() - 128, w, p.textSecondary, Align.left);
-        String info = msg().get("map.topics", "count", topics(s)) + " · "
-                + msg().get("map.stars", "stars", stars(s), "max", maxStars(s));
-        draw.text(services.small, info, x, levelsY + 30 + INFO_H, w, p.textSecondary, Align.left);
         if (!open(s)) {
-            draw.text(services.body, msg().get("map.lockedHint"), x + 40, levelsY + 30, w - 40, lockedFlash > 0 ? p.signal : p.text, Align.left);
+            draw.text(services.body, msg().get("map.lockedHint"), x + 40, levelsY + 40, w - 40, lockedFlash > 0 ? p.signal : p.text, Align.left);
             return;
         }
-        draw.text(services.small, msg().get("map.levels").toUpperCase(java.util.Locale.ROOT), x, levelsY + 30, p.textSecondary);
+        for (int side = -1; side <= 1; side += 2) {
+            Rect a = topicArrow(side);
+            surfaces.button(draw.batch, a.cx(), a.cy(), a.w(), "normal", 1f);
+        }
+        Topic topic = topicList.get(topicFocus);
+        String topicName = topic.name() + " · " + msg().get("map.topic." + topic.name());
+        BitmapFont nf = draw.width(services.body, topicName) <= w - 100 ? services.body : services.small;
+        draw.fitText(nf, topicName, x + 50, levelsY + 30 + nf.getCapHeight() / 2, w - 100, p.signal, Align.center);
         float y = levelsY;
         for (int i = 0; i < levels.size(); i++) {
             Level l = levels.get(i);
@@ -381,8 +516,9 @@ public final class SectorMapScreen extends BaseScreen {
         float cy = modeY - MODE_BTN / 2;
         for (int m = 0; m < MODES.length; m++) {
             float mx = x + m * (w / 2);
-            boolean sel = m == modeFocus;
-            surfaces.button(draw.batch, mx + 26, cy, MODE_BTN, sel ? "pressed" : "normal", 1f);
+            boolean offered = levels.get(levelFocus).modes().contains(MODES[m]);
+            boolean sel = MODES[m] == modeOf(levels.get(levelFocus));
+            surfaces.button(draw.batch, mx + 26, cy, MODE_BTN, sel ? "pressed" : offered ? "normal" : "disabled", 1f);
             draw.fitText(services.small, msg().get("mode." + MODES[m].name() + ".name"), mx + 62, cy + 11,
                     w / 2 - 78, sel ? p.text : p.textSecondary, Align.left);
         }
@@ -395,8 +531,16 @@ public final class SectorMapScreen extends BaseScreen {
         float x = r.x() + 36;
         float w = r.w() - 72;
         if (!open(s)) {
-            draw.lock(x + 12, levelsY + 18, 22, p.caption);
+            draw.lock(x + 12, levelsY + 28, 22, p.caption);
             return;
+        }
+        for (int side = -1; side <= 1; side += 2) {
+            Rect a = topicArrow(side);
+            float tip = a.cx() + side * 8;
+            draw.shapes.setColor(0.05f, 0.06f, 0.08f, 0.92f);
+            draw.shapes.circle(a.cx(), a.cy(), 15, 24);
+            draw.shapes.setColor(p.text);
+            draw.shapes.triangle(tip, a.cy(), tip - side * 13, a.cy() + 8, tip - side * 13, a.cy() - 8);
         }
         float y = levelsY;
         for (int i = 0; i < levels.size(); i++) {
@@ -411,7 +555,7 @@ public final class SectorMapScreen extends BaseScreen {
             y -= ROW;
         }
         if (levelsOpen) {
-            draw.ring(x + modeFocus * (w / 2) + 26, modeY - MODE_BTN / 2, Surfaces.bezelRadius(MODE_BTN) + 4, 3, p.signal);
+            draw.ring(x + (modeOf(levels.get(levelFocus)) == MODES[0] ? 0 : w / 2) + 26, modeY - MODE_BTN / 2, Surfaces.bezelRadius(MODE_BTN) + 4, 3, p.signal);
         }
     }
 }

@@ -55,8 +55,7 @@ public final class ChallengeScreen extends BaseScreen {
     private final Trace trace;
     private final TraceReplayer replayer;
     private final boolean probe;
-    private final LayeredCompositor compositor;
-    private final SlotView slots;
+    private final WorldView world;
     private final Hud hud;
     private final RecursionTree recursion;
     private final Vector2 tmp = new Vector2();
@@ -80,10 +79,8 @@ public final class ChallengeScreen extends BaseScreen {
         this.trace = level.trace();
         this.replayer = new TraceReplayer(trace);
         this.probe = probe;
-        int world = game.worldState();
-        compositor = new LayeredCompositor(services, SidingLayout.prefixFor(level.topic().name()), world,
-                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()), services.tokens().ease());
-        slots = new SlotView(services, draw);
+        world = new WorldView(services, draw, level.topic().name(), game.worldState(),
+                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()));
         hud = new Hud(services, draw, surfaces);
         recursion = "T12".equals(level.topic().name())
                 ? RecursionTree.of(trace, RandomizedSelect.ID)
@@ -312,7 +309,7 @@ public final class ChallengeScreen extends BaseScreen {
     }
 
     private ArrayView view() {
-        return ArrayView.of(replayer, session.position());
+        return ArrayView.of(replayer, session.position()).silent();
     }
 
     private ArrayState state() {
@@ -499,6 +496,11 @@ public final class ChallengeScreen extends BaseScreen {
     }
 
     @Override
+    public Rect backSpot() {
+        return new Rect(Hud.HEADER_PLAQUE.x() + 14, Hud.HEADER_PLAQUE.cy() - 30, 60, 60);
+    }
+
+    @Override
     public void render(float delta) {
         float dt = paused ? 0 : delta;
         tick(dt);
@@ -507,19 +509,13 @@ public final class ChallengeScreen extends BaseScreen {
             onFinished();
         }
         boolean compact = kompakt(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        renderWorld(() -> {
-            compositor.drawPlate(draw.batch, W, H);
-            compositor.drawContainers(draw.batch, v, null, 1f, -1, 0);
-        });
+        WorldView.Frame frame = new WorldView.Frame(v, null, null, 1f, -1, 0, 1f, trace, session.position(), state());
+        renderWorld(() -> world.drawWorld(draw.batch, frame));
         presentWorld();
-        draw.batch.end();
-        slots.drawMarks(compositor, new SlotView.State(v, null, 1f, -1, 0, 1f));
-        draw.batch.begin();
-        slots.drawLabels(compositor, v);
         hud.panels(true, false);
         hud.header(level, Mode.CHALLENGE);
         framePanel();
-        hud.strip(v);
+        hud.strip(v, "T09".equals(level.topic().name()));
         extraViews(v);
         drawSelection(v);
         if (session.state() == SessionState.FINISHED) {
@@ -803,11 +799,10 @@ public final class ChallengeScreen extends BaseScreen {
     private void extraViews(ArrayView v) {
         String topic = level.topic().name();
         ArrayState st = state();
-        boolean finished = session.state() == SessionState.FINISHED;
         switch (topic) {
             case "T10":
                 hud.panel(Hud.EXTRA);
-                DispatcherView.drawHeap(services, draw, Hud.EXTRA, st, -1, -1, -1, finished);
+                DispatcherView.drawHeap(services, draw, Hud.EXTRA, st, -1, -1, -1);
                 break;
             case "T11":
                 hud.panel(Hud.EXTRA);
@@ -859,6 +854,6 @@ public final class ChallengeScreen extends BaseScreen {
 
     @Override
     public void dispose() {
-        compositor.dispose();
+        world.dispose();
     }
 }

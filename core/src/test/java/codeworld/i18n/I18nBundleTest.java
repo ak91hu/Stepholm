@@ -79,6 +79,14 @@ class I18nBundleTest {
             needed.add(b.explanationKey());
             needed.add("buggy." + b.misconceptionId() + ".title");
         }
+        for (BuggyModel b : codeworld.learn.EfficiencyModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
+        for (BuggyModel b : codeworld.learn.AsymptoticModels.all()) {
+            needed.add(b.explanationKey());
+            needed.add("buggy." + b.misconceptionId() + ".title");
+        }
         for (Level l : LevelCatalog.all()) {
             needed.add(l.titleKey());
             needed.add(l.goalKey());
@@ -175,7 +183,7 @@ class I18nBundleTest {
         for (String lang : List.of("hu", "en")) {
             @SuppressWarnings("unchecked")
             List<Object> items = (List<Object>) codeworld.util.Json.object(Resources.text("i18n/misconceptions_" + lang + ".json")).get("items");
-            assertThat(items).hasSize(29);
+            assertThat(items).hasSize(36);
             for (Object o : items) {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> item = (Map<String, Object>) o;

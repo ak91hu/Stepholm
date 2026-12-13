@@ -4,6 +4,7 @@ import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.Hundredths;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.TracedIntArray;
+import codeworld.content.Narration;
 import codeworld.game.PlayerAction;
 import codeworld.i18n.Lang;
 import codeworld.i18n.Msg;
@@ -19,9 +20,9 @@ public final class PracticeCard {
     private PracticeCard() {
     }
 
-    /** 1-based cell label of array {@code array}. */
+    /** Textbook cell label (counters C from 0, others from 1) of array {@code array}. */
     public static String cell(Msg msg, String array, int index) {
-        return array + "[" + msg.number(index + 1) + "]";
+        return array + "[" + msg.number(Narration.index(array, index)) + "]";
     }
 
     private static String value(Msg msg, String topic, int v) {
@@ -95,6 +96,14 @@ public final class PracticeCard {
             if (step instanceof Step.CompareValueAt) {
                 Step.CompareValueAt s = (Step.CompareValueAt) step;
                 return cell(msg, s.array(), s.i()) + " ? " + msg.get("var.key");
+            }
+            if (step instanceof Step.Compare) {
+                Step.Compare s = (Step.Compare) step;
+                return cell(msg, ArrayState.MAIN, s.i()) + " ? " + cell(msg, ArrayState.MAIN, s.j());
+            }
+            if (step instanceof Step.CompareAt) {
+                Step.CompareAt s = (Step.CompareAt) step;
+                return cell(msg, s.left(), s.i()) + " ? " + cell(msg, s.right(), s.j());
             }
             return step.getClass().getSimpleName();
         }

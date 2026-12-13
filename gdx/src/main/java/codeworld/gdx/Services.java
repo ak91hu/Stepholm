@@ -270,8 +270,11 @@ public final class Services implements Disposable {
         return mastery.computeIfAbsent(topic, MasteryTracker::new);
     }
 
-    /** Persists progress and mastery (save schema 4). */
+    /** Persists progress and mastery (save schema 4); a probe never touches the player's save. */
     public void save() {
+        if (probing) {
+            return;
+        }
         Map<String, String> all = new LinkedHashMap<>(progress.toMap());
         all.putAll(saveGame().toMap());
         prefs.put(all);
@@ -303,6 +306,9 @@ public final class Services implements Disposable {
      * the same seed); generated once and then stored.
      */
     public long puzzleSeed() {
+        if (probing) {
+            return 1;
+        }
         long seed = prefs.getLong("puzzle.seed", Long.MIN_VALUE);
         if (seed == Long.MIN_VALUE) {
             seed = (System.currentTimeMillis() ^ 0x9E3779B97F4A7C15L) & Long.MAX_VALUE;

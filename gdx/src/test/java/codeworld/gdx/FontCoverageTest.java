@@ -2,6 +2,8 @@ package codeworld.gdx;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import codeworld.i18n.Lang;
+import codeworld.i18n.Msg;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -56,8 +58,24 @@ class FontCoverageTest {
             return;
         }
         Set<Integer> ids = chars(fnt);
-        for (int cp : "←‥▹−×·–…".codePoints().toArray()) {
+        for (int cp : "←↔‥▹−×·–…⌊⌋ΘΩ".codePoints().toArray()) {
             assertThat(ids).as("U+%04X in %s", cp, fnt.getFileName()).contains(cp);
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("fonts")
+    void hasEveryCharacterOfTheTexts(Path fnt) throws IOException {
+        if (fnt.getFileName().toString().startsWith("anton")) {
+            return;
+        }
+        Set<Integer> ids = chars(fnt);
+        for (Lang lang : Lang.values()) {
+            Msg msg = Msg.load(lang);
+            for (String key : msg.keys()) {
+                msg.pattern(key).codePoints().filter(cp -> cp > 32).forEach(cp ->
+                        assertThat(ids).as("U+%04X of %s in %s", cp, key, fnt.getFileName()).contains(cp));
+            }
         }
     }
 }

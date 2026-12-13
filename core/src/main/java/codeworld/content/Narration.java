@@ -1,6 +1,12 @@
 package codeworld.content;
 
+import codeworld.algo.heap.PriorityQueue;
+import codeworld.algo.select.MinMax;
 import codeworld.algo.select.RandomizedSelect;
+import codeworld.algo.sort.CountingSort;
+import codeworld.algo.sort.InsertionSort;
+import codeworld.algo.sort.MergeSort;
+import codeworld.algo.sort.QuickSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
@@ -34,6 +40,12 @@ public final class Narration {
         if (step == null) {
             return new Line("narr.start", Map.of());
         }
+        String proc = before.callStack().isEmpty() ? ""
+                : before.callStack().get(before.callStack().size() - 1).proc();
+        Line specific = procedureLine(step, before, proc);
+        if (specific != null) {
+            return specific;
+        }
         if (step instanceof Step.Load) {
             Step.Load s = (Step.Load) step;
             return line("narr.load", "key", s.value(), "j", s.fromIndex() + 1);
@@ -59,7 +71,8 @@ public final class Narration {
         if (step instanceof Step.Copy) {
             Step.Copy s = (Step.Copy) step;
             return line("narr.copy", "value", display(s.value(), bucketName(s.from()) || bucketName(s.to())),
-                    "name", arrayLabel(s.from()), "title", arrayLabel(s.to()), "j", s.i() + 1, "to", s.j() + 1);
+                    "name", arrayLabel(s.from()), "title", arrayLabel(s.to()), "j", index(s.from(), s.i()), "to",
+                    index(s.to(), s.j()));
         }
         if (step instanceof Step.Count) {
             Step.Count s = (Step.Count) step;
@@ -71,18 +84,18 @@ public final class Narration {
         }
         if (step instanceof Step.LoadAt) {
             Step.LoadAt s = (Step.LoadAt) step;
-            return line("narr.loadAt", "name", arrayLabel(s.array()), "to", s.fromIndex() + 1);
+            return line("narr.loadAt", "name", arrayLabel(s.array()), "to", index(s.array(), s.fromIndex()));
         }
         if (step instanceof Step.StoreAt) {
             Step.StoreAt s = (Step.StoreAt) step;
-            return line("narr.storeAt", "name", arrayLabel(s.array()), "to", s.index() + 1);
+            return line("narr.storeAt", "name", arrayLabel(s.array()), "to", index(s.array(), s.index()));
         }
         if (step instanceof Step.WriteAt) {
             Step.WriteAt s = (Step.WriteAt) step;
             if (s.newValue() == TracedIntArray.SENTINEL) {
                 return line("narr.sentinel", "name", arrayLabel(s.array()));
             }
-            return line("narr.writeAt", "name", arrayLabel(s.array()), "to", s.index() + 1,
+            return line("narr.writeAt", "name", arrayLabel(s.array()), "to", index(s.array(), s.index()),
                     "value", display(s.newValue(), bucketName(s.array())));
         }
         if (step instanceof Step.Read) {
@@ -91,7 +104,7 @@ public final class Narration {
         }
         if (step instanceof Step.ReadAt) {
             Step.ReadAt s = (Step.ReadAt) step;
-            return line("narr.readAt", "name", arrayLabel(s.array()), "to", s.index() + 1, "value",
+            return line("narr.readAt", "name", arrayLabel(s.array()), "to", index(s.array(), s.index()), "value",
                     display(before.value(s.array(), s.index()), bucketName(s.array())));
         }
         if (step instanceof Step.Compare) {
@@ -108,7 +121,7 @@ public final class Narration {
         if (step instanceof Step.CompareValueAt) {
             Step.CompareValueAt s = (Step.CompareValueAt) step;
             return line("narr.compareValueAt", "name", arrayLabel(s.array()), "to", s.i() + 1, "value",
-                    display(cell(before, s.array(), s.i()), bucketName(s.array())), "key", s.value());
+                    display(cell(before, s.array(), s.i()), bucketName(s.array())), "key", display(s.value(), bucketName(s.array())));
         }
         if (step instanceof Step.Alloc) {
             Step.Alloc s = (Step.Alloc) step;
@@ -141,6 +154,69 @@ public final class Narration {
         return new Line("narr.start", Map.of());
     }
 
+    /** Start text of a run of {@code algorithmId}: only insertion sort lifts a key with the crane. */
+    public static Line start(String algorithmId) {
+        return new Line(InsertionSort.ID.equals(algorithmId) ? "narr.start" : "narr.begin", Map.of());
+    }
+
+    /**
+     * Texts of steps whose meaning depends on the running procedure: the plain array steps tell
+     * the insertion-sort story (crane, shift) only outside a recorded call. Null = no special text.
+     */
+    private static Line procedureLine(Step step, ArrayState before, String proc) {
+        if (step instanceof Step.SetRegister s) {
+            return registerLine(s, proc);
+        }
+        if (step instanceof Step.Note s && s.args().length > 0) {
+            if (PriorityQueue.MAXIMUM_NOTE.equals(s.messageKey()) || PriorityQueue.EXTRACT_NOTE.equals(s.messageKey())) {
+                return line("narr.returned", "value", s.args()[0]);
+            }
+        }
+        if (step instanceof Step.Call s && proc.isEmpty() && !MergeSort.ID.equals(s.proc())
+                && !CountingSort.ID.equals(s.proc())) {
+            return line("narr.begin");
+        }
+        if (proc.isEmpty()) {
+            return null;
+        }
+        if (step instanceof Step.Load s) {
+            if (QuickSort.PARTITION.equals(proc)) {
+                return line("narr.pivot", "value", s.value(), "to", s.fromIndex() + 1);
+            }
+            return line(s.register() == MinMax.MIN ? "narr.newMin" : "narr.newMax", "value", s.value());
+        }
+        if (step instanceof Step.CompareValue s) {
+            int value = before.value(s.i());
+            if (QuickSort.PARTITION.equals(proc)) {
+                return line(s.result() > 0 ? "narr.compare.high" : "narr.compare.low", "value", value, "key",
+                        s.value());
+            }
+            return line("narr.compare", "value", label(value), "key", label(s.value()));
+        }
+        if (step instanceof Step.Write s) {
+            return line("narr.set", "to", s.index() + 1, "value", label(s.newValue()));
+        }
+        return null;
+    }
+
+    private static Line registerLine(Step.SetRegister s, String proc) {
+        if (proc.isEmpty()) {
+            return line("narr.pass", "pos", s.newValue());
+        }
+        if (QuickSort.PARTITION.equals(proc)) {
+            return line("narr.variable", "name", s.register() == QuickSort.I ? "i" : "j", "value", s.newValue() + 1);
+        }
+        if (RandomizedSelect.ID.equals(proc)) {
+            return line("narr.rank", "pos", s.newValue());
+        }
+        return line("narr.heapSize", "value", s.newValue());
+    }
+
+    /** Displayed index: 1-based, except the counters {@code C[0 ‥ k]} (as in the textbook). */
+    public static int index(String array, int i) {
+        return CountingSort.C.equals(array) ? i : i + 1;
+    }
+
     private static boolean bucketName(String name) {
         return name.indexOf('[') >= 0;
     }
@@ -167,6 +243,9 @@ public final class Narration {
     }
 
     private static String label(int value) {
+        if (value == Integer.MIN_VALUE) {
+            return "−∞";
+        }
         return TracedIntArray.label(value);
     }
 
@@ -183,6 +262,9 @@ public final class Narration {
 
     /** Text after the last step. */
     public static Line end(Trace trace) {
+        if (!InsertionSort.ID.equals(trace.algorithmId())) {
+            return line("narr.endRun", "compares", trace.metrics().compares(), "count", trace.metrics().swaps());
+        }
         return line("narr.end", "compares", trace.metrics().compares(), "shifts", shifts(trace, trace.size()));
     }
 
@@ -212,7 +294,11 @@ public final class Narration {
 
     /** Question text of an open decision. */
     public static Line question(PredictionSet set, ArrayState state, Step next) {
-        DecisionPoint d = set.decision();
+        return question(set.decision(), state, next);
+    }
+
+    /** Question text of decision {@code d}, asked before step {@code next}. */
+    public static Line question(DecisionPoint d, ArrayState state, Step next) {
         if (d.kind() == DecisionKind.SHIFT_OR_STOP) {
             Line rise = shiftOrStopQuestion(state, next);
             if (rise != null) {
@@ -467,12 +553,27 @@ public final class Narration {
             m.put("formula", GrowthQuestions.ORDER_CLASSES.get(d.correctAnswer()).formula());
         }
         if (explanationKey != null && explanationKey.startsWith("buggy.") && explanationKey.endsWith(".explain")) {
-            int[] lines = BuggyDecoys.lines(explanationKey.substring("buggy.".length(),
-                    explanationKey.length() - ".explain".length()));
+            putLines(m, explanationKey);
+        }
+        return m;
+    }
+
+    /** Arguments of the misconception text {@code key}: the shared code lines and its own cited lines. */
+    public static Map<String, Object> explanationArgs(String key) {
+        Map<String, Object> m = codeArgs();
+        if (key != null && key.startsWith("buggy.") && key.endsWith(".explain")) {
+            putLines(m, key);
+        }
+        return m;
+    }
+
+    private static void putLines(Map<String, Object> m, String key) {
+        String id = key.substring("buggy.".length(), key.length() - ".explain".length());
+        if (BuggyDecoys.citesLines(id)) {
+            int[] lines = BuggyDecoys.lines(id);
             m.put("line", lines[0]);
             m.put("line2", lines[1]);
         }
-        return m;
     }
 
     /**

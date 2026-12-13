@@ -501,6 +501,11 @@ public final class GrowthLabScreen extends BaseScreen {
     // ---- render ----
 
     @Override
+    public Rect backSpot() {
+        return new Rect(1506, 816, 64, 64);
+    }
+
+    @Override
     public void render(float delta) {
         tick(delta);
         if (raceT < 1) {
@@ -738,8 +743,13 @@ public final class GrowthLabScreen extends BaseScreen {
         draw.roundFrame(SLOTS.x(), SLOTS.y(), SLOTS.w(), SLOTS.h(), 10, 1.5f, new Color(1, 1, 1, 0.35f));
         draw.endShapes();
         draw.batch.begin();
-        draw.text(services.body, msg().get("hud.lab.slowest"), TRAY.x() + 30, TRAY.top() - 8, TRAY.w() - 60,
-                p.text, Align.left);
+        float hintW = draw.width(services.small, msg().get("hud.lab.slowest")) + 28;
+        draw.batch.end();
+        draw.beginShapes();
+        draw.roundRect(846, TRAY.top() + 20, hintW, 40, 8, new Color(0.04f, 0.05f, 0.07f, 0.9f));
+        draw.endShapes();
+        draw.batch.begin();
+        draw.text(services.small, msg().get("hud.lab.slowest"), 860, TRAY.top() + 49, hintW, p.text, Align.left);
         cardRects.clear();
         slotRects.clear();
         float cw = 250;

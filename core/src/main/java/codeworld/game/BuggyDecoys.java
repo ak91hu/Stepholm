@@ -65,6 +65,11 @@ public final class BuggyDecoys {
     private BuggyDecoys() {
     }
 
+    /** Whether the explanation of {@code misconceptionId} cites pseudocode lines of its own. */
+    public static boolean citesLines(String misconceptionId) {
+        return LINES.containsKey(misconceptionId);
+    }
+
     /** Pseudocode lines cited by the explanation of {@code misconceptionId} ({line}, {line2}). */
     public static int[] lines(String misconceptionId) {
         int[] lines = LINES.get(misconceptionId);

@@ -76,7 +76,7 @@ public final class HeapTreeView {
         for (int i = 0; i < n; i++) {
             HeapLayout.Node node = nodes[i];
             boolean sorted = finished || i >= heapSize;
-            draw.text(services.body, services.msg().number(values[i]), node.x() - node.r(),
+            draw.text(services.body, CellText.of(services.msg(), values[i], false), node.x() - node.r(),
                     node.y() + 9, node.r() * 2, sorted ? p.ok : p.text, Align.center);
             draw.text(services.small, services.msg().number(i + 1), node.x() - node.r(),
                     node.y() - node.r() - 4, node.r() * 2, p.textSecondary, Align.center);

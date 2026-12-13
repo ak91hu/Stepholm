@@ -24,6 +24,7 @@ import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
+import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
 import codeworld.gdx.screen.PracticeScreen;
@@ -39,6 +40,10 @@ import codeworld.gdx.ui.UiKit;
 import codeworld.learn.WorldState;
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
+import com.badlogic.gdx.InputMultiplexer;
+import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;
@@ -69,6 +74,9 @@ public class CodeWorldGame extends ApplicationAdapter {
     private final MusicWiring.MusicTracker musicTracker = new MusicWiring.MusicTracker();
     private Level musicLevel;
     private Mode musicMode;
+    private Level lastLevel;
+    /** World state of the probes (the reference light unless the smoke run changes it). */
+    private int probeWorld = 3;
 
     public CodeWorldGame() {
         this(LaunchOptions.none());
@@ -115,6 +123,20 @@ public class CodeWorldGame extends ApplicationAdapter {
 
     private void openProbe(String probe) {
         Level l1 = LevelCatalog.byId("T03-L1");
+        if (probe.startsWith("view.")) {
+            openViewProbe(probe.split("\\."));
+            return;
+        }
+        if (probe.startsWith("practice.")) {
+            show(new PracticeScreen(this, probe.substring(9)));
+            return;
+        }
+        if (probe.equals("smoke")) {
+            new SmokeRun(this, w -> probeWorld = w).play();
+            probeWorld = 3;
+            showMenu();
+            return;
+        }
         switch (probe) {
             case "menu":
                 showMenu();
@@ -257,6 +279,17 @@ public class CodeWorldGame extends ApplicationAdapter {
         }
     }
 
+    /** Probe {@code view.<level>.<step>[.alt]}: any level after a step; {@code alt} shows its other view. */
+    private void openViewProbe(String[] parts) {
+        ArrayLevelScreen s = new ArrayLevelScreen(this, LevelCatalog.byId(parts[1]), Mode.WATCH, true);
+        s.session().seek(Math.min(Integer.parseInt(parts[2]), s.session().size()));
+        s.snap();
+        if (parts.length > 3) {
+            s.toggleView();
+        }
+        show(s);
+    }
+
     /** Fixed seed of the pq-view probe (a T12 generator task with repeated right moves). */
     private static final long PQ_VIEW_SEED = 20261212L;
 
@@ -305,7 +338,7 @@ public class CodeWorldGame extends ApplicationAdapter {
     /** World state 1–5 of the Marshalling Yard from the mastery of its topics (spec 9.3); 3 in probes. */
     public int worldState() {
         if (options.probing()) {
-            return 3;
+            return probeWorld;
         }
         List<Integer> levels = new ArrayList<>();
         for (Topic t : Topic.values()) {
@@ -358,6 +391,7 @@ public class CodeWorldGame extends ApplicationAdapter {
     }
 
     public void showLevel(Level level, Mode mode) {
+        lastLevel = level;
         musicLevel = level;
         musicMode = mode;
         if (mode == Mode.CHALLENGE) {
@@ -369,6 +403,7 @@ public class CodeWorldGame extends ApplicationAdapter {
 
     /** Challenge mode (spec 9.6 S09): the silent frame run with the end summary. */
     public void showChallenge(Level level) {
+        lastLevel = level;
         musicLevel = level;
         musicMode = Mode.CHALLENGE;
         show(new ChallengeScreen(this, level, false));
@@ -420,7 +455,35 @@ public class CodeWorldGame extends ApplicationAdapter {
             old.dispose();
         }
         screen.show();
+        installBack();
         screen.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+    }
+
+    /** Puts the on-screen back button in front of the screen's own input: a tap on it is Esc. */
+    private void installBack() {
+        InputProcessor own = Gdx.input.getInputProcessor();
+        if (!(screen instanceof BaseScreen base) || own == null) {
+            return;
+        }
+        Gdx.input.setInputProcessor(new InputMultiplexer(new InputAdapter() {
+            @Override
+            public boolean touchDown(int x, int y, int pointer, int button) {
+                return base.backHit(x, y) && own.keyDown(Input.Keys.ESCAPE);
+            }
+        }, own));
+    }
+
+    /** Draws one frame of the current screen with its back button. */
+    void renderScreen(float delta) {
+        screen.render(delta);
+        if (screen instanceof BaseScreen base) {
+            base.drawBack();
+        }
+    }
+
+    /** The level played last, so the map reopens at its topic; null at the start. */
+    public Level lastLevel() {
+        return lastLevel;
     }
 
     @Override
@@ -430,25 +493,25 @@ public class CodeWorldGame extends ApplicationAdapter {
             music.update(delta);
             pollMusic();
             if (screen != null) {
-                screen.render(delta);
+                renderScreen(delta);
             }
             return;
         }
         frames++;
         if (frames < options.frames()) {
-            screen.render(1f / 60);
+            renderScreen(1f / 60);
             return;
         }
         draw.record(true);
         draw.hideText(true);
         surfaces.recordStretch(true);
-        screen.render(0f);
+        renderScreen(0f);
         surfaces.recordStretch(false);
         byte[] background = pixels();
         List<Draw.TextRun> runs = draw.runs();
         draw.hideText(false);
         draw.record(false);
-        screen.render(0f);
+        renderScreen(0f);
         capture(options.out());
         int low = Contrast.report(options.out(), runs, background, Gdx.graphics.getBackBufferWidth(),
                 Gdx.graphics.getBackBufferHeight());

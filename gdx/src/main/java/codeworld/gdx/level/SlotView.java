@@ -52,8 +52,10 @@ public final class SlotView {
             chip(MarkKind.KEY, b.cx(), b.top() + 30, palette.key, 1f);
         }
         boolean moving = s.motion() != null;
-        if (v.examined() >= 0 && v.occupied(v.examined()) && !(moving && s.motion().to() == v.examined())) {
-            int c = v.examined();
+        for (int c : new int[] {v.examined(), v.other()}) {
+            if (c < 0 || v.placed() || !v.occupied(c) || moving && s.motion().to() == c) {
+                continue;
+            }
             boolean error = c == s.errorCell();
             Rect b = comp.cellBounds(c, n, v.values()[c]).translate(error ? s.shake() : 0, 0).grow(5);
             Color col = error ? palette.bad : palette.signal;
@@ -61,14 +63,14 @@ public final class SlotView {
             frame(b, col, a);
             chip(error ? MarkKind.ERROR : MarkKind.EXAMINED, b.cx(), b.top(), col, a);
         }
-        if (v.finished()) {
+        if (v.placed()) {
             for (int c = 0; c < n; c++) {
                 Rect b = comp.cellBounds(c, n, v.values()[c]).grow(5);
                 frame(b, palette.ok, 1f);
                 chip(MarkKind.PLACED, b.cx(), b.top(), palette.ok, 1f);
             }
         }
-        for (int c = 0; c < n; c++) {
+        for (int c = 0; comp.labelled() && c < n; c++) {
             float[] p = comp.label(c, n);
             draw.roundRect(p[0] - 36, p[1] - 17, 72, 34, 17, disc);
             MarkKind m = v.mark(c);
@@ -82,7 +84,7 @@ public final class SlotView {
     /** Index labels A[1]…A[n] under the wagons (batch phase). */
     public void drawLabels(LayeredCompositor comp, ArrayView v) {
         int n = v.size();
-        for (int c = 0; c < n; c++) {
+        for (int c = 0; comp.labelled() && c < n; c++) {
             float[] p = comp.label(c, n);
             MarkKind m = v.mark(c);
             Color col = m == null ? palette.text : palette.mark(m);

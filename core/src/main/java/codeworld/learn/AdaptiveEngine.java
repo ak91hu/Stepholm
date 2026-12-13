@@ -10,6 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import codeworld.algo.heap.PriorityQueue;
 import codeworld.util.SeededRandom;
 
 /**
@@ -42,19 +43,22 @@ public final class AdaptiveEngine {
     private static final int MAX_DECISIONS = 3;
 
     /**
-     * Prerequisites of T01–T09 (spec 12, "Előfeltétel"). The T15 prerequisite of T09 is
+     * Prerequisites of T01–T12 (spec 12, "Előfeltétel"). The T15 prerequisite of T09 is
      * waived until Sprint 4 delivers linked lists; see docs/decisions/0018-adaptive.md.
      */
-    private static final Map<String, List<String>> PREREQUISITES = Map.of(
-            "T01", List.of(),
-            "T02", List.of("T01"),
-            "T03", List.of("T01"),
-            "T04", List.of("T02", "T03"),
-            "T05", List.of("T03"),
-            "T06", List.of("T03"),
-            "T07", List.of("T01"),
-            "T08", List.of("T07"),
-            "T09", List.of("T03"));
+    private static final Map<String, List<String>> PREREQUISITES = Map.ofEntries(
+            Map.entry("T01", List.of()),
+            Map.entry("T02", List.of("T01")),
+            Map.entry("T03", List.of("T01")),
+            Map.entry("T04", List.of("T02", "T03")),
+            Map.entry("T05", List.of("T03")),
+            Map.entry("T06", List.of("T03")),
+            Map.entry("T07", List.of("T01")),
+            Map.entry("T08", List.of("T07")),
+            Map.entry("T09", List.of("T03")),
+            Map.entry("T10", List.of("T05")),
+            Map.entry("T11", List.of("T01")),
+            Map.entry("T12", List.of("T06")));
 
     /**
      * Mandatory cases in canonical order (spec 12, "Kötelező esetek", plus the enforceable
@@ -76,16 +80,19 @@ public final class AdaptiveEngine {
             Map.entry("T12", List.of("IMMEDIATE_HIT", "MULTIPLE_RIGHT")));
 
     /** Input-size range and value-range parameter per topic (spec 4.7, 12). */
-    private static final Map<String, Ladder> LADDERS = Map.of(
-            "T01", new Ladder(4, 12, 99),
-            "T02", new Ladder(2, 2, 2),
-            "T03", new Ladder(5, 10, 99),
-            "T04", new Ladder(6, 16, 99),
-            "T05", new Ladder(7, 15, 99),
-            "T06", new Ladder(7, 12, 99),
-            "T07", new Ladder(8, 14, 6),
-            "T08", new Ladder(6, 10, 3),
-            "T09", new Ladder(8, 12, 0));
+    private static final Map<String, Ladder> LADDERS = Map.ofEntries(
+            Map.entry("T01", new Ladder(4, 12, 99)),
+            Map.entry("T02", new Ladder(2, 2, 2)),
+            Map.entry("T03", new Ladder(5, 10, 99)),
+            Map.entry("T04", new Ladder(6, 16, 99)),
+            Map.entry("T05", new Ladder(7, 15, 99)),
+            Map.entry("T06", new Ladder(7, 12, 99)),
+            Map.entry("T07", new Ladder(8, 14, 6)),
+            Map.entry("T08", new Ladder(6, 10, 3)),
+            Map.entry("T09", new Ladder(8, 12, 0)),
+            Map.entry("T10", new Ladder(7, 15, 99)),
+            Map.entry("T11", new Ladder(6, 15, 99)),
+            Map.entry("T12", new Ladder(8, 15, 99)));
 
     private final GeneratorRegistry registry;
     private final SeededRandom random;
@@ -111,7 +118,8 @@ public final class AdaptiveEngine {
      * Unknown prerequisites (a later sprint's topic) count as missing, except where
      * {@link #PREREQUISITES} waives them.
      */
-    public static boolean unlocked(String topic, Map<String, TopicMastery> mastery) {        for (String pre : PREREQUISITES.getOrDefault(topic, List.of())) {
+    public static boolean unlocked(String topic, Map<String, TopicMastery> mastery) {
+        for (String pre : PREREQUISITES.getOrDefault(topic, List.of())) {
             TopicMastery m = mastery.get(pre);
             if (m == null || m.level() < 3) {
                 return false;
@@ -206,6 +214,9 @@ public final class AdaptiveEngine {
         Object in = task.input();
         if (in instanceof int[] a) {
             content = java.util.Arrays.hashCode(a);
+        } else if (in instanceof PriorityQueue.Scenario || in instanceof SelectGenerator.Input) {
+            // these records hold arrays, whose own hash is their identity: the recorded run is canonical
+            content = 31L * java.util.Arrays.hashCode(task.reference().initial()) + task.reference().steps().hashCode();
         } else {
             content = in.hashCode();
         }

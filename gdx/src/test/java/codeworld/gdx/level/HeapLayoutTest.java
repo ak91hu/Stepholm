@@ -1,7 +1,6 @@
 package codeworld.gdx.level;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.within;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -50,7 +49,8 @@ class HeapLayoutTest {
             if (left < 10 && right < 10) {
                 assertThat(nodes[i].x()).isBetween(nodes[left].x(), nodes[right].x());
             } else if (left < 10) {
-                assertThat(nodes[i].x()).isCloseTo(nodes[left].x(), within(0.5f));
+                assertThat(nodes[left].x() + 2 * nodes[left].r()).as("a lone child hangs to the left, as in the textbook")
+                        .isLessThan(nodes[i].x() + 2 * nodes[i].r());
             }
             assertThat(HeapLayout.depth(i)).isEqualTo(31 - Integer.numberOfLeadingZeros(i + 1));
         }

@@ -1,18 +1,16 @@
 package codeworld.gdx.level;
 
+import codeworld.algo.trace.TracedIntArray;
 import codeworld.gdx.Services;
 import codeworld.gdx.ui.Ease;
-import codeworld.gdx.ui.SkinFactory;
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Disposable;
-import com.badlogic.gdx.utils.JsonReader;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -23,42 +21,41 @@ import java.util.Map;
  */
 public final class LayeredCompositor implements Disposable {
 
-    /** A sprite with its full rectangle and the tight bounds of its opaque pixels (design units). */
-    record Sprite(Texture texture, Rect rect, Rect bounds) {
-    }
-
     /** Values 1..VALUES have rendered containers. */
     public static final int VALUES = 8;
 
-    private final Services services;
+    /** Physical buckets on the plate. */
+    private static final int BINS = 10;
+    /** Rendered fill levels of a bucket. */
+    private static final int FILL_LEVELS = 4;
+
     private final Texture plate;
+    private final SceneFrame frame;
     private final PlateLayout layout;
+    private final Map<String, PlateLayout> sidings = new HashMap<>();
+    private final List<float[]> bins;
     private final Ease ease;
-    private final Map<String, Sprite> sprites = new HashMap<>();
+    private final SpriteStore sprites;
     private final float viewTop = PlateLayout.VIEW_H + 20;
     private Texture steelTexture;
     private TextureRegion steel;
 
-    public LayeredCompositor(Services services, int world, String tier, Ease ease) {
-        this(services, "rail_game", world, tier, ease);
-    }
-
-    /**
-     * Themed compositor (S2-07): T04/T07 use the sidings plate, T08/T09 the buckets plate;
-     * while the variant plates (S2-25, S2-26) are rendering, the themed paths are missing
-     * and the game plate is used instead (the abstract views always work).
-     */
-    public LayeredCompositor(Services services, String prefix, int world, String tier, Ease ease) {
-        this.services = services;
+    /** The scene of {@code topic} in world state {@code world} at plate resolution {@code tier}. */
+    public LayeredCompositor(Services services, String topic, int world, String tier, Ease ease) {
         this.ease = ease;
-        String jpg = "plates/rail/" + prefix + "_w" + world + "_" + tier + ".jpg";
-        String anchors = "plates/rail/" + prefix + "_w" + world + ".anchors.json";
-        if (services.texture(jpg) == null || services.text(anchors) == null) {
-            jpg = "plates/rail/rail_game_w" + world + "_" + tier + ".jpg";
-            anchors = "plates/rail/rail_game_w" + world + ".anchors.json";
+        this.frame = SidingLayout.frameFor(topic);
+        this.sprites = new SpriteStore(services, frame, world);
+        this.plate = services.texture(SidingLayout.plateJpg(topic, world, tier));
+        String anchors = services.text(SidingLayout.anchorsJson(topic, world));
+        this.layout = PlateLayout.parse(anchors, frame);
+        if ("rail_sort".equals(SidingLayout.prefixFor(topic))) {
+            for (String side : List.of("L", "R", "LR")) {
+                sidings.put(side, PlateLayout.parseSidings(anchors, frame, side));
+            }
+            this.bins = PlateLayout.points(anchors, frame, "bins", "opening");
+        } else {
+            this.bins = List.of();
         }
-        this.plate = services.texture(jpg);
-        this.layout = PlateLayout.parse(services.text(anchors));
     }
 
     public PlateLayout layout() {
@@ -70,69 +67,79 @@ public final class LayeredCompositor implements Disposable {
         return Math.floorMod(v - 1, VALUES) + 1;
     }
 
-    private Sprite sprite(String name) {
-        Sprite s = sprites.get(name);
-        if (s != null) {
-            return s;
-        }
-        FileHandle png = Gdx.files.internal("sprites/rail/" + name + ".png");
-        Pixmap pm = new Pixmap(png);
-        String json = services.text("sprites/rail/" + name + ".json");
-        Rect rect = PlateLayout.spriteRect(json);
-        Rect bounds = opaqueBounds(pm, rect);
-        if (!new JsonReader().parse(json).getBoolean("premultiplied", false)) {
-            SkinFactory.premultiply(pm);
-        }
-        Texture t = new Texture(pm, true);
-        t.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
-        pm.dispose();
-        s = new Sprite(t, rect, bounds);
-        sprites.put(name, s);
-        return s;
+    private SpriteStore.Sprite sprite(String name) {
+        return sprites.get("rail", name);
     }
 
-    private static Rect opaqueBounds(Pixmap pm, Rect rect) {
-        int w = pm.getWidth();
-        int h = pm.getHeight();
-        int x0 = w;
-        int y0 = h;
-        int x1 = -1;
-        int y1 = -1;
-        for (int y = 0; y < h; y += 2) {
-            for (int x = 0; x < w; x += 2) {
-                if ((pm.getPixel(x, y) & 0xFF) > 200) {
-                    x0 = Math.min(x0, x);
-                    x1 = Math.max(x1, x);
-                    y0 = Math.min(y0, y);
-                    y1 = Math.max(y1, y);
-                }
+    /** Siding track of an auxiliary array, or null when the array has no place in the scene. */
+    private PlateLayout siding(String array) {
+        return sidings.get("B".equals(array) ? "LR" : array);
+    }
+
+    private SpriteStore.Sprite sidingSprite(String array, PlateLayout track, int cell, int n, int value) {
+        int slot = track.spriteSlot(cell, n);
+        String side = "B".equals(array) ? slot < track.slots() / 2 ? "L" : "R" : array;
+        int pos = "B".equals(array) ? slot % (track.slots() / 2) : slot;
+        return sprites.get("rail_sort", "sid" + side + (pos + 1)
+                + (value == TracedIntArray.SENTINEL ? "_inf" : "_v" + spriteValue(value)));
+    }
+
+    /** Draws the written cells of auxiliary array {@code array} on its siding. */
+    public void drawSiding(SpriteBatch batch, String array, int[] cells, boolean[] written) {
+        PlateLayout track = siding(array);
+        if (track == null) {
+            return;
+        }
+        batch.setColor(1, 1, 1, 1);
+        for (int c = 0; c < cells.length; c++) {
+            if (written[c]) {
+                SpriteStore.Sprite s = sidingSprite(array, track, c, cells.length, cells[c]);
+                Rect r = track.cellRect(c, cells.length, s.rect());
+                batch.draw(s.texture(), r.x(), r.y(), r.w(), r.h());
             }
         }
-        if (x1 < 0) {
-            return rect;
-        }
-        float sx = rect.w() / w;
-        float sy = rect.h() / h;
-        return new Rect(rect.x() + x0 * sx, rect.top() - (y1 + 1) * sy, (x1 - x0 + 1) * sx, (y1 - y0 + 1) * sy);
     }
 
-    private Sprite cellSprite(int cell, int n, int value) {
+    /** Tight bounds of auxiliary cell {@code c}, or null when the array has no siding. */
+    public Rect sidingBounds(String array, int c, int n, int value) {
+        PlateLayout track = siding(array);
+        return track == null ? null : tight(sidingSprite(array, track, c, n, value), track, c, n);
+    }
+
+    /** Draws the fill of bucket {@code b} holding {@code count} keys. */
+    public void drawBin(SpriteBatch batch, int b, int count) {
+        if (b < BINS && count > 0 && !bins.isEmpty()) {
+            SpriteStore.Sprite s = sprites.get("rail_sort", "bin" + b + "_f" + Math.min(FILL_LEVELS, count));
+            batch.setColor(1, 1, 1, 1);
+            batch.draw(s.texture(), s.rect().x(), s.rect().y(), s.rect().w(), s.rect().h());
+        }
+    }
+
+    /** Centre of the opening of bucket {@code b}, or null when it is not on the plate. */
+    public float[] binOpening(int b) {
+        return b < bins.size() ? bins.get(b).clone() : null;
+    }
+
+    private SpriteStore.Sprite cellSprite(int cell, int n, int value) {
         return sprite("slot" + (layout.spriteSlot(cell, n) + 1) + "_v" + spriteValue(value));
     }
 
-    private Sprite keySprite(int value) {
+    private SpriteStore.Sprite keySprite(int value) {
         return sprite("key_v" + spriteValue(value));
     }
 
     /** Drawn rectangle of a cell's container sprite. */
-    private Rect cellRect(Sprite s, int cell, int n) {
+    private Rect cellRect(SpriteStore.Sprite s, int cell, int n) {
         return layout.cellRect(cell, n, s.rect());
     }
 
     /** Tight bounds of the container standing in cell {@code cell}. */
     public Rect cellBounds(int cell, int n, int value) {
-        Sprite s = cellSprite(cell, n, value);
-        Rect full = cellRect(s, cell, n);
+        return tight(cellSprite(cell, n, value), layout, cell, n);
+    }
+
+    private static Rect tight(SpriteStore.Sprite s, PlateLayout track, int cell, int n) {
+        Rect full = track.cellRect(cell, n, s.rect());
         float k = full.w() / s.rect().w();
         return new Rect(full.x() + (s.bounds().x() - s.rect().x()) * k, full.y() + (s.bounds().y() - s.rect().y()) * k,
                 s.bounds().w() * k, s.bounds().h() * k);
@@ -143,19 +150,68 @@ public final class LayeredCompositor implements Disposable {
         return keySprite(value).bounds();
     }
 
+    /** Whether the index labels below the wagons are free of the HUD (only on the unframed plate). */
+    public boolean labelled() {
+        return SceneFrame.FULL.equals(frame);
+    }
+
     /** Index label position of a cell. */
     public float[] label(int cell, int n) {
         return layout.labelAt(layout.position(cell, n));
     }
 
-    /** Draws the plate; the batch must be running. */
-    public void drawPlate(SpriteBatch batch, float viewW, float viewH) {
+    /** Draws the framed plate; the batch must be running. */
+    public void drawPlate(SpriteBatch batch) {
+        drawFramed(batch, plate, frame);
+    }
+
+    /**
+     * Draws a 20:9 plate with {@code frame}. Where a reduced plate leaves the view uncovered, its
+     * mirrored copy continues it, so there is no visible edge.
+     */
+    static void drawFramed(SpriteBatch batch, Texture plate, SceneFrame frame) {
         if (plate == null) {
             return;
         }
-        float w = viewH * plate.getWidth() / plate.getHeight();
+        float h = PlateLayout.VIEW_H * frame.scale();
+        float w = h * plate.getWidth() / plate.getHeight();
+        float x = (PlateLayout.VIEW_W - w) / 2;
         batch.setColor(1, 1, 1, 1);
-        batch.draw(plate, (viewW - w) / 2, 0, w, viewH);
+        if (frame.scale() >= 1f) {
+            batch.draw(plate, x, frame.dy(), w, h);
+            return;
+        }
+        for (int row = -1; row <= 1; row++) {
+            for (int col = -1; col <= 1; col++) {
+                batch.draw(plate, x + col * w, frame.dy() + row * h, w, h, 0, 0, plate.getWidth(), plate.getHeight(),
+                        col != 0, row != 0);
+            }
+        }
+    }
+
+    /**
+     * Draws the containers while cells {@code a} and {@code b} change places: {@code view} already
+     * holds the exchanged values, each container travels from the other cell, one arched over the other.
+     */
+    public void drawExchange(SpriteBatch batch, ArrayView view, int a, int b, float t) {
+        int n = view.size();
+        for (int c = 0; c < n; c++) {
+            if (c != a && c != b) {
+                drawAt(batch, cellSprite(c, n, view.values()[c]), c, n, 0, 0);
+            }
+        }
+        float p = 1 - ease.apply(t);
+        float arch = (float) Math.sin(Math.PI * ease.apply(t)) * 60f;
+        float[] pa = layout.baseAt(layout.position(a, n));
+        float[] pb = layout.baseAt(layout.position(b, n));
+        drawAt(batch, cellSprite(a, n, view.values()[a]), a, n, (pb[0] - pa[0]) * p, (pb[1] - pa[1]) * p);
+        drawAt(batch, cellSprite(b, n, view.values()[b]), b, n, (pa[0] - pb[0]) * p, (pa[1] - pb[1]) * p + arch);
+    }
+
+    private void drawAt(SpriteBatch batch, SpriteStore.Sprite s, int cell, int n, float dx, float dy) {
+        Rect r = cellRect(s, cell, n).translate(dx, dy);
+        batch.setColor(1, 1, 1, 1);
+        batch.draw(s.texture(), r.x(), r.y(), r.w(), r.h());
     }
 
     /**
@@ -168,7 +224,7 @@ public final class LayeredCompositor implements Disposable {
             if (!view.occupied(c) || motion != null && motion.to() == c) {
                 continue;
             }
-            Sprite s = cellSprite(c, n, view.values()[c]);
+            SpriteStore.Sprite s = cellSprite(c, n, view.values()[c]);
             Rect r = cellRect(s, c, n);
             if (c == shakeCell) {
                 r = r.translate(shake, 0);
@@ -178,7 +234,7 @@ public final class LayeredCompositor implements Disposable {
         }
         boolean craneMoves = motion != null && (motion.to() == Motion.CRANE || motion.from() == Motion.CRANE);
         if (view.keyHeld() && !craneMoves) {
-            Sprite k = keySprite(view.key());
+            SpriteStore.Sprite k = keySprite(view.key());
             batch.setColor(1, 1, 1, 1);
             batch.draw(k.texture(), k.rect().x(), k.rect().y(), k.rect().w(), k.rect().h());
             drawRig(batch, k.bounds(), viewTop);
@@ -241,13 +297,13 @@ public final class LayeredCompositor implements Disposable {
         return pos == Motion.CRANE ? keyBounds(value) : cellBounds(pos, n, value);
     }
 
-    private Rect endRect(Sprite s, int pos, int n) {
+    private Rect endRect(SpriteStore.Sprite s, int pos, int n) {
         return pos == Motion.CRANE ? s.rect() : cellRect(s, pos, n);
     }
 
     private void drawMoving(SpriteBatch batch, Motion m, int n, float t) {
-        Sprite a = m.from() == Motion.CRANE ? keySprite(m.value()) : cellSprite(m.from(), n, m.value());
-        Sprite b = m.to() == Motion.CRANE ? keySprite(m.value()) : cellSprite(m.to(), n, m.value());
+        SpriteStore.Sprite a = m.from() == Motion.CRANE ? keySprite(m.value()) : cellSprite(m.from(), n, m.value());
+        SpriteStore.Sprite b = m.to() == Motion.CRANE ? keySprite(m.value()) : cellSprite(m.to(), n, m.value());
         Rect ba = endBounds(m.from(), n, m.value());
         Rect bb = endBounds(m.to(), n, m.value());
         Rect now = movingBounds(m, n, t);
@@ -283,10 +339,7 @@ public final class LayeredCompositor implements Disposable {
 
     @Override
     public void dispose() {
-        for (Sprite s : sprites.values()) {
-            s.texture().dispose();
-        }
-        sprites.clear();
+        sprites.dispose();
         if (steelTexture != null) {
             steelTexture.dispose();
         }

@@ -203,6 +203,55 @@
       "explain": "A(z) {line}. sor szerint ha i egyenlő k értékével, a pivot a válasz: vége. Ha ilyenkor balra indulsz, feleslegesen keresel tovább.",
       "author": "content-author",
       "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.EFF_SHIFTS_ONLY",
+      "title": "Az eltolásokat számoltad",
+      "explain": "Az összehasonlítás és az eltolás két külön művelet. Amikor a kulcs egy nem nagyobb elemnél megáll, az utolsó összehasonlítást már nem követi eltolás, ezért a két szám eltér.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.EFF_ALWAYS_WORST",
+      "title": "Mindig a legrosszabb eset",
+      "explain": "Az n(n − 1)/2 csak a csökkenő sorrendű bemenetre igaz. Más bemenetnél a kulcs hamarabb megáll: számold meg körönként, hány elemet hagy maga mögött.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.EFF_OFF_BY_ONE",
+      "title": "Eggyel több a kelleténél",
+      "explain": "Az első elem magában már rendezett, ezért a külső ciklus csak n − 1 kört fut. Ha az első elemre is számolsz egy lépést, eggyel többet kapsz.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.ASY_LOGBASE",
+      "title": "A nagyobb alapú logaritmus gyorsabb",
+      "explain": "A logaritmus alapjának cseréje csak egy állandó szorzót jelent. Ezért minden logaritmus ugyanolyan gyorsan nő, bármi is az alapja.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.ASY_CONSTFACTOR",
+      "title": "A nagyobb szorzó gyorsabb",
+      "explain": "Az állandó szorzó nem változtat a növekedés rendjén. Ha két függvény főtagja csak a szorzójában tér el, ugyanabba az osztályba tartoznak.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.ASY_NEAREXP",
+      "title": "Az n · lg n legyőzi a hatványt",
+      "explain": "A logaritmus lassabban nő n bármely pozitív hatványánál. Ezért n · lg n elmarad n minden egynél nagyobb kitevőjű hatványától, akkor is, ha a kitevő alig nagyobb egynél.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.ASY_LOWERTERM",
+      "title": "A kisebb tag döntött",
+      "explain": "Egy összeg növekedését a leggyorsabban növő tagja adja. A többi tag nagy n-re elhanyagolható mellette.",
+      "author": "content-author",
+      "reviewer": "függőben"
     }
   ]
 }

@@ -608,6 +608,11 @@ public final class WorkshopScreen extends BaseScreen {
     // ---- render ----
 
     @Override
+    public Rect backSpot() {
+        return new Rect(1506, 828, 60, 60);
+    }
+
+    @Override
     public void render(float delta) {
         float dt = Math.min(delta, 0.1f);
         tick(dt);

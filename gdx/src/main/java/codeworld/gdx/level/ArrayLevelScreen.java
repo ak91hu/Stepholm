@@ -7,9 +7,10 @@ import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.RecursionTree;
 import codeworld.algo.trace.Step;
+import codeworld.algo.trace.TraceReplayer;
+import codeworld.content.CodeTrack;
 import codeworld.content.Level;
 import codeworld.content.Narration;
-import codeworld.game.BuggyDecoys;
 import codeworld.game.LevelResult;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
@@ -50,13 +51,18 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     /** Indent of the correct-answer confirmation, which replaces the question text behind a ✓ (spec 9.5). */
     private static final float CONFIRM_INDENT = 40;
+    private static final Color SWITCH_FILL = new Color(0.05f, 0.06f, 0.08f, 0.86f);
     private final Color starOff = new Color(1, 1, 1, 0.14f);
 
     private final Level level;
     private final Mode mode;
     private final boolean probe;
-    private final LayeredCompositor compositor;
-    private final SlotView slots;
+    private final WorldView world;
+    private final CodeTrack code;
+    private final TraceReplayer replayer;
+    /** Whether the topic has an abstract diagram besides the photographic scene. */
+    private final boolean hasDiagram;
+    private boolean sceneView;
     private final Hud hud;
     private final ValueMapping mapping;
     private final RecursionTree recursion;
@@ -72,6 +78,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     /** Pause dialog panel, centered; rows: 0 = resume, 1 = quit to the sector map. */
     public static final Rect PAUSE_PANEL = new Rect(520, 250, 560, 400);
     private static final float PAUSE_ROW_H = 96;
+    /** Switch between diagram and scene, in the gap between the code and the side panel. */
+    static final Rect VIEW_SWITCH = new Rect(572, 700, 288, 64);
     private float errorTime = -1;
     private int errorCell = -1;
     private LevelResult result;
@@ -117,16 +125,18 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         this.level = level;
         this.mode = mode;
         this.probe = probe;
-        int world = game.worldState();
-        compositor = new LayeredCompositor(services, SidingLayout.prefixFor(level.topic().name()), world,
-                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()), services.tokens().ease());
-        slots = new SlotView(services, draw);
+        world = new WorldView(services, draw, level.topic().name(), game.worldState(),
+                ValueMapping.plateTier(Gdx.graphics.getBackBufferHeight()));
+        code = CodeTrack.of(session.trace());
+        replayer = new TraceReplayer(session.trace());
         hud = new Hud(services, draw, surfaces);
         mapping = new ValueMapping(level.input());
         player = new TracePlayer(session, services.tokens().stepSeconds(),
                 !probe && mode != Mode.EXECUTE, this);
         execute = mode == Mode.EXECUTE;
         String topic = level.topic().name();
+        hasDiagram = topic.compareTo("T04") >= 0 && topic.compareTo("T12") <= 0;
+        sceneView = !hasDiagram || !execute && startsInScene(topic);
         if ("T04".equals(topic)) {
             recursion = RecursionTree.of(player.session().trace(), "MERGE-SORT");
         } else if ("T06".equals(topic)) {
@@ -135,6 +145,19 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             recursion = RecursionTree.of(player.session().trace(), RandomizedSelect.ID);
         } else {
             recursion = null;
+        }
+    }
+
+    /** Topics whose photographic scene shows the whole data structure on its own. */
+    private static boolean startsInScene(String topic) {
+        return "T04".equals(topic) || "T09".equals(topic) || SidingLayout.dispatch(topic);
+    }
+
+    /** Switches between the abstract diagram and the photographic scene. */
+    public void toggleView() {
+        if (hasDiagram && !execute) {
+            sceneView = !sceneView;
+            services.play("ui_click");
         }
     }
 
@@ -198,6 +221,10 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 if (execute) {
                     return executeTouchDown(tmp.x, tmp.y);
                 }
+                if (hasDiagram && inside(tmp.x, tmp.y, VIEW_SWITCH)) {
+                    toggleView();
+                    return true;
+                }
                 for (int i = 0; i < optionRects.size(); i++) {
                     Rect r = optionRects.get(i);
                     if (tmp.x >= r.x() && tmp.x <= r.right() && tmp.y >= r.y() && tmp.y <= r.top()) {
@@ -207,7 +234,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                     }
                 }
                 if (session().state() == SessionState.FEEDBACK) {
-                    return false;
+                    player.confirm();
+                    return true;
+                }
+                if (session().state() == SessionState.FINISHED && !player.animating()) {
+                    game.showSectorMap(true);
+                    return true;
                 }
                 player.togglePlay();
                 return true;
@@ -242,6 +274,10 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         if (keycode == Input.Keys.TAB) {
             cycleMode();
+            return true;
+        }
+        if (keycode == Input.Keys.V && hasDiagram) {
+            toggleView();
             return true;
         }
         LevelSession s = session();
@@ -865,14 +901,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     }
 
     /** Arguments of an EXECUTE misconception text: pseudocode lines for buggy models. */
-    private Map<String, Object> executeArgs(String key) {
-        Map<String, Object> m = new java.util.LinkedHashMap<>(Narration.codeArgs());
-        if (key != null && key.startsWith("buggy.") && key.endsWith(".explain")) {
-            int[] lines = BuggyDecoys.lines(key.substring("buggy.".length(), key.length() - ".explain".length()));
-            m.put("line", lines[0]);
-            m.put("line2", lines[1]);
-        }
-        return m;
+    private static Map<String, Object> executeArgs(String key) {
+        return Narration.explanationArgs(key);
     }
 
     @Override
@@ -934,6 +964,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     }
 
     @Override
+    public Rect backSpot() {
+        return new Rect(Hud.HEADER_PLAQUE.x() + 14, Hud.HEADER_PLAQUE.cy() - 30, 60, 60);
+    }
+
+    @Override
     public void render(float delta) {
         float dt = paused ? 0 : delta;
         tick(dt);
@@ -961,26 +996,33 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         int shakeCell = errorCell;
         float shakeNow = shake;
-        renderWorld(() -> {
-            compositor.drawPlate(draw.batch, W, H);
-            compositor.drawContainers(draw.batch, v, motion, t, shakeCell, shakeNow);
-        });
+        int k = s.position();
+        WorldView.Frame frame = new WorldView.Frame(v, motion, player.animatedStep(), t, shakeCell, shakeNow,
+                examinedFade, s.trace(), k, s.current());
+        renderWorld(() -> world.drawWorld(draw.batch, frame));
         presentWorld();
-        draw.batch.end();
-        slots.drawMarks(compositor, new SlotView.State(v, motion, t, errorCell, shake, examinedFade));
-        draw.batch.begin();
-        slots.drawLabels(compositor, v);
+        if (sceneView) {
+            draw.batch.end();
+            world.drawMarks(frame);
+            draw.batch.begin();
+            world.drawLabels(frame);
+        }
         hud.panels(!player.cardVisible(), codeVisible);
         hud.header(level, mode);
         hud.metrics(s, delta);
         if (codeVisible) {
-            hud.code(v, delta);
+            hud.code(code.at(k), delta);
         }
         if (!execute) {
-            hud.watcher(v);
+            hud.watcher(code.at(k), v);
         }
-        hud.strip(v);
-        extraViews(s);
+        hud.strip(v, "T09".equals(level.topic().name()));
+        if (!sceneView) {
+            extraViews(s);
+        }
+        if (hasDiagram && !execute) {
+            viewSwitch();
+        }
         if (execute) {
             tickExecute(dt);
             drawSelection(v);
@@ -1016,6 +1058,18 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         draw.batch.end();
     }
 
+    private void viewSwitch() {
+        Rect r = VIEW_SWITCH;
+        draw.batch.end();
+        draw.beginShapes();
+        draw.roundRect(r.x(), r.y(), r.w(), r.h(), 12, SWITCH_FILL);
+        draw.endShapes();
+        draw.batch.begin();
+        surfaces.button(draw.batch, r.x() + 36, r.cy(), 52, "normal", 1f);
+        draw.fitText(services.body, msg().get(sceneView ? "hud.view.diagram" : "hud.view.scene") + " (V)", r.x() + 74,
+                r.cy() + 11, r.w() - 90, services.palette.text, Align.left);
+    }
+
     private ArrayState state() {
         return session().current();
     }
@@ -1023,9 +1077,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     /**
      * Abstract sorting views of the T04–T12 chapters (S2-07, S3-05): the heap tree, the recursion
      * tree, the L/R/C/B lanes, the ten buckets and the dispatcher call tree with the rank
-     * display — every one refreshed from the trace state, never from the scene. Plus schematic
-     * state decals on the siding and bucket anchors while the variant plates (S2-25, S2-26)
-     * are rendering.
+     * display — every one refreshed from the trace state, never from the scene.
      */
     private void extraViews(LevelSession s) {
         String topic = level.topic().name();
@@ -1052,7 +1104,6 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 hud.panel(Hud.EXTRA_AUX);
                 RecursionTreeView.draw(services, draw, Hud.EXTRA_TREE, recursion, k);
                 auxDraw(st, focus);
-                laneMarker(focus);
                 break;
             case "T05": {
                 hud.panel(Hud.EXTRA);
@@ -1074,7 +1125,6 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             case "T08":
                 hud.panel(Hud.EXTRA);
                 auxDraw(st, focus);
-                laneMarker(focus);
                 break;
             default:
                 hud.panel(Hud.EXTRA);
@@ -1083,12 +1133,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                     pads[b] = st.bucket(b);
                 }
                 BucketStripView.draw(services, draw, Hud.EXTRA, pads, focus.bucket());
-                bucketMarker(focus);
                 break;
             case "T10":
                 hud.panel(Hud.EXTRA);
                 DispatcherView.drawHeap(services, draw, Hud.EXTRA, st, player.view().examined(), swapA,
-                        swapB, s.state() == SessionState.FINISHED);
+                        swapB);
                 break;
             case "T11":
                 hud.panel(Hud.EXTRA);
@@ -1114,38 +1163,6 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 AuxStripView.draw(services, draw, p.rect(), p.name(), st.array(p.name()), cell);
             }
         }
-    }
-
-    /** Schematic state decal on the siding anchor of the focused lane (S2-07). */
-    private void laneMarker(StepFocus.Focus focus) {
-        if (focus.aux() == null) {
-            return;
-        }
-        String array = focus.aux().array();
-        if (!"L".equals(array) && !"R".equals(array)) {
-            return;
-        }
-        PlateLayout layout = compositor.layout();
-        int slot = Math.max(0, Math.min(layout.slots() - 1, focus.aux().index()));
-        float[] at = SidingLayout.sidingAnchor(layout, "L".equals(array) ? 0 : 1, slot);
-        draw.batch.end();
-        draw.beginShapes();
-        draw.marker(MarkKind.EXAMINED, at[0], at[1], 18, services.palette.mark(MarkKind.EXAMINED));
-        draw.endShapes();
-        draw.batch.begin();
-    }
-
-    /** Schematic state decal on the focused bucket pad (S2-07). */
-    private void bucketMarker(StepFocus.Focus focus) {
-        if (focus.bucket() < 0) {
-            return;
-        }
-        float[] at = SidingLayout.bucketAnchor(compositor.layout(), focus.bucket());
-        draw.batch.end();
-        draw.beginShapes();
-        draw.marker(MarkKind.EXAMINED, at[0], at[1], 18, services.palette.mark(MarkKind.EXAMINED));
-        draw.endShapes();
-        draw.batch.begin();
     }
 
     /** EXECUTE timers: toast, card delay, error flash and tab-lock flash. */
@@ -1244,7 +1261,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     /** Short cell name of a tap: A[3], L[1], B[2][0] (no words, needs no i18n key). */
     private String tapLabel(ExecuteMapper.Tap tap) {
-        return tap.array() + "[" + services.msg().number(tap.index() + 1) + "]";
+        return tap.array() + "[" + services.msg().number(Narration.index(tap.array(), tap.index())) + "]";
     }
 
     /** Mode tabs of the level screen with the lock state (S2-02); returns the content top. */
@@ -1306,7 +1323,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             String label = practiceTab ? msg().get("hud.lab.practice")
                     : workshopTab ? msg().get("hud.lab.workshop") : msg().get("mode." + m.name() + ".name");
             draw.boxText(services.small, label, t.x() + 52, t.top() - 6, t.w() - 60, t.h() - 12,
-                    !practiceTab && !workshopTab && m == mode ? p.text : p.textSecondary, Align.left);
+                    lockedTab ? p.textSecondary : p.text, Align.left);
         }
         if (!locked.isEmpty()) {
             draw.batch.end();
@@ -1328,13 +1345,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         if (shownPractice) {
             desc = msg().get("hud.lab.practiceDesc");
             if (!practiceUnlocked()) {
-                desc = desc + " · " + msg().get("mode.locked");
+                desc = msg().get("hud.lab.practiceLocked");
             }
         } else {
             Mode shown = tabsFlash > 0 && tabFocus < modes.size() ? modes.get(tabFocus) : mode;
             boolean shownLocked = shown == Mode.EXECUTE && !executeUnlocked();
-            desc = msg().get("mode." + shown.name() + ".desc")
-                    + (shownLocked ? " · " + msg().get("mode.locked") : "");
+            desc = msg().get(shownLocked ? "mode.locked" : "mode." + shown.name() + ".desc");
         }
         draw.boxText(services.small, desc, r.x() + 34, (extras > 0 ? tabY2 : tabY) - 10, r.w() - 68, 40,
                 p.textSecondary, Align.left);
@@ -1477,8 +1493,13 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         Rect r = Hud.SIDE;
         Palette p = services.palette;
         float top = drawTabs(r, true);
-        Narration.Line line = Narration.of(s.lastStep(), state());
-        String text = msg().format(line.key(), line.args());
+        Narration.Line line = s.lastStep() == null ? Narration.start(s.trace().algorithmId())
+                : Narration.of(s.lastStep(), replayer.stateAt(s.position() - 1));
+        Map<String, Object> args = new HashMap<>(line.args());
+        if (s.lastStep() instanceof Step.Call || s.lastStep() instanceof Step.Return) {
+            args.computeIfPresent("name", (key, id) -> Hud.procedureName(msg(), (String) id));
+        }
+        String text = msg().format(line.key(), args);
         float room = top - 4 - (r.y() + 62 + 52 + 8);
         BitmapFont f = draw.height(services.heading, text, r.w() - 68) <= room ? services.heading : services.body;
         draw.boxText(f, text, r.x() + 34, top - 4, r.w() - 68, room, p.text, Align.left);
@@ -1708,6 +1729,6 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     @Override
     public void dispose() {
-        compositor.dispose();
+        world.dispose();
     }
 }

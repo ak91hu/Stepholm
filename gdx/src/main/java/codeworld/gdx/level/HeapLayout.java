@@ -22,7 +22,7 @@ public final class HeapLayout {
      * Layout of all {@code n} nodes in the panel ({@code px, py} is its lower-left corner).
      * Index {@code i} of the array holds node {@code i} (0-based heap order). Nodes sit on
      * leaf slots: each childless node owns one slot left to right, a parent lands exactly
-     * over its descendants' slots — so the radius can shrink until n = 31 fits.
+     * over its descendants' slots, a lone left child keeps the place of its missing sibling free — so the radius can shrink until n = 31 fits.
      */
     public static Node[] layout(int n, float px, float py, float pw, float ph) {
         if (n < 1) {
@@ -30,7 +30,7 @@ public final class HeapLayout {
         }
         int leaves = 0;
         for (int i = 0; i < n; i++) {
-            if (2 * i + 1 >= n) {
+            if (2 * i + 1 >= n || 2 * i + 2 == n) {
                 leaves++;
             }
         }
@@ -72,6 +72,8 @@ public final class HeapLayout {
         if (right < n) {
             slots(right, n, first, last, counter);
             l = last[right];
+        } else {
+            l = counter[0]++;
         }
         first[idx] = f;
         last[idx] = l;

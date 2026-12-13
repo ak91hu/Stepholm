@@ -1,5 +1,6 @@
 package codeworld.gdx.level;
 
+import codeworld.algo.sort.InsertionSort;
 import codeworld.algo.trace.Step;
 
 /**
@@ -30,6 +31,14 @@ public record Motion(int from, int to, int value) {
             return new Motion(CRANE, s.index(), s.newValue());
         }
         return null;
+    }
+
+    /**
+     * Motion of {@code step} in a run of {@code algorithmId}: only insertion sort moves its containers
+     * with the crane; elsewhere the same step types are plain reads and writes.
+     */
+    public static Motion of(Step step, String algorithmId) {
+        return InsertionSort.ID.equals(algorithmId) ? of(step) : null;
     }
 
     /** The same motion played backwards. */

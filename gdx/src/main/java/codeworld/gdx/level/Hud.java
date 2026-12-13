@@ -1,7 +1,9 @@
 package codeworld.gdx.level;
 
+import codeworld.algo.sort.InsertionSort;
 import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.MarkKind;
+import codeworld.content.CodeTrack;
 import codeworld.content.Level;
 import codeworld.content.Narration;
 import codeworld.curriculum.Sector;
@@ -16,6 +18,7 @@ import codeworld.i18n.Msg;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.utils.Align;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -48,6 +51,10 @@ public final class Hud {
     private static final com.badlogic.gdx.graphics.Color BAND_FRAME =
             new com.badlogic.gdx.graphics.Color(1, 1, 1, 0.35f);
 
+    /** Even darkening of the band, so its texts stay readable over bright containers. */
+    private static final com.badlogic.gdx.graphics.Color BAND_FILL =
+            new com.badlogic.gdx.graphics.Color(0.03f, 0.04f, 0.05f, 0.55f);
+
     private final Services services;
     private final Draw draw;
     private final Surfaces surfaces;
@@ -56,6 +63,8 @@ public final class Hud {
     private final float[] bump = new float[3];
     private final int[] shown = {-1, -1, -1};
     private float barY = -1;
+    private String shownProc = "";
+    private int shownFirst;
 
     public Hud(Services services, Draw draw, Surfaces surfaces) {
         this.services = services;
@@ -93,6 +102,7 @@ public final class Hud {
         surfaces.band(draw.batch, r.x(), r.y(), r.w(), r.h(), 1f);
         draw.batch.end();
         draw.beginShapes();
+        draw.roundRect(r.x(), r.y(), r.w(), r.h(), 10, BAND_FILL);
         draw.roundFrame(r.x(), r.y(), r.w(), r.h(), 10, 1.5f, BAND_FRAME);
         draw.endShapes();
         draw.batch.begin();
@@ -103,8 +113,8 @@ public final class Hud {
         Sector sector = level.topic().sector();
         String name = msg().get("sector." + sector.key() + ".name");
         Rect r = HEADER_PLAQUE;
-        BitmapFont f = fit(name, r.w() - 70, services.heading, services.body, services.small);
-        draw.fitText(f, name, r.x() + 35, r.cy() + f.getCapHeight() / 2 + 1, r.w() - 70, p.text, Align.center);
+        BitmapFont f = fit(name, r.w() - 112, services.body, services.small);
+        draw.fitText(f, name, r.x() + 84, r.cy() + f.getCapHeight() / 2 + 1, r.w() - 112, p.text, Align.left);
         Rect h = HEADER;
         String title = msg().get(level.titleKey());
         BitmapFont tf = fit(title, h.w() - 64, services.heading, services.body);
@@ -115,8 +125,12 @@ public final class Hud {
 
     /** Live metric tiles; a changed value grows to 1.15× for 120 ms (spec 9.5). */
     public void metrics(LevelSession s, float delta) {
-        int[] values = {s.metrics().compares(), Narration.shifts(s.trace(), s.position()), s.metrics().writes()};
-        String[] labels = {msg().get("hud.compares"), msg().get("hud.shifts"), msg().get("hud.writes")};
+        boolean shifts = InsertionSort.ID.equals(s.trace().algorithmId());
+        boolean swaps = s.trace().metrics().swaps() > 0;
+        int[] values = {s.metrics().compares(), shifts ? Narration.shifts(s.trace(), s.position())
+                : swaps ? s.metrics().swaps() : s.metrics().reads(), s.metrics().writes()};
+        String[] labels = {msg().get("hud.compares"), msg().get(shifts ? "hud.shifts" : swaps ? "hud.swaps"
+                : "hud.reads"), msg().get("hud.writes")};
         Rect r = METRICS;
         float tw = (r.w() - 48) / 3;
         for (int i = 0; i < 3; i++) {
@@ -147,16 +161,43 @@ public final class Hud {
         }
     }
 
-    /** Pseudocode panel: numbered textbook lines, the executed line on an amber band. */
-    public void code(ArrayView v, float delta) {
+    /** First code line shown so that {@code line} of {@code lines} stays visible with some context. */
+    static int firstLine(int line, int lines) {
+        return Math.max(1, Math.min(line - CODE_LINES / 2, lines - CODE_LINES + 1));
+    }
+
+    /** Title of procedure {@code id} without its parameters, or the id itself when it has no term. */
+    static String procedureName(Msg msg, String id) {
+        String key = "proc." + id;
+        if (!msg.has(key)) {
+            return id;
+        }
+        String title = msg.pattern(key);
+        int paren = title.indexOf('(');
+        return paren < 0 ? title : title.substring(0, paren);
+    }
+
+    /** Pseudocode panel: the running procedure, its executed line on an amber band. */
+    public void code(CodeTrack.Position at, float delta) {
+        if (at == null) {
+            return;
+        }
         Rect r = CODE;
-        draw.text(services.body, msg().get("code.title"), r.x() + 30, r.top() - 24, p.signal);
-        float lh = 29;
+        draw.fitText(services.body, msg().get(at.titleKey()), r.x() + 30, r.top() - 24, r.w() - 60, p.signal,
+                Align.left);
+        float avail = r.w() - 94;
+        boolean wrap = false;
+        for (int n = 1; n <= at.lines() && 2 * at.lines() <= CODE_LINES; n++) {
+            wrap |= draw.width(services.small, msg().get(at.lineKey(n))) > avail;
+        }
+        float lh = wrap ? 58 : 29;
         float top = r.top() - 62;
-        int line = v.codeLine() == 0 ? 1 : v.codeLine();
-        float target = top - (line - 1) * lh;
-        if (barY < 0) {
+        int first = firstLine(at.line(), at.lines());
+        float target = top - (at.line() - first) * lh;
+        if (barY < 0 || !at.proc().equals(shownProc) || first != shownFirst) {
             barY = target;
+            shownProc = at.proc();
+            shownFirst = first;
         }
         barY += (target - barY) * (1 - (float) Math.exp(-delta * 18));
         draw.batch.end();
@@ -166,53 +207,56 @@ public final class Hud {
         draw.shapes.rect(r.x() + 18, barY - lh + 4, 4, lh);
         draw.endShapes();
         draw.batch.begin();
-        for (int i = 1; i <= CODE_LINES; i++) {
-            float y = top - (i - 1) * lh - 2;
-            boolean hl = i == line;
-            String num = Integer.toString(i);
-            draw.text(services.mono, num, r.x() + 46 - draw.width(services.mono, num), y, hl ? p.text : p.textSecondary);
-            String text = msg().get("code.T03." + i);
-            float avail = r.w() - 86;
+        for (int n = first; n <= Math.min(at.lines(), first + CODE_LINES - 1); n++) {
+            float y = top - (n - first) * lh - 2;
+            Color c = n == at.line() ? p.text : p.textSecondary;
+            String num = Integer.toString(n);
+            draw.text(services.mono, num, r.x() + 54 - draw.width(services.mono, num), y, c);
+            String text = msg().get(at.lineKey(n));
+            if (wrap) {
+                draw.boxText(services.small, text.trim(), r.x() + 72, y, avail, lh - 4, c, Align.left);
+                continue;
+            }
             BitmapFont f = fit(text, avail, services.mono, services.small);
-            draw.fitText(f, text, r.x() + 64, y, avail, hl ? p.text : p.textSecondary, Align.left);
+            draw.fitText(f, text, r.x() + 72, y, avail, c, Align.left);
         }
     }
 
-    /** Variable watcher: pseudocode names; key blue (▲), examined index amber (◆). */
-    public void watcher(ArrayView v) {
+    /** Variable watcher: the variables of the running procedure; the crane's key is blue (▲). */
+    public void watcher(CodeTrack.Position at, ArrayView v) {
+        if (at == null) {
+            return;
+        }
         Rect r = WATCH;
-        String[] names = {msg().get("var.key"), msg().get("var.j"), msg().get("var.i")};
-        String[] values = {
-            v.keyHeld() ? Integer.toString(v.key()) : "–",
-            v.j() > 0 && !v.finished() ? Integer.toString(v.j()) : "–",
-            v.j() > 0 && !v.finished() ? Integer.toString(v.i()) : "–"};
-        MarkKind[] marks = {v.keyHeld() ? MarkKind.KEY : null, null, v.examined() >= 0 ? MarkKind.EXAMINED : null};
+        List<CodeTrack.Var> vars = at.vars();
         float nameMax = r.w() - 52 - 100;
         float nameW = 0;
-        for (String n : names) {
-            nameW = Math.max(nameW, Math.min(nameMax, draw.width(services.mono, n)));
+        for (CodeTrack.Var var : vars) {
+            nameW = Math.max(nameW, Math.min(nameMax, draw.width(services.mono, name(var))));
         }
         float eqX = r.x() + 52 + nameW + 12;
         float valueX = eqX + draw.width(services.mono, "=") + 14;
         float y = r.top() - 22;
-        for (int i = 0; i < 3; i++) {
-            Color c = marks[i] == null ? p.text : p.mark(marks[i]);
-            draw.fitText(services.mono, names[i], r.x() + 52, y, nameMax, p.textSecondary, Align.left);
+        for (int i = 0; i < vars.size(); i++) {
+            Integer raw = vars.get(i).value();
+            Color c = i == 0 && v.keyHeld() ? p.mark(MarkKind.KEY) : p.text;
+            draw.fitText(services.mono, name(vars.get(i)), r.x() + 52, y, nameMax, p.textSecondary, Align.left);
             draw.text(services.mono, "=", eqX, y, p.textSecondary);
-            draw.fitText(services.heading, values[i], valueX, y + 6, r.right() - valueX - 10, c, Align.left);
+            draw.fitText(services.heading, raw == null ? "–" : CellText.of(msg(), raw, false), valueX, y + 6,
+                    r.right() - valueX - 10, c, Align.left);
             y -= 40;
         }
-        draw.batch.end();
-        draw.beginShapes();
-        float my = r.top() - 33;
-        for (int i = 0; i < 3; i++) {
-            if (marks[i] != null) {
-                draw.marker(marks[i], r.x() + 32, my, 16, p.mark(marks[i]));
-            }
-            my -= 40;
+        if (v.keyHeld()) {
+            draw.batch.end();
+            draw.beginShapes();
+            draw.marker(MarkKind.KEY, r.x() + 32, r.top() - 33, 16, p.mark(MarkKind.KEY));
+            draw.endShapes();
+            draw.batch.begin();
         }
-        draw.endShapes();
-        draw.batch.begin();
+    }
+
+    private String name(CodeTrack.Var var) {
+        return var.name().startsWith("var.") ? msg().get(var.name()) : var.name();
     }
 
     /** Cell rectangle of main-array cell {@code c} (used for drawing and tap hit-testing). */
@@ -223,7 +267,7 @@ public final class Hud {
     }
 
     /** The abstract array (textbook figure): cells with values, hole, marks and 1-based indices. */
-    public void strip(ArrayView v) {
+    public void strip(ArrayView v, boolean fractions) {
         Rect r = STRIP;
         int n = v.size();
         float cell = Math.min(72, (r.w() - 120) / n);
@@ -265,7 +309,10 @@ public final class Hud {
             boolean hole = v.keyHeld() && c == v.hole();
             if (!hole) {
                 MarkKind m = v.mark(c);
-                draw.text(services.heading, Integer.toString(v.values()[c]), x, y0 + ch - 12, cell, m == null ? p.text : p.mark(m), Align.center);
+                String text = c < v.used() ? CellText.of(msg(), v.values()[c], fractions) : "–";
+                BitmapFont f = fit(text, cell - 12, services.heading, services.body, services.small);
+                draw.fitText(f, text, x + 6, y0 + ch / 2 + f.getCapHeight() / 2, cell - 12,
+                        m == null ? p.text : p.mark(m), Align.center);
             }
             draw.text(services.small, Integer.toString(c + 1), x, y0 - 14, cell, p.textSecondary, Align.center);
         }

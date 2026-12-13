@@ -2,6 +2,7 @@ package codeworld.gdx.level;
 
 import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.TracedIntArray;
+import codeworld.content.Narration;
 import codeworld.gdx.Services;
 import codeworld.gdx.ui.Draw;
 import codeworld.gdx.ui.Palette;
@@ -10,7 +11,7 @@ import com.badlogic.gdx.utils.Align;
 
 /**
  * One named auxiliary array of the trace state (L, R with the ∞ sentinel, C, B …):
- * the textbook name, the cells and 1-based indices (spec 9.5, S2-07). The focused cell
+ * the textbook name, the cells and the textbook indices (counters C from 0, others from 1) (spec 9.5, S2-07). The focused cell
  * of the current step gets the amber frame. The batch is running on entry and on exit.
  */
 public final class AuxStripView {
@@ -88,7 +89,7 @@ public final class AuxStripView {
             com.badlogic.gdx.graphics.g2d.BitmapFont vf = compactFont ? services.body : services.heading;
             draw.text(vf, v, box.x() - 2, y0 + cellH - 10, box.w() + 4,
                     hot ? p.mark(MarkKind.EXAMINED) : p.text, Align.center);
-            draw.text(services.small, services.msg().number(c + 1), box.x() - 2, yIdx, box.w() + 4,
+            draw.text(services.small, services.msg().number(Narration.index(name, c)), box.x() - 2, yIdx, box.w() + 4,
                     p.textSecondary, Align.center);
         }
         return panel.top() - yIdx + 14;
