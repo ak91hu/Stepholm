@@ -11,7 +11,7 @@ Aktuális sprint: 4 – "Raktárváros és Postahivatal: alapvető adatszerkezet
 | S4-04 | Objektumok tömbös ábrázolása: több- és egytömbös, ALLOCATE-OBJECT, FREE-OBJECT | algo-engineer | DONE | T16 → ENGINE; `check` zöld |
 | S4-05 | Gyökeres fák: bal-gyerek, jobb-testvér ábrázolás | algo-engineer | DONE | T17 → ENGINE; `check` zöld |
 | S4-06 | Hasítás: közvetlen címzés, láncolás, osztó és szorzó módszer, lineáris és négyzetes kipróbálás, dupla hasítás | algo-engineer | DONE | T18–T22 → ENGINE; `check` zöld |
-| S4-07 | Mutató-nézet (csomópontok + nyilak + memóriatömb) | gdx-engineer | IN_PROGRESS | subagent ses_d916488 |
+| S4-07 | Mutató-nézet (csomópontok + nyilak + memóriatömb) | gdx-engineer | DONE | list-view probe + kontraszt/stretch zöld; `check` zöld |
 | S4-08 | Postahivatal-nézet (rekeszek, láncok, kipróbálási sorozat) | gdx-engineer | TODO | függ: S4-06 |
 | S4-09 | Szintek, tévhitek, kvíz T13-T22 | content-author | TODO | függ: S4-01 – S4-06 |
 | S4-F1 | P03 Levélútvonalak (K11), P05 Csomagszámok (K02), P06 Rakodótér (K03), HU/EN; arany adatok P03-ra a prototípusból | puzzle-designer | DONE | puzzleGate 5×10k zöld; `check` zöld |

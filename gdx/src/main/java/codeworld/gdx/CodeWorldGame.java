@@ -1,10 +1,13 @@
 package codeworld.gdx;
 
+import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
+import codeworld.algo.list.SentinelList;
 import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.QuickSort;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
+import codeworld.algo.trace.TraceReplayer;
 import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
 import codeworld.content.LevelInput;
@@ -18,12 +21,14 @@ import codeworld.gdx.audio.GdxAudioDeviceMusicEngine;
 import codeworld.gdx.audio.MusicEngine;
 import codeworld.learn.CaseId;
 import codeworld.learn.Difficulty;
+import codeworld.learn.ListGenerator;
 import codeworld.learn.SelectGenerator;
 import codeworld.learn.Task;
 import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
+import codeworld.gdx.level.ListView;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
@@ -270,6 +275,18 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(new PracticeScreen(this, "T01"));
                 break;
             }
+            case "list-view": {
+                Task task = new ListGenerator().generate(LIST_VIEW_SEED, new Difficulty(5, 20, 8, false),
+                        Set.of(new CaseId("T15", "SINGLE_ELEMENT")));
+                Trace trace = task.reference();
+                Level probeLevel = new Level("T15-L1", Topic.T15, SentinelList.ID,
+                        new LevelInput.IntArray(trace.initial()), LIST_VIEW_SEED, List.of(Mode.WATCH));
+                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
+                        new LevelSession("T15-L1", trace, Mode.WATCH, LIST_VIEW_SEED), Mode.WATCH, true);
+                advanceListView(s);
+                show(s);
+                break;
+            }
             case "workshop-plan": {
                 show(new WorkshopScreen(this, "P01"));
                 break;
@@ -292,6 +309,56 @@ public class CodeWorldGame extends ApplicationAdapter {
 
     /** Fixed seed of the pq-view probe (a T12 generator task with repeated right moves). */
     private static final long PQ_VIEW_SEED = 20261212L;
+
+    /** Fixed seed of the list-view probe (a T15 generator task that hits the tail delete). */
+    private static final long LIST_VIEW_SEED = 20261507L;
+
+    /**
+     * S4-07 probe set-up: just after the first pointer relink inside an operation frame whose
+     * slot is already on the chain, so the rewritten box carries the amber frame with the
+     * struck old value.
+     */
+    private static void advanceListView(ArrayLevelScreen s) {
+        Trace trace = s.session().trace();
+        TraceReplayer replayer = new TraceReplayer(trace);
+        int target = trace.size();
+        int depth = 0;
+        for (int k = 0; k < trace.size(); k++) {
+            Step step = trace.step(k);
+            if (step instanceof Step.Call) {
+                depth++;
+                continue;
+            }
+            if (step instanceof Step.Return) {
+                depth--;
+                continue;
+            }
+            if (depth < 2 || !(step instanceof Step.WriteAt)) {
+                continue;
+            }
+            Step.WriteAt w = (Step.WriteAt) step;
+            if (!SentinelList.NEXT.equals(w.array()) && !SentinelList.PREV.equals(w.array())) {
+                continue;
+            }
+            if (w.oldValue() == w.newValue()) {
+                continue;
+            }
+            boolean shown = false;
+            ArrayState probe = replayer.stateAt(k + 1);
+            for (ListView.Node n : ListView.nodesOf(probe, ListView.schemeFor("T15", probe))) {
+                if (n.slot() == w.index()) {
+                    shown = true;
+                    break;
+                }
+            }
+            if (shown) {
+                target = k + 1;
+                break;
+            }
+        }
+        s.session().seek(target);
+        s.snap();
+    }
 
     /**
      * S3-05 probe set-up: mid-run of a RANDOMIZED-SELECT trace, just after the second completed

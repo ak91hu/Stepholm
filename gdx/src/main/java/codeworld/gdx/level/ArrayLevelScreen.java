@@ -135,7 +135,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 !probe && mode != Mode.EXECUTE, this);
         execute = mode == Mode.EXECUTE;
         String topic = level.topic().name();
-        hasDiagram = topic.compareTo("T04") >= 0 && topic.compareTo("T12") <= 0;
+        hasDiagram = topic.compareTo("T04") >= 0 && topic.compareTo("T12") <= 0
+                || topic.compareTo("T14") >= 0 && topic.compareTo("T17") <= 0;
         sceneView = !hasDiagram || !execute && startsInScene(topic);
         if ("T04".equals(topic)) {
             recursion = RecursionTree.of(player.session().trace(), "MERGE-SORT");
@@ -1075,16 +1076,19 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     }
 
     /**
-     * Abstract sorting views of the T04–T12 chapters (S2-07, S3-05): the heap tree, the recursion
-     * tree, the L/R/C/B lanes, the ten buckets and the dispatcher call tree with the rank
-     * display — every one refreshed from the trace state, never from the scene.
+     * Abstract sorting views of the T04–T12 chapters (S2-07, S3-05) and pointer views of
+     * T14–T17 (S4-07): the heap tree, the recursion tree, the L/R/C/B lanes, the ten
+     * buckets, the dispatcher call tree with the rank display and the node boxes with the
+     * memory strip — every one refreshed from the trace state, never from the scene.
      */
     private void extraViews(LevelSession s) {
         String topic = level.topic().name();
         boolean sorting = "T04".equals(topic) || "T05".equals(topic) || "T06".equals(topic)
                 || "T07".equals(topic) || "T08".equals(topic) || "T09".equals(topic)
                 || "T10".equals(topic) || "T11".equals(topic) || "T12".equals(topic);
-        if (!sorting) {
+        boolean pointers = "T14".equals(topic) || "T15".equals(topic) || "T16".equals(topic)
+                || "T17".equals(topic);
+        if (!sorting && !pointers) {
             return;
         }
         ArrayState st = state();
@@ -1148,6 +1152,13 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 hud.panel(Hud.EXTRA_AUX);
                 DispatcherView.drawSelect(services, draw, Hud.EXTRA_TREE, Hud.EXTRA_AUX, recursion,
                         s.trace(), st, k);
+                break;
+            case "T14":
+            case "T15":
+            case "T16":
+            case "T17":
+                hud.panel(Hud.EXTRA);
+                ListView.draw(services, draw, Hud.EXTRA, st, ListView.schemeFor(topic, st), last);
                 break;
         }
     }
