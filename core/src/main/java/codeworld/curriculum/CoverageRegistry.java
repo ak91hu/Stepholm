@@ -118,6 +118,27 @@ public final class CoverageRegistry {
         map.put(Topic.T22, complete("codeworld.algo.hash.DoubleHashing",
                 "codeworld.algo.hash.OpenAddressingTest", "T22", "codeworld.learn.HashGenerator",
                 "codeworld.learn.HashGeneratorTest"));
+        map.put(Topic.T23, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.tree.BinarySearchTree",
+                List.of("codeworld.algo.tree.BinarySearchTreeTest",
+                        "codeworld.learn.BstTraversalGeneratorTest"),
+                List.of(),
+                "codeworld.learn.BstTraversalGenerator", "codeworld.learn.BstTraversalGeneratorTest",
+                List.of())));
+        map.put(Topic.T24, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.tree.BinarySearchTree",
+                List.of("codeworld.algo.tree.BinarySearchTreeTest",
+                        "codeworld.learn.BstSearchGeneratorTest"),
+                List.of(),
+                "codeworld.learn.BstSearchGenerator", "codeworld.learn.BstSearchGeneratorTest",
+                List.of())));
+        map.put(Topic.T25, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.tree.BinarySearchTree",
+                List.of("codeworld.algo.tree.BinarySearchTreeTest",
+                        "codeworld.learn.BstSuccessorGeneratorTest"),
+                List.of(),
+                "codeworld.learn.BstSuccessorGenerator", "codeworld.learn.BstSuccessorGeneratorTest",
+                List.of())));
         return new CoverageRegistry(map);
     }
 

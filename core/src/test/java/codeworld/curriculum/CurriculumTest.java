@@ -70,7 +70,7 @@ class CurriculumTest {
     }
 
     @Test
-    void registryDeclaresT01ToT17T18ToT22Coverage() {
+    void registryDeclaresT01ToT25Coverage() {
         CoverageRegistry r = CoverageRegistry.current();
         assertThat(r.level(Topic.T03)).isEqualTo(CoverageLevel.COMPLETE);
         assertThat(r.entry(Topic.T03).evidence().levelIds()).containsExactly("T03-L1", "T03-L2", "T03-L3");
@@ -241,11 +241,42 @@ class CurriculumTest {
         assertThat(t22.generatorClass()).isEqualTo("codeworld.learn.HashGenerator");
         assertThat(t22.generatorTestClass()).isEqualTo("codeworld.learn.HashGeneratorTest");
         assertThat(t22.executeLevelIds()).containsExactly("T22-L1", "T22-L2", "T22-L3");
+        Evidence t23 = r.entry(Topic.T23).evidence();
+        assertThat(r.level(Topic.T23)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(t23.algorithmClass()).isEqualTo("codeworld.algo.tree.BinarySearchTree");
+        assertThat(t23.testClasses()).containsExactlyInAnyOrder(
+                "codeworld.algo.tree.BinarySearchTreeTest",
+                "codeworld.learn.BstTraversalGeneratorTest");
+        assertThat(t23.levelIds()).isEmpty();
+        assertThat(t23.generatorClass()).isEqualTo("codeworld.learn.BstTraversalGenerator");
+        assertThat(t23.generatorTestClass()).isEqualTo("codeworld.learn.BstTraversalGeneratorTest");
+        assertThat(t23.executeLevelIds()).isEmpty();
+        Evidence t24 = r.entry(Topic.T24).evidence();
+        assertThat(r.level(Topic.T24)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(t24.algorithmClass()).isEqualTo("codeworld.algo.tree.BinarySearchTree");
+        assertThat(t24.testClasses()).containsExactlyInAnyOrder(
+                "codeworld.algo.tree.BinarySearchTreeTest",
+                "codeworld.learn.BstSearchGeneratorTest");
+        assertThat(t24.levelIds()).isEmpty();
+        assertThat(t24.generatorClass()).isEqualTo("codeworld.learn.BstSearchGenerator");
+        assertThat(t24.generatorTestClass()).isEqualTo("codeworld.learn.BstSearchGeneratorTest");
+        assertThat(t24.executeLevelIds()).isEmpty();
+        Evidence t25 = r.entry(Topic.T25).evidence();
+        assertThat(r.level(Topic.T25)).isEqualTo(CoverageLevel.ENGINE);
+        assertThat(t25.algorithmClass()).isEqualTo("codeworld.algo.tree.BinarySearchTree");
+        assertThat(t25.testClasses()).containsExactlyInAnyOrder(
+                "codeworld.algo.tree.BinarySearchTreeTest",
+                "codeworld.learn.BstSuccessorGeneratorTest");
+        assertThat(t25.levelIds()).isEmpty();
+        assertThat(t25.generatorClass()).isEqualTo("codeworld.learn.BstSuccessorGenerator");
+        assertThat(t25.generatorTestClass()).isEqualTo("codeworld.learn.BstSuccessorGeneratorTest");
+        assertThat(t25.executeLevelIds()).isEmpty();
         for (Topic t : Topic.values()) {
             if (t != Topic.T03 && t != Topic.T01 && t != Topic.T02 && t != Topic.T10 && t != Topic.T11
                     && t != Topic.T12 && t != Topic.T13 && t != Topic.T14 && t != Topic.T15
                     && t != Topic.T16 && t != Topic.T17 && t != Topic.T18 && t != Topic.T19 && t != Topic.T20 && t != Topic.T21
-                    && t != Topic.T22 && !engines.containsKey(t)) {
+                    && t != Topic.T22 && t != Topic.T23 && t != Topic.T24 && t != Topic.T25
+                    && !engines.containsKey(t)) {
                 assertThat(r.level(t)).isEqualTo(CoverageLevel.NONE);
             }
         }
@@ -276,7 +307,7 @@ class CurriculumTest {
         assertThat(md).contains("szintek: T04-L1, T04-L2, T04-L3");
         assertThat(md).contains("szintek: T09-L1, T09-L2, T09-L3");
         assertThat(md).contains("| T10 |").contains("COMPLETE");
-        assertThat(md).contains("| T47 |").contains("- NONE: 25").contains("- ENGINE: 0")
+        assertThat(md).contains("| T47 |").contains("- NONE: 22").contains("- ENGINE: 3")
                 .contains("- COMPLETE: 22");
         Path out = dir.resolve("sub/coverage.md");
         WriteCoverageReport.main(new String[] {out.toString()});
