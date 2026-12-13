@@ -75,13 +75,23 @@ class ChallengeLayoutTest {
     }
 
     @Test
-    void kindNamesFallBackToTheCodeIdentifier() {
+    void kindNamesAreLocalisedInBothLanguages() {
         Msg hu = Msg.load(Lang.HU);
         assertThat(ChallengeScreen.kindName(OpKind.COMPARISONS, hu)).isEqualTo("Összehasonlítás");
-        assertThat(ChallengeScreen.kindName(OpKind.SWAPS, hu)).isEqualTo("SWAPS");
+        assertThat(ChallengeScreen.kindName(OpKind.READS, hu)).isEqualTo("Olvasás");
+        assertThat(ChallengeScreen.kindName(OpKind.WRITES, hu)).isEqualTo("Írás");
+        assertThat(ChallengeScreen.kindName(OpKind.SWAPS, hu)).isEqualTo("Csere");
+        assertThat(ChallengeScreen.kindName(OpKind.PROBES, hu)).isEqualTo("Kipróbálás");
+        assertThat(ChallengeScreen.kindName(OpKind.DISK_READS, hu)).isEqualTo("Lemezolvasás");
+        assertThat(ChallengeScreen.kindName(OpKind.MODULAR_MULS, hu)).isEqualTo("Moduláris szorzás");
         Msg en = Msg.load(Lang.EN);
+        assertThat(ChallengeScreen.kindName(OpKind.COMPARISONS, en)).isEqualTo("Comparisons");
+        assertThat(ChallengeScreen.kindName(OpKind.READS, en)).isEqualTo("Reads");
         assertThat(ChallengeScreen.kindName(OpKind.WRITES, en)).isEqualTo("Writes");
-        assertThat(ChallengeScreen.kindName(OpKind.PROBES, en)).isEqualTo("PROBES");
+        assertThat(ChallengeScreen.kindName(OpKind.SWAPS, en)).isEqualTo("Swaps");
+        assertThat(ChallengeScreen.kindName(OpKind.PROBES, en)).isEqualTo("Probes");
+        assertThat(ChallengeScreen.kindName(OpKind.DISK_READS, en)).isEqualTo("Disk reads");
+        assertThat(ChallengeScreen.kindName(OpKind.MODULAR_MULS, en)).isEqualTo("Modular multiplications");
     }
 
     @Test
