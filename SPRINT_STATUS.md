@@ -6,7 +6,7 @@ Aktuális sprint: 5 – „Erdő: bináris keresőfák, piros-fekete fák, augme
 | Story | Cím | Agent | Státusz | Megjegyzés |
 |-------|-----|-------|---------|------------|
 | S5-01 | BST: bejárások, keresés, min/max, megelőző/rákövetkező | algo-engineer | DONE | T23–T25 → ENGINE; `check` zöld |
-| S5-02 | BST beszúrás és törlés (rákövetkező kulcsának átmásolása) | algo-engineer | IN_PROGRESS | subagent ses_d907336 |
+| S5-02 | BST beszúrás és törlés (rákövetkező kulcsának átmásolása) | algo-engineer | DONE | T26 → ENGINE; `check` zöld |
 | S5-03 | Forgatások, RB-INSERT, RB-INSERT-FIXUP | algo-engineer | TODO | függ: S5-02; T27–T28 |
 | S5-04 | Rendezett-minta-fa: size mező, OS-SELECT, OS-RANK | algo-engineer | TODO | függ: S5-03; T29 |
 | S5-05 | Intervallum-fa: max mező, INTERVAL-SEARCH | algo-engineer | TODO | függ: S5-03; T30 |

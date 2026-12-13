@@ -139,6 +139,13 @@ public final class CoverageRegistry {
                 List.of(),
                 "codeworld.learn.BstSuccessorGenerator", "codeworld.learn.BstSuccessorGeneratorTest",
                 List.of())));
+        map.put(Topic.T26, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.tree.BstInsertDelete",
+                List.of("codeworld.algo.tree.BstInsertDeleteTest",
+                        "codeworld.learn.BstInsertDeleteGeneratorTest"),
+                List.of(),
+                "codeworld.learn.BstInsertDeleteGenerator", "codeworld.learn.BstInsertDeleteGeneratorTest",
+                List.of())));
         return new CoverageRegistry(map);
     }
 

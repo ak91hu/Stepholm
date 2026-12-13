@@ -35,7 +35,8 @@ public final class GeneratorRegistry {
                 new ListGenerator(), new HashGenerator("T18"), new HashGenerator("T19"),
                 new HashGenerator("T20"), new HashGenerator("T21"), new HashGenerator("T22"),
                 new ObjectGenerator(), new TreeGenerator(), new BstTraversalGenerator(),
-                new BstSearchGenerator(), new BstSuccessorGenerator()));
+                new BstSearchGenerator(), new BstSuccessorGenerator(),
+                new BstInsertDeleteGenerator()));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -72,6 +73,7 @@ public final class GeneratorRegistry {
             case "T13":
             case "T24":
             case "T25":
+            case "T26":
                 return DecisionType.COMPARE_SHIFT_SWAP;
             case "T02":
                 return DecisionType.CASE_IDENTIFICATION;
