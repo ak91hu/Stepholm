@@ -109,6 +109,13 @@ public final class CoverageRegistry {
                 List.of(),
                 "codeworld.learn.ListGenerator", "codeworld.learn.ListGeneratorTest",
                 List.of())));
+        map.put(Topic.T16, new Entry(CoverageLevel.ENGINE, new Evidence(
+                "codeworld.algo.objects.ArrayObjects",
+                List.of("codeworld.algo.objects.ArrayObjectsTest",
+                        "codeworld.learn.ObjectGeneratorTest"),
+                List.of(),
+                "codeworld.learn.ObjectGenerator", "codeworld.learn.ObjectGeneratorTest",
+                List.of())));
         map.put(Topic.T18, new Entry(CoverageLevel.ENGINE, new Evidence(
                 "codeworld.algo.hash.DirectTable",
                 List.of("codeworld.algo.hash.DirectTableTest",

@@ -33,7 +33,8 @@ public final class GeneratorRegistry {
                 new BucketSortGenerator(), new PriorityQueueGenerator(), new MinMaxGenerator(),
                 new SelectGenerator(), new DynamicSetGenerator(), new StackQueueGenerator(),
                 new ListGenerator(), new HashGenerator("T18"), new HashGenerator("T19"),
-                new HashGenerator("T20"), new HashGenerator("T21"), new HashGenerator("T22")));
+                new HashGenerator("T20"), new HashGenerator("T21"), new HashGenerator("T22"),
+                new ObjectGenerator()));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -77,6 +78,7 @@ public final class GeneratorRegistry {
             case "T12":
             case "T14":
             case "T15":
+            case "T16":
             case "T18":
                 return DecisionType.INDEX_ADDRESS;
             case "T19":
