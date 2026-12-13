@@ -8,7 +8,7 @@ Aktuális sprint: 5 – „Erdő: bináris keresőfák, piros-fekete fák, augme
 | S5-01 | BST: bejárások, keresés, min/max, megelőző/rákövetkező | algo-engineer | DONE | T23–T25 → ENGINE; `check` zöld |
 | S5-02 | BST beszúrás és törlés (rákövetkező kulcsának átmásolása) | algo-engineer | DONE | T26 → ENGINE; `check` zöld |
 | S5-03 | Forgatások, RB-INSERT, RB-INSERT-FIXUP | algo-engineer | DONE | T27–T28 → ENGINE; `check` zöld |
-| S5-04 | Rendezett-minta-fa: size mező, OS-SELECT, OS-RANK | algo-engineer | IN_PROGRESS | subagent ses_d9031a14 |
+| S5-04 | Rendezett-minta-fa: size mező, OS-SELECT, OS-RANK | algo-engineer | DONE | T29 → ENGINE; `check` zöld |
 | S5-05 | Intervallum-fa: max mező, INTERVAL-SEARCH | algo-engineer | IN_PROGRESS | subagent ses_d9031a13 |
 | S5-06 | Fa-renderelő: automatikus elrendezés, forgatás-animáció | gdx-engineer | TODO | függ: S5-01–S5-05 |
 | S5-07 | Erdő-képernyő, Végrehajtás interakciók | gdx-engineer | TODO | függ: S5-01–S5-06 |

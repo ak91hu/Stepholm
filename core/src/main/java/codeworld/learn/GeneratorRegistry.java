@@ -37,7 +37,7 @@ public final class GeneratorRegistry {
                 new ObjectGenerator(), new TreeGenerator(), new BstTraversalGenerator(),
                 new BstSearchGenerator(), new BstSuccessorGenerator(),
                 new BstInsertDeleteGenerator(), new RedBlackRotateGenerator(),
-                new RedBlackInsertGenerator()));
+                new RedBlackInsertGenerator(), new OrderStatisticGenerator()));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -90,6 +90,7 @@ public final class GeneratorRegistry {
             case "T18":
             case "T23":
             case "T27":
+            case "T29":
                 return DecisionType.INDEX_ADDRESS;
             case "T19":
                 return DecisionType.TABLE_CELL;

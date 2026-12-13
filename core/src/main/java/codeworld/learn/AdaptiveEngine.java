@@ -95,7 +95,9 @@ public final class AdaptiveEngine {
                     "DELETE_TWO_CHILDREN")),
             Map.entry("T27", List.of("LEFT_ROTATE", "RIGHT_ROTATE", "ROTATE_ROOT")),
             Map.entry("T28", List.of("CASE1_LEFT", "CASE1_RIGHT", "CASE2_LEFT", "CASE2_RIGHT",
-                    "CASE3_LEFT", "CASE3_RIGHT", "ROOT_RECOLOR")));
+                    "CASE3_LEFT", "CASE3_RIGHT", "ROOT_RECOLOR")),
+            Map.entry("T29", List.of("RANK_QUERY", "SELECT_FIRST", "SELECT_LAST",
+                    "SIZE_AFTER_ROTATE")));
 
     /** Input-size range and value-range parameter per topic (spec 4.7, 12). */
     private static final Map<String, Ladder> LADDERS = Map.ofEntries(
@@ -126,7 +128,8 @@ public final class AdaptiveEngine {
             Map.entry("T25", new Ladder(6, 14, 99)),
             Map.entry("T26", new Ladder(6, 14, 99)),
             Map.entry("T27", new Ladder(6, 12, 99)),
-            Map.entry("T28", new Ladder(6, 12, 99)));
+            Map.entry("T28", new Ladder(6, 12, 99)),
+            Map.entry("T29", new Ladder(6, 14, 99)));
 
     private final GeneratorRegistry registry;
     private final SeededRandom random;
