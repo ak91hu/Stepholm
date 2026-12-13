@@ -63,6 +63,10 @@ val webappDir = layout.buildDirectory.dir("dist/webapp")
 val webDist = tasks.register("webDist") {
     group = "build"
     description = "JavaScript + Wasm GC web builds with the Stepholm loader and PWA manifest (web/build/dist/webapp)."
+    // The action below reads script-level providers; those do not survive a configuration-cache
+    // round-trip (this$0 == null on reuse), so the task opts out. Nothing is lost: the task
+    // is never up-to-date by design.
+    notCompatibleWithConfigurationCache("reads build script state in doLast")
     dependsOn(jsBuildTask, wasmBuildTask)
     val shell = layout.projectDirectory.dir("src/main/webapp")
     val out = webappDir
