@@ -10,7 +10,7 @@ Aktuális sprint: 3 – "Diszpécserközpont: elsőbbségi sor, rendezett mintá
 | S3-03 | Kihívás mód core: bemenetprofilok, súlyozott költség, költségvetés | algo-engineer | DONE | 211 új + 3208 + 412 teszt zöld; StepJudge-judgeExecute Object-re szélesítve (T10/T12 nem-tömb inputhoz – S3-07-tel közösen használt hunk) |
 | S3-04 | Kihívás mód képernyő | gdx-engineer | IN_PROGRESS | subagent ses_d934e3d |
 | S3-05 | Diszpécser-nézet: hívásfa + rangsor | gdx-engineer | DONE | pq-view probe-kapu zöld (kontraszt 82/0, stretch 8/0); T12-szintekig generator-fallback |
-| S3-06 | Ismétlés-ütemező: hibázott témák a Napi gyakorlásban | algo-engineer | IN_PROGRESS | subagent ses_d934de |
+| S3-06 | Ismétlés-ütemező: hibázott témák a Napi gyakorlásban | algo-engineer | DONE | 9 teszt + 30 napos szimuláció zöld; heti seed stabil; SaveGame-körút OK |
 | S3-07 | Szintek, tévhitek, kvíz T10-T12 | content-author | DONE | T10–T12 COMPLETE (9+9 kvíz, 8+8 tévhit); provizórikus modellek adoptálva; MANDATORY+pályák S3-01/02-vel összhangban |
 | S3-F1 | P08 Fénypanel (K09 állapotter-BFS bitmaszkkal, K10 egyenletrendszer-modell), HU/EN; Technikatér K09-K10 | puzzle-designer | DONE | 10+4+8 teszt + puzzleGate 2 puzzle × 10k zöld; WorkshopModelTest hasSize(2) |
 | S3-08 | Probe-képek, lefedettségi riport | gdx-engineer | TODO | kapu: challenge, pq-view; T10–T12 COMPLETE |
