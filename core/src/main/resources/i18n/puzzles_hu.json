@@ -221,6 +221,88 @@
       },
       "author": "puzzle-designer",
       "reviewer": "függőben"
+    },
+    {
+      "id": "P10",
+      "story": "Az Erdő szélén harminc sorban és harminc oszlopban állnak a fák. A magok az anyafától indulnak, és minden lépésben egy mezővel keletebbre vagy délebbre sodródnak; a kidőlt törzsek mezőire nem léphetnek. Az 1. részben azt kell megmondanod, hányféle terjedési idővonal vezet az anyafától a távoli tisztásig. A 2. részben csak azok az idővonalak számítanak, amelyek átmennek a napos tisztáson, és elkerülik a friss széldöntést.",
+      "understand": [
+        {
+          "q": "Hány kidőlt törzs szerepel a példatérképen?",
+          "answer": "2"
+        },
+        {
+          "q": "Hány terjedési idővonal vezet a példában az anyafától a távoli tisztásig?",
+          "answer": "56"
+        },
+        {
+          "q": "Hány idővonal halad át a napos tisztáson úgy, hogy elkerüli a friss széldöntést?",
+          "answer": "14"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Darabszám-terjesztés táblázattal",
+          "explanation": "Minden mezőre felírod, hány idővonal vezet odáig: a bal és a felső szomszéd összegét. A 2. rész két láb szorzata: az anyafától a tisztásig, és a tisztástól a célig, a széldöntést kihagyva: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Halmazok tárolása mezőnként",
+          "explanation": "Ha minden mezőn az odavezető idővonalak teljes halmazát tárolod, a memória {naive} idővonal alatt összeroskad. Csak a darabszámot jegyezd meg, nem az idővonalakat.",
+          "correct": false
+        },
+        {
+          "label": "Idővonalak egyenkénti felsorolása",
+          "explanation": "Ha mind a {naive} idővonalat végigjárod ahelyett, hogy részeredményeket jegyeznél meg, a közös szakaszokat újra meg újra bejárod. Megjegyzés nélkül a számlálás reménytelenül lassú.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "Egy mező idővonalszáma a bal és a felső szomszéd számának összege; a törzs nullát ér. A széldöntés celláját nullának veszed.",
+        "strategy": "Az 1. rész táblázatos terjesztés az anyafától a célig; a 2. rész az anyafától a tisztásig és a tisztástól a célig tartó számlálás szorzata, a széldöntés kihagyásával: {fast} lépés {naive} helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "P11",
+      "story": "Az Erdő rakodóterén tizenkét csomag vár szállításra; egy szekér legfeljebb a megadott összméretet bírja el. Az 1. részben azt kell megmondanod, hány szekér kell legalább az összméret alapján. A 2. részben a legkevesebb szekeret kérik, amelybe a csomagok valójában beférnek.",
+      "understand": [
+        {
+          "q": "Hány csomag vár szállításra a példában?",
+          "answer": "6"
+        },
+        {
+          "q": "Legalább hány szekér kell a példában az összméret alapján?",
+          "answer": "4"
+        },
+        {
+          "q": "Hány szekér kell a legkevesebb a példában valójában?",
+          "answer": "4"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Területi korlát és metszett visszalépéses keresés",
+          "explanation": "Az összméretből kerekítéssel alsó korlátot számolsz, mohó pakolással felső korlátot, és a visszalépéses keresést mindkettővel metszed: {fast} lépés {naive} helyett.",
+          "correct": true
+        },
+        {
+          "label": "Az összméret kerekítése a válasz",
+          "explanation": "Az összméretből kerekített korlát csak szükséges feltétel: a csomagok darabolhatatlanok, így a kerekítés néha kevés szekeret ad. A 2. részhez valódi pakolást kell keresni.",
+          "correct": false
+        },
+        {
+          "label": "Metszés nélküli teljes keresés",
+          "explanation": "Ha mind a {naive} elosztást végigpróbálod metszés nélkül, a keresés reménytelenül lassú. A mohó kezdés és a területi korlát vágja le a reménytelen ágakat.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "A csomagokat nagyobbtól a kisebb felé próbálod a szekerekbe; egyforma töltöttségű szekereket elég egyszer próbálni. Ha a nyitott szekerek szabad helye sem elég a maradékhoz, az ágat eldobod.",
+        "strategy": "Az 1. rész az összméret felfelé kerekítve; a 2. rész visszalépéses keresés a mohó kezdés és a területi korlát metszésével: {fast} lépés {naive} helyett."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "függőben"
     }
   ]
 }

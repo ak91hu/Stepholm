@@ -221,6 +221,88 @@
       },
       "author": "puzzle-designer",
       "reviewer": "pending"
+    },
+    {
+      "id": "P10",
+      "story": "At the edge of the Forest the trees stand in thirty rows and thirty columns. Seeds start from the mother tree, and every step drifts one cell east or south; cells with fallen trunks stay off limits. In part 1 you count every dispersal timeline from the mother tree to the far glade. In part 2 only the timelines count that pass through the sunny clearing while steering clear of the fresh windfall.",
+      "understand": [
+        {
+          "q": "How many fallen trunks does the example map hold?",
+          "answer": "2"
+        },
+        {
+          "q": "How many dispersal timelines run from the mother tree to the far glade in the example?",
+          "answer": "56"
+        },
+        {
+          "q": "How many timelines pass through the sunny clearing while avoiding the fresh windfall?",
+          "answer": "14"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Count propagation with a table",
+          "explanation": "You write into every cell how many timelines reach it: the sum of the left and the upper neighbour. Part 2 multiplies two legs: from the mother tree to the clearing, and from the clearing to the goal, skipping the windfall: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "Storing sets in every cell",
+          "explanation": "Keeping the full set of timelines in every cell buries the memory under {naive} timelines. Remember the counts, not the timelines.",
+          "correct": false
+        },
+        {
+          "label": "Listing every timeline one by one",
+          "explanation": "Walking all {naive} timelines instead of remembering shared subresults walks the shared stretches again and again. Without remembered subresults the count is hopelessly slow.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "A cell's timeline count is the sum of its left and upper neighbours; a trunk counts zero. The windfall cell counts zero.",
+        "strategy": "Part 1 is tabulated propagation from the mother tree to the goal; part 2 multiplies the mother-to-clearing count by the clearing-to-goal count, skipping the windfall: {fast} steps instead of {naive}."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
+    },
+    {
+      "id": "P11",
+      "story": "Twelve parcels wait for transport at the Forest loading yard; one cart carries at most the given total size. In part 1 you tell how many carts the total size alone already forces. In part 2 you give the fewest carts that truly hold every parcel.",
+      "understand": [
+        {
+          "q": "How many parcels wait for transport in the example?",
+          "answer": "6"
+        },
+        {
+          "q": "How many carts does the total size alone force in the example?",
+          "answer": "4"
+        },
+        {
+          "q": "What is the smallest cart count that truly works in the example?",
+          "answer": "4"
+        }
+      ],
+      "plan": [
+        {
+          "label": "Area bound with pruned backtracking",
+          "explanation": "You round the total size up to a lower bound, pack greedily for an upper bound, and prune the backtracking search with both: {fast} steps instead of {naive}.",
+          "correct": true
+        },
+        {
+          "label": "The rounded total as the answer",
+          "explanation": "The rounded total is only a necessary condition: parcels cannot be split, so rounding sometimes yields too few carts. Part 2 needs a real packing.",
+          "correct": false
+        },
+        {
+          "label": "Full search with no pruning",
+          "explanation": "Trying all {naive} assignments with no pruning is hopelessly slow. The greedy start and the area bound cut the hopeless branches.",
+          "correct": false
+        }
+      ],
+      "hints": {
+        "level1": "You try the parcels from the largest down into the carts; carts with equal loads need only one try. When the free room of the open carts cannot hold the rest, you drop the branch.",
+        "strategy": "Part 1 is the total size rounded up; part 2 is backtracking search pruned by the greedy start and the area bound: {fast} steps instead of {naive}."
+      },
+      "author": "puzzle-designer",
+      "reviewer": "pending"
     }
   ]
 }

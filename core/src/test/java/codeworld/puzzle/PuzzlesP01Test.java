@@ -322,7 +322,7 @@ class PuzzlesP01Test {
         for (PuzzleDefinition def : Puzzles.all()) {
             registry.register(def);
         }
-        assertThat(registry.ids()).containsExactly("P01", "P03", "P05", "P06", "P08");
+        assertThat(registry.ids()).containsExactly("P01", "P03", "P05", "P06", "P08", "P10", "P11");
         assertThat(registry.get("P01").spec().topics()).containsExactly("T03", "T04", "T05", "T06");
         assertThat(registry.get("P01").spec().techniques()).containsExactly("K04");
     }

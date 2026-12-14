@@ -202,7 +202,7 @@ class PuzzlesP06Test {
         for (PuzzleDefinition def : Puzzles.all()) {
             registry.register(def);
         }
-        assertThat(registry.ids()).containsExactly("P01", "P03", "P05", "P06", "P08");
+        assertThat(registry.ids()).containsExactly("P01", "P03", "P05", "P06", "P08", "P10", "P11");
         assertThat(registry.get("P06").spec().topics()).containsExactly("T14");
         assertThat(registry.get("P06").spec().techniques()).containsExactly("K03");
         assertThat(registry.get("P06").spec().sector()).isEqualTo("Raktárváros");
