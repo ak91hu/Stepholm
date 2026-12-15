@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""A 2–4. szektor teljes hangkészlete: 32 ütemes zene 5 rétegben és 5 állapotban, jelzések, diegetikus hangok, ambiensek.
+"""A 2–9. szektor teljes hangkészlete: 32 ütemes zene 5 rétegben és 5 állapotban, jelzések, diegetikus hangok, ambiensek.
 
 Használat: python tools/audio/build_sectors.py <kimeneti mappa> [--only 2,3] [--publish <assets/audio>]
 Szektoronként: gate_<előtag>.json (a gate.py szabályaival mérve), master/*.pcm16.wav a fejlesztői lejátszáshoz.
@@ -86,6 +86,8 @@ def publish(root, dest):
     path = os.path.join(dest, 'provenance.json')
     entries = {e['id']: e for e in json.load(open(path, encoding='utf-8'))}
     for prefix, _, _ in X.SECTORS.values():
+        if not os.path.exists(os.path.join(root, 'gate_%s.json' % prefix)):     # ebben a mappában nem készült el
+            continue
         res = json.load(open(os.path.join(root, 'gate_%s.json' % prefix), encoding='utf-8'))
         if not res['gate']['ok']:
             raise RuntimeError('gate_%s.json did not pass' % prefix)
