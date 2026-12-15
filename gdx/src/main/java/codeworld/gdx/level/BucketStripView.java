@@ -44,7 +44,7 @@ public final class BucketStripView {
         int pads = pads(buckets);
         float col = panel.w() / pads;
         int b = (int) Math.floor((x - panel.x()) / col);
-        if (b < 0 || b >= pads) {
+        if (b < 0 || b >= pads || b >= buckets) {
             return null;
         }
         int row = (int) Math.floor((headY(panel) - 34 - y) / ROW_H);

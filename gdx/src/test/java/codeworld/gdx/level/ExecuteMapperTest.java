@@ -157,6 +157,8 @@ class ExecuteMapperTest {
                 BucketStripView.headY(Hud.EXTRA) - 40);
         assertThat(hit).isEqualTo(new int[] {3, 0});
         assertThat(BucketStripView.padHit(Hud.EXTRA, 10, -10, 300)).isNull();
+        assertThat(BucketStripView.padHit(Hud.EXTRA, 0, Hud.EXTRA.x() + 3 * Hud.EXTRA.w() / 10f, 300))
+                .as("no bucket exists before they are allocated").isNull();
     }
 
     /** 200 seeds: the highlight never contains a cell the player did not tap. */
