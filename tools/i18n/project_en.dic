@@ -14,3 +14,6 @@ randomized-select  # full CLRS procedure name with hyphen
 coprime         # spec 12/T22 term (relatively prime step)
 quadratically   # in QUADRATIC probing texts
 pseudocode      # standard term for the textbook listing
+Rabin-Karp      # topic name
+cryptosystem    # term (RSA public-key cryptosystem)
+subsequence     # term (longest common subsequence)

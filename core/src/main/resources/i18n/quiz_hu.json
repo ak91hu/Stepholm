@@ -4,135 +4,127 @@
     {
       "id": "T01-Q1",
       "topic": "T01",
-      "chapter": "2. fejezet",
-      "stem": "A beszúró rendezés 32 fordított konténeren fut. Hány összehasonlítást végez?",
+      "stem": "A beszúró rendezés 32 csökkenő sorrendű konténeren fut. Hány összehasonlítást végez?",
       "options": [
         {"text": "160 összehasonlítás", "why": "A 160 az összefésülő rendezés felső korlátja 32 elemre, nem a beszúró rendezés legrosszabb esete."},
         {"text": "496 összehasonlítás", "why": ""},
-        {"text": "1024 összehasonlítás", "why": "Az 1024 kettő tizedik hatványa: itt minden pár legfeljebb egyszer kerül sorra."},
-        {"text": "31 összehasonlítás", "why": "A 31 a rendezett bemenet legjobb esete: minden körben egyetlen ellenőrzés állítja meg a belső ciklust."}
+        {"text": "1024 összehasonlítás", "why": "Az 1024 a 32 négyzete: a beszúró rendezés minden elempárt legfeljebb egyszer hasonlít össze, és párból ennél kevesebb van."},
+        {"text": "31 összehasonlítás", "why": "A 31 a legjobb esetre, vagyis a már rendezett bemenetre érvényes: ott minden körben egyetlen összehasonlítás történik."}
       ],
       "correct": 1,
-      "explanation": "Fordított sorrendben minden pár inverzió: 32·31/2 = 496 összehasonlítás. Ez a legrosszabb eset.",
-      "hint": "Számold meg, hány pár van 32 elem között.",
+      "explanation": "Csökkenő sorrendben minden elempár inverzió, ezért 32·31/2 = 496 összehasonlítás történik. Ez a beszúró rendezés legrosszabb esete.",
+      "hint": "Hány különböző pár képezhető 32 elemből?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T01-Q2",
       "topic": "T01",
-      "chapter": "2. fejezet",
-      "stem": "Az összefésülő rendezés 32 fordított konténeren fut. Mennyi a felső korlát az összehasonlításokra?",
+      "stem": "Az összefésülő rendezés 32 csökkenő sorrendű konténeren fut. Melyik érték a felső korlát az összehasonlítások számára?",
       "options": [
-        {"text": "496 összehasonlítás", "why": "A 496 a beszúró rendezés legrosszabb esete: az összefésülő rendezés ennél sokkal kevesebbet mér."},
+        {"text": "496 összehasonlítás", "why": "A 496 a beszúró rendezés legrosszabb esete, az összefésülő rendezés ennél jóval kevesebb összehasonlítást végez."},
         {"text": "160 összehasonlítás", "why": ""},
-        {"text": "64 összehasonlítás", "why": "Egy szinten legfeljebb 32 összehasonlítás van, de 32 elemre nem 2, hanem 5 szint jut."},
-        {"text": "32 összehasonlítás", "why": "Egy szinten legfeljebb 32 összehasonlítás van, de a szintek száma 5, nem egy."}
+        {"text": "64 összehasonlítás", "why": "Egy szinten legfeljebb 32 összehasonlítás történik, de 32 elemnél nem 2, hanem 5 szint van."},
+        {"text": "32 összehasonlítás", "why": "A 32 csak egyetlen szint korlátja, a rekurziós fának viszont 5 összefésülő szintje van."}
       ],
       "correct": 1,
-      "explanation": "Az n·⌈lg n⌉ korlát 32 elemre 32·5 = 160: a mért érték is pontosan ennyi.",
-      "hint": "Szintenként legfeljebb 32 összehasonlítás, a szintek száma pedig ⌈lg 32⌉.",
+      "explanation": "Az n·⌈lg n⌉ felső korlát 32 elemre 32·5 = 160 összehasonlítás. Minden szinten legfeljebb 32 összehasonlítás történik.",
+      "hint": "Szintenként legfeljebb 32 összehasonlítás történik, a szintek száma ⌈lg 32⌉.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T01-Q3",
       "topic": "T01",
-      "chapter": "2. fejezet",
-      "stem": "A beszúró rendezés 8 rendezett konténeren fut. Hány összehasonlítást végez?",
+      "stem": "A beszúró rendezés 8 már rendezett konténeren fut. Hány összehasonlítást végez?",
       "options": [
         {"text": "7 összehasonlítás", "why": ""},
-        {"text": "8 összehasonlítás", "why": "Minden körben egy összehasonlítás van, de az első elemhez nem tartozik kör."},
-        {"text": "28 összehasonlítás", "why": "A 28 a fordított sorrend legrosszabb esete, nem a rendezett bemeneté."},
-        {"text": "0 összehasonlítás", "why": "Rendezett bemeneten is meg kell nézni minden elemet: a belső ciklus egyszer ellenőriz."}
+        {"text": "8 összehasonlítás", "why": "Minden körben egy összehasonlítás történik, de az első elemhez nem tartozik kör."},
+        {"text": "28 összehasonlítás", "why": "A 28 a legrosszabb esetre, a csökkenő sorrendű bemenetre érvényes."},
+        {"text": "0 összehasonlítás", "why": "Rendezett bemenetnél is meg kell vizsgálni, hogy a kulcs a helyén van-e: ez körönként egy összehasonlítás."}
       ],
       "correct": 0,
-      "explanation": "Rendezett bemeneten egyetlen összehasonlítás állítja meg a belső ciklust minden körben: ez 7 összehasonlítás.",
-      "hint": "Hányszor indul újra a külső ciklus nyolc elemre?",
+      "explanation": "Rendezett bemenetnél minden körben egyetlen összehasonlítás után véget ér a belső ciklus. Ez összesen 7 összehasonlítás.",
+      "hint": "Hány kört végez a külső ciklus nyolc elemnél?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T02-Q1",
       "topic": "T02",
-      "chapter": "3. fejezet",
-      "stem": "Rakd lassútól a gyorsig: lg n, n, n lg n, n². Melyik sorrend helyes?",
+      "stem": "Melyik sorrend követi a növekedés nagyságrendjét, a leglassabbtól a leggyorsabbig?",
       "options": [
         {"text": "lg n, n, n lg n, n²", "why": ""},
-        {"text": "n, lg n, n lg n, n²", "why": "A logaritmus lassabb a lineárisnál: az lg n az n elé kerül."},
-        {"text": "lg n, n lg n, n, n²", "why": "Az n lg n gyorsabb az n-nél: a szorzat az összetevői után jön."},
-        {"text": "lg n, n, n², n lg n", "why": "Az n² gyorsabb az n lg n-nél: a négyzetes tag a szorzat után jön."}
+        {"text": "n, lg n, n lg n, n²", "why": "A logaritmusfüggvény lassabban nő a lineárisnál, ezért az lg n megelőzi az n függvényt."},
+        {"text": "lg n, n lg n, n, n²", "why": "Az n lg n gyorsabban nő, mint az n, mert a logaritmikus tényező minden határon túl nő."},
+        {"text": "lg n, n, n², n lg n", "why": "Az n² gyorsabban nő, mint az n lg n, mert az n gyorsabban nő a logaritmusánál."}
       ],
       "correct": 0,
-      "explanation": "A logaritmus a leglassabb, utána az n, majd az n lg n jön: a négyzetes nő a leggyorsabban.",
-      "hint": "Hasonlítsd össze a szomszédokat: melyik nő gyorsabban?",
+      "explanation": "A logaritmus nő a leglassabban, utána az n, majd az n lg n következik. A felsoroltak közül a négyzetes függvény nő a leggyorsabban.",
+      "hint": "Hasonlítsd össze párosával a szomszédos függvényeket: melyik nő gyorsabban?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T02-Q2",
       "topic": "T02",
-      "chapter": "3. fejezet",
       "stem": "Melyik állítás igaz?",
       "options": [
-        {"text": "2n² + 5n = Θ(n³)", "why": "Köbös tag dominálna, de itt nincs köbös tag: a legmagasabb fokszám kettő."},
-        {"text": "2n² + 5n = Θ(n)", "why": "A lineáris tag nem dominál: a négyzetes tag gyorsabban nő."},
+        {"text": "2n² + 5n = Θ(n³)", "why": "A függvényben nincs köbös tag: a legmagasabb fokú tagja négyzetes."},
+        {"text": "2n² + 5n = Θ(n)", "why": "Nem a lineáris tag határozza meg a nagyságrendet, hiszen a négyzetes tag gyorsabban nő."},
         {"text": "2n² + 5n = Θ(n²)", "why": ""},
-        {"text": "n³ = Θ(n²)", "why": "A köbös gyorsabban nő: a két osztály nem ugyanaz."}
+        {"text": "n³ = Θ(n²)", "why": "Az n³ nagyságrendileg gyorsabban nő, mint az n², ezért nem lehetnek azonos osztályban."}
       ],
       "correct": 2,
-      "explanation": "A domináns tag 2n²: a konstans szorzó és az alacsonyabb rendű tag nem számít, az osztály Θ(n²).",
-      "hint": "Keresd a leggyorsabban növő tagot, és hagyd el a többit.",
+      "explanation": "A legnagyobb rendű tag a 2n². Az állandó szorzó és az alacsonyabb rendű tag elhagyható, ezért a függvény osztálya Θ(n²).",
+      "hint": "Keresd meg a leggyorsabban növő tagot, a többit hagyd el.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T02-Q3",
       "topic": "T02",
-      "chapter": "3. fejezet",
       "stem": "Melyik állítás igaz?",
       "options": [
-        {"text": "n lg n = Ω(n²)", "why": "Az n lg n sosem éri utol alulról az n²-et: az alsó korlát nem áll."},
-        {"text": "n lg n = Θ(n²)", "why": "A két osztály nem ugyanaz: az n lg n szigorúan lassabb."},
-        {"text": "n² = O(n lg n)", "why": "Az n² lehagyja az n lg n-et: a felső korlát nem áll."},
+        {"text": "n lg n = Ω(n²)", "why": "Az n lg n lassabban nő, mint az n², ezért az n² nem lehet aszimptotikus alsó korlátja."},
+        {"text": "n lg n = Θ(n²)", "why": "A két függvény nagyságrendje eltér: az n lg n szigorúan lassabban nő."},
+        {"text": "n² = O(n lg n)", "why": "Az n² gyorsabban nő, mint az n lg n, ezért az utóbbi nem lehet felső korlátja."},
         {"text": "n lg n = O(n²)", "why": ""}
       ],
       "correct": 3,
-      "explanation": "Az n lg n lassabban nő az n²-nél: felülről korlátozza, alulról nem.",
-      "hint": "Melyik nő gyorsabban: n lg n vagy n²?",
+      "explanation": "Az n lg n lassabban nő, mint az n², ezért az n² aszimptotikus felső korlát. Alsó korlátnak viszont nem megfelelő.",
+      "hint": "Melyik függvény nő gyorsabban: n lg n vagy n²?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T03-Q1",
       "topic": "T03",
-      "chapter": "2. fejezet",
-      "stem": "A beszúró rendezés a tankönyvi ⟨5, 2, 4, 6, 1, 3⟩ tömbön fut. Hány összehasonlítást végez?",
+      "stem": "A beszúró rendezés az ⟨5, 2, 4, 6, 1, 3⟩ tömbön fut. Hány összehasonlítást végez?",
       "options": [
         {"text": "12 összehasonlítás", "why": ""},
-        {"text": "9 összehasonlítás", "why": "A 9 az inverziók száma: három kör megáll még egy-egy ellenőrzéssel."},
-        {"text": "15 összehasonlítás", "why": "Túlszaladtál: számold az inverziókat, és add hozzá a megállító ellenőrzéseket."},
-        {"text": "6 összehasonlítás", "why": "A 6 az elemek száma: egy kör kivételével minden kör legalább egyszer összehasonlít."}
+        {"text": "9 összehasonlítás", "why": "A 9 az inverziók száma. Három körben még egy összehasonlítás kell ahhoz, hogy a belső ciklus véget érjen."},
+        {"text": "15 összehasonlítás", "why": "Ez az elempárok száma, vagyis a legrosszabb eset, a tömb viszont nem csökkenő sorrendű."},
+        {"text": "6 összehasonlítás", "why": "A 6 az elemek száma, az összehasonlítások száma viszont az inverziók számától függ."}
       ],
       "correct": 0,
-      "explanation": "Kilenc inverzió van, és három kör áll meg összehasonlítással: ez 12 összehasonlítás.",
-      "hint": "Számold az inverziókat, és add hozzá a megállító ellenőrzéseket.",
+      "explanation": "A tömbben kilenc inverzió van, és három körben egy további összehasonlítás állítja meg a ciklust. Ez összesen 12 összehasonlítás.",
+      "hint": "Számold össze az inverziókat, majd add hozzá azokat az összehasonlításokat, amelyek után a ciklus véget ér.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T03-Q2",
       "topic": "T03",
-      "chapter": "2. fejezet",
-      "stem": "Ugyanez a futás: hány eltolást végez?",
+      "stem": "Hány eltolást végez ugyanez a futás?",
       "options": [
-        {"text": "12 eltolás", "why": "A 12 az összehasonlítások száma: a kulcs letétele nem eltolás."},
-        {"text": "5 eltolás", "why": "Az 5 a körök száma: minden inverzió eltol, és több az inverzió, mint a kör."},
+        {"text": "12 eltolás", "why": "A 12 az összehasonlítások száma. Amelyik összehasonlítás után a kulcs megáll, azt már nem követi eltolás."},
+        {"text": "5 eltolás", "why": "Az 5 a külső ciklus köreinek száma, egy körben viszont több eltolás is történhet."},
         {"text": "9 eltolás", "why": ""},
-        {"text": "6 eltolás", "why": "A 6 az elemek száma: az eltolások az inverziókat követik, nem az elemeket."}
+        {"text": "6 eltolás", "why": "A 6 az elemek száma, az eltolásoké viszont az inverziók számával egyezik meg."}
       ],
       "correct": 2,
-      "explanation": "Minden inverzió egy eltolás: 9 pár áll rossz sorrendben, a kulcsok letétele nem számít eltolásnak.",
+      "explanation": "Minden eltolás pontosan egy inverziót szüntet meg. A tömbben 9 inverzió van, ezért 9 eltolás történik.",
       "hint": "Az eltolások száma megegyezik az inverziók számával.",
       "author": "content-author",
       "reviewer": "függőben"
@@ -140,986 +132,928 @@
     {
       "id": "T03-Q3",
       "topic": "T03",
-      "chapter": "2. fejezet",
-      "stem": "Két egyenlő kulcs találkozik. Mit tesz a beszúró rendezés?",
+      "stem": "Mit tesz a beszúró rendezés, ha a kulccsal egyenlő elemhez ér?",
       "options": [
-        {"text": "továbbmegy, az egyenlőt is nagyobbnak veszi", "why": "Az egyenlő nem nagyobb: A[i] > kulcs hamis, ezért semmi sem mozdul."},
-        {"text": "kicseréli a két egyenlő elemet", "why": "Itt nincs csere: a kulcs a darun vár, amíg a nagyobb elemek eltolódnak."},
-        {"text": "átugorja mindkettőt", "why": "Semmi sem ugrik át: a ciklus az első nem nagyobb elemnél megáll."},
-        {"text": "megáll, a sorrend megmarad", "why": ""}
+        {"text": "továbblép, mintha az elem nagyobb lenne", "why": "Egyenlőség esetén A[i] > kulcs hamis, ezért nem történik eltolás."},
+        {"text": "felcseréli a két egyenlő elemet", "why": "A beszúró rendezés nem cserél: a nagyobb elemeket eltolja, majd a kulcsot a helyére írja."},
+        {"text": "mindkét elemet kihagyja", "why": "Az algoritmus egyetlen elemet sem hagy ki: a ciklus az első nem nagyobb elemnél ér véget."},
+        {"text": "megáll, így a sorrendjük megmarad", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A[i] > kulcs egyenlőségre hamis, ezért a ciklus megáll. Ettől stabil a rendezés.",
-      "hint": "Mit ad A[i] > kulcs, ha a két érték egyenlő?",
+      "explanation": "Egyenlőség esetén A[i] > kulcs hamis, ezért a belső ciklus véget ér. Az egyenlő elemek sorrendje megmarad, tehát a rendezés stabil.",
+      "hint": "Igaz vagy hamis A[i] > kulcs, ha a két érték egyenlő?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T04-Q1",
       "topic": "T04",
-      "chapter": "2. fejezet",
-      "stem": "Az összefésülő rendezés 8 fordított konténeren fut. Hány összehasonlítást mér a futás?",
+      "stem": "Az összefésülő rendezés 8 csökkenő sorrendű konténeren fut. Az őrszemekkel együtt hány összehasonlítást végez?",
       "options": [
         {"text": "28 összehasonlítás", "why": "A 28 a beszúró rendezés legrosszabb esete 8 elemre."},
         {"text": "24 összehasonlítás", "why": ""},
-        {"text": "16 összehasonlítás", "why": "A 16 két szint termése: 8 elemre 3 szint jut."},
-        {"text": "7 összehasonlítás", "why": "A 7 a beszúró rendezés legjobb esete, nem összefésülési szám."}
+        {"text": "16 összehasonlítás", "why": "A 16 csak két szint összehasonlításait tartalmazza, 8 elemnél viszont 3 szint van."},
+        {"text": "7 összehasonlítás", "why": "A 7 a beszúró rendezés legjobb esete 8 elemre, nem az összefésülő rendezésé."}
       ],
       "correct": 1,
-      "explanation": "Nyolc elemre három szint jut, szintenként 8 összehasonlítással: ez 24 összehasonlítás.",
-      "hint": "Rajzold fel a rekurziós fát: hány szint van, és szintenként hány összehasonlítás?",
+      "explanation": "Nyolc elemnél három összefésülési szint van, mindegyiken 8 összehasonlítással. Ez összesen 24 összehasonlítás.",
+      "hint": "Rajzold fel a rekurziós fát: hány szintje van, és szintenként hány összehasonlítás történik?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T04-Q2",
       "topic": "T04",
-      "chapter": "2. fejezet",
-      "stem": "Melyik egyenlet írja le az összefésülő rendezés futási idejét?",
+      "stem": "Melyik rekurzív egyenlet írja le az összefésülő rendezés futási idejét?",
       "options": [
         {"text": "T(n) = 2T(n/2) + Θ(n)", "why": ""},
-        {"text": "T(n) = 2T(n/2) + Θ(1)", "why": "Az összefésülés lineáris idejű, nem konstans: mindkét féllel dolgozunk szintenként."},
-        {"text": "T(n) = T(n/2) + Θ(n)", "why": "Mindkét felet külön oldjuk meg: egyetlen fél nem elég."},
-        {"text": "T(n) = 2T(n−1) + Θ(n)", "why": "A felek feleződnek, nem eggyel rövidülnek: az utóbbi más algoritmust írna le."}
+        {"text": "T(n) = 2T(n/2) + Θ(1)", "why": "Az összefésülés nem állandó, hanem lineáris idejű, mert minden elemet át kell másolni."},
+        {"text": "T(n) = T(n/2) + Θ(n)", "why": "Mindkét fele akkora résztömböt rendezni kell, nem csak az egyiket."},
+        {"text": "T(n) = 2T(n−1) + Θ(n)", "why": "A részfeladatok mérete feleződik, nem eggyel csökken."}
       ],
       "correct": 0,
-      "explanation": "Két feleakkora részfeladat és egy lineáris összefésülés adja a futási időt.",
-      "hint": "Hány részre bomlik a feladat, és mennyibe kerül az összefésülés?",
+      "explanation": "Az algoritmus két feleakkora részfeladatot old meg, majd lineáris időben összefésüli az eredményeket.",
+      "hint": "Hány részfeladat keletkezik, mekkorák, és mennyi ideig tart az összefésülés?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T04-Q3",
       "topic": "T04",
-      "chapter": "2. fejezet",
-      "stem": "Mi zárja le az L és az R segédtömböt az összefésülésben?",
+      "stem": "Milyen érték áll az L és az R segédtömb végén az összefésülő eljárásban?",
       "options": [
-        {"text": "a 0 érték", "why": "A 0 érvényes kulcs: az őrnek minden lehetséges elemnél nagyobbnak kell lennie."},
-        {"text": "az üres hely", "why": "Nem marad üres hely: mindkét tömb tele van, a végén őrrel."},
+        {"text": "a 0 érték", "why": "A 0 érvényes kulcs is lehet, az őrszemnek viszont minden kulcsnál nagyobbnak kell lennie."},
+        {"text": "üres hely", "why": "A segédtömbök végén nem üres hely áll, hanem egy kitüntetett érték, az őrszem."},
         {"text": "a ∞ őrszem", "why": ""},
-        {"text": "a legnagyobb mért elem", "why": "A legnagyobb elem még mozog: az őrnek minden elemnél nagyobbnak kell lennie."}
+        {"text": "a tömb legnagyobb eleme", "why": "A legnagyobb elem maga is a rendezendő adatok része, az őrszemnek ennél is nagyobbnak kell lennie."}
       ],
       "correct": 2,
-      "explanation": "A ∞ őrszem mindennél nagyobb: a kiürült oldalról nem választ több elemet az összefésülés.",
-      "hint": "Minek kell nagyobbnak lennie minden lehetséges elemnél?",
+      "explanation": "A ∞ őrszem minden kulcsnál nagyobb. Ha az egyik résztömb kiürül, az eljárás a másik elemeit választja tovább.",
+      "hint": "Melyik érték nagyobb minden lehetséges kulcsnál?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T05-Q1",
       "topic": "T05",
-      "chapter": "6. fejezet",
-      "stem": "A Maximum-kupacol az ⟨1, 9, 5⟩ gyökerén áll. Melyik gyerekkel cserél?",
+      "stem": "A Maximum-kupacol eljárás az ⟨1, 9, 5⟩ tömb gyökerén fut. Melyik gyerekkel cserél helyet a gyökér?",
       "options": [
-        {"text": "a kisebbikkel", "why": "A kisebbik gyerekkel sérülne a kupac: a gyökérbe a legnagyobb elem kell."},
-        {"text": "mindkettővel egyszerre", "why": "Szintenként egyetlen csere történik: az eljárás egyetlen gyereket választ."},
-        {"text": "egyikkel sem, mert kupac", "why": "Az 1 kisebb mindkét gyereknél: a gyökér sérti a kupactulajdonságot."},
-        {"text": "a nagyobbikkal", "why": ""}
+        {"text": "a kisebb kulcsúval", "why": "Ha a kisebb kulcsú gyerek kerülne a gyökérbe, a testvére nagyobb lenne nála, és sérülne a kupactulajdonság."},
+        {"text": "mindkettővel egyszerre", "why": "Az eljárás szintenként legfeljebb egy cserét végez."},
+        {"text": "egyikkel sem, mert ez már kupac", "why": "A gyökér kulcsa mindkét gyerekénél kisebb, tehát a maximum-kupac tulajdonság nem teljesül."},
+        {"text": "a nagyobb kulcsúval", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A gyökérbe a legnagyobb elem kell: a bal gyerek nagyobb a jobbnál, ezért az jön fel.",
-      "hint": "Hasonlítsd össze a két gyereket: melyik a nagyobb?",
+      "explanation": "A három kulcs közül a legnagyobb kerül a gyökérbe. Ez itt a bal gyerek kulcsa, ezért vele cserél helyet a gyökér.",
+      "hint": "Hasonlítsd össze a két gyerek kulcsát: melyik a nagyobb?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T05-Q2",
       "topic": "T05",
-      "chapter": "6. fejezet",
-      "stem": "Honnan indul a Maximum-kupacot-épít ciklusa?",
+      "stem": "Melyik csúcstól indul a Maximum-kupacot-épít eljárás ciklusa?",
       "options": [
-        {"text": "a gyökértől", "why": "A gyökér az utolsó: a ciklus visszafelé halad felé."},
-        {"text": "az ⌊n/2⌋ csúcstól, az utolsó belsőtől", "why": ""},
-        {"text": "az utolsó levéltől", "why": "A levelek már kupacok: onnan indulni felesleges munka."},
-        {"text": "az első elemtől", "why": "Az első elem a gyökér: a ciklus a végén ér oda."}
+        {"text": "a gyökértől", "why": "A ciklus a gyökér felé halad, ezért a gyökér az utolsó feldolgozott csúcs."},
+        {"text": "az ⌊n/2⌋ indexű, utolsó belső csúcstól", "why": ""},
+        {"text": "az utolsó levéltől", "why": "A levelek egyelemű kupacok, ezért rajtuk nem kell futtatni a süllyesztést."},
+        {"text": "az első levéltől", "why": "Az első levél is egyelemű kupac, az eljárás az azt megelőző belső csúcsnál indul."}
       ],
       "correct": 1,
-      "explanation": "A levelek már kupacok: az utolsó belső csúcs az ⌊n/2⌋ indexű, innen haladunk a gyökérig.",
-      "hint": "Mely csúcsok már készen vannak az induláskor?",
+      "explanation": "A levelek egyelemű kupacok. Az utolsó belső csúcs indexe ⌊n/2⌋, innen halad a ciklus a gyökérig.",
+      "hint": "Mely csúcsok részfái kupacok már a kezdetkor is?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T05-Q3",
       "topic": "T05",
-      "chapter": "6. fejezet",
-      "stem": "Mit vesz ki először a Kupacrendezés a kupacból?",
+      "stem": "Melyik elem kerül elsőként a végleges helyére a kupacrendezésben?",
       "options": [
-        {"text": "a maximumot", "why": ""},
-        {"text": "a minimumot", "why": "A minimum a levelek között bújik meg: a gyökérben a maximum ül."},
-        {"text": "a középső elemet", "why": "A közép semmiben sem kitüntetett: a szélsők a gyökérben és a leveleknél laknak."},
-        {"text": "egy véletlen elemet", "why": "Semmi sem véletlen itt: a gyökérben mindig a maximum ül."}
+        {"text": "a maximum", "why": ""},
+        {"text": "a minimum", "why": "A maximum-kupacban a minimum valamelyik levélben van, a gyökérben a maximum áll."},
+        {"text": "a középső elem", "why": "A kupac a középső elem helyéről nem ad információt, csak a maximumot tudjuk azonnal."},
+        {"text": "egy véletlenül választott elem", "why": "A kupacrendezés nem használ véletlen választást: mindig a gyökérben álló elemet veszi ki."}
       ],
       "correct": 0,
-      "explanation": "A maximum a gyökérben ül: kicseréljük az utolsó elemmel, és a kupac egy hellyel kisebb lesz.",
-      "hint": "Hol ül a legnagyobb elem a kupacban?",
+      "explanation": "A maximum a kupac gyökerében áll. Az eljárás felcseréli az utolsó elemmel, és a kupac méretét eggyel csökkenti.",
+      "hint": "Melyik elem áll a maximum-kupac gyökerében?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T06-Q1",
       "topic": "T06",
-      "chapter": "7. fejezet",
-      "stem": "A Feloszt a ⟨2, 8, 7, 1, 3, 5, 6, 4⟩ tömbön fut. Mi lesz az eredmény?",
+      "stem": "A Feloszt eljárás a ⟨2, 8, 7, 1, 3, 5, 6, 4⟩ tömbön fut. Mi lesz az eredmény?",
       "options": [
-        {"text": "⟨1, 2, 3, 4, 5, 6, 7, 8⟩", "why": "A Feloszt nem rendez végig: csak az utolsó elem kerül a helyére, a két oldal rendezetlen marad."},
-        {"text": "⟨4, 8, 7, 1, 3, 5, 6, 2⟩", "why": "Az utolsó elem a helyére kerül, nem az elejére: a nála kisebbek mennek előre."},
+        {"text": "⟨1, 2, 3, 4, 5, 6, 7, 8⟩", "why": "A felosztás nem rendezi a teljes tömböt: csak a pivot kerül a végleges helyére."},
+        {"text": "⟨4, 8, 7, 1, 3, 5, 6, 2⟩", "why": "A pivot nem a tömb elejére kerül, hanem a nála nem nagyobb elemek után."},
         {"text": "⟨2, 1, 3, 4, 7, 5, 6, 8⟩", "why": ""},
-        {"text": "⟨2, 8, 7, 1, 3, 5, 4, 6⟩", "why": "Csak a záróelem kerül a helyére: a nála kisebbek előre, a nagyobbak hátra rendeződnek."}
+        {"text": "⟨2, 8, 7, 1, 3, 5, 4, 6⟩", "why": "A pivotnak el kell választania a két részt, itt viszont nagyobb elemek is állnak előtte."}
       ],
       "correct": 2,
-      "explanation": "A záróelem a negyedik helyre kerül: előtte csak kisebbek, utána csak nagyobbak állnak.",
-      "hint": "Kövesd az i és a j indexet: mely elemek kerülnek előre?",
+      "explanation": "A pivot a tömb utolsó eleme, és a negyedik helyre kerül. Előtte a nála nem nagyobb, mögötte a nála nagyobb elemek állnak.",
+      "hint": "Kövesd az i és a j indexet: mely elemek kerülnek az alsó részbe?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T06-Q2",
       "topic": "T06",
-      "chapter": "7. fejezet",
-      "stem": "A gyorsrendezés 8 rendezett konténeren fut. Hány összehasonlítást végez?",
+      "stem": "A gyorsrendezés 8 már rendezett konténeren fut. Hány összehasonlítást végez?",
       "options": [
         {"text": "28 összehasonlítás", "why": ""},
-        {"text": "7 összehasonlítás", "why": "A 7 a beszúró rendezés legjobb esete rendezett bemeneten: a gyorsrendezés itt a legrosszabbat hozza."},
-        {"text": "24 összehasonlítás", "why": "A 24 az összefésülő rendezés korlátja 8 elemre: a rendezett bemenet a gyorsrendezés legrosszabb esete."},
-        {"text": "64 összehasonlítás", "why": "A pontos szám n(n−1)/2, nem n²: minden sorban eggyel kevesebb."}
+        {"text": "7 összehasonlítás", "why": "A 7 a beszúró rendezés legjobb esete, a gyorsrendezésnek viszont ez a bemenet a legrosszabb eset."},
+        {"text": "24 összehasonlítás", "why": "A 24 az összefésülő rendezés korlátja 8 elemre."},
+        {"text": "64 összehasonlítás", "why": "Az összehasonlítások száma n(n−1)/2, nem n²: minden felosztás a résztömb hosszánál eggyel kevesebbet végez."}
       ],
       "correct": 0,
-      "explanation": "Rendezett bemeneten minden Feloszt egyetlen elemet választ le: 8·7/2 = 28 összehasonlítás, ez a legrosszabb eset.",
-      "hint": "Mekkora szeletet választ le a Feloszt, ha a záróelem a legnagyobb?",
+      "explanation": "Rendezett bemenetnél minden felosztás csak a pivotot választja le. Ez 8·7/2 = 28 összehasonlítás, a gyorsrendezés legrosszabb esete.",
+      "hint": "Mekkora a két rész, ha a pivot a résztömb legnagyobb eleme?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T06-Q3",
       "topic": "T06",
-      "chapter": "7. fejezet",
-      "stem": "Hol kötnek ki az egyenlő elemek a felosztáskor?",
+      "stem": "Hová kerülnek a felosztáskor a pivottal egyenlő elemek?",
       "options": [
-        {"text": "a záróelem jobb oldalán", "why": "A feltétel A[j] ≤ x, nem fordítva: egyenlőségre az i mutató nő, az elem balra kerül."},
-        {"text": "a záróelem bal oldalán", "why": ""},
-        {"text": "mindkét oldalon vegyesen", "why": "Minden egyenlő elem ugyanarra ágazik: a feltétel egyértelműen dönt."},
-        {"text": "mindig a tömb végén", "why": "Csak a záróelem rögzített a végén: a többi egyenlő tőle balra gyűlik."}
+        {"text": "a pivot jobb oldalára", "why": "Az A[j] ≤ x feltétel egyenlőség esetén is igaz, ezért az elem az alsó részbe kerül."},
+        {"text": "a pivot bal oldalára", "why": ""},
+        {"text": "vegyesen mindkét oldalra", "why": "Az A[j] ≤ x feltétel minden egyenlő elemre ugyanazt az eredményt adja."},
+        {"text": "mindig a tömb végére", "why": "A felosztás előtt csak a pivot áll a résztömb végén, a vele egyenlő elemek az alsó részbe kerülnek."}
       ],
       "correct": 1,
-      "explanation": "Az A[j] ≤ x feltétel egyenlőségre is igaz: az egyenlő elemek a bal oldalra gyűlnek.",
-      "hint": "Mit ad az A[j] ≤ x feltétel, ha a két oldal egyenlő?",
+      "explanation": "Az A[j] ≤ x feltétel egyenlőség esetén is teljesül, ezért a pivottal egyenlő elemek az alsó részbe, a pivot bal oldalára kerülnek.",
+      "hint": "Teljesül-e az A[j] ≤ x feltétel, ha a két érték egyenlő?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T07-Q1",
       "topic": "T07",
-      "chapter": "8. fejezet",
-      "stem": "A Leszámláló-rendezés a ⟨2, 5, 3, 0, 2, 3, 0, 3⟩ tömbön dolgozik (k = 5). Mennyi C[3] a kumulálás után?",
+      "stem": "A Leszámláló-rendezés a ⟨2, 5, 3, 0, 2, 3, 0, 3⟩ tömbön fut (k = 5). Mennyi C[3] értéke a kumulálás után?",
       "options": [
-        {"text": "C[3] = 3", "why": "Három darab hármas van, de a C[3] a nála nem nagyobbak száma: a kisebb értékek is beleszámítanak."},
-        {"text": "C[3] = 5", "why": "Az 5 a legnagyobb kulcs, nem a válasz: a 0 indexnek is hely kell mellette."},
-        {"text": "C[3] = 8", "why": "A 8 az összes elem száma: a C[3] csak a legfeljebb három értékű elemeket számolja."},
+        {"text": "C[3] = 3", "why": "Ez a hármas értékű elemek darabszáma, a kumulálás után viszont a kisebb értékűek is beleszámítanak."},
+        {"text": "C[3] = 5", "why": "Az 5 a legnagyobb kulcs, nem a legfeljebb hármas értékű elemek száma."},
+        {"text": "C[3] = 8", "why": "A 8 az összes elem száma, a C[3] viszont csak a legfeljebb hármas értékűeket számolja."},
         {"text": "C[3] = 7", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A C[3] azt számolja, hány elem legfeljebb három értékű: ez 7 ennél a bemenetnél.",
-      "hint": "Számold meg, hány elem legfeljebb három értékű.",
+      "explanation": "A kumulálás után C[3] a legfeljebb hármas értékű elemek száma. Ebben a tömbben 7 ilyen elem van.",
+      "hint": "Számold össze, hány elem értéke legfeljebb három.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T07-Q2",
       "topic": "T07",
-      "chapter": "8. fejezet",
-      "stem": "Ugyanennek a bemenetnek hány eleme hármas értékű?",
+      "stem": "Hány hármas értékű elem van ugyanebben a bemenetben?",
       "options": [
         {"text": "2 darab", "why": "Kettőnél több helyen szerepel: nézd meg a tömb második felét is."},
         {"text": "3 darab", "why": ""},
-        {"text": "1 darab", "why": "Nem egy: a tömb elején és a végén is van."},
-        {"text": "4 darab", "why": "Négyet akkor kapnál, ha az egyik kettest is beleszámolnád."}
+        {"text": "1 darab", "why": "A hármas a tömb elején és végén is előfordul."},
+        {"text": "4 darab", "why": "Négyet akkor kapnál, ha egy másik értékű elemet is beleszámolnál."}
       ],
       "correct": 1,
-      "explanation": "A hármas érték háromszor szerepel: a harmadik, a hatodik és a nyolcadik helyen.",
-      "hint": "Olvasd végig a tömböt balról jobbra, és számold a hármasokat.",
+      "explanation": "A hármas érték háromszor fordul elő: a harmadik, a hatodik és a nyolcadik helyen.",
+      "hint": "Haladj végig a tömbön, és számold össze a hármasokat.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T07-Q3",
       "topic": "T07",
-      "chapter": "8. fejezet",
-      "stem": "Mekkora a C tömb ugyanennél a futásnál?",
+      "stem": "Hány elemű a C segédtömb ugyanennél a futásnál?",
       "options": [
         {"text": "6 elemű", "why": ""},
-        {"text": "8 elemű", "why": "A 8 a bemenet hossza: a C a kulcstartományhoz igazodik, nem a bemenethez."},
-        {"text": "5 elemű", "why": "Az 5 a legnagyobb kulcs, de a 0 indexnek is hely kell."},
-        {"text": "3 elemű", "why": "A 3 csak egy kulcsérték: a C minden 0 és 5 közötti indexet lefed."}
+        {"text": "8 elemű", "why": "A 8 a bemenet hossza, a C mérete viszont a kulcstartománytól függ."},
+        {"text": "5 elemű", "why": "Az 5 a legnagyobb kulcs, de a 0 kulcshoz is tartozik egy számláló."},
+        {"text": "3 elemű", "why": "A 3 csak az egyik kulcsérték: a C minden 0 és 5 közötti kulcshoz tartalmaz számlálót."}
       ],
       "correct": 0,
-      "explanation": "A C indexei nullától ötig futnak: ez 6 hely a 0 index miatt.",
-      "hint": "Mely indexek szerepelnek a C tömbben a legkisebbtől a legnagyobbig?",
+      "explanation": "A C indexei nullától ötig terjednek, ezért a segédtömb 6 elemű.",
+      "hint": "Melyik a C legkisebb és legnagyobb indexe?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T08-Q1",
       "topic": "T08",
-      "chapter": "8. fejezet",
-      "stem": "A Számjegyes-rendezés a ⟨329, 457, 657, 839, 436, 720, 355⟩ tömbön fut. Hány menet kell?",
+      "stem": "A Számjegyes-rendezés a ⟨329, 457, 657, 839, 436, 720, 355⟩ tömbön fut. Hány menetet végez?",
       "options": [
-        {"text": "7 menet", "why": "A 7 az elemek száma: a menetek száma a jegyek számától függ, nem az elemekétől."},
-        {"text": "2 menet", "why": "Két menet után csak az alsó két jegy szerint rendezett a tömb: a százasok még nincsenek a helyükön."},
+        {"text": "7 menet", "why": "A 7 az elemek száma, a menetek száma viszont a számjegyek számától függ."},
+        {"text": "2 menet", "why": "Két menet után a tömb még csak az utolsó két számjegy szerint rendezett."},
         {"text": "3 menet", "why": ""},
-        {"text": "9 menet", "why": "A 9 csak egy jegy a bemenetben: a menetek száma a jegyek számával egyezik."}
+        {"text": "9 menet", "why": "A 9 a legnagyobb előforduló számjegy, a menetek számát viszont a számjegyek száma adja."}
       ],
       "correct": 2,
-      "explanation": "A számok három jegyűek, ezért 3 menet kell: minden jegyhez egy, a legkisebb jeggyel kezdve.",
-      "hint": "Hány jegyűek a számok? Minden jegyhez egy menet tartozik.",
+      "explanation": "A számok háromjegyűek, ezért 3 menetre van szükség: helyi értékenként egyre, az egyesekkel kezdve.",
+      "hint": "Hány számjegyből állnak a számok?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T08-Q2",
       "topic": "T08",
-      "chapter": "8. fejezet",
-      "stem": "Mi a tömb az első menet után?",
+      "stem": "Milyen sorrendben állnak az elemek az első menet után?",
       "options": [
         {"text": "⟨720, 355, 436, 457, 657, 329, 839⟩", "why": ""},
-        {"text": "⟨329, 355, 436, 457, 657, 720, 839⟩", "why": "Ez a végeredmény, nem az első menet: az első menet csak az egyesek szerint rendez."},
-        {"text": "⟨720, 329, 436, 839, 355, 457, 657⟩", "why": "Ez a második menet eredménye: az első menet még csak az egyesek szerint rendez."},
-        {"text": "⟨839, 329, 657, 457, 436, 355, 720⟩", "why": "Az első menet stabilan rendez az egyesek szerint: a 720 kerül előre, mert az egyese nulla."}
+        {"text": "⟨329, 355, 436, 457, 657, 720, 839⟩", "why": "Ez a végeredmény, az első menet viszont csak az egyesek szerint rendez."},
+        {"text": "⟨720, 329, 436, 839, 355, 457, 657⟩", "why": "Ez a második menet utáni állapot."},
+        {"text": "⟨839, 329, 657, 457, 436, 355, 720⟩", "why": "Ebben a sorrendben az egyesek csökkennek, a rendezés viszont növekvő: a 720 kerül az elejére, mert az utolsó számjegye nulla."}
       ],
       "correct": 0,
-      "explanation": "Az első menet az egyesek szerint rendez, stabilan: ez a sorrend jön ki.",
-      "hint": "Nézd az egyeseket balról jobbra: melyik a legkisebb?",
+      "explanation": "Az első menet az egyesek szerint rendez. Az azonos utolsó számjegyű elemek megőrzik eredeti sorrendjüket.",
+      "hint": "Melyik szám utolsó számjegye a legkisebb?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T08-Q3",
       "topic": "T08",
-      "chapter": "8. fejezet",
-      "stem": "Miért kell stabil részrendezés minden menetben?",
+      "stem": "Miért kell az egyes menetekben stabil rendezést használni?",
       "options": [
-        {"text": "különben a futás lassabb lenne", "why": "A stabilitás nem lassít: a leszámláló rendezés így is, úgy is lineáris marad."},
-        {"text": "különben a korábbi jegyek sorrendje elveszne", "why": ""},
-        {"text": "különben a tömb hossza változna", "why": "Egyik menet sem változtat a hosszon: minden elem továbbmegy mind a 3 menetben."},
-        {"text": "a stabilitás csak az első menetben számít", "why": "Minden menetben kell: egy instabil későbbi menet felborítaná a korábbi jegyek rendjét."}
+        {"text": "különben lassabb lenne az algoritmus", "why": "A stabilitás nem a futási időt befolyásolja, hanem az eredmény helyességét."},
+        {"text": "különben elveszne a korábbi menetek sorrendje", "why": ""},
+        {"text": "különben megváltozna a tömb hossza", "why": "A tömb hossza egyik menetben sem változik."},
+        {"text": "a stabilitás csak az első menetben számít", "why": "Éppen a későbbi menetekben kell megőrizni a korábban kialakult sorrendet."}
       ],
       "correct": 1,
-      "explanation": "A későbbi menet felülírja a sorrendet: csak a stabilitás őrzi meg a korábbi jegyek rendezettségét.",
-      "hint": "Mi történik az egyenlő jegyű számokkal a következő menetben?",
+      "explanation": "Azonos számjegyű elemek sorrendjét a korábbi menetek határozták meg. Ezt csak stabil rendezés őrzi meg.",
+      "hint": "Mi történik a következő menetben azokkal a számokkal, amelyeknek ott azonos a számjegyük?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T09-Q1",
       "topic": "T09",
-      "chapter": "8. fejezet",
-      "stem": "Az Edényrendezés 10 elemre fut. Melyik edénybe kerül a 0,78 érték?",
+      "stem": "Az Edényrendezés 10 elemen fut. Melyik edénybe kerül a 0,78 érték?",
       "options": [
         {"text": "B[7]", "why": ""},
-        {"text": "B[8]", "why": "Felfelé kerekítettél: az edényindex lefelé kerekít, nem felfelé."},
-        {"text": "B[6]", "why": "Egy hellyel alálőttél: szorozd be tízzel, és hagyd el a tört részt."},
-        {"text": "B[0]", "why": "Az első edénybe a 0,10 alatti értékek kerülnek: ez az érték sokkal nagyobb."}
+        {"text": "B[8]", "why": "Az edény indexe a szorzat alsó egészrésze, nem a felfelé kerekített értéke."},
+        {"text": "B[6]", "why": "Egy edénnyel kevesebbet számoltál: szorozd meg az értéket tízzel, és vedd az alsó egészrészét."},
+        {"text": "B[0]", "why": "A nulladik edénybe csak a 0,10 alatti értékek kerülnek."}
       ],
       "correct": 0,
-      "explanation": "Az edényindex ⌊n·x⌋: ⌊10·0,78⌋ = 7, tehát a B[7] edénybe kerül.",
-      "hint": "Az edényindex a szorzat alsó egész értéke.",
+      "explanation": "Az edény indexe ⌊n·x⌋, itt ⌊10·0,78⌋ = 7, tehát az elem a B[7] edénybe kerül.",
+      "hint": "Szorozd meg az értéket az edények számával, és vedd az alsó egészrészét.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T09-Q2",
       "topic": "T09",
-      "chapter": "8. fejezet",
-      "stem": "Az Edényrendezés a ⟨78, 17, 39, 26, 72, 94, 21, 12, 23, 68⟩ tömbön fut (10 elem). Melyik edény marad üresen?",
+      "stem": "Az Edényrendezés bemenete századokban kifejezve ⟨78, 17, 39, 26, 72, 94, 21, 12, 23, 68⟩ (10 elem). Melyik edény marad üresen?",
       "options": [
-        {"text": "B[1]", "why": "Két kisebb érték is ebbe az edénybe kerül: ez az edény nem marad üres."},
-        {"text": "B[2]", "why": "Három érték is ebbe az edénybe kerül: ez az egyik legtelítettebb."},
-        {"text": "B[7]", "why": "Két nagyobb érték is ebbe az edénybe kerül: a 70 felettiek itt gyűlnek."},
+        {"text": "B[1]", "why": "Ebbe az edénybe két elem is kerül."},
+        {"text": "B[2]", "why": "Ebbe az edénybe három elem is kerül."},
+        {"text": "B[7]", "why": "Ebbe az edénybe két elem is kerül."},
         {"text": "B[0]", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A 10 alatti érték hiányzik a bemenetből: egyik elem sem kerül a B[0] edénybe, ez üresen marad.",
-      "hint": "Melyik tízes tartományból nincs elem a bemenetben?",
+      "explanation": "A bemenetben nincs 10 századnál kisebb érték, ezért a B[0] edény üres marad.",
+      "hint": "Melyik tizednyi tartományba nem esik egyetlen elem sem?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T09-Q3",
       "topic": "T09",
-      "chapter": "8. fejezet",
-      "stem": "Mikor várható lineáris idejű az Edényrendezés?",
+      "stem": "Milyen bemenetnél várhatóan lineáris idejű az Edényrendezés?",
       "options": [
-        {"text": "fordított sorrendnél", "why": "A fordított sorrend önmagában nem dönt az edényekről: a szétszórtság számít."},
-        {"text": "csomósodó bemenetnél", "why": "Csomósodásnál egy-egy edény túlterhelődik: az edényen belüli rendezés négyzetessé válik."},
+        {"text": "csökkenő sorrendűnél", "why": "A bemenet sorrendje önmagában nem számít, az értékek eloszlása viszont igen."},
+        {"text": "csomósodó értékeknél", "why": "Ha sok elem jut egyetlen edénybe, annak rendezése négyzetes idejű lehet."},
         {"text": "egyenletes eloszlásnál", "why": ""},
-        {"text": "mindig, minden bemeneten", "why": "Ehhez az eloszlási feltevés kell: garancia nélkül nincs lineáris idő."}
+        {"text": "bármilyen bemenetnél", "why": "A lineáris várható idő az egyenletes eloszlás feltevésén alapul."}
       ],
       "correct": 2,
-      "explanation": "Egyenletes eloszlásnál minden edénybe várhatóan kevés elem jut: az edényen belüli rendezés olcsó marad.",
-      "hint": "Mikor jut minden edénybe körülbelül ugyanannyi elem?",
+      "explanation": "Egyenletes eloszlásnál minden edénybe várhatóan állandó számú elem kerül, ezért az edények rendezése összesen is lineáris várható idejű.",
+      "hint": "Mikor jut minden edénybe nagyjából ugyanannyi elem?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T10-Q1",
       "topic": "T10",
-      "chapter": "6. fejezet",
-      "stem": "Az elsőbbségi sor a ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩ kupacon dolgozik. Mit ad vissza a Kupac-maximuma?",
+      "stem": "Az elsőbbségi sort a ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩ kupac valósítja meg. Mit ad vissza a Kupac-maximuma eljárás?",
       "options": [
         {"text": "16", "why": ""},
-        {"text": "14", "why": "A 14 a második legnagyobb: a maximum a gyökérben ül."},
-        {"text": "10", "why": "A 10 a jobb részfa gyökere: a bal oldalon nagyobb elem is van."},
-        {"text": "1", "why": "Az 1 a legkisebb: az utolsó helyen bújik meg."}
+        {"text": "14", "why": "A 14 a második legnagyobb kulcs, a maximum a gyökérben áll."},
+        {"text": "10", "why": "A 10 csak a jobb részfa gyökere, a kupacban vannak nála nagyobb kulcsok."},
+        {"text": "1", "why": "Az 1 a legkisebb kulcs."}
       ],
       "correct": 0,
-      "explanation": "A maximum a gyökérben ül, értéke 16: a lekérdezés semmit sem mozdít.",
-      "hint": "Hol ül a legnagyobb elem a kupacban?",
+      "explanation": "A maximum-kupac legnagyobb kulcsa a gyökérben áll, ez a 16 értékű kulcs. A lekérdezés nem változtatja meg a kupacot.",
+      "hint": "Melyik csúcsban áll a maximum-kupac legnagyobb kulcsa?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T10-Q2",
       "topic": "T10",
-      "chapter": "6. fejezet",
-      "stem": "Ugyanebből a kupacból kiveszed a maximumot. Melyik elem kerül a gyökérbe a süllyesztés végén?",
+      "stem": "Ugyanebből a kupacból kiveszed a maximumot. Melyik kulcs áll a gyökérben a süllyesztés után?",
       "options": [
-        {"text": "16", "why": "A 16 már kikerült: a kivétel pont azt távolítja el."},
+        {"text": "16", "why": "A 16 már nincs a kupacban, hiszen éppen ezt vetted ki."},
         {"text": "14", "why": ""},
-        {"text": "10", "why": "A 10 a süllyesztés vesztese marad: fölé nagyobb elem kerül."},
-        {"text": "1", "why": "Az 1 csak átmenetileg áll a gyökérben: lesüllyed a helyére."}
+        {"text": "10", "why": "A 10 nem a legnagyobb megmaradt kulcs, ezért nem állhat a gyökérben."},
+        {"text": "1", "why": "Az 1 csak átmenetileg kerül a gyökérbe, majd lesüllyed."}
       ],
       "correct": 1,
-      "explanation": "Az utolsó elem lesüllyed a helyére, és a 14, a többi közül a legnagyobb, feljön a gyökérbe.",
-      "hint": "Kövesd az utolsó elemet lefelé: mindig a nagyobbik gyerekkel cserél.",
+      "explanation": "Az utolsó elem a gyökérbe kerül, majd lesüllyed. Helyére a megmaradt kulcsok legnagyobbika, a 14 lép.",
+      "hint": "Melyik a legnagyobb megmaradt kulcs?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T10-Q3",
       "topic": "T10",
-      "chapter": "6. fejezet",
-      "stem": "A ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩ kupac utolsó helyén álló elemet akkorára növeled, hogy minden szülőjénél nagyobb legyen. Hova úszik fel?",
+      "stem": "A ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩ kupac utolsó kulcsát minden ősénél nagyobbra növeled. Hová kerül?",
       "options": [
         {"text": "az első helyre, a gyökérbe", "why": ""},
-        {"text": "a második helyre", "why": "A második helyen megállna, ha az egyik szülő nagyobb lenne nála: itt egyik sem az."},
-        {"text": "a harmadik helyre", "why": "Csak egy cserét végezne, ha a nagyszülő már nagyobb lenne: itt végig kisebb."},
-        {"text": "sehol: marad a helyén", "why": "Helyben csak akkor maradna, ha a szülője is legalább akkora lenne: itt kisebb."}
+        {"text": "a második helyre", "why": "A második helyen csak akkor állna meg, ha a gyökér kulcsa nagyobb lenne nála."},
+        {"text": "az ötödik helyre", "why": "Az ötödik helyen csak akkor állna meg, ha az ottani szülője nagyobb lenne nála."},
+        {"text": "a helyén marad", "why": "Csak akkor maradna a helyén, ha a szülője legalább akkora lenne, mint ő."}
       ],
       "correct": 0,
-      "explanation": "A megnövelt kulcs minden szülőjénél nagyobb: egészen a gyökérig úszik, az első helyre.",
-      "hint": "Hasonlítsd a megnövelt kulcsot a szülőkkel felfelé haladva.",
+      "explanation": "A megnövelt kulcs minden ősénél nagyobb, ezért egészen a gyökérig, az első helyig emelkedik.",
+      "hint": "Hasonlítsd össze a megnövelt kulcsot az ősökkel, alulról felfelé.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T11-Q1",
       "topic": "T11",
-      "chapter": "9. fejezet",
-      "stem": "A Minimum és maximum egyszerre a ⟨7, 2, 9, 4, 1, 8, 5, 3, 6, 10⟩ tömbön fut. Hány összehasonlítást végez?",
+      "stem": "A Minimum-és-maximum eljárás a ⟨7, 2, 9, 4, 1, 8, 5, 3, 6, 10⟩ tömbön fut. Hány összehasonlítást végez?",
       "options": [
         {"text": "13 összehasonlítás", "why": ""},
-        {"text": "10 összehasonlítás", "why": "A 10 az elemek száma: egy pár önmagában három összehasonlítást is kérhet."},
-        {"text": "20 összehasonlítás", "why": "Túlszaladtál: páranként három a plafon, nem négy."},
-        {"text": "30 összehasonlítás", "why": "A 30 a páronkénti naiv számolás duplája: a párok belső rendezése olcsóbb."}
+        {"text": "10 összehasonlítás", "why": "A 10 az elemek száma, az első pár utáni párok viszont egyenként három összehasonlítást igényelnek."},
+        {"text": "20 összehasonlítás", "why": "Páronként nem négy, hanem legfeljebb három összehasonlítás történik."},
+        {"text": "30 összehasonlítás", "why": "Elemenként nem kell három összehasonlítás: ennyi egy teljes párra elég."}
       ],
       "correct": 0,
-      "explanation": "Összesen 1 + 4·3 = 13 összehasonlítás jön ki: az első pár egy, a többi négy pár három.",
-      "hint": "Számold össze: az első pár egyet, a többi pár hármat kér.",
+      "explanation": "Az első pár egy, a további négy pár egyenként három összehasonlítást igényel. Ez összesen 1 + 4·3 = 13 összehasonlítás.",
+      "hint": "Az első pár egy, minden további pár három összehasonlítást igényel.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T11-Q2",
       "topic": "T11",
-      "chapter": "9. fejezet",
-      "stem": "Ugyanez az eljárás 9 elemre fut. Hány összehasonlítást végez?",
+      "stem": "Ugyanez az eljárás 9 elemen fut. Hány összehasonlítást végez?",
       "options": [
         {"text": "12 összehasonlítás", "why": ""},
-        {"text": "13 összehasonlítás", "why": "Páratlan elemszámnál az első elem nem kér összehasonlítást: az nem plusz egy, hanem mínusz egy."},
-        {"text": "18 összehasonlítás", "why": "Ennyi már a páros tíz elem kerete fölött van: kilenc elemre kevesebb is elég."},
-        {"text": "9 összehasonlítás", "why": "A 9 az elemek száma: egy pár önmagában három összehasonlítást is kérhet."}
+        {"text": "13 összehasonlítás", "why": "Páratlan elemszámnál az első elemhez nem tartozik összehasonlítás."},
+        {"text": "18 összehasonlítás", "why": "Ennyi nagyjából akkor kellene, ha minden elemet a minimummal és a maximummal is összehasonlítanál."},
+        {"text": "9 összehasonlítás", "why": "A 9 az elemek száma, a négy pár viszont egyenként három összehasonlítást igényel."}
       ],
       "correct": 0,
-      "explanation": "Páratlan sok elemnél az első mindkét jelölt, utána négy pár jön: összesen 4·3 = 12 összehasonlítás.",
-      "hint": "Az első elem után hány pár marad kilenc elemre, és páronként mennyi kell?",
+      "explanation": "Páratlan elemszámnál az első elem a két kezdőérték, majd négy pár következik. Ez összesen 4·3 = 12 összehasonlítás.",
+      "hint": "Hány pár marad, ha az első elemet kezdőértékként félreteszed?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T11-Q3",
       "topic": "T11",
-      "chapter": "9. fejezet",
-      "stem": "Egy (a, b) párban a nagyobbat fogod. Melyik jelölttel hasonlítod össze?",
+      "stem": "Egy pár elemeit már összehasonlítottad. Mivel kell összehasonlítani a nagyobbat?",
       "options": [
         {"text": "a maximummal", "why": ""},
-        {"text": "a minimummal", "why": "A kisebbik tartozik a minimumhoz: a nagyobbiknak másik jelölt jár."},
-        {"text": "mindkettővel", "why": "Az egyik összehasonlítás elég: a pár belső sorrendje már eldőlt."},
-        {"text": "egyikkel sem", "why": "Valamelyik jelölttel össze kell vetni: különben a pár eredménye elvész."}
+        {"text": "a minimummal", "why": "A minimummal csak a pár kisebb elemét kell összehasonlítani."},
+        {"text": "mindkettővel", "why": "Elég egy összehasonlítás: a nagyobb elem biztosan nem lesz az új minimum."},
+        {"text": "egyikkel sem", "why": "Összehasonlítás nélkül nem derülne ki, hogy a nagyobb elem új maximum-e."}
       ],
       "correct": 0,
-      "explanation": "A pár nagyobbikja csak a maximum felé indul: a minimummal sosem találkozik.",
-      "hint": "A párban a kisebbet csak a minimummal, a nagyobbat csak a maximummal veted össze.",
+      "explanation": "A pár nagyobb elemét csak a maximummal, a kisebbet csak a minimummal kell összehasonlítani.",
+      "hint": "Lehet-e a pár nagyobb eleme új minimum?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T12-Q1",
       "topic": "T12",
-      "chapter": "9. fejezet",
-      "stem": "A Véletlen-kiválasztás a ⟨3, 8, 2, 9, 1, 7, 5, 10, 4, 6⟩ tömbön a hetedik legkisebbet keresi. Mit ad vissza?",
+      "stem": "A Véletlen-kiválasztás a ⟨3, 8, 2, 9, 1, 7, 5, 10, 4, 6⟩ tömbben a hetedik legkisebb elemet keresi. Mit ad vissza?",
       "options": [
         {"text": "7", "why": ""},
-        {"text": "5", "why": "Az 5 csak az ötödik legkisebb: két hellyel előrébb van a keresett."},
-        {"text": "8", "why": "A 8 már a nyolcadik: eggyel túlmentél a keresett sorszámon."},
-        {"text": "10", "why": "A 10 a legnagyobb elem: a keresett sorszám kisebb nála."}
+        {"text": "5", "why": "Az 5 csak az ötödik legkisebb elem."},
+        {"text": "8", "why": "A 8 már a nyolcadik legkisebb elem."},
+        {"text": "10", "why": "A 10 a tömb legnagyobb, azaz tizedik legkisebb eleme."}
       ],
       "correct": 0,
-      "explanation": "Egytől tízig a hetedik legkisebb a 7: a futás pontosan ezt az értéket adja vissza.",
-      "hint": "Rendezd a tömböt fejben növekvőre, és számold meg a sorszámokat.",
+      "explanation": "A tömb az egész számokat tartalmazza egytől tízig, ezért a 7 a hetedik legkisebb elem.",
+      "hint": "Képzeld el a tömböt növekvő sorrendben: melyik elem állna a hetedik helyen?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T12-Q2",
       "topic": "T12",
-      "chapter": "9. fejezet",
-      "stem": "A felosztás a q helyre teszi a pivot elemet egy szakaszon p és r között. Hány elem van a bal oldalon a pivot elemmel együtt?",
+      "stem": "A felosztás után a pivot az A[p ‥ r] résztömb q indexű helyére kerül. Hány elemű az alsó rész a pivottal együtt?",
       "options": [
         {"text": "q − p + 1", "why": ""},
-        {"text": "q − p", "why": "A pivot elemet is számolni kell: nélküle eggyel kevesebb jönne ki."},
-        {"text": "r − q + 1", "why": "Ez a jobb oldal mérete lenne a pivot elemmel együtt: nem a bal oldalé."},
-        {"text": "r − p + 1", "why": "Ez az egész szakasz mérete: a bal oldal ennél kisebb."}
+        {"text": "q − p", "why": "Ez a pivot nélküli elemszám, a pivotot is bele kell számolni."},
+        {"text": "r − q + 1", "why": "Ennyi elem a pivottól a résztömb végéig van, vagyis a felső rész a pivottal együtt."},
+        {"text": "r − p + 1", "why": "Ez a teljes résztömb elemszáma."}
       ],
       "correct": 0,
-      "explanation": "A bal oldal p és q között van a pivot elemmel együtt: ez q − p + 1 elem.",
-      "hint": "Számold meg a p és q közötti helyeket a két véggel együtt.",
+      "explanation": "Az alsó rész a pivottal együtt a p és q közötti indexeket foglalja magában, a végpontokkal együtt. Ez q − p + 1 elem.",
+      "hint": "Hány egész szám van p és q között, a két végpontot is beleértve?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T12-Q3",
       "topic": "T12",
-      "chapter": "9. fejezet",
-      "stem": "Jobbra lépsz, és az új szakaszon az új sorszámot keresed. Hogyan kapod meg?",
+      "stem": "A keresés a jobb oldali résztömbben folytatódik. Hogyan változik a keresett sorszám?",
       "options": [
-        {"text": "levonod k értékét a régi sorszámból", "why": ""},
-        {"text": "megtartod a régi sorszámot", "why": "Ez a bal oldal szabálya: jobbra lépve a kihagyott elemeket le kell vonni."},
-        {"text": "levonod q értékét a sorszámból", "why": "Nem a pivot helyét vonod le, hanem a bal oldal k elemét."},
-        {"text": "lenullázod a sorszámot", "why": "Az új sorszám nem nulla: a régi sorszámból jön ki levonással."}
+        {"text": "k értékével csökken", "why": ""},
+        {"text": "nem változik", "why": "A sorszám csak akkor marad változatlan, ha a keresés a bal oldalon folytatódik."},
+        {"text": "q értékével csökken", "why": "A q a pivot indexe, nem pedig az elhagyott elemek száma."},
+        {"text": "nulla lesz", "why": "A sorszám az új résztömbben is legalább egy."}
       ],
       "correct": 0,
-      "explanation": "Jobb oldalon az új sorszám az i − k különbség: a bal oldal k elemét kihagyod.",
-      "hint": "Hány elemet hagysz ki balról, amikor jobbra lépsz?",
+      "explanation": "Az alsó rész a pivottal együtt k elemű, és ez mind kimarad. Ezért a jobb oldali résztömbben az i − k sorszámú elemet kell keresni.",
+      "hint": "Hány elem marad ki, ha a keresés a jobb oldalon folytatódik?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T13-Q1",
       "topic": "T13",
-      "chapter": "10. fejezet",
-      "stem": "A rendezett halmaz a ⟨3, 7, 12, 18, 21, 26, 33, 41⟩ kulcsokat tartja. Beszúrod a ⟨13⟩ kulcsot. Hány összehasonlítás kell a hely megtalálásához?",
+      "stem": "Egy rendezett tömbben tárolt halmaz kulcsai ⟨3, 7, 12, 18, 21, 26, 33, 41⟩. Beszúrod a ⟨13⟩ kulcsot. Hány összehasonlítás után találja meg a helyét a lineáris keresés?",
       "options": [
-        {"text": "3 összehasonlítás", "why": "A harmadik összehasonlítás a tizenkettes kulccsal még nem állít meg: a 13 nagyobb nála."},
+        {"text": "3 összehasonlítás", "why": "A harmadik összehasonlítás a 12 kulcsra vonatkozik, ez viszont kisebb a beszúrandónál, ezért a keresés folytatódik."},
         {"text": "4 összehasonlítás", "why": ""},
-        {"text": "5 összehasonlítás", "why": "Ötödször már a tizennyolcas kulcsot néznéd: de a keresés a tizennyolcasnál hamarabb megáll."},
-        {"text": "8 összehasonlítás", "why": "Nyolc összehasonlítás az egész halmaz végigjárása: a rendezett halmazban a keresés hamarabb megáll."}
+        {"text": "5 összehasonlítás", "why": "Az ötödik összehasonlításra már nincs szükség: a keresés a 18 kulcsnál véget ér."},
+        {"text": "8 összehasonlítás", "why": "Nem kell a teljes halmazt végigjárni: a keresés az első nagyobb kulcsnál véget ér."}
       ],
       "correct": 1,
-      "explanation": "A keresés a hármas, a hetes és a tizenkettes kulcson halad át, és a tizennyolcasnál áll meg: ez 4 összehasonlítás.",
-      "hint": "Hány kulcs kisebb a tizenhármasnál, és melyik az első nagyobb?",
+      "explanation": "A 3, a 7 és a 12 kisebb a beszúrandó kulcsnál, a 18 már nagyobb. A keresés itt, 4 összehasonlítás után véget ér.",
+      "hint": "Hány kulcs kisebb a beszúrandónál, és melyik az első nagyobb?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T13-Q2",
       "topic": "T13",
-      "chapter": "10. fejezet",
-      "stem": "A rendezett halmaz a ⟨3, 7, 12, 18, 21, 26, 33, 41⟩ kulcsokat tartja. Melyik a ⟨20⟩ kulcs megelőzője?",
+      "stem": "Egy rendezett tömbben tárolt halmaz kulcsai ⟨3, 7, 12, 18, 21, 26, 33, 41⟩. Melyik kulcs a ⟨20⟩ megelőzője?",
       "options": [
-        {"text": "21", "why": "A huszonegyes már nagyobb a keresett kulcsnál: az a rákövetkező, nem a megelőző."},
+        {"text": "21", "why": "A 21 nagyobb a megadott értéknél, tehát a rákövetkezője."},
         {"text": "18", "why": ""},
-        {"text": "12", "why": "A tizenkettes alatt van még egy nagyobb kulcs is, amely még mindig kisebb a keresettnél."},
-        {"text": "nincs (NIL)", "why": "A halmaz nem üres, és a keresett kulcs alatt több kulcs is van."}
+        {"text": "12", "why": "A 12 kisebb ugyan, de van nála nagyobb kulcs, amely szintén kisebb a megadott értéknél."},
+        {"text": "nincs (NIL)", "why": "A halmazban több olyan kulcs is van, amely kisebb a megadott értéknél."}
       ],
       "correct": 1,
-      "explanation": "A ⟨20⟩ kulcs alatti legnagyobb tárolt kulcs a tizennyolcas: ez a megelőző.",
-      "hint": "Keresd meg a legnagyobb tárolt kulcsot, amely még kisebb a keresettnél.",
+      "explanation": "A megelőző a megadott értéknél kisebb kulcsok közül a legnagyobb. Itt ez a 18 kulcs.",
+      "hint": "Keresd meg a legnagyobb olyan kulcsot, amely kisebb a megadott értéknél.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T13-Q3",
       "topic": "T13",
-      "chapter": "10. fejezet",
-      "stem": "A rendezett halmaz a ⟨3, 7, 12, 18, 21, 26, 33, 41⟩ kulcsokat tartja. Beszúrod a ⟨13⟩ kulcsot. Hány elemet kell jobbra tolni?",
+      "stem": "Egy rendezett tömbben tárolt halmaz kulcsai ⟨3, 7, 12, 18, 21, 26, 33, 41⟩. Beszúrod a ⟨13⟩ kulcsot. Hány elemet kell eltolni?",
       "options": [
-        {"text": "4 elemet", "why": "Négy elem eltolása kevés: az utolsó nagyobb kulcs is odébb megy."},
-        {"text": "6 elemet", "why": "Hat elem eltolása sok: a tizenkettes már nem mozdul, mert kisebb a beszúrtnál."},
-        {"text": "8 elemet", "why": "Nyolc elem az egész halmaz: a kisebbek a helyükön maradnak."},
+        {"text": "4 elemet", "why": "Négynél több kulcs nagyobb a beszúrandónál, és mindegyiket el kell tolni."},
+        {"text": "6 elemet", "why": "A 12 kisebb a beszúrandó kulcsnál, ezért a helyén marad."},
+        {"text": "8 elemet", "why": "Nem kell minden elemet eltolni: a kisebb kulcsok a helyükön maradnak."},
         {"text": "5 elemet", "why": ""}
       ],
       "correct": 3,
-      "explanation": "Az öt nagyobb kulcs (18, 21, 26, 33, 41) tolódik jobbra egy hellyel: ez 5 eltolás.",
-      "hint": "Hány tárolt kulcs nagyobb a beszúrtnál?",
+      "explanation": "A beszúrandónál nagyobb kulcsok (18, 21, 26, 33, 41) tolódnak egy hellyel jobbra. Ez 5 eltolás.",
+      "hint": "Hány kulcs nagyobb a beszúrandónál?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T14-Q1",
       "topic": "T14",
-      "chapter": "10. fejezet",
-      "stem": "Hatos verembe beteszel ⟨4⟩-et, ⟨1⟩-et és ⟨7⟩-et, aztán kiveszel egyet. Mit kapsz vissza?",
+      "stem": "Egy hatelemű, üres verembe sorban bekerül a ⟨4⟩, az ⟨1⟩ és a ⟨7⟩, majd kiveszel egy elemet. Melyiket kapod?",
       "options": [
-        {"text": "4", "why": "A négyes került be legelőször: a verem a legutolsót adja vissza."},
-        {"text": "1", "why": "Az egyes középen van: a verem tetején a hetes áll."},
+        {"text": "4", "why": "A 4 került be elsőként, ezért utolsóként vehető ki."},
+        {"text": "1", "why": "Az 1 fölött még ott áll egy később betett elem."},
         {"text": "7", "why": ""},
-        {"text": "nincs (NIL)", "why": "A verem nem üres a kivételkor: három elemet tettél bele."}
+        {"text": "nincs (NIL)", "why": "A verem nem üres, hiszen három elem került bele."}
       ],
       "correct": 2,
-      "explanation": "A verem az utolsót adja vissza először: a hetes volt a tetőn.",
-      "hint": "Melyik elem került be utolsónak?",
+      "explanation": "A verem mindig az utoljára betett elemet adja vissza elsőként. Itt a 7 került be utoljára.",
+      "hint": "Melyik elem került be utoljára?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T14-Q2",
       "topic": "T14",
-      "chapter": "10. fejezet",
-      "stem": "Hatos sorba beteszel ⟨4⟩-et és ⟨1⟩-et, kiveszel egyet, beteszel ⟨7⟩-et és ⟨2⟩-et, aztán megint kiveszel egyet. Mi a második kivett érték?",
+      "stem": "Egy hatelemű, üres sorba bekerül a ⟨4⟩ és az ⟨1⟩, majd kiveszel egy elemet. Ezután bekerül a ⟨7⟩ és a ⟨2⟩, majd ismét kiveszel egyet. Melyik a második kivett elem?",
       "options": [
-        {"text": "4", "why": "A négyes volt az első kivett érték: a sor elején az egyes várakozik."},
+        {"text": "4", "why": "A 4 volt az első kivett elem, hiszen az érkezett először."},
         {"text": "1", "why": ""},
-        {"text": "7", "why": "A hetes csak ezután kerül sorra: most még az egyes van elöl."},
-        {"text": "nincs (NIL)", "why": "A sor nem ürült ki: az első kivétel után három elem maradt benne."}
+        {"text": "7", "why": "A 7 később érkezett, előtte még egy elem várakozik."},
+        {"text": "nincs (NIL)", "why": "A sor nem üres: a második kivétel előtt három elem van benne."}
       ],
       "correct": 1,
-      "explanation": "A sor az érkezés sorrendjében ad: az első kivétel a 4-es, a második az 1-es.",
-      "hint": "Írd fel az érkezési sorrendet, és húzd ki az elvetteket.",
+      "explanation": "A sor az érkezés sorrendjében adja vissza az elemeket. Elsőként a 4, másodikként az 1 vehető ki.",
+      "hint": "Írd fel az érkezési sorrendet, és húzd ki a már kivett elemet.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T14-Q3",
       "topic": "T14",
-      "chapter": "10. fejezet",
-      "stem": "Öt kapacitású sorba egymás után beteszel öt elemet. A helyeket egytől számozod. Hová mutat a sor vége?",
+      "stem": "Egy ötelemű tömbben tárolt, üres körkörös sorba öt elem kerül. A sor eleje és vége is az első helyről indul. Hová mutat ezután a sor vége?",
       "options": [
-        {"text": "6", "why": "Hatodik hely nincs: öt kapacitásnál az ötös az utolsó."},
-        {"text": "5", "why": "Az ötös az utolsó betett elem helye: a vége már továbblépett róla."},
+        {"text": "6", "why": "Hatodik hely nincs, a mutató az utolsó hely után visszafordul az elejére."},
+        {"text": "5", "why": "Az ötödik helyen az utolsó elem áll, a mutató viszont már továbblépett."},
         {"text": "1", "why": ""},
-        {"text": "2", "why": "A kettesre csak egy hatodik berakás után lépne, de a sor már tele van."}
+        {"text": "2", "why": "A második helyre csak egy hatodik beszúrás után lépne, a sor viszont már megtelt."}
       ],
       "correct": 2,
-      "explanation": "Minden berakás után továbblép a sor vége, az ötödik helyről pedig visszafordul az elsőre.",
-      "hint": "Hová lép a sor vége az utolsó hely után?",
+      "explanation": "A mutató minden beszúrás után továbblép, az ötödik hely után pedig visszafordul az elsőre.",
+      "hint": "Hová lép a mutató az utolsó hely után?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T15-Q1",
       "topic": "T15",
-      "chapter": "10. fejezet",
-      "stem": "Az ⟨5, 2, 8, 1, 7⟩ lista fejétől induló láncból törlöd a ⟨2⟩-est. Hány mutató-írás történik a törléskor?",
+      "stem": "Az őrszemes, kétirányú ⟨5, 2, 8, 1, 7⟩ listából törlöd a ⟨2⟩ kulcsot. Hány mutatót kell átírni?",
       "options": [
-        {"text": "1", "why": "Egy átkötés kevés: az előd és az utód mutatóját is át kell írni."},
+        {"text": "1", "why": "Egy mutató nem elég: a megelőző és a rákövetkező elemet is át kell kötni."},
         {"text": "2", "why": ""},
-        {"text": "3", "why": "Három átkötés sok: csak a kieső elem két szomszédja változik."},
-        {"text": "4", "why": "Négy átkötés az egész lánc átfűzése lenne: itt csak egy elem esik ki."}
+        {"text": "3", "why": "Csak a törölt elem két szomszédjában változik egy-egy mutató."},
+        {"text": "4", "why": "A törölt elem saját mutatóit nem kell átírni, csak a szomszédokét."}
       ],
       "correct": 1,
-      "explanation": "Két mutató íródik át: az előd következője és az utód előzője.",
-      "hint": "Melyik két nyíl mutatott a törölt elemre?",
+      "explanation": "Két mutató változik: a megelőző elem köv mezője és a rákövetkező elem előző mezője.",
+      "hint": "Mely mutatók mutattak a törölt elemre?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T15-Q2",
       "topic": "T15",
-      "chapter": "10. fejezet",
-      "stem": "Az ⟨5, 2, 8, 1, 7⟩ listába beszúrod a ⟨9⟩-est. Melyik kulcs lesz a fej?",
+      "stem": "Az őrszemes ⟨5, 2, 8, 1, 7⟩ listába beszúrod a ⟨9⟩ kulcsot. Melyik elem lesz a lista feje?",
       "options": [
-        {"text": "5", "why": "Az ötös volt a fej: a beszúrás az új elemet teszi a fej elé."},
+        {"text": "5", "why": "Az 5 volt az eddigi fej, az új elem viszont elé kerül."},
         {"text": "9", "why": ""},
-        {"text": "7", "why": "A hetes a farok: a beszúrás nem a végén történik."},
-        {"text": "nincs (NIL)", "why": "A lista nem üresül ki: egy új elem érkezik."}
+        {"text": "7", "why": "A 7 a lista utolsó eleme, a beszúrás viszont az elején történik."},
+        {"text": "nincs (NIL)", "why": "A lista nem üres, sőt egy elemmel bővült."}
       ],
       "correct": 1,
-      "explanation": "A beszúrás az őrszem mögé fűz: az új elem lesz a fej, a régi fej mögötte folytatódik.",
-      "hint": "Hová kerül az új elem az őrszemes listában?",
+      "explanation": "A beszúrás az új elemet közvetlenül az őrszem után, a lista elejére fűzi, ezért a 9 lesz az új fej.",
+      "hint": "A lista melyik végére fűzi az új elemet az eljárás?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T15-Q3",
       "topic": "T15",
-      "chapter": "10. fejezet",
-      "stem": "Az ⟨5, 2, 8, 1, 7⟩ listában keresed a ⟨100⟩-ast. Mit ad vissza a keresés?",
+      "stem": "Az őrszemes ⟨5, 2, 8, 1, 7⟩ listában a ⟨100⟩ kulcsot keresed. Mi a keresés eredménye?",
       "options": [
-        {"text": "100", "why": "A keresés csak tárolt kulcsot adhat vissza: a százas nincs a listában."},
-        {"text": "7", "why": "A hetes az utolsó elem, nem a keresett: a keresés nem az utolsó elemet adja."},
+        {"text": "100", "why": "A keresett kulcs nem szerepel a listában, ezért a keresés nem találhatja meg."},
+        {"text": "7", "why": "A keresés nem az utolsó elemet adja vissza, ha nincs találat."},
         {"text": "nincs (NIL)", "why": ""},
-        {"text": "hibát jelez", "why": "A hiányzó kulcs nem hiba: a keresés ilyenkor jelzi az ürességet."}
+        {"text": "hibaüzenet", "why": "A sikertelen keresés nem hiba, hanem szabályos eredmény."}
       ],
       "correct": 2,
-      "explanation": "A keresés az őrszemig megy, és nem találja a kulcsot: ilyenkor jelzi az ürességet.",
-      "hint": "Meddig megy a keresés, ha nincs találat?",
+      "explanation": "A keresés az őrszemig jut, és nem találja meg a kulcsot. A sikertelen keresés eredménye NIL.",
+      "hint": "Meddig halad a keresés, ha a kulcs nincs a listában?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T16-Q1",
       "topic": "T16",
-      "chapter": "10. fejezet",
-      "stem": "Nyolc cellában az egyes lista ⟨5, 2, 8⟩, a kettes lista ⟨1, 7⟩ kulcsait tartja. Felszabadítod a ⟨2⟩-est, aztán az egyes listába beszúrod a ⟨4⟩-est. Melyik cellába kerül a 4-es?",
+      "stem": "Nyolc cellán két lista osztozik: kulcsaik, ⟨5, 2, 8⟩ és ⟨1, 7⟩, ebben a sorrendben foglalták el az első öt cellát. Törlöd a ⟨2⟩ kulcsot, majd az első listába beszúrod a ⟨4⟩ kulcsot. Hányas cellába kerül?",
       "options": [
-        {"text": "6", "why": "A hatos cella volt a szabad lista feje a felszabadítás előtt: a felszabadított cella ugrik a fejre."},
+        {"text": "6", "why": "A 6 volt a szabad lista feje a törlés előtt, de a felszabadított cella elé kerül."},
         {"text": "2", "why": ""},
-        {"text": "1", "why": "Az egyes cella az ötös kulcsé: foglalt cellába nem kerül új kulcs."},
-        {"text": "8", "why": "A nyolcas cella a szabad lista legvégén áll: a foglalás az elejéről vesz el."}
+        {"text": "1", "why": "Az 1 sorszámú cella foglalt, benne az 5 kulcs áll."},
+        {"text": "8", "why": "A 8 sorszámú cella a szabad lista végén áll, a foglalás viszont az elejéről történik."}
       ],
       "correct": 1,
-      "explanation": "A felszabadított kettes cella kerül a szabad lista fejére: a foglalás ugyanott ad helyet.",
-      "hint": "Melyik cella szabadul fel, és honnan foglal a következő beszúrás?",
+      "explanation": "A törléskor felszabadult 2 sorszámú cella a szabad lista elejére kerül, ezért a következő foglalás ezt kapja.",
+      "hint": "Melyik cella szabadul fel, és a szabad lista melyik végéről történik a foglalás?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T16-Q2",
       "topic": "T16",
-      "chapter": "10. fejezet",
-      "stem": "Ugyanebben a nyolc cellában lefut: keresés, felszabadítás, foglalás, keresés, felszabadítás, foglalás. Melyik cella a szabad lista feje a végén?",
+      "stem": "Ugyanezen a nyolc cellán a következő műveletek futnak le: keresés, törlés, beszúrás, keresés, törlés, beszúrás. Melyik cella lesz végül a szabad lista feje?",
       "options": [
-        {"text": "2", "why": "A kettes cella újra gazdára talált: már nem a szabad lista feje."},
-        {"text": "3", "why": "A hármas cella a nyolcas kulcsé volt, de azt is újra kiosztották."},
+        {"text": "2", "why": "A 2 sorszámú cella felszabadult, de a következő beszúrás újra lefoglalta."},
+        {"text": "3", "why": "A 3 sorszámú cella felszabadult, de a következő beszúrás újra lefoglalta."},
         {"text": "6", "why": ""},
-        {"text": "nincs (NIL)", "why": "Maradt szabad cella: a tár nem fogyott el."}
+        {"text": "nincs (NIL)", "why": "A szabad lista nem ürült ki: maradt szabad cella."}
       ],
       "correct": 2,
-      "explanation": "A két felszabadított cella újra gazdára talál: a szabad lista feje marad a hatos cella.",
-      "hint": "Kövesd a szabad lista fejét műveletről műveletre.",
+      "explanation": "Mindkét felszabadított cellát újra lefoglalja a következő beszúrás. Így a szabad lista feje ismét a 6 sorszámú cella.",
+      "hint": "Műveletről műveletre kövesd a szabad lista fejét.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T16-Q3",
       "topic": "T16",
-      "chapter": "10. fejezet",
-      "stem": "Egytömbös ábrázolásban az egyes lista ⟨1, 2, 3⟩, a kettes lista ⟨4, 5⟩ kulcsait tartja. Hová kerül a ⟨3⟩-as kulcs a főtömbben?",
+      "stem": "Egytömbös ábrázolásban két lista kulcsai, ⟨1, 2, 3⟩ és ⟨4, 5⟩, ebben a sorrendben foglalják el a cellákat. A c sorszámú cella kulcsa a 3 · c indexű helyen áll. Melyik indexű helyen van a ⟨3⟩ kulcs?",
       "options": [
-        {"text": "3", "why": "A hármas sorszámú elem az első cella kulcsa: minden cella három tömbelemet foglal."},
-        {"text": "6", "why": "A hatos tömbelem a második cellához tartozik: a hármas kulcs a harmadik cellában van."},
+        {"text": "3", "why": "A 3 indexű helyen az első cella kulcsa áll."},
+        {"text": "6", "why": "A 6 indexű helyen a második cella kulcsa áll."},
         {"text": "9", "why": ""},
-        {"text": "12", "why": "A tizenkettes tömbelem már a negyedik cellához tartozna: csak öt kulcs van."}
+        {"text": "12", "why": "A 12 indexű helyen már a negyedik cella kulcsa áll."}
       ],
       "correct": 2,
-      "explanation": "Egytömbös ábrázolásban a cellák kulcsai hármasával követik egymást a főtömbben: a harmadik cella kulcsa a kilencedik helyen van.",
-      "hint": "Hány tömbelem jut egy cellára, és hányadik cellában van a kulcs?",
+      "explanation": "A keresett kulcs a harmadik cellában van. Ennek kulcsa a 3 · 3 = 9 indexű helyen áll.",
+      "hint": "Hányadik cellába került a kulcs?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T17-Q1",
       "topic": "T17",
-      "chapter": "10. fejezet",
-      "stem": "A tankönyvi fa átírásában melyik csomópont lesz a kettes kulcsú csomópont bal gyereke?",
+      "stem": "A gyökér gyerekei a második és a harmadik csúcs. A második csúcs egyetlen gyereke a negyedik, a harmadiké az ötödik és a hatodik csúcs. Melyik a második csúcs bal gyereke a bal-gyerek, jobb-testvér ábrázolásban?",
       "options": [
-        {"text": "a negyedik csomópont", "why": ""},
-        {"text": "az ötödik csomópont", "why": "Az ötödik csomópont a hármas kulcsú testvér gyereke: nem a kettesé."},
-        {"text": "a hatodik csomópont", "why": "A hatodik csomópont a testvér másik gyereke: nem az első."},
-        {"text": "nincs (NIL)", "why": "A kettes kulcsú csomópontnak van gyereke: nem marad üresen a mutató."}
+        {"text": "a negyedik csúcs", "why": ""},
+        {"text": "az ötödik csúcs", "why": "Az ötödik csúcs szülője a harmadik csúcs."},
+        {"text": "a hatodik csúcs", "why": "A hatodik csúcs szülője a harmadik csúcs."},
+        {"text": "nincs (NIL)", "why": "A második csúcsnak van gyereke, ezért a mutató értéke nem NIL."}
       ],
       "correct": 0,
-      "explanation": "A kettes kulcsú csomópont egyetlen gyereke a negyedik: az lesz a bal gyerek.",
-      "hint": "Melyik csomópontok a kettes kulcsú csomópont gyerekei?",
+      "explanation": "A bal-gyerek mutató a csúcs első gyerekére mutat. A második csúcs egyetlen gyereke a negyedik csúcs.",
+      "hint": "Melyik csúcs szülője a második csúcs?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T17-Q2",
       "topic": "T17",
-      "chapter": "10. fejezet",
-      "stem": "Ugyanebben az átírásban melyik csomópont a gyökér jobb testvére?",
+      "stem": "Melyik csúcs a gyökér jobb testvére ugyanebben az ábrázolásban?",
       "options": [
-        {"text": "a második csomópont", "why": "A második csomópont a gyökér gyereke, nem a testvére."},
-        {"text": "a harmadik csomópont", "why": "A harmadik csomópont is a gyökér gyereke: a gyökér fölötte áll, nem mellette."},
+        {"text": "a második csúcs", "why": "A második csúcs a gyökér gyereke, nem a testvére."},
+        {"text": "a harmadik csúcs", "why": "A harmadik csúcs a gyökér gyereke, nem a testvére."},
         {"text": "nincs (NIL)", "why": ""},
-        {"text": "az első csomópont", "why": "Az első csomópont maga a gyökér: nem lehet a saját testvére."}
+        {"text": "az első csúcs", "why": "Az első csúcs maga a gyökér."}
       ],
       "correct": 2,
-      "explanation": "A gyökérnek nincs testvére: a jobb testvér mutatója üresen marad.",
-      "hint": "Kinek a gyereke a gyökér?",
+      "explanation": "A gyökérnek nincs szülője, ezért testvére sem lehet. A jobb-testvér mutató értéke NIL.",
+      "hint": "Van-e szülője a gyökérnek?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T17-Q3",
       "topic": "T17",
-      "chapter": "10. fejezet",
-      "stem": "Az egyes kulcsú levél bal gyereke melyik érték a táblában?",
+      "stem": "Mi az értéke egy levél bal-gyerek mutatójának?",
       "options": [
-        {"text": "5", "why": "Az ötös a gyökér kulcsa: a levél mutatója nem a gyökérre mutat."},
-        {"text": "2", "why": "A kettes a levél szülőjének kulcsa: a gyerek mutató lefelé mutatna."},
-        {"text": "8", "why": "A nyolcas a szomszéd ág kulcsa: a levélnek nincs köze hozzá."},
+        {"text": "a gyökér indexe", "why": "A bal-gyerek mutató nem a gyökérre, hanem a csúcs első gyerekére mutat."},
+        {"text": "a szülőjének indexe", "why": "A szülőre külön mutató utal, a bal-gyerek mutató lefelé vezet a fában."},
+        {"text": "a jobb testvérének indexe", "why": "A testvérre a jobb-testvér mutató utal."},
         {"text": "nincs (NIL)", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A levélnek nincs gyereke: a bal gyerek mutatója üresen marad.",
-      "hint": "Van-e gyereke a levélnek?",
+      "explanation": "A levélnek nincs gyereke, ezért a bal-gyerek mutatójának értéke NIL.",
+      "hint": "Hány gyereke van egy levélnek?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T18-Q1",
       "topic": "T18",
-      "chapter": "11. fejezet",
-      "stem": "Hatvannégy rekeszben három kulcs van. Pazarló-e a közvetlen tábla?",
+      "stem": "Egy közvetlen címzésű táblázat 64 rekeszében mindössze 3 kulcs van. Pazarló-e ez a megoldás?",
       "options": [
-        {"text": "igen, mert kevés kulcs sok rekeszre jut", "why": ""},
-        {"text": "nem, mert sűrű a tábla", "why": "Három kulcs hatvannégy rekeszben nem sűrű: a rekeszek töredéke foglalt."},
-        {"text": "nem, mert tele van", "why": "A tábla messze nincs tele: hatvanegy rekesz üresen áll."},
-        {"text": "nem dönthető el", "why": "A kulcsok és a rekeszek számából a pazarlás megítélhető."}
+        {"text": "igen, mert kevés kulcs foglal le sok rekeszt", "why": ""},
+        {"text": "nem, mert a táblázat sűrűn kitöltött", "why": "A 64 rekesz közül csak 3 foglalt, ez nem sűrű kitöltés."},
+        {"text": "nem, mert a táblázat megtelt", "why": "A táblázatban 61 rekesz még üres."},
+        {"text": "nem dönthető el", "why": "A kulcsok és a rekeszek számából a helykihasználás kiszámítható."}
       ],
       "correct": 0,
-      "explanation": "A hatvannégy rekesz több mint nyolcszorosa a három kulcsnak: a tábla pazarló.",
-      "hint": "Hányszorosa az univerzum a kulcshalmaznak?",
+      "explanation": "A 64 rekesz több mint hússzorosa a 3 tárolt kulcsnak, ezért a lefoglalt hely nagy része kihasználatlan.",
+      "hint": "Vesd össze a rekeszek és a tárolt kulcsok számát.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T18-Q2",
       "topic": "T18",
-      "chapter": "11. fejezet",
-      "stem": "A nyolc rekeszes tábla a ⟨0, 1, 2, 3, 4, 5, 6⟩ kulcsokat tartja. Keresed a ⟨7⟩-est. Mit kapsz?",
+      "stem": "Egy nyolc rekeszes, közvetlen címzésű táblázat kulcsai ⟨0, 1, 2, 3, 4, 5, 6⟩. Mi a ⟨7⟩ kulcs keresésének eredménye?",
       "options": [
-        {"text": "7", "why": "A hetes nincs a táblában: a keresés csak tárolt kulcsot adhat vissza."},
-        {"text": "0", "why": "A nullás a legkisebb kulcs, nem a keresett: a keresés a saját rekeszbe néz."},
-        {"text": "6", "why": "A hatos a szomszéd rekesz kulcsa: a keresés nem a szomszédot adja."},
+        {"text": "7", "why": "A 7 nincs a táblázatban, ezért a keresés nem találhatja meg."},
+        {"text": "0", "why": "A keresés csak a kulcs saját rekeszét vizsgálja, nem az elsőt."},
+        {"text": "6", "why": "A 6 a szomszédos rekeszben áll, a keresés viszont csak a kulcs saját rekeszét vizsgálja."},
         {"text": "nincs (NIL)", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A hetes rekesz üres: a keresés ilyenkor jelzi az ürességet.",
-      "hint": "Melyik rekeszbe néz a keresés, és mi van benne?",
+      "explanation": "A 7 sorszámú rekesz üres, ezért a keresés eredménye NIL.",
+      "hint": "Melyik rekeszt vizsgálja a keresés, és mi áll benne?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T18-Q3",
       "topic": "T18",
-      "chapter": "11. fejezet",
-      "stem": "Ugyanebbe a táblába beszúrod a ⟨7⟩-est. Melyik rekeszbe kerül?",
+      "stem": "Ugyanebbe a táblázatba beszúrod a ⟨7⟩ kulcsot. Hányas rekeszbe kerül?",
       "options": [
-        {"text": "0", "why": "A nullás rekesz foglalt: a beszúrás a kulcs saját rekeszébe tesz."},
-        {"text": "6", "why": "A hatos rekesz foglalt: csak a saját rekesz jöhet szóba."},
-        {"text": "1", "why": "Az egyes rekesz foglalt: a kulcs a saját sorszámú rekeszt kapja."},
+        {"text": "0", "why": "A 0 sorszámú rekesz a 0 kulcsé."},
+        {"text": "6", "why": "A 6 sorszámú rekesz a 6 kulcsé."},
+        {"text": "1", "why": "Az 1 sorszámú rekesz az 1 kulcsé."},
         {"text": "7", "why": ""}
       ],
       "correct": 3,
-      "explanation": "Közvetlen címzésnél a kulcs a saját sorszámú rekeszbe kerül: a hetes a hetesbe.",
-      "hint": "Mi a rekesz sorszáma közvetlen címzésnél?",
+      "explanation": "Közvetlen címzésnél a kulcs maga a rekesz sorszáma, ezért a 7 a 7 sorszámú rekeszbe kerül.",
+      "hint": "Hogyan függ a rekesz sorszáma a kulcstól közvetlen címzésnél?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T19-Q1",
       "topic": "T19",
-      "chapter": "11. fejezet",
-      "stem": "A hetes táblában az ⟨1, 8, 15, 22⟩ kulcsok egy láncba kerülnek. Melyik rekesz lánca ez?",
+      "stem": "Egy 7 rekeszes, láncolt hasító táblázatban (h(k) = k mod 7) az ⟨1, 8, 15, 22⟩ kulcsok egy láncba kerülnek. Hányas rekesz lánca ez?",
       "options": [
-        {"text": "0", "why": "A nullás maradékú kulcsok másik láncot alkotnak: ezek mind egyes maradékúak."},
+        {"text": "0", "why": "A 0 sorszámú rekeszbe a 7 többszörösei kerülnek."},
         {"text": "1", "why": ""},
-        {"text": "2", "why": "A kettes maradékú kulcsok külön láncban vannak: ezek nem oda tartoznak."},
-        {"text": "3", "why": "A hármas rekeszben csak a hármas kulcs ül: a négyes lánc nem ott van."}
+        {"text": "2", "why": "A 2 sorszámú rekeszbe azok a kulcsok kerülnek, amelyek maradéka kettő."},
+        {"text": "3", "why": "A 3 sorszámú rekeszbe azok a kulcsok kerülnek, amelyek maradéka három."}
       ],
       "correct": 1,
-      "explanation": "Mind a négy kulcs egyes maradékot ad hetessel osztva: az egyes rekesz lánca négyes.",
-      "hint": "Mennyi az egyes kulcsok maradéka hetessel osztva?",
+      "explanation": "Héttel osztva mind a négy kulcs maradéka 1, ezért az 1 sorszámú rekesz láncába kerülnek.",
+      "hint": "Mennyi a kulcsok maradéka, ha héttel osztod őket?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T19-Q2",
       "topic": "T19",
-      "chapter": "11. fejezet",
-      "stem": "A hetes tábla a ⟨0, 1, 2⟩ kulcsokat tartja. Beszúrod a ⟨7⟩-est. Melyik láncba kerül?",
+      "stem": "Egy 7 rekeszes, láncolt hasító táblázat (h(k) = k mod 7) kulcsai ⟨0, 1, 2⟩. Beszúrod a ⟨7⟩ kulcsot. Hányas rekesz láncába kerül?",
       "options": [
-        {"text": "1", "why": "Az egyes láncban az egyes kulcs ül: a hetes maradéka nulla."},
-        {"text": "2", "why": "A kettes láncban a kettes kulcs ül: a hetes nem oda tartozik."},
-        {"text": "6", "why": "A hatos rekesz üresen áll: a hetes nem üres rekeszbe kerül."},
+        {"text": "1", "why": "Az 1 sorszámú rekeszbe az 1 maradékú kulcsok kerülnek, a 7 maradéka viszont nulla."},
+        {"text": "2", "why": "A 2 sorszámú rekeszbe a 2 maradékú kulcsok kerülnek, a 7 maradéka viszont nulla."},
+        {"text": "6", "why": "A rekeszt a hasító függvény jelöli ki, nem az, hogy melyik üres."},
         {"text": "0", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A hetes maradéka nulla: a nullás lánc fejére fűződik.",
-      "hint": "Mennyi a hetes maradéka hetessel osztva?",
+      "explanation": "A 7 maradéka héttel osztva nulla, ezért a 0 sorszámú rekesz láncának elejére kerül.",
+      "hint": "Mennyi 7 mod 7?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T19-Q3",
       "topic": "T19",
-      "chapter": "11. fejezet",
-      "stem": "A hetes táblából törlöd a ⟨8⟩-ast, aztán keresed. Mit ad vissza a keresés?",
+      "stem": "Egy 7 rekeszes, láncolt hasító táblázatból törlöd a ⟨8⟩ kulcsot, majd megkeresed. Mi a keresés eredménye?",
       "options": [
-        {"text": "8", "why": "A törölt kulcs már nincs a láncban: a keresés nem találhatja meg."},
-        {"text": "1", "why": "Az egyes a lánc másik eleme: a keresés a keresett kulcsot adná vissza."},
+        {"text": "8", "why": "A törölt kulcs már nem szerepel a láncban."},
+        {"text": "1", "why": "Az 1 ugyanebben a láncban állhat, de a keresés csak a megadott kulcsot adhatja vissza."},
         {"text": "nincs (NIL)", "why": ""},
-        {"text": "hibát jelez", "why": "A hiányzó kulcs nem hiba: a keresés ilyenkor jelzi az ürességet."}
+        {"text": "hibaüzenet", "why": "A sikertelen keresés nem hiba, hanem szabályos eredmény."}
       ],
       "correct": 2,
-      "explanation": "A törlés kifűzi a láncból a nyolcast: a keresés ezután ürességet jelez.",
-      "hint": "Mi marad a láncban a törlés után?",
+      "explanation": "A törlés kifűzi az elemet a láncból. A keresés ezután nem találja meg a kulcsot, eredménye NIL.",
+      "hint": "Mely kulcsok maradnak a láncban a törlés után?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T20-Q1",
       "topic": "T20",
-      "chapter": "11. fejezet",
-      "stem": "Az osztó módszer a ⟨10⟩ kulcson, ⟨8⟩ modulussal dolgozik. Mennyi a maradék?",
+      "stem": "Az osztó módszerben a kulcs ⟨10⟩, a modulus ⟨8⟩. Hányas rekeszbe kerül a kulcs?",
       "options": [
-        {"text": "1", "why": "Az egyes maradék a kilences kulcshoz tartozna: a tízes eggyel több."},
+        {"text": "1", "why": "Az 1 az osztás hányadosa, nem a maradéka."},
         {"text": "2", "why": ""},
-        {"text": "0", "why": "A nulla maradék a nyolcas többszöröseihez tartozik: a tízes nem az."},
-        {"text": "8", "why": "A nyolcas modulus nem lehet maradék: a maradék mindig kisebb nála."}
+        {"text": "0", "why": "A 0 maradék a 8 többszöröseihez tartozik."},
+        {"text": "8", "why": "A maradék mindig kisebb a modulusnál, ezért 8 nem lehet."}
       ],
       "correct": 1,
-      "explanation": "Tíz osztva nyolccal egy, maradék kettő: a rekesz a kettes.",
-      "hint": "Mennyi tíz maradéka nyolccal osztva?",
+      "explanation": "Mivel 10 = 1·8 + 2, a maradék 2, tehát a kulcs a 2 sorszámú rekeszbe kerül.",
+      "hint": "Mennyi 10 mod 8?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T20-Q2",
       "topic": "T20",
-      "chapter": "11. fejezet",
-      "stem": "A ⟨8⟩ modulus kettő hatványa. Mit jelent ez az osztó módszernek?",
+      "stem": "A ⟨8⟩ modulus kettő hatványa. Mi következik ebből az osztó módszernél?",
       "options": [
-        {"text": "jó választás", "why": "A kettő hatványai csapdát jelentenek: csak az alsó bitek számítanak."},
-        {"text": "csapda: csak az alsó bitek számítanak", "why": ""},
-        {"text": "prím", "why": "A nyolcas összetett szám: kettő hatványa, nem prím."},
-        {"text": "páros, ezért jó", "why": "A párosság nem elég: a kettő hatványai közül egyik sem jó modulus."}
+        {"text": "ez kedvező választás", "why": "Kettőhatvány modulusnál a kulcs felső bitjei nem befolyásolják a rekeszt, ezért gyakoribb lehet az ütközés."},
+        {"text": "csak az alsó bitek számítanak", "why": ""},
+        {"text": "a modulus prímszám", "why": "A 8 összetett szám, kettő harmadik hatványa."},
+        {"text": "páros modulusnál nincs ütközés", "why": "A modulus párossága nem akadályozza meg az ütközéseket."}
       ],
       "correct": 1,
-      "explanation": "A kettő hatványával osztva csak az alsó bitek maradnak meg: a hasonló kulcsok ütköznek.",
-      "hint": "Mely bitek maradnak meg, ha kettő hatványával osztasz?",
+      "explanation": "Nyolccal osztva a maradék a kulcs három alsó bitje. Az ezekben megegyező kulcsok mind ütköznek.",
+      "hint": "A kulcs mely bitjei határozzák meg a maradékot, ha az osztó kettő hatványa?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T20-Q3",
       "topic": "T20",
-      "chapter": "11. fejezet",
-      "stem": "A szorzó módszer a ⟨123⟩ kulcson dolgozik (s = 159, w = 8, p = 3). Melyik rekeszbe kerül a kulcs?",
+      "stem": "A szorzó módszerben a kulcs ⟨123⟩ (s = 159, w = 8, p = 3). Hányas rekeszbe kerül a kulcs?",
       "options": [
-        {"text": "6", "why": "A hatos az első három bit lenne, ha a vezető nullát kihagyod: a szorzat nyolc bitjéből a legfelső bit nulla."},
-        {"text": "5", "why": "Az ötös a szorzat alsó három bitje: a felső bitek döntenek."},
-        {"text": "0", "why": "A nullás rekeszbe csak harminckettőnél kisebb szorzat tenne: itt nagyobb jön ki."},
+        {"text": "6", "why": "A 6 akkor jönne ki, ha a vezető nullát elhagynád: a nyolc bitből a legfelső is számít."},
+        {"text": "5", "why": "Az 5 a szorzat három alsó bitjének értéke, a módszer viszont a felső biteket használja."},
+        {"text": "0", "why": "A 0 sorszámú rekeszhez a három felső bitnek nullának kellene lennie."},
         {"text": "3", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A szorzat nyolc bitje ⟨01100101⟩. A felső három hármat ér: a kulcs a hármas rekeszbe kerül.",
-      "hint": "A szorzat felső p bitje adja a rekeszt: mennyi az itt?",
+      "explanation": "A szorzat alsó nyolc bitje ⟨01100101⟩. Ennek három felső bitje hármat ér, tehát a kulcs a 3 sorszámú rekeszbe kerül.",
+      "hint": "Írd fel a szorzat alsó w bitjét, és olvasd le belőle a p legfelsőt.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T21-Q1",
       "topic": "T21",
-      "chapter": "11. fejezet",
-      "stem": "A tizenegyes táblába beszúrod a ⟨32⟩ kulcsot. Melyik rekeszbe kerül?",
+      "stem": "Egy 11 rekeszes, lineáris kipróbálású táblázatban a 10 és a 0 sorszámú rekesz foglalt, az 1 sorszámú üres. Hányas rekeszbe kerül a ⟨32⟩ kulcs?",
       "options": [
-        {"text": "0", "why": "A nullás rekesz a huszonegyesé: a harminckettes eggyel továbbmegy."},
+        {"text": "0", "why": "A 0 sorszámú rekesz foglalt, ezért a kipróbálás továbblép."},
         {"text": "1", "why": ""},
-        {"text": "2", "why": "A kettes rekesz csak ezután jönne: a harminckettes hamarabb megáll."},
-        {"text": "5", "why": "Az ötös rekeszben az ötös kulcs ül: a kipróbálás nem jut el odáig."}
+        {"text": "2", "why": "A kipróbálás hamarabb véget ér, az első üres rekesznél."},
+        {"text": "5", "why": "A kipróbálás az első üres rekesznél véget ér, így nem jut el az 5 sorszámú rekeszig."}
       ],
       "correct": 1,
-      "explanation": "A harminckettes otthona a tízes, az foglalt, a nullás is: az egyes az első üres.",
-      "hint": "Hol kezd a kipróbálás, és mely rekeszek foglaltak?",
+      "explanation": "A 32 maradéka tizeneggyel osztva 10, ez a rekesz azonban foglalt, ahogy a 0 sorszámú is. Az első üres rekesz az 1 sorszámú.",
+      "hint": "Melyik rekesznél kezdődik a kipróbálás, és melyik az első üres?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T21-Q2",
       "topic": "T21",
-      "chapter": "11. fejezet",
-      "stem": "Ugyanebben a táblában keresed a ⟨4⟩-est. Hány rekeszt nézel meg?",
+      "stem": "Ugyanebben a táblázatban a ⟨4⟩ kulcsot keresed, és a kezdőrekesze üres. Hány rekeszt vizsgál meg a keresés?",
       "options": [
-        {"text": "2", "why": "Kettő rekeszt csak ütközésnél néznél meg: itt az első üres."},
-        {"text": "3", "why": "Három rekesz három ütközést jelentene: itt nincs egy sem."},
-        {"text": "0", "why": "Nulla rekesz azt jelentené, hogy hozzá sem nyúlsz: az otthonát megnézed."},
+        {"text": "2", "why": "A második rekeszre csak akkor kerülne sor, ha az első foglalt lenne."},
+        {"text": "3", "why": "Három rekesz megvizsgálásához az első kettőnek foglaltnak kellene lennie."},
+        {"text": "0", "why": "A kezdőrekeszt mindenképpen meg kell vizsgálni."},
         {"text": "1", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A négyes otthona üres: a keresés az első üres rekesznél megáll, ez egy megtekintés.",
-      "hint": "Mi van a keresett kulcs otthonában?",
+      "explanation": "A kezdőrekesz üres, ezért a keresés azonnal, 1 rekesz megvizsgálása után véget ér.",
+      "hint": "Mikor ér véget a sikertelen keresés?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T21-Q3",
       "topic": "T21",
-      "chapter": "11. fejezet",
-      "stem": "A ⟨21⟩ kulcs próbái átlépik a tábla végét. Melyik az első kipróbált rekesz?",
+      "stem": "Ugyanebbe a táblázatba a ⟨21⟩ kulcsot szúrtad be, és a kipróbálás átlépte a táblázat végét. Melyik volt az elsőként vizsgált rekesz?",
       "options": [
-        {"text": "0", "why": "A nullás a második próba: az első még a tábla vége előtt van."},
-        {"text": "1", "why": "Az egyes rekesz üres is marad: a kulcs sosem jut el odáig."},
-        {"text": "11", "why": "A táblának csak tizenegy rekesze van: a sorszámok nullától tízig futnak."},
+        {"text": "0", "why": "A 0 sorszámú rekesz csak a második próbálkozás, a táblázat végének átlépése után."},
+        {"text": "1", "why": "A kipróbálás nem az 1 sorszámú rekesznél, hanem a kulcs maradékánál kezdődik."},
+        {"text": "11", "why": "A rekeszek számozása nullától indul, ezért ilyen sorszámú rekesz nincs."},
         {"text": "10", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A huszonegyes otthona a tízes: a kipróbálás ott kezdődik, aztán fordul körbe.",
-      "hint": "Mennyi a huszonegyes maradéka tizeneggyel osztva?",
+      "explanation": "A 21 maradéka tizeneggyel osztva 10, ezért a kipróbálás a 10 sorszámú rekesznél kezdődik, majd a 0 sorszámúval folytatódik.",
+      "hint": "Mennyi 21 mod 11?",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T22-Q1",
       "topic": "T22",
-      "chapter": "11. fejezet",
-      "stem": "A hetes táblába beszúrod a ⟨20⟩ kulcsot. Melyik rekeszbe kerül?",
+      "stem": "Egy 7 rekeszes táblázat dupla hasítást használ: h₁(k) = k mod 7, h₂(k) = 1 + (k mod 6). A 6 és a 2 sorszámú rekesz foglalt, az 5 sorszámú üres. Hányas rekeszbe kerül a ⟨20⟩ kulcs?",
       "options": [
-        {"text": "6", "why": "A hatos az otthon: a hatos kulcs ül benne, ezért továbbmész."},
-        {"text": "1", "why": "Az egyes rekeszben a tizenhármas ül: a hármas lépésköz nem is arra visz."},
-        {"text": "0", "why": "A nullás rekesz lineáris léptekkel jönne: itt hármas a lépésköz."},
+        {"text": "6", "why": "A 6 a kezdőrekesz, de az már foglalt."},
+        {"text": "1", "why": "A lépésköz 3, ezért az 1 sorszámú rekesz nem szerepel az első három próbálkozás között."},
+        {"text": "0", "why": "A 0 sorszámú rekesz lineáris kipróbálásnál következne, itt viszont a lépésköz 3 rekesz."},
         {"text": "5", "why": ""}
       ],
       "correct": 3,
-      "explanation": "Az otthon a hatos rekesz, onnan hármasával lépsz: a hatos és a kettes foglalt, az ötös az első üres.",
-      "hint": "Mennyi az otthon és a lépésköz, és mi van az otthonban?",
+      "explanation": "A kezdőrekesz 6, a lépésköz 3, ezért a 6, a 2, majd az 5 sorszámú rekesz következik. Az első kettő foglalt, így a kulcs a harmadikba kerül.",
+      "hint": "Számítsd ki a kezdőrekeszt és a lépésközt, majd keresd meg az első üres rekeszt.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T22-Q2",
       "topic": "T22",
-      "chapter": "11. fejezet",
-      "stem": "Mennyi a második hasítófüggvény értéke a ⟨20⟩ kulcsra hetes táblán?",
+      "stem": "Mennyi h₂(k) = 1 + (k mod 6) értéke a ⟨20⟩ kulcsra?",
       "options": [
-        {"text": "2", "why": "A kettes a maradék lenne: a második függvény egyet hozzáad."},
-        {"text": "6", "why": "A hatos az első függvény értéke: a második mást számol."},
-        {"text": "1", "why": "Az egyes a legkisebb lépés: itt nagyobb jön ki."},
+        {"text": "2", "why": "A 2 csak a maradék, a képlet ehhez még egyet hozzáad."},
+        {"text": "6", "why": "A 6 az első hasító függvény értéke ugyanerre a kulcsra."},
+        {"text": "1", "why": "Az 1 akkor lenne helyes, ha a kulcs osztható lenne hattal."},
         {"text": "3", "why": ""}
       ],
       "correct": 3,
-      "explanation": "A második függvény egy plusz a hatos modulusú maradék: egy meg kettő az három.",
-      "hint": "Mennyi a húsz maradéka hattal osztva, és mit ad hozzá a képlet?",
+      "explanation": "A 20 maradéka hattal osztva 2, ehhez még egyet kell adni: a lépésköz tehát 3 rekesz.",
+      "hint": "Számítsd ki 20 mod 6 értékét, majd adj hozzá egyet.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "id": "T22-Q3",
       "topic": "T22",
-      "chapter": "11. fejezet",
-      "stem": "A hármas lépésköz és a hetes modulus relatív prímek. Hány különböző rekeszt érint a próbasorozat?",
+      "stem": "A lépésköz 3, a modulus 7, és ezek relatív prímek. Hány különböző rekeszt jár be a kipróbálási sorozat?",
       "options": [
-        {"text": "3", "why": "Három próba után nincs vége: a sorozat körbemegy a táblán."},
-        {"text": "6", "why": "Hat különböző rekesz kevés: a sorozat mind a hetet érinti."},
-        {"text": "1", "why": "Egyetlen rekesz csak nulla lépésköznél jönne ki: a hármas lépés körbevisz."},
+        {"text": "3", "why": "A 3 a lépésköz, nem a bejárt rekeszek száma."},
+        {"text": "6", "why": "A sorozat egyetlen rekeszt sem hagy ki, ezért 6 kevés."},
+        {"text": "1", "why": "Csak akkor maradna ugyanabban a rekeszben, ha a lépésköz a modulus többszöröse lenne."},
         {"text": "7", "why": ""}
       ],
       "correct": 3,
-      "explanation": "Relatív prím lépésközzel a sorozat végigmegy mind a hét rekeszen.",
-      "hint": "Mit garantál a relatív prím feltétel?",
+      "explanation": "Ha a lépésköz és a modulus relatív prím, a sorozat mind a 7 rekeszt pontosan egyszer érinti.",
+      "hint": "Mi következik abból, hogy a lépésköz és a modulus relatív prím?",
       "author": "content-author",
       "reviewer": "függőben"
     }

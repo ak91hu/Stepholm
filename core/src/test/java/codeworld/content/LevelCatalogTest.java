@@ -255,7 +255,7 @@ class LevelCatalogTest {
         }
         Narration.Line line = Narration.of(t.step(firstCompareOfKey1), r.stateAt(firstCompareOfKey1));
         assertThat(hu.format(line.key(), line.args()))
-                .isEqualTo("Összehasonlítás: a 6-os nagyobb a kulcsnál (1), ezért jobbra gördül.");
+                .isEqualTo("Összehasonlítás: a 6-os nagyobb a kulcsnál (1), ezért eggyel jobbra tolódik.");
         assertThat(r.stateAt(firstCompareOfKey1).metrics().compares()).isEqualTo(4);
         assertThat(Narration.shifts(t, firstCompareOfKey1)).isEqualTo(2);
     }

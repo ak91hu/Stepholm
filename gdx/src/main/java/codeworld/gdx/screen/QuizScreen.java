@@ -20,7 +20,7 @@ import java.util.Set;
 
 /**
  * S12 theory quiz: five questions, one right answer each; behind every wrong answer its own misconception, then
- * a short explanation with the textbook chapter. Asking for the hint costs nothing. The cards go back to the
+ * a short explanation. Asking for the hint costs nothing. The cards go back to the
  * forgetting model, so a missed one returns in the daily plan.
  */
 public final class QuizScreen extends BaseScreen {
@@ -220,8 +220,7 @@ public final class QuizScreen extends BaseScreen {
             hud.panel(ANSWER);
             String text = q.hint();
             if (answered) {
-                text = (options.get(quiz.chosen()).misconception() + " " + q.explanation()).strip() + " "
-                        + msg().get("quiz.source", "chapter", q.chapter());
+                text = (options.get(quiz.chosen()).misconception() + " " + q.explanation()).strip();
             }
             draw.boxText(services.small, text, ANSWER.x() + 30, ANSWER.top() - 22, ANSWER.w() - 60, ANSWER.h() - 36, p.text,
                     Align.left);

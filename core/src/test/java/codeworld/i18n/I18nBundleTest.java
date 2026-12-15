@@ -236,8 +236,8 @@ class I18nBundleTest {
         args.put("line", 13);
         args.put("line2", 9);
         assertThat(hu.format("feedback.wrong", args)).endsWith("mit vizsgál az 5. sor.");
-        assertThat(hu.format("feedback.correct.SHIFT_OR_STOP", args)).isEqualTo("Pontosan: az 5. sor feltétele (A[i] > kulcs) dönt.");
-        assertThat(hu.format("misconception.OFF_BY_ONE_LEFT.explain", args)).startsWith("Eltolás (a 6. sor) csak akkor jön, ha az 5. sor");
+        assertThat(hu.format("feedback.correct.SHIFT_OR_STOP", args)).isEqualTo("Helyes: az 5. sor feltétele (A[i] > kulcs) dönt.");
+        assertThat(hu.format("misconception.OFF_BY_ONE_LEFT.explain", args)).startsWith("Eltolás (a 6. sor) csak akkor történik, ha az 5. sor");
         assertThat(hu.format("buggy.INS_SKIP.explain", args)).endsWith("a kulcs az 1. helyre kerül.");
         assertThat(hu.format("hud.index", args)).startsWith("Az indexelés 1-gyel kezdődik");
         assertThat(en.format("misconception.OFF_BY_ONE_LEFT.explain", args)).startsWith("Line 6 shifts an element only if the test on line 5");
@@ -256,7 +256,7 @@ class I18nBundleTest {
         Map<String, Object> args = new java.util.HashMap<>();
         for (String name : List.of("key", "value", "j", "to", "pos", "n", "k", "total", "count", "stars", "max", "correct",
                 "asked", "compares", "shifts", "speed", "pct", "level", "topic", "title", "name", "testLine", "shiftLine", "first",
-                "line", "line2", "formula", "a", "b", "chapter", "days", "theta", "names", "topics", "avg", "need", "sector")) {
+                "line", "line2", "formula", "a", "b", "days", "theta", "names", "topics", "avg", "need", "sector")) {
             args.put(name, 5);
         }
         for (Msg m : List.of(hu, en, new Msg(Lang.EN, Pseudo.localize(Map.of("x", en.pattern("narr.end")))))) {
@@ -265,7 +265,7 @@ class I18nBundleTest {
             }
         }
         assertThat(hu.get("narr.load", "key", 5, "j", 5)).isEqualTo("A daru felemeli az 5-ös konténert az 5. helyről: ez a kulcs.");
-        assertThat(hu.get("q.SHIFT_OR_STOP", "key", 1, "value", 6)).isEqualTo("Mi történik, amikor a kulcs (1) a 6-tal találkozik?");
+        assertThat(hu.get("q.SHIFT_OR_STOP", "key", 1, "value", 6)).isEqualTo("Mi történik, amikor a kulcsot (1) a 6-tal hasonlítjuk össze?");
         assertThat(en.get("narr.end", "compares", 12, "shifts", 9)).isEqualTo("Done: the train is sorted. It took 12 comparisons and 9 shifts.");
     }
 }

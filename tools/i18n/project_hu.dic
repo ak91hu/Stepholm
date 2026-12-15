@@ -21,3 +21,29 @@ Alulcsordulás   # szakszó a magyar kiadásból (verem, sor)
 pivottal        # a „pivot” ragozott alakja
 hátulról        # „hátulról tolj” (a ragozott alakot a spylls nem bontja)
 véget           # „véget ér” (a ragozott alakot a spylls nem bontja)
+# Szakszavak és ragozott alakjaik az átdolgozott szövegekből (decision 0034):
+Huffman-kód     # témanév
+Karp-algoritmus # témanév (Rabin–Karp)
+Morris          # témanév (Knuth–Morris–Pratt)
+Pratt-algoritmus
+kettőhatvány    # kettő egész kitevőjű hatványa
+Kettőhatvány
+alulcsordulás   # verem, sor
+alulcsordulást
+egészrésze      # matematikai szakszó (alsó egészrész)
+egészrészét
+elempárok
+határon         # „minden határon túl” (a ragozott alakot a spylls nem bontja)
+köv             # mezőnév a pszeudokódban
+kö              # a „köv[x]” jelölés csonkja (a jelölésszűrő a záró betűt veszi el)
+pivotnak
+pivotnál
+pivotot
+pivottól
+párokba
+rekurzívan
+rákövetkezője
+rákövetkezőjére
+soron           # „soron kívül”
+tagok
+véletlenített   # véletlenített algoritmus

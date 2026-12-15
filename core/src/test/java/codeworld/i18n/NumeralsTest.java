@@ -56,6 +56,8 @@ class NumeralsTest {
         assertThat(Numerals.hu(6, "ine")).isEqualTo("6-ban");
         assertThat(Numerals.hu(5, "sub")).isEqualTo("5-re");
         assertThat(Numerals.hu(2, "all")).isEqualTo("2-höz");
+        assertThat(Numerals.hu(5, "Art")).isEqualTo("Az");
+        assertThat(Numerals.hu(10, "Art")).isEqualTo("A");
         assertThat(Numerals.hu(3_000_000_000L, "acc")).isEqualTo("3 000 000 000-ot");
         assertThat(Numerals.hu(-5, "acc")).isEqualTo("−5-öt");
         assertThat(Numerals.formatHu(1234)).isEqualTo("1234");
