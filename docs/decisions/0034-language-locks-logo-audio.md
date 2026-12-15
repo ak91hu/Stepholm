@@ -15,3 +15,8 @@ Dátum: 2026-12-14. Forrás: a felhasználó kérése. Ahol a spec mást mond, e
 5. **Logó.** Lépcsőzetes „S” vágányvonal két állomással. Minden ikon a `tools/art/logo.py` kimenete.
 6. **Hang.** Az 5–9. szektor teljes készlete (öt réteg, öt állapot, négy jelzés, három diegetikus hang, három
    ambiens) a `tools/audio` szintéziséből, a hangkapu változatlan küszöbeivel.
+7. **Erdő, Végrehajtás és Kihívás.** A végigjátszó próba megmutatta, hogy az Erdő (T23–T30) pályái érintéssel nem
+   játszhatók végig. A Végrehajtás mód választógombjait (← / →, javító eset 1–3) a játék kezelte, csak a próba nem
+   ismerte, ezért az most a gombokat nyomja meg; egy fa-csúcsra koppintás eddig a még nem létező vödrökre esett, ez
+   javítva. A Kihívás mód képernyője nem tud fát megjeleníteni, ezért az Erdő pályái addig a Megfigyelés, Előrejelzés
+   és Végrehajtás módot kínálják, amíg a Kihívás fa-nézete el nem készül.

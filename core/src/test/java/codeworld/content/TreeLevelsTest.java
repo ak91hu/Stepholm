@@ -44,10 +44,11 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Story S5-08: three levels per T23–T30 topic with textbook (L1) and seeded (L2/L3, L3 with
- * a mandatory case) inputs, WATCH/PREDICT everywhere plus EXECUTE/CHALLENGE on every
- * topic (all eight have an executable algorithm: even the read-only walks and queries
+ * a mandatory case) inputs, WATCH/PREDICT everywhere plus EXECUTE on every topic (all eight have an
+ * executable algorithm: even the read-only walks and queries
  * link the shape with player-performed link writes), per-level EXECUTE step types,
- * HU/EN texts, and challenge frames from the S3-03 rules.
+ * HU/EN texts, and challenge frames from the S3-03 rules (the challenge mode itself waits for a tree
+ * view of its screen, decision 0034).
  */
 class TreeLevelsTest {
 
@@ -66,8 +67,8 @@ class TreeLevelsTest {
             for (int i = 0; i < 3; i++) {
                 Level l = levels.get(i);
                 assertThat(l.id()).isEqualTo(topic.name() + "-L" + (i + 1));
-                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE,
-                        Mode.EXECUTE, Mode.CHALLENGE);
+                assertThat(l.modes()).as("no challenge until its screen shows trees (decision 0034)")
+                        .containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE, Mode.EXECUTE);
                 assertThat(l.executable()).isNotEmpty().isSubsetOf(PlayerAction.executableSteps());
             }
             assertThat(levels.get(0).textbook()).isTrue();

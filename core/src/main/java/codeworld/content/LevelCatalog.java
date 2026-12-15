@@ -694,7 +694,7 @@ public final class LevelCatalog {
                 new LevelInput.BstOps(new int[] {8, 3, 10, 1, 6, 14, 4, 7, 13},
                         List.of(new BinarySearchTree.Op.Inorder(), new BinarySearchTree.Op.Preorder(),
                                 new BinarySearchTree.Op.Postorder())),
-                0, ALL_PLAY_CHALLENGE, BST_LINK_STEPS);
+                0, ALL_PLAY, BST_LINK_STEPS);
     }
 
     /** T23-L2: ten keys with all three walks. */
@@ -703,7 +703,7 @@ public final class LevelCatalog {
                 new LevelInput.BstOps(new int[] {12, 5, 18, 3, 9, 15, 21, 7, 11, 2},
                         List.of(new BinarySearchTree.Op.Inorder(), new BinarySearchTree.Op.Preorder(),
                                 new BinarySearchTree.Op.Postorder())),
-                SEED_T23_2, ALL_PLAY_CHALLENGE, BST_LINK_STEPS);
+                SEED_T23_2, ALL_PLAY, BST_LINK_STEPS);
     }
 
     /** T23-L3: the degenerate chain with all three walks. */
@@ -712,7 +712,7 @@ public final class LevelCatalog {
                 new LevelInput.BstOps(new int[] {1, 2, 3, 4, 5, 6, 7, 8},
                         List.of(new BinarySearchTree.Op.Inorder(), new BinarySearchTree.Op.Preorder(),
                                 new BinarySearchTree.Op.Postorder())),
-                SEED_T23_3, ALL_PLAY_CHALLENGE, BST_LINK_STEPS);
+                SEED_T23_3, ALL_PLAY, BST_LINK_STEPS);
     }
 
     /** T24-L1: a present search, an absent search and a minimum on the golden tree. */
@@ -721,7 +721,7 @@ public final class LevelCatalog {
                 new LevelInput.BstOps(new int[] {4, 2, 6, 1, 3, 5, 7},
                         List.of(new BinarySearchTree.Op.Search(4), new BinarySearchTree.Op.Search(100),
                                 new BinarySearchTree.Op.Minimum())),
-                0, ALL_PLAY_CHALLENGE, BST_LINK_STEPS);
+                0, ALL_PLAY, BST_LINK_STEPS);
     }
 
     /** T24-L2: a present and an absent key with a maximum. */
@@ -730,7 +730,7 @@ public final class LevelCatalog {
                 new LevelInput.BstOps(new int[] {14, 6, 20, 3, 10, 17, 25, 8},
                         List.of(new BinarySearchTree.Op.Search(10), new BinarySearchTree.Op.Search(99),
                                 new BinarySearchTree.Op.Maximum())),
-                SEED_T24_2, ALL_PLAY_CHALLENGE, BST_LINK_STEPS);
+                SEED_T24_2, ALL_PLAY, BST_LINK_STEPS);
     }
 
     /** T24-L3: the minimum sits at the root, with an unsuccessful search. */
@@ -739,7 +739,7 @@ public final class LevelCatalog {
                 new LevelInput.BstOps(new int[] {1, 5, 3, 7, 2, 8},
                         List.of(new BinarySearchTree.Op.Minimum(), new BinarySearchTree.Op.Search(9),
                                 new BinarySearchTree.Op.Maximum())),
-                SEED_T24_3, ALL_PLAY_CHALLENGE, BST_LINK_STEPS);
+                SEED_T24_3, ALL_PLAY, BST_LINK_STEPS);
     }
 
     /** T25-L1: the successor of the maximum and the predecessor of the minimum. */
@@ -749,7 +749,7 @@ public final class LevelCatalog {
                         List.of(new BinarySearchTree.Op.Successor(7),
                                 new BinarySearchTree.Op.Predecessor(4),
                                 new BinarySearchTree.Op.Successor(4))),
-                0, ALL_PLAY_CHALLENGE, BST_LINK_STEPS);
+                0, ALL_PLAY, BST_LINK_STEPS);
     }
 
     /** T25-L2: nine nodes with mixed successor and predecessor queries. */
@@ -759,7 +759,7 @@ public final class LevelCatalog {
                         List.of(new BinarySearchTree.Op.Successor(3),
                                 new BinarySearchTree.Op.Predecessor(5),
                                 new BinarySearchTree.Op.Successor(9))),
-                SEED_T25_2, ALL_PLAY_CHALLENGE, BST_LINK_STEPS);
+                SEED_T25_2, ALL_PLAY, BST_LINK_STEPS);
     }
 
     /** T25-L3: the chain, where the successor of the maximum climbs every level. */
@@ -769,7 +769,7 @@ public final class LevelCatalog {
                         List.of(new BinarySearchTree.Op.Successor(6),
                                 new BinarySearchTree.Op.Successor(2),
                                 new BinarySearchTree.Op.Predecessor(1))),
-                SEED_T25_3, ALL_PLAY_CHALLENGE, BST_LINK_STEPS);
+                SEED_T25_3, ALL_PLAY, BST_LINK_STEPS);
     }
 
     /** T26-L1: a leaf delete, a two-child delete, an insert and a root delete. */
@@ -779,7 +779,7 @@ public final class LevelCatalog {
                         List.of(new BstInsertDelete.Op.Delete(2), new BstInsertDelete.Op.Delete(3),
                                 new BstInsertDelete.Op.Insert(10),
                                 new BstInsertDelete.Op.Delete(5))),
-                0, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                0, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T26-L2: a leaf and a root delete with an insert. */
@@ -788,7 +788,7 @@ public final class LevelCatalog {
                 new LevelInput.BstEditOps(new int[] {4, 2, 6, 1, 3, 5, 7},
                         List.of(new BstInsertDelete.Op.Delete(1), new BstInsertDelete.Op.Delete(4),
                                 new BstInsertDelete.Op.Insert(8))),
-                SEED_T26_2, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T26_2, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T26-L3: the chain with a leaf, a one-child and a root delete. */
@@ -798,7 +798,7 @@ public final class LevelCatalog {
                         List.of(new BstInsertDelete.Op.Delete(6), new BstInsertDelete.Op.Delete(2),
                                 new BstInsertDelete.Op.Insert(0),
                                 new BstInsertDelete.Op.Delete(1))),
-                SEED_T26_3, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T26_3, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T27-L1: a left rotation of the balanced tree. */
@@ -806,7 +806,7 @@ public final class LevelCatalog {
         return new Level("T27-L1", Topic.T27, RedBlackTree.ID,
                 new LevelInput.RbOps(new int[] {4, 2, 6, 1, 3, 5, 7},
                         List.of(new RedBlackTree.Op.LeftRotate(1))),
-                0, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                0, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T27-L2: a right rotation of the balanced tree. */
@@ -814,7 +814,7 @@ public final class LevelCatalog {
         return new Level("T27-L2", Topic.T27, RedBlackTree.ID,
                 new LevelInput.RbOps(new int[] {4, 2, 6, 1, 3, 5, 7},
                         List.of(new RedBlackTree.Op.RightRotate(1))),
-                SEED_T27_2, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T27_2, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T27-L3: a left rotation of the root followed by a right rotation back. */
@@ -823,21 +823,21 @@ public final class LevelCatalog {
                 new LevelInput.RbOps(new int[] {2, 1, 3, 4},
                         List.of(new RedBlackTree.Op.LeftRotate(1),
                                 new RedBlackTree.Op.RightRotate(1))),
-                SEED_T27_3, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T27_3, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T28-L1: the golden CLRS insertion order. */
     private static Level t28l1() {
         return new Level("T28-L1", Topic.T28, RedBlackTree.ID,
                 new LevelInput.RbOps(new int[] {11, 2, 14, 1, 7, 15, 5, 8, 4}, List.of()),
-                0, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                0, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T28-L2: the small balanced insertion order. */
     private static Level t28l2() {
         return new Level("T28-L2", Topic.T28, RedBlackTree.ID,
                 new LevelInput.RbOps(new int[] {4, 2, 6, 1, 3, 5, 7}, List.of()),
-                SEED_T28_2, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T28_2, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T28-L3: the twelve-key order covering every fixup case. */
@@ -845,7 +845,7 @@ public final class LevelCatalog {
         return new Level("T28-L3", Topic.T28, RedBlackTree.ID,
                 new LevelInput.RbOps(new int[] {58, 3, 52, 86, 54, 50, 28, 12, 17, 66, 57, 40},
                         List.of()),
-                SEED_T28_3, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T28_3, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T29-L1: extreme ranks and a rank query on the CLRS tree. */
@@ -855,7 +855,7 @@ public final class LevelCatalog {
                         List.of(new OrderStatisticTree.Op.Select(1),
                                 new OrderStatisticTree.Op.Select(9),
                                 new OrderStatisticTree.Op.Rank(1))),
-                0, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                0, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T29-L2: extreme ranks and a rank query on the small balanced tree. */
@@ -865,7 +865,7 @@ public final class LevelCatalog {
                         List.of(new OrderStatisticTree.Op.Select(1),
                                 new OrderStatisticTree.Op.Select(7),
                                 new OrderStatisticTree.Op.Rank(1))),
-                SEED_T29_2, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T29_2, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T29-L3: the twelve-key tree covering every query case. */
@@ -875,7 +875,7 @@ public final class LevelCatalog {
                         List.of(new OrderStatisticTree.Op.Select(1),
                                 new OrderStatisticTree.Op.Select(12),
                                 new OrderStatisticTree.Op.Rank(5))),
-                SEED_T29_3, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T29_3, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T30-L1: a multiple hit, a single hit and a miss. */
@@ -891,7 +891,7 @@ public final class LevelCatalog {
                         List.of(new IntervalTree.Op.Search(25, 38),
                                 new IntervalTree.Op.Search(62, 63),
                                 new IntervalTree.Op.Search(1, 5))),
-                0, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                0, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T30-L2: two hits and a miss on disjoint intervals. */
@@ -907,7 +907,7 @@ public final class LevelCatalog {
                         List.of(new IntervalTree.Op.Search(6, 7),
                                 new IntervalTree.Op.Search(13, 15),
                                 new IntervalTree.Op.Search(80, 90))),
-                SEED_T30_2, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T30_2, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     /** T30-L3: a multiple hit, a long-chain hit and a miss. */
@@ -923,7 +923,7 @@ public final class LevelCatalog {
                         List.of(new IntervalTree.Op.Search(12, 18),
                                 new IntervalTree.Op.Search(35, 36),
                                 new IntervalTree.Op.Search(96, 99))),
-                SEED_T30_3, ALL_PLAY_CHALLENGE, TREE_EDIT_STEPS);
+                SEED_T30_3, ALL_PLAY, TREE_EDIT_STEPS);
     }
 
     public static List<Level> forTopic(Topic topic) {

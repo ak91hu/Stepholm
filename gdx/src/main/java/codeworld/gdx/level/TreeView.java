@@ -110,12 +110,21 @@ public final class TreeView {
      * not-yet-allocated ids drop out. Empty when the link arrays are not allocated yet.
      */
     public static List<Node> nodesOf(ArrayState state, int root) {
+        return nodesOf(state, root, NIL);
+    }
+
+    /**
+     * {@link #nodesOf(ArrayState, int)} plus the component of {@code pending}, a node the next step writes
+     * but that is not linked into the tree yet (a fresh insert), so it can be seen and tapped (S5-07).
+     */
+    public static List<Node> nodesOf(ArrayState state, int root, int pending) {
         List<Node> out = new ArrayList<>();
         if (!state.hasArray(BinarySearchTree.LEFT) || !state.hasArray(BinarySearchTree.RIGHT)) {
             return out;
         }
         int n = state.size() - 1;
-        if (root < 1 || root > n) {
+        boolean rooted = root >= 1 && root <= n;
+        if (!rooted && (pending < 1 || pending > n)) {
             return out;
         }
         boolean hasParent = state.hasArray(BinarySearchTree.PARENT);
@@ -133,8 +142,25 @@ public final class TreeView {
         }
         Set<Integer> seen = new HashSet<>();
         Queue<Integer> queue = new ArrayDeque<>();
-        seen.add(root);
-        queue.add(root);
+        if (rooted) {
+            seen.add(root);
+            queue.add(root);
+        }
+        for (int pass = 0; pass < 2; pass++) {
+            if (pass == 1) {
+                if (pending < 1 || pending > n || !seen.add(pending)) {
+                    break;
+                }
+                queue.add(pending);
+            }
+            visit(state, queue, seen, out, parent, reverse, n, hasColor, hasSize, hasMax, hasHigh);
+        }
+        return out;
+    }
+
+    private static void visit(ArrayState state, Queue<Integer> queue, Set<Integer> seen, List<Node> out, int[] parent,
+            Map<Integer, List<Integer>> reverse, int n, boolean hasColor, boolean hasSize, boolean hasMax,
+            boolean hasHigh) {
         while (!queue.isEmpty()) {
             int id = queue.remove();
             int left = link(state, BinarySearchTree.LEFT, id, n);
@@ -162,7 +188,18 @@ public final class TreeView {
                 }
             }
         }
-        return out;
+    }
+
+    /** The node the step at {@code position} writes the key or a field of, or NIL. */
+    public static int pendingOf(Trace trace, int position) {
+        if (position < 0 || position >= trace.size()) {
+            return NIL;
+        }
+        Step step = trace.step(position);
+        if (step instanceof Step.WriteAt w) {
+            return w.index();
+        }
+        return step instanceof Step.Write w ? w.index() : NIL;
     }
 
     /** Child link of {@code id}, or NIL when out of range. */
@@ -261,8 +298,10 @@ public final class TreeView {
         }
         Map<Integer, Integer> depth = new HashMap<>();
         Queue<Integer> queue = new ArrayDeque<>();
-        depth.put(root, 0);
-        queue.add(root);
+        if (at.containsKey(root)) {
+            depth.put(root, 0);
+            queue.add(root);
+        }
         while (!queue.isEmpty()) {
             int id = queue.remove();
             Node node = nodes.get(at.get(id));
@@ -358,7 +397,7 @@ public final class TreeView {
             int upto) {
         Palette p = services.palette;
         int root = rootOf(state, trace.algorithmId());
-        List<Node> nodes = nodesOf(state, root);
+        List<Node> nodes = nodesOf(state, root, pendingOf(trace, upto));
         if (nodes.isEmpty()) {
             return;
         }

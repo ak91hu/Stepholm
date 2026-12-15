@@ -12,6 +12,8 @@ import codeworld.algo.tree.BstInsertDelete;
 import codeworld.algo.tree.IntervalTree;
 import codeworld.algo.tree.OrderStatisticTree;
 import codeworld.algo.tree.RedBlackTree;
+import codeworld.content.Level;
+import codeworld.content.LevelCatalog;
 import codeworld.learn.CaseId;
 import codeworld.learn.Difficulty;
 import codeworld.learn.RedBlackRotateGenerator;
@@ -280,5 +282,30 @@ class TreeViewTest {
         assertThatThrownBy(
                 () -> TreeView.layout(List.of(), 0, new Rect(0, 0, 100, 100)))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void aFreshInsertIntoAnEmptyTreeIsShownBeforeItsFirstLink() {
+        for (Level level : LevelCatalog.all()) {
+            if (!TreeExecute.isTreeTopic(level.topic().name())) {
+                continue;
+            }
+            Trace trace = level.trace();
+            TraceReplayer replayer = new TraceReplayer(trace);
+            for (int i = 0; i < trace.size(); i++) {
+                int index = trace.step(i) instanceof Step.WriteAt w ? w.index()
+                        : trace.step(i) instanceof Step.Write w ? w.index() : 0;
+                if (index >= 1) {
+                    ArrayState st = replayer.stateAt(i);
+                    if (index >= st.size()) {
+                        continue;
+                    }
+                    int root = TreeView.rootOf(st, trace.algorithmId());
+                    List<TreeView.Node> nodes = TreeView.nodesOf(st, root, TreeView.pendingOf(trace, i));
+                    assertThat(nodes).as(level.id() + " step " + i).anyMatch(n -> n.id() == index);
+                    assertThat(TreeView.layout(nodes, root, Hud.EXTRA)).hasSize(nodes.size());
+                }
+            }
+        }
     }
 }

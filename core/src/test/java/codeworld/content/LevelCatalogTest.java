@@ -92,8 +92,13 @@ class LevelCatalogTest {
             int n = 1;
             for (Level l : LevelCatalog.forTopic(t)) {
                 assertThat(l.id()).isEqualTo(t.name() + "-L" + n++);
-                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE, Mode.EXECUTE,
-                        Mode.CHALLENGE);
+                if (t.ordinal() >= Topic.T23.ordinal()) {
+                    // Forest: no challenge until its screen shows trees (decision 0034).
+                    assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE, Mode.EXECUTE);
+                } else {
+                    assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE, Mode.EXECUTE,
+                            Mode.CHALLENGE);
+                }
                 assertThat(l.executable()).isNotEmpty();
                 if (l.textbook()) {
                     assertThat(l.seed()).isZero();
@@ -124,6 +129,9 @@ class LevelCatalogTest {
             } else if (l.topic() == Topic.T18 || l.topic() == Topic.T20) {
                 // S4-09: T18/T20 have no executable algorithm (decision 0027 pattern).
                 assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT);
+            } else if (l.topic().ordinal() >= Topic.T23.ordinal()) {
+                // Forest: no challenge until its screen shows trees (decision 0034).
+                assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE, Mode.EXECUTE);
             } else if (l.topic().ordinal() >= Topic.T13.ordinal()) {
                 // S4-09: executable warehouse/post-office topics offer the S3-03 challenge too.
                 assertThat(l.modes()).containsExactly(Mode.WATCH, Mode.PREDICT, Mode.COMPLETE, Mode.EXECUTE,

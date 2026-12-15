@@ -22,6 +22,19 @@ public final class TouchPlayer {
     public static void act(ArrayLevelScreen s) {
         Step step = s.session().nextStep();
         int before = s.session().position();
+        // Forest choices (case, direction, rotation) are answered on their buttons, as a player would;
+        // the screen is drawn first so the buttons of the open choice exist.
+        for (int k = 0; k < 3; k++) {
+            s.render(0f);
+            Rect choice = s.treeChoiceSpot();
+            if (choice == null) {
+                break;
+            }
+            tap(s.toScreen(center(choice, step)));
+            if (s.session().position() > before) {
+                return;
+            }
+        }
         for (ExecuteMapper.Tap t : taps(step)) {
             tap(s.toScreen(center(s.tapRect(t), t)));
         }

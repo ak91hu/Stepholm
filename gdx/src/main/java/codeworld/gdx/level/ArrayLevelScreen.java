@@ -534,7 +534,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private List<TreeView.Node> treeNodes() {
         ArrayState st = state();
         int root = TreeView.rootOf(st, session().trace().algorithmId());
-        return TreeView.nodesOf(st, root);
+        return TreeView.nodesOf(st, root, TreeView.pendingOf(session().trace(), session().position()));
     }
 
     /** The array a forest node tap addresses: the expected write's field (S2-02 carrier rule). */
@@ -547,6 +547,18 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             return w.array();
         }
         return next instanceof Step.Write ? ArrayState.MAIN : null;
+    }
+
+    /**
+     * Button of the right option of the open forest choice as last drawn, or null when no choice
+     * is open or its buttons are not on screen yet (smoke run, S5-07).
+     */
+    Rect treeChoiceSpot() {
+        TreeExecute.Choice choice = treeChoice();
+        if (choice == null || treeChoiceRects.size() != choice.options().size()) {
+            return null;
+        }
+        return treeChoiceRects.get(choice.correctIndex());
     }
 
     /** Forest EXECUTE choice at the current step, or null (plain tap-and-type write, S5-07). */
@@ -804,7 +816,8 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     boolean padShown() {
         LevelSession s = session();
         return s.state() == SessionState.AWAITING_ACTION
-                && (structure ? padNil() : s.nextStep() instanceof Step.WriteAt);
+                && (structure ? padNil() : s.nextStep() instanceof Step.WriteAt
+                        || s.nextStep() instanceof Step.Write && TreeExecute.isTreeTopic(level.topic().name()));
     }
 
     /** Whether the cells of the level hold pointers, which can be NIL. */
