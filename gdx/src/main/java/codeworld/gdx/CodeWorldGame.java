@@ -19,6 +19,7 @@ import codeworld.curriculum.Topic;
 import codeworld.audio.music.MusicData;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
+import codeworld.game.PlayerAction;
 import codeworld.game.SessionState;
 import codeworld.gdx.audio.GdxAudioDeviceMusicEngine;
 import codeworld.gdx.audio.MusicEngine;
@@ -34,6 +35,7 @@ import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
 import codeworld.gdx.level.HashView;
 import codeworld.gdx.level.ListView;
+import codeworld.gdx.level.TreeExecute;
 import codeworld.gdx.level.TreeView;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
@@ -62,6 +64,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.ScreenUtils;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -323,6 +326,19 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(s);
                 break;
             }
+            case "tree-execute": {
+                Task task = new RedBlackRotateGenerator().generate(TREE_VIEW_SEED,
+                        new Difficulty(5, 20, 8, false),
+                        Set.of(new CaseId("T27", "LEFT_ROTATE")));
+                Trace trace = task.reference();
+                Level probeLevel = new Level("T27-L1", Topic.T27, RedBlackTree.ID,
+                        new LevelInput.IntArray(trace.initial()), TREE_VIEW_SEED, List.of(Mode.EXECUTE));
+                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
+                        new LevelSession("T27-L1", trace, Mode.EXECUTE, TREE_VIEW_SEED), Mode.EXECUTE, true);
+                advanceTreeExecute(s);
+                show(s);
+                break;
+            }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }
@@ -465,6 +481,36 @@ public class CodeWorldGame extends ApplicationAdapter {
             }
         }
         s.session().seek(target);
+        s.snap();
+    }
+
+    /**
+     * S5-07 probe set-up: plays the EXECUTE session with correct actions (confirming FIXUP cases
+     * on the way) until a rotation choice is open, so the rotating triple, the choice buttons
+     * and the mistake-free counters are on screen at once.
+     */
+    private static void advanceTreeExecute(ArrayLevelScreen s) {
+        LevelSession session = s.session();
+        Set<Integer> confirmed = new HashSet<>();
+        for (int guard = 0; guard < 10000
+                && session.state() == SessionState.AWAITING_ACTION; guard++) {
+            TreeExecute.Choice choice = TreeExecute.choiceFor(session.trace(), session.position(),
+                    confirmed);
+            if (choice != null && choice.kind() == TreeExecute.Kind.FIXUP_CASE) {
+                confirmed.add(session.position());
+                continue;
+            }
+            if (choice != null && choice.kind() == TreeExecute.Kind.ROTATION
+                    && TreeExecute.choiceFor(session.trace(), session.position(), Set.of())
+                            .equals(choice)) {
+                break;
+            }
+            if (choice != null) {
+                session.act(choice.options().get(choice.correctIndex()).action());
+            } else {
+                session.act(PlayerAction.from(session.nextStep()));
+            }
+        }
         s.snap();
     }
 

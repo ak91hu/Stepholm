@@ -2,7 +2,8 @@ package codeworld.gdx.level;
 
 /**
  * Which plate a topic plays on and how it is framed (decision 0010: sidings and buckets share the
- * {@code rail_sort} plate; T10–T12 play in the dispatch centre). GL-free.
+ * {@code rail_sort} plate; T10–T12 play in the dispatch centre; T23–T30 play on the {@code rail_game}
+ * fallback until the forest plate is rendered). GL-free.
  */
 public final class SidingLayout {
 
@@ -23,6 +24,11 @@ public final class SidingLayout {
         return "T10".equals(topicName) || "T11".equals(topicName) || "T12".equals(topicName);
     }
 
+    /** Whether the topic plays in the forest sector (T23–T30, decision 0010). */
+    public static boolean forest(String topicName) {
+        return topicName.compareTo("T23") >= 0 && topicName.compareTo("T30") <= 0;
+    }
+
     /** Plate prefix of a topic. */
     public static String prefixFor(String topicName) {
         if (dispatch(topicName)) {
@@ -32,11 +38,17 @@ public final class SidingLayout {
                 || "T09".equals(topicName)) {
             return "rail_sort";
         }
+        if (forest(topicName)) {
+            return "rail_game";
+        }
         return "rail_game";
     }
 
     /** Framing of the plate of a topic. */
     public static SceneFrame frameFor(String topicName) {
+        if (forest(topicName)) {
+            return SceneFrame.FULL;
+        }
         switch (topicName) {
             case "T04":
             case "T07":

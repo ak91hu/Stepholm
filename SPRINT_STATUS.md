@@ -11,7 +11,7 @@ Aktuális sprint: 5 – „Erdő: bináris keresőfák, piros-fekete fák, augme
 | S5-04 | Rendezett-minta-fa: size mező, OS-SELECT, OS-RANK | algo-engineer | DONE | T29 → ENGINE; `check` zöld |
 | S5-05 | Intervallum-fa: max mező, INTERVAL-SEARCH | algo-engineer | DONE | T30 → ENGINE; `check` zöld |
 | S5-06 | Fa-renderelő: automatikus elrendezés, forgatás-animáció | gdx-engineer | DONE | tree-view probe + kontraszt/stretch zöld; `check` zöld |
-| S5-07 | Erdő-képernyő, Végrehajtás interakciók | gdx-engineer | IN_PROGRESS | subagent ses_d8932b4c |
+| S5-07 | Erdő-képernyő, Végrehajtás interakciók | gdx-engineer | DONE | tree-execute probe + kontraszt/stretch zöld; `check` zöld |
 | S5-08 | Szintek, tévhitek, kvíz T23–T30 | content-author | IN_PROGRESS | subagent ses_d8932b4c |
 | S5-F1 | P10 Magszóródás (K06), P11 Rakománypakolás (K12), HU/EN | puzzle-designer | DONE | puzzleGate 7×10k zöld; `check` zöld |
 | S5-09 | Probe-képek, lefedettségi riport | gdx-engineer | TODO | kapu: tree-view; T23–T30 = COMPLETE |
