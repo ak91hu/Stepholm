@@ -25,6 +25,8 @@ abstract class MenuScreen extends BaseScreen {
         final Runnable action;
         final Runnable left;
         final Runnable right;
+        /** Not built yet: shown with a padlock, cannot be started. */
+        boolean locked;
 
         Item(Supplier<String> label, Supplier<String> detail, Runnable action, Runnable left, Runnable right) {
             this.label = label;
@@ -66,6 +68,13 @@ abstract class MenuScreen extends BaseScreen {
     protected Item item(Supplier<String> label, Supplier<String> detail, Runnable action) {
         Item i = new Item(label, detail, action, null, null);
         items.add(i);
+        return i;
+    }
+
+    /** A part of the game that is not built yet: its row carries a padlock and only says so. */
+    protected Item lockedItem(Supplier<String> label) {
+        Item i = item(label, () -> msg().get("lock.later"), () -> { });
+        i.locked = true;
         return i;
     }
 
@@ -175,6 +184,10 @@ abstract class MenuScreen extends BaseScreen {
     }
 
     private void activate(int i) {
+        if (items.get(i).locked) {
+            services.play("ui_error");
+            return;
+        }
         pressed = i;
         pressTime = 0.12f;
         services.play("ui_click");
@@ -196,7 +209,7 @@ abstract class MenuScreen extends BaseScreen {
         for (int i = 0; i < items.size(); i++) {
             float top = rowTop(i);
             float cy = top - rowH / 2;
-            String state = i == pressed && pressTime > 0 ? "pressed" : i == focus ? "hover" : "normal";
+            String state = items.get(i).locked ? "disabled" : i == pressed && pressTime > 0 ? "pressed" : i == focus ? "hover" : "normal";
             surfaces.button(draw.batch, mx + 30 + btn / 2, cy, btn, state, 1f);
             Item it = items.get(i);
             String label = it.label.get();
@@ -215,6 +228,12 @@ abstract class MenuScreen extends BaseScreen {
         }
         draw.batch.end();
         draw.beginShapes();
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).locked) {
+                draw.lock(mx + 30 + btn / 2, rowTop(i) - rowH / 2, btn * 0.36f,
+                        i == focus ? services.palette.signal : services.palette.text);
+            }
+        }
         float cy = rowTop(focus) - rowH / 2;
         draw.ring(menuX() + 30 + btn / 2, cy, Surfaces.bezelRadius(btn) + 5, 3, services.palette.signal);
         draw.endShapes();

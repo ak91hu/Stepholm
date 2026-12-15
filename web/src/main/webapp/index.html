@@ -7,7 +7,14 @@
 <meta name="codeworld-build" content="@BUILD_HASH@">
 <title>Stepholm</title>
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Algorithms and data structures, one step at a time: a photorealistic learning game in English and Hungarian.">
+<meta property="og:title" content="Stepholm">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Algorithms and data structures, one step at a time.">
+<meta property="og:image" content="https://ak91hu.github.io/Stepholm/icons/social.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   html, body { margin: 0; height: 100%; background: #14110d; overflow: hidden; }
   body { font: 16px/1.4 system-ui, sans-serif; color: #f3ead9; }
@@ -28,6 +35,7 @@
 <body oncontextmenu="return false">
 <canvas id="canvas" tabindex="0"></canvas>
 <div id="loader" role="status" aria-live="polite">
+  <img id="logo" src="icon.svg" alt="" width="112" height="112">
   <div id="brand">Stepholm</div>
   <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
   <div id="status"></div>

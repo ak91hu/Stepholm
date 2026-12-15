@@ -31,10 +31,13 @@ class SectorMapAccessTest {
         for (Lang lang : Lang.values()) {
             Msg msg = Msg.load(lang);
             for (Sector s : Sector.values()) {
-                for (Topic t : SectorMapScreen.playable(s)) {
+                for (Topic t : SectorMapScreen.planned(s)) {
                     assertThat(msg.has("map.topic." + t.name())).as(t.name()).isTrue();
                 }
             }
+        }
+        for (Sector s : Sector.values()) {
+            assertThat(SectorMapScreen.planned(s)).containsAll(SectorMapScreen.playable(s)).isNotEmpty();
         }
         for (Topic t : SectorMapScreen.playable(Sector.RAIL_YARD)) {
             assertThat(Msg.load(Lang.HU).pattern("map.topic." + t.name())).isEqualTo(t.huTitle());

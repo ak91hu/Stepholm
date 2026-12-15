@@ -45,14 +45,15 @@ public final class MainMenuScreen extends MenuScreen {
         item(() -> msg().get("menu.today"), this::todayDetail, game::showToday);
         item(() -> msg().get("menu.shift"), () -> null, game::showShift);
         item(() -> msg().get("menu.workshop"), () -> null, game::showWorkshopList);
+        lockedItem(() -> msg().get("menu.exam"));
         item(() -> msg().get("menu.settings"), () -> null, game::showSettings);
         item(() -> msg().get("menu.language"), () -> null, () -> services.setLang(services.lang().other()));
         item(() -> msg().get("menu.quit"), () -> null, () -> Gdx.app.exit());
         panelY = 116;
-        rowH = 70;
+        rowH = 64;
     }
 
-    /** Eight rows do not fit a glass nine-patch (2.0 stretch gate): the smoke band. */
+    /** Nine rows do not fit a glass nine-patch (2.0 stretch gate): the smoke band. */
     @Override
     protected boolean frostedPanel() {
         return false;
@@ -139,7 +140,9 @@ public final class MainMenuScreen extends MenuScreen {
         leftShade(0.95f, 0.7f);
         vignette(0.35f);
         draw.batch.begin();
-        draw.text(services.title, msg().get("app.title"), menuX() - 4, 876, services.palette.text);
+        String title = msg().get("app.title");
+        draw.batch.draw(services.texture("ui/logo.png"), menuX() + draw.width(services.title, title) + 24, 784, 88, 88);
+        draw.text(services.title, title, menuX() - 4, 876, services.palette.text);
         draw.text(services.heading, msg().get("app.subtitle"), menuX(), 752, services.palette.text);
         drawMenu(delta);
         draw.text(services.small, msg().get("menu.hint"), menuX(), 104, 0, services.palette.textSecondary, Align.left);

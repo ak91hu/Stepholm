@@ -6,7 +6,7 @@ var CACHE = "stepholm-@BUILD_HASH@";
 self.addEventListener("install", function (event) {
   self.skipWaiting();
   // On the first visit the page arrived before this worker existed.
-  event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(["./", "manifest.webmanifest", "icon.svg"]); }));
+  event.waitUntil(caches.open(CACHE).then(function (cache) { return cache.addAll(["./", "manifest.webmanifest", "icon.svg", "favicon.ico"]); }));
 });
 
 self.addEventListener("activate", function (event) {

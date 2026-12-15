@@ -27,8 +27,8 @@ import java.util.List;
 /**
  * S03 sector map: the nine sectors as a diorama with glass domes over the locked ones;
  * labels pinned in front of the diorama elements (from the render anchors), and a detail
- * panel that follows the selection. In Sprint 1 only the Marshalling Yard is open; its
- * panel lists the levels and modes. On unlock the dome rises 0.8 s, then {@code sector_unlock}.
+ * panel that follows the selection. The panel of an open sector lists the levels and modes, that of a
+ * locked one its topics behind padlocks. On unlock the dome rises 0.8 s, then {@code sector_unlock}.
  */
 public final class SectorMapScreen extends BaseScreen {
 
@@ -84,6 +84,12 @@ public final class SectorMapScreen extends BaseScreen {
         }
     }
 
+    /** Selects a sector and shows its panel. */
+    public void focus(Sector s) {
+        focus = s.ordinal();
+        openSector();
+    }
+
     /** Whether a sector can be entered: it has levels to play. */
     public static boolean open(Sector s) {
         return !playable(s).isEmpty();
@@ -99,6 +105,28 @@ public final class SectorMapScreen extends BaseScreen {
         }
         Collections.sort(out);
         return out;
+    }
+
+    /** Topics of a sector, in curriculum order; those of a locked sector are listed with a padlock. */
+    static List<Topic> planned(Sector s) {
+        List<Topic> out = new ArrayList<>();
+        for (Topic t : Topic.values()) {
+            if (t.sector() == s) {
+                out.add(t);
+            }
+        }
+        return out;
+    }
+
+    /** Top of the notice in the panel of a locked sector. */
+    private float lockedTop(Sector s) {
+        return DETAIL.top() - 128 - draw.height(services.small, msg().get("sector." + s.key() + ".desc"), DETAIL.w() - 72) - 18;
+    }
+
+    /** Centre of the {@code i}th topic row of a locked sector. */
+    private float lockedRow(Sector s, int i) {
+        float first = lockedTop(s) - 46;
+        return first - i * Math.min(34, (first - DETAIL.y() - 36) / Math.max(1, planned(s).size() - 1));
     }
 
     /** Loads the topics of the focused sector. */
@@ -206,13 +234,7 @@ public final class SectorMapScreen extends BaseScreen {
 
     /** Topic count of a sector for the detail panel. */
     private int topics(Sector s) {
-        int n = 0;
-        for (Topic t : Topic.values()) {
-            if (t.sector() == s) {
-                n++;
-            }
-        }
-        return n;
+        return planned(s).size();
     }
 
     private int stars(Sector s) {
@@ -492,7 +514,7 @@ public final class SectorMapScreen extends BaseScreen {
             if (!isOpen) {
                 draw.batch.end();
                 draw.beginShapes();
-                draw.lock(r.right() - 34, r.cy() - 11, 22, p.textSecondary);
+                draw.lock(r.right() - 32, r.cy(), 28, i == focus ? p.signal : p.textSecondary);
                 draw.endShapes();
                 draw.batch.begin();
             }
@@ -520,7 +542,15 @@ public final class SectorMapScreen extends BaseScreen {
         draw.fitText(services.large, name, x, r.top() - 56, w, p.text, Align.left);
         draw.text(services.small, msg().get("sector." + s.key() + ".desc"), x, r.top() - 128, w, p.textSecondary, Align.left);
         if (!open(s)) {
-            draw.text(services.body, msg().get("map.lockedHint"), x + 40, levelsY + 40, w - 40, lockedFlash > 0 ? p.signal : p.text, Align.left);
+            float top = lockedTop(s);
+            draw.fitText(services.small, msg().get("map.lockedHint"), x, top, w, lockedFlash > 0 ? p.signal : p.text,
+                    Align.left);
+            List<Topic> planned = planned(s);
+            for (int i = 0; i < planned.size(); i++) {
+                Topic t = planned.get(i);
+                draw.fitText(services.small, t.name() + " · " + msg().get("map.topic." + t.name()), x + 34,
+                        lockedRow(s, i) + 8, w - 34, p.textSecondary, Align.left);
+            }
             return;
         }
         for (int side = -1; side <= 1; side += 2) {
@@ -560,7 +590,9 @@ public final class SectorMapScreen extends BaseScreen {
         float x = r.x() + 36;
         float w = r.w() - 72;
         if (!open(s)) {
-            draw.lock(x + 12, levelsY + 28, 22, p.caption);
+            for (int i = 0; i < planned(s).size(); i++) {
+                draw.lock(x + 11, lockedRow(s, i), 22, lockedFlash > 0 ? p.signal : p.textSecondary);
+            }
             return;
         }
         for (int side = -1; side <= 1; side += 2) {

@@ -22,6 +22,7 @@ public final class DesktopLauncher {
         }
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
         config.setTitle("Stepholm");
+        config.setWindowIcon("ui/logo.png");
         config.setWindowedMode(size[0], size[1]);
         config.setResizable(!options.probing());
         config.setForegroundFPS(60);

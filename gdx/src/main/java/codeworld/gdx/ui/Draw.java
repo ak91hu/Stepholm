@@ -240,6 +240,9 @@ public final class Draw implements Disposable {
             shapes.rectLine(cx + (float) Math.cos(a0) * (r - t / 2), yc + (float) Math.sin(a0) * (r - t / 2),
                     cx + (float) Math.cos(a1) * (r - t / 2), yc + (float) Math.sin(a1) * (r - t / 2), t);
         }
+        shapes.setColor(0.05f, 0.06f, 0.08f, c.a);
+        shapes.circle(cx, cy - s * 0.14f, s * 0.085f, 12);
+        shapes.rect(cx - s * 0.035f, cy - s * 0.36f, s * 0.07f, s * 0.2f);
     }
 
     /** Text with its top-left corner at (x, top); wraps at {@code width} if positive. Returns its height. */

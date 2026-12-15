@@ -183,6 +183,12 @@ public class CodeWorldGame extends ApplicationAdapter {
             case "sector-map":
                 show(new SectorMapScreen(this, true));
                 break;
+            case "sector-map-locked": {
+                SectorMapScreen map = new SectorMapScreen(this, false);
+                map.focus(Sector.FOREST);
+                show(map);
+                break;
+            }
             case "level-watch": {
                 ArrayLevelScreen s = new ArrayLevelScreen(this, l1, Mode.WATCH, true);
                 s.session().seek(16);
