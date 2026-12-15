@@ -3,533 +3,533 @@
   "items": [
     {
       "key": "misconception.KEY_TO_FRONT",
-      "title": "A kulcs mindig az elejére megy",
-      "explain": "A kulcs csak addig halad balra, amíg nagyobb elemet talál. Az első nem nagyobb elem előtt megáll – nem feltétlenül a sor elején.",
+      "title": "A kulcs nem mindig kerül az elejére",
+      "explain": "A kulcs csak addig halad balra, amíg nála nagyobb elemet talál. Az első nem nagyobb elem után megáll, és ez nem feltétlenül a tömb eleje.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "misconception.OFF_BY_ONE_LEFT",
-      "title": "Eggyel túl messzire ment",
-      "explain": "Eltolás ({shiftLine, hu:art} {shiftLine}. sor) csak akkor jön, ha {testLine, hu:art} {testLine}. sor feltétele (A[i] > kulcs) igaz. Ennél az elemnél hamis, ezért itt a ciklus megáll.",
+      "title": "Eggyel túl sok eltolás",
+      "explain": "Eltolás ({shiftLine, hu:art} {shiftLine}. sor) csak akkor történik, ha {testLine, hu:art} {testLine}. sor feltétele (A[i] > kulcs) teljesül. Ennél az elemnél hamis, ezért a ciklus véget ér.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "misconception.OFF_BY_ONE_RIGHT",
-      "title": "Túl korán állt meg",
-      "explain": "Az elem nagyobb a kulcsnál, ezért még egy eltolás jön, így a kulcs egy hellyel előrébb kerül.",
+      "title": "Eggyel kevesebb eltolás a szükségesnél",
+      "explain": "Ez az elem nagyobb a kulcsnál, ezért még egy eltolás következik, és a kulcs egy hellyel előrébb kerül.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "misconception.STOP_ON_EQUAL_SWAPPED",
-      "title": "Egyenlő kulcsot is átlépett",
-      "explain": "Egyenlő kulcsnál A[i] > kulcs hamis, így a ciklus megáll. Ettől stabil a beszúró rendezés: az egyenlő elemek sorrendje megmarad.",
+      "title": "Egyenlő kulcs átlépése",
+      "explain": "Egyenlő kulcsokra A[i] > kulcs hamis, ezért a ciklus véget ér. Emiatt stabil a beszúró rendezés: az egyenlő elemek megőrzik eredeti sorrendjüket.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.INS_SWAP",
       "title": "Csere eltolás helyett",
-      "explain": "A kulcs a daruban marad; a nagyobb elem egy hellyel jobbra gördül, a kulcs csak a végén kerül le. A csere két írás, az eltolás egy.",
+      "explain": "A kulcsot a daru tartja: a nagyobb elemek eggyel jobbra tolódnak, és a kulcs csak a végén kerül a helyére. Egy csere két írással jár, egy eltolás csak eggyel.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.INS_NOCMP",
-      "title": "Összehasonlítás nélküli eltolás",
-      "explain": "Minden eltolás előtt összehasonlítás kell: A[i] > kulcs. Enélkül a kulcs mindig a sor elejére kerülne.",
+      "title": "Eltolás összehasonlítás nélkül",
+      "explain": "Minden eltolást összehasonlítás előz meg: A[i] > kulcs. Enélkül a kulcs mindig a tömb elejére kerülne.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.INS_SKIP",
       "title": "Kimaradt az első elem",
-      "explain": "A ciklus feltétele i > 0, tehát a sor legelső elemét is megvizsgáljuk. Ha az is nagyobb a kulcsnál, a kulcs {first, hu:art} {first}. helyre kerül.",
+      "explain": "A ciklus feltétele i > 0, tehát a tömb első elemét is meg kell vizsgálni. Ha az is nagyobb a kulcsnál, a kulcs {first, hu:art} {first}. helyre kerül.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.MERGE_TIE_RIGHT",
-      "title": "Döntetlennél a jobb vágány",
-      "explain": "Egyenlő elemeknél {line, hu:art} {line}. sor a bal vágányt választja (≤). Ha a jobbról veszel, az egyenlők sorrendje felborul: a rendezés nem lesz stabil.",
+      "title": "Egyenlőségnél a jobb vágány elsőbbsége",
+      "explain": "Egyenlő elemeknél {line, hu:art} {line}. sor (≤) a bal vágányt választja. Ha a jobbról vennéd a következőt, az egyenlő elemek sorrendje felcserélődne, és a rendezés nem lenne stabil.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.MERGE_NOSENTINEL",
-      "title": "Megállás kiürült vágánynál",
-      "explain": "A(z) {line}. és {line2}. sor ∞ őrszeme nélkül a vágányok pontosan akkorák, mint a felek. Ha az egyik kiürül, nincs mit hasonlítani: az összefésülés félbemarad.",
+      "title": "Összefésülés őrszem nélkül",
+      "explain": "{line, hu:Art} {line}. és {line2, hu:art} {line2}. sor ∞ őrszemet tesz a két résztömb végére. Nélküle a kiürült vágányon nem lenne mit összehasonlítani, és az összefésülés félbeszakadna.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.HEAP_SMALLCHILD",
-      "title": "Csere a kisebb gyerekkel",
-      "explain": "A(z) {line}. sor cseréje előtt {line2}. sor dönti el, melyik gyerek a legnagyobb. Ha a kisebbel cserélsz, a nagyobbik felül marad: sérül a kupactulajdonság.",
+      "title": "Csere a kisebb kulcsú gyerekkel",
+      "explain": "{line, hu:Art} {line}. sor cseréje előtt {line2, hu:art} {line2}. sor választja ki a legnagyobb kulcsot. Ha a kisebb kulcsú gyerekkel cserélnél, a nagyobb kulcs a szülője alatt maradna, és sérülne a kupactulajdonság.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.HEAP_NOREC",
-      "title": "Egyszeri csere lesüllyesztés nélkül",
-      "explain": "A(z) {line}. sor a csere után ugyanoda hív újra: a lesüllyesztés addig megy, amíg tart. Ha nem folytatod, a kupac lent rendezetlen marad.",
+      "title": "Egyetlen csere, folytatás nélkül",
+      "explain": "{line, hu:Art} {line}. sor a csere után rekurzívan folytatja a süllyesztést. Enélkül a kupactulajdonság az alsóbb szinten továbbra is sérülhet.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.HEAP_BUILDUP",
-      "title": "Kupacépítés felülről",
-      "explain": "A(z) {line}. sor fentről lefelé halad: a gyerekei még nem kupacok. Csak lentről felfelé, az utolsó belső csúcstól lesz minden részfa kupac.",
+      "title": "Kupacépítés felülről lefelé",
+      "explain": "{line, hu:Art} {line}. sor ciklusa az utolsó belső csúcstól a gyökér felé halad. Felülről indulva a süllyesztéskor a csúcs részfái még nem kupacok, ezért az eredmény hibás lehet.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.PART_PIVOTSIDE",
-      "title": "Egyenlő elem fent marad",
-      "explain": "A(z) {line}. sor az egyenlő elemet is az alsó oldalra teszi (≤). Ha csak a kisebb lép be, az egyenlők fent gyűlnek, és a felezés elcsúszik.",
+      "title": "A pivottal egyenlő elem rossz részben",
+      "explain": "{line, hu:Art} {line}. sor feltétele (≤) a pivottal egyenlő elemet is az alsó részbe sorolja. Szigorú egyenlőtlenséggel az egyenlő elemek a felső részbe kerülnének.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.PART_IFIRST",
-      "title": "Az alsó oldal túl korán kezdődik",
-      "explain": "A(z) {line}. sor az alsó oldal végét p − 1 értékről indítja. Ha eggyel később kezded, az első csere rossz helyre tesz, és a pivot is máshova kerül.",
+      "title": "Rossz kezdőérték az alsó rész határánál",
+      "explain": "{line, hu:Art} {line}. sor az alsó rész határát p − 1 értékre állítja. Ha eggyel nagyobb értékről indulna, az első csere és a pivot végső helye is eggyel elcsúszna.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.PART_NOFINALSWAP",
-      "title": "Elmaradó zárócsere",
-      "explain": "A(z) {line}. sor cseréje a két oldal közé teszi. Ha elmarad, a pivot a jobb szélen ragad, pedig a helye beljebb lenne.",
+      "title": "Elmaradt záró csere",
+      "explain": "{line, hu:Art} {line}. sor cseréje teszi a pivotot a két rész közé. Ha elmarad, a pivot a résztömb végén ragad, és nem kerül a végleges helyére.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.COUNT_FORWARD",
-      "title": "Előrefelé írás B-be",
-      "explain": "A(z) {line}. sor visszafelé ír a kimeneti tömbbe: így az egyenlő kulcsok eredeti sorrendje megmarad. Előrefelé írva az utolsóból lesz az első: a rendezés nem stabil.",
+      "title": "Feldolgozás elölről hátrafelé",
+      "explain": "{line, hu:Art} {line}. sor ciklusa hátulról előre dolgozza fel a bemenetet, így az egyenlő kulcsok eredeti sorrendje megmarad. Elölről haladva ez a sorrend megfordulna, és a rendezés nem lenne stabil.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.COUNT_NOCUMUL",
-      "title": "Kumulálás nélküli helyezés",
-      "explain": "A(z) {line}. sor kumulálása után C[i] már helyet mutat. Nyers darabszámokkal helyezve az elemek rossz helyre kerülnek.",
+      "title": "Elhelyezés kumulálás nélkül",
+      "explain": "{line, hu:Art} {line}. sor kumulálása után C[i] már az i értékű elemek utolsó helyét adja meg. A puszta darabszámok alapján az elemek rossz helyre kerülnének.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.RADIX_MSD",
-      "title": "A legnagyobb jeggyel kezdve",
-      "explain": "A(z) {line}. sor a legkisebb jeggyel kezd, és minden menet stabil. Ha a legnagyobbal kezdesz, az utolsó menet dönti el a sorrendet: a kisebb jegyek elvesznek.",
+      "title": "Kezdés a legnagyobb helyi értékkel",
+      "explain": "{line, hu:Art} {line}. sor a legkisebb helyi értékű számjeggyel kezd, és minden menete stabil. Fordított irányban az utolsó menet, az egyesek szerinti rendezés döntené el a végső sorrendet.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.RADIX_UNSTABLE",
-      "title": "Instabil jegy-menet",
-      "explain": "A jegy szerinti menet is visszafelé ír (a leszámláló {line}. sora), ezért stabil. Előrefelé írva az egyenlő jegyek sorrendje felborul.",
+      "title": "Nem stabil számjegyrendezés",
+      "explain": "A számjegyek szerinti leszámláló rendezés ({line, hu:art} {line}. sor) hátulról előre halad, ezért stabil. Elölről haladva az azonos számjegyű elemek elveszítenék a korábbi menetekben kialakult sorrendjüket.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BUCKET_NOSORT",
       "title": "Rendezetlen edények összefűzése",
-      "explain": "A(z) {line}. sor minden edényt külön rendez, csak utána fűz össze. Rendezés nélkül az edényeken belül káosz marad.",
+      "explain": "{line, hu:Art} {line}. sor minden edényt külön rendez, és csak ezután következik az összefűzés. Enélkül az egy edénybe került elemek rendezetlenek maradnának.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BUCKET_FIXEDINDEX",
-      "title": "Rossz edényképlet",
-      "explain": "A(z) {line}. sor az edények számával szoroz: az értékből az edény sorszáma jön ki. Tízes osztással csak tíz edénynél jó: máskor az elemek rossz edénybe kerülnek.",
+      "title": "Hibás edényindex",
+      "explain": "{line, hu:Art} {line}. sor az edények számával szorozza meg az értéket, és ennek egészrésze az edény sorszáma. A rögzített tízes szorzó csak tíz edénynél ad jó eredményt.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.PQ_NO_SIFT",
-      "title": "Kivétel süllyesztés nélkül",
-      "explain": "A(z) {line}. sor a gyökérbe tett utolsó elemet süllyeszti le: a nagyobbik gyerekkel cserél, amíg tart. Ha nem süllyesztesz, a gyökérben maradó kis elem sérti a kupacot.",
+      "title": "Maximumkivétel süllyesztés nélkül",
+      "explain": "{line, hu:Art} {line}. sor helyreállítja a kupacot: a gyökérbe került utolsó elemet lesüllyeszti. Enélkül a gyökérben egy kis kulcs maradna, és sérülne a kupactulajdonság.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.PQ_SMALL_CHILD",
-      "title": "Csere a kisebb gyerekkel",
-      "explain": "A(z) {line}. sor süllyesztése előtt dől el, melyik gyerek a legnagyobb. Ha a kisebbel cserélsz, a nagyobbik felül marad: sérül a kupactulajdonság.",
+      "title": "Csere a kisebb kulcsú gyerekkel",
+      "explain": "{line, hu:Art} {line}. sor süllyesztése mindig a nagyobb kulcsú gyerekkel cserél. Ha a kisebbet választanád, a nagyobb kulcs a szülője alatt maradna, és sérülne a kupactulajdonság.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.PQ_RISE_THROUGH",
-      "title": "Felúszás a megállás után is",
-      "explain": "A(z) {line}. sor feltétele dönti el, úszik-e tovább a kulcs: csak kisebb szülő mellett. Ha nagyobb szülő mellett is cserélsz, a kupac felborul.",
+      "title": "Felfelé mozgatás a szükségesnél tovább",
+      "explain": "{line, hu:Art} {line}. sor feltétele szerint a kulcs csak addig mozog felfelé, amíg a szülője kisebb nála. Nagyobb szülővel cserélve sérülne a kupactulajdonság.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.MINMAX_EAGER",
-      "title": "Minden pár felülírja a jelölteket",
-      "explain": "A(z) {line}. sor csak a pár kisebbikjét veti össze a minimummal, a nagyobbikat a maximummal. Ha minden párt feltétel nélkül betöltesz, a korábbi párok eredménye elvész.",
+      "title": "Feltétel nélküli felülírás",
+      "explain": "{line, hu:Art} {line}. sor a pár kisebb elemét a minimummal, a nagyobbat a maximummal hasonlítja össze. Feltétel nélküli felülírással a korábbi párok eredménye elveszne.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.MINMAX_REVERSED",
       "title": "Felcserélt minimum és maximum",
-      "explain": "A(z) {line}. sor a pár kisebbikjét a minimum, a nagyobbikat a maximum felé indítja. Ha fordítva töltöd be, a végén a minimumban a legnagyobb, a maximumban a legkisebb elem áll.",
+      "explain": "{line, hu:Art} {line}. sor a pár kisebb elemét a minimummal, a nagyobbat a maximummal veti össze. Fordítva a minimum túl nagy, a maximum túl kicsi értéket kapna.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.SELECT_NO_UPDATE",
-      "title": "Az i frissítése elmarad jobbra lépve",
-      "explain": "A(z) {line}. sor jobbra lépve levonja k-t: az új i az új szakasz sorszáma. Ha nem vonsz le, rossz sorszámú elemet keresel tovább.",
+      "title": "Elmaradt sorszámcsökkentés",
+      "explain": "{line, hu:Art} {line}. sor a jobb oldali résztömbben már az i − k sorszámú elemet keresi, mert k elem kimaradt. Változatlan sorszámmal rossz elemet adna vissza.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.SELECT_OFF_BY_ONE",
-      "title": "Eggyel kisebb k számolása",
-      "explain": "A(z) {line}. sor szerint k értéke q − p + 1: a bal oldal a pivot elemmel együtt ennyi elem. Ha egyet kihagysz, a keresés rossz oldalra visz.",
+      "title": "Eggyel kisebb k érték",
+      "explain": "{line, hu:Art} {line}. sor szerint k = q − p + 1: ennyi elem van az alsó részben a pivottal együtt. Ha a pivotot nem számolod bele, a keresés rossz irányba folytatódhat.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.SELECT_MISSES_FOUND",
-      "title": "Továbbkeresés a megtalált pivot után",
-      "explain": "A(z) {line}. sor szerint ha i egyenlő k értékével, a pivot a válasz: vége. Ha ilyenkor balra indulsz, feleslegesen keresel tovább.",
+      "title": "Folytatás a találat után",
+      "explain": "{line, hu:Art} {line}. sor szerint, ha i = k, a pivot a keresett elem, és az eljárás véget ér. A bal oldali résztömbben ez az elem már nem szerepel.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.EFF_SHIFTS_ONLY",
-      "title": "Az eltolásokat számoltad",
+      "title": "Összehasonlítás helyett eltolás",
       "explain": "Az összehasonlítás és az eltolás két külön művelet. Amikor a kulcs egy nem nagyobb elemnél megáll, az utolsó összehasonlítást már nem követi eltolás, ezért a két szám eltér.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.EFF_ALWAYS_WORST",
-      "title": "Mindig a legrosszabb eset",
-      "explain": "Az n(n − 1)/2 csak a csökkenő sorrendű bemenetre igaz. Más bemenetnél a kulcs hamarabb megáll: számold meg körönként, hány elemet hagy maga mögött.",
+      "title": "Mindig a legrosszabb esettel számoltál",
+      "explain": "Az n(n − 1)/2 összehasonlítás csak a csökkenő sorrendű bemenetre érvényes. Más bemenetnél a belső ciklus hamarabb véget ér, ezért körönként kell összeszámolni az összehasonlításokat.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.EFF_OFF_BY_ONE",
-      "title": "Eggyel több a kelleténél",
-      "explain": "Az első elem magában már rendezett, ezért a külső ciklus csak n − 1 kört fut. Ha az első elemre is számolsz egy lépést, eggyel többet kapsz.",
+      "title": "Eggyel több kör",
+      "explain": "Az egyelemű résztömb már rendezett, ezért a külső ciklus csak n − 1 kört végez. Ha az első elemhez is számolsz egy lépést, eggyel nagyobb eredményt kapsz.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.ASY_LOGBASE",
-      "title": "A nagyobb alapú logaritmus gyorsabb",
-      "explain": "A logaritmus alapjának cseréje csak egy állandó szorzót jelent. Ezért minden logaritmus ugyanolyan gyorsan nő, bármi is az alapja.",
+      "title": "A logaritmus alapja nem számít",
+      "explain": "A logaritmus alapjának megváltoztatása csak állandó szorzót jelent. Ezért minden egynél nagyobb alapú logaritmus ugyanabba a növekedési osztályba tartozik.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.ASY_CONSTFACTOR",
-      "title": "A nagyobb szorzó gyorsabb",
-      "explain": "Az állandó szorzó nem változtat a növekedés rendjén. Ha két függvény főtagja csak a szorzójában tér el, ugyanabba az osztályba tartoznak.",
+      "title": "Az állandó szorzó nem számít",
+      "explain": "Az állandó szorzó nem változtat a növekedés nagyságrendjén. Ha két függvény legnagyobb rendű tagja csak egy szorzóban tér el, a két függvény azonos osztályba tartozik.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.ASY_NEAREXP",
-      "title": "Az n · lg n legyőzi a hatványt",
-      "explain": "A logaritmus lassabban nő n bármely pozitív hatványánál. Ezért n · lg n elmarad n minden egynél nagyobb kitevőjű hatványától, akkor is, ha a kitevő alig nagyobb egynél.",
+      "title": "Az n · lg n és a hatványfüggvények",
+      "explain": "A logaritmus lassabban nő, mint n bármely pozitív kitevőjű hatványa. Ezért n · lg n lassabban nő minden olyan hatványnál, amelynek kitevője egynél nagyobb, akkor is, ha csak kevéssel.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.ASY_LOWERTERM",
-      "title": "A kisebb tag döntött",
-      "explain": "Egy összeg növekedését a leggyorsabban növő tagja adja. A többi tag nagy n-re elhanyagolható mellette.",
+      "title": "Nem a legnagyobb rendű tag döntött",
+      "explain": "Egy összeg nagyságrendjét a leggyorsabban növő tagja határozza meg. A többi tag nagy n esetén elhanyagolható.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.SET_APPEND",
-      "title": "Mindig a végére szúr be",
-      "explain": "Az eljárás elején ({line, hu:art} {line}. sor) derül ki a kulcs helye: az első nagyobb elem elé kerül. Ha mindig a végére teszed, a halmaz nem marad rendezett.",
+      "title": "Beszúrás mindig a végére",
+      "explain": "Az eljárás először a kulcs helyét keresi meg ({line, hu:art} {line}. sor): ez az első nagyobb elem előtt van. Ha a kulcsot mindig a végére írnád, a halmaz nem maradna rendezett.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.SET_PREPEND",
-      "title": "Mindig az elejére szúr be",
-      "explain": "Az eljárás elején ({line, hu:art} {line}. sor) derül ki a kulcs helye: a kisebb elemek előtte maradnak. Ha mindig az elejére teszed, a halmaz nem marad rendezett.",
+      "title": "Beszúrás mindig az elejére",
+      "explain": "Az eljárás először a kulcs helyét keresi meg ({line, hu:art} {line}. sor): a nála kisebb elemek előtte maradnak. Ha a kulcsot mindig az elejére írnád, a halmaz nem maradna rendezett.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.SET_DELETE_GAP",
-      "title": "Nyitva hagyja a rést",
-      "explain": "Törléskor a későbbi elemek eggyel balra lépnek ({line, hu:art} {line}. és {line2, hu:art} {line2}. sor), és csak utána csökken a méret. Eltolás nélkül a törölt kulcs marad bent, és az utolsó vész el.",
+      "title": "A rés nem záródik be",
+      "explain": "Törléskor a későbbi elemek eggyel balra tolódnak ({line, hu:art} {line}. és {line2, hu:art} {line2}. sor), és csak ezután csökken a méret. Eltolás nélkül a törölt kulcs megmaradna, az utolsó viszont elveszne.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.STACK_OVERWRITE",
       "title": "A tető nem lép tovább",
-      "explain": "Minden berakás után feljebb lép a tető ({line, hu:art} {line}. sor). Ha a helyén marad, a következő elem felülírja az előzőt.",
+      "explain": "Minden beszúrás után eggyel nő a tető értéke ({line, hu:art} {line}. sor). Ha változatlan maradna, a következő elem felülírná az előzőt.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.STACK_CLEAR_ON_POP",
-      "title": "Kivételkor nullázza a cellát",
-      "explain": "Kivételkor csak a tető lép lejjebb ({line, hu:art} {line}. sor). A cellát nem kell törölni: ami a tető fölött van, az már nem része a veremnek.",
+      "title": "A cella fölösleges törlése",
+      "explain": "Kivételkor csak a tető értéke csökken ({line, hu:art} {line}. sor). A cellát nem kell törölni: ami a tető fölött van, az már nem része a veremnek.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.QUEUE_OVERWRITE",
       "title": "A sor vége nem lép tovább",
-      "explain": "Minden berakás után továbblép a sor vége ({line, hu:art} {line}. vagy {line2, hu:art} {line2}. sor). Ha a helyén marad, a következő elem felülírja az előzőt.",
+      "explain": "Minden beszúrás után továbblép a sor vége mutató ({line, hu:art} {line}. vagy {line2, hu:art} {line2}. sor). Ha a helyén maradna, a következő elem felülírná az előzőt.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.QUEUE_CLEAR_ON_DEQUEUE",
-      "title": "A sorból kivéve nullázza a cellát",
-      "explain": "Kivételkor csak a fej lép tovább ({line, hu:art} {line}. vagy {line2, hu:art} {line2}. sor). A cellát nem kell törölni: a fej mögött maradt hely már nem része a sornak.",
+      "title": "A cella fölösleges törlése a sorban",
+      "explain": "Kivételkor csak a fej mutató lép tovább ({line, hu:art} {line}. vagy {line2, hu:art} {line2}. sor). A cellát nem kell törölni: a fej mögött maradt hely már nem része a sornak.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.LIST_REVERSED_RELINK",
-      "title": "Túl korán írja át a lista fejét",
-      "explain": "Beszúráskor az új elem előbb a régi fejre mutat ({line, hu:art} {line}. sor), és csak utána lesz ő a fej ({line2, hu:art} {line2}. sor). Fordítva önmagára mutatna, és a lista elveszne.",
+      "title": "A listafej túl korai átírása",
+      "explain": "Az új elem először a régi fejre mutat ({line, hu:art} {line}. sor), és csak ezután lesz ő az új fej ({line2, hu:art} {line2}. sor). Fordított sorrendben önmagára mutatna, és a lista többi része elveszne.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.LIST_INSERT_TAIL",
-      "title": "A végére szúr be",
-      "explain": "Az új elem az őrszem mögé, a lista elejére kerül ({line, hu:art} {line}. és {line2, hu:art} {line2}. sor). A végére fűzve is ép lista lenne, de ez az eljárás az elejére tesz.",
+      "title": "Beszúrás a lista végére",
+      "explain": "Az eljárás az új elemet az őrszem után, a lista elejére fűzi ({line, hu:art} {line}. és {line2, hu:art} {line2}. sor). A végére fűzve is érvényes lista keletkezne, de ez az algoritmus nem így működik.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.OBJECT_ALLOC_TAIL",
-      "title": "A szabad lista végéről foglal",
-      "explain": "Foglaláskor a szabad lista feje kerül sorra ({line, hu:art} {line}. sor). A szabad lista verem: elölről vesz el, így nem kell végigmenni rajta.",
+      "title": "Foglalás a szabad lista végéről",
+      "explain": "Foglaláskor a szabad lista feje kerül sorra ({line, hu:art} {line}. sor). A szabad lista verem: az elejéről vesszük el a cellát, így nem kell végigjárni.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.OBJECT_FREE_APPEND",
-      "title": "A szabad lista végére teszi",
-      "explain": "A felszabadított cella a szabad lista elejére kerül vissza ({line, hu:art} {line}. és {line2, hu:art} {line2}. sor). A végére fűzve végig kellene menni a listán.",
+      "title": "Felszabadítás a szabad lista végére",
+      "explain": "A felszabadított cella a szabad lista elejére kerül ({line, hu:art} {line}. és {line2, hu:art} {line2}. sor). A végére fűzéshez az egész listát be kellene járni.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.LCRS_SWAPPED",
-      "title": "Felcseréli a két mutatót",
-      "explain": "Előbb az első gyerek ({line, hu:art} {line}. sor), utána a következő testvér ({line2, hu:art} {line2}. sor) íródik be. Felcserélve a fa szintjei összekeverednek.",
+      "title": "Felcserélt bal-gyerek és jobb-testvér",
+      "explain": "{line, hu:Art} {line}. sor az első gyereket, {line2, hu:art} {line2}. sor a következő testvért írja be. Felcserélve a testvérek gyerekként, a gyerekek testvérként jelennének meg a fában.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.LCRS_REVERSED",
-      "title": "Az utolsó gyerekkel kezdi",
-      "explain": "A bal gyerek mutató az első gyerekre mutat ({line, hu:art} {line}. sor), a többi a testvérek láncán következik. Az utolsóval kezdve megfordulna a gyerekek sorrendje.",
+      "title": "Kezdés az utolsó gyerekkel",
+      "explain": "A bal-gyerek mutató az első gyerekre mutat ({line, hu:art} {line}. sor), a többi a testvérek láncán következik. Az utolsóval kezdve megfordulna a gyerekek sorrendje.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.DIRECT_SHIFTED",
-      "title": "Eggyel odébb teszi",
-      "explain": "A kulcs a saját sorszámú rekeszébe kerül ({line, hu:art} {line}. sor). Eggyel odébb a keresés nem találná meg.",
+      "title": "Eggyel elcsúszott rekesz",
+      "explain": "A k kulcsú elem a k sorszámú rekeszbe kerül ({line, hu:art} {line}. sor). A szomszédos rekeszben a keresés nem találná meg.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.DIRECT_PROBE",
-      "title": "Ütközésnél továbbmegy",
-      "explain": "Ha a rekesz foglalt, az eljárás megáll ({line, hu:art} {line}. sor): ott csak ugyanez a kulcs lehet. Nincs ütközés, ezért nincs hová továbbmenni.",
+      "title": "Kipróbálás közvetlen címzésnél",
+      "explain": "Ha a rekesz foglalt, az eljárás véget ér ({line, hu:art} {line}. sor), mert ott csak ugyanez a kulcs állhat. Közvetlen címzésnél nincs ütközés, ezért kipróbálásra sincs szükség.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.CHAIN_SHIFTED",
-      "title": "A szomszéd láncba fűzi",
-      "explain": "A kulcs a h(k) rekesz láncába kerül ({line, hu:art} {line}. sor). A szomszéd láncba fűzve a keresés rossz helyen nézné.",
+      "title": "Beszúrás a szomszédos láncba",
+      "explain": "A kulcs a h(k) rekesz láncába kerül ({line, hu:art} {line}. sor). A szomszédos láncban a keresés nem találná meg.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.CHAIN_TAIL",
-      "title": "A lánc végére fűzi",
-      "explain": "Az új csúcs a lánc elejére kerül ({line, hu:art} {line}. és {line2, hu:art} {line2}. sor), ezért a beszúrás gyors. A végére fűzéshez végig kellene menni a láncon.",
+      "title": "Beszúrás a lánc végére",
+      "explain": "Az új elem a lánc elejére kerül ({line, hu:art} {line}. és {line2, hu:art} {line2}. sor), ezért a beszúrás állandó idejű. A végére fűzéshez az egész láncot be kellene járni.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.LINEAR_OVERSHOOT",
-      "title": "Túllő az első üres rekeszen",
-      "explain": "Az első üres rekesznél megáll az eljárás ({line, hu:art} {line}. sor), és a keresés is ott adja fel. Ha továbbmész, a kulcsot később nem találod meg.",
+      "title": "Az első üres rekesz átlépése",
+      "explain": "A beszúrás az első üres rekesznél véget ér ({line, hu:art} {line}. sor), és a keresés is ott áll meg. Egy későbbi rekeszben a kulcsot már nem találná meg.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.QUADRATIC_LINEAR",
-      "title": "Négyzetes helyett lineárisan lép",
-      "explain": "A kipróbálás képletében ({line, hu:art} {line}. sor) i négyzete is szerepel, ezért a távolság egyre gyorsabban nő. Egyesével lépve visszatérne a csomósodás.",
+      "title": "Lineáris lépések négyzetes helyett",
+      "explain": "A kipróbálás képletében ({line, hu:art} {line}. sor) i négyzete is szerepel, ezért a kezdőrekesztől mért távolság egyre gyorsabban nő. Egyesével haladva elsődleges csomósodás alakulna ki.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.DOUBLE_LINEAR_STEP",
-      "title": "Egyesével lépked",
-      "explain": "A kipróbálás ({line, hu:art} {line}. sor) h₂(k) nagyságú lépésekkel halad. Ha mindig egyet lépsz, minden ütköző kulcs ugyanazt az utat járja be, és csomók nőnek.",
+      "title": "Egységnyi lépésköz dupla hasítás helyett",
+      "explain": "A kipróbálás ({line, hu:art} {line}. sor) h₂(k) lépésközzel halad. Egyesével lépve minden ütköző kulcs ugyanazt a sorozatot járná be, és csomósodás alakulna ki.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.DOUBLE_DOUBLE_STEP",
-      "title": "Kétszeres lépésközzel halad",
-      "explain": "A kipróbálás lépésköze ({line, hu:art} {line}. sor) pontosan h₂(k). Kétszer akkora lépéssel más rekeszeket próbálsz ki, mint a keresés, így a kulcs elveszne.",
+      "title": "Kétszeres lépésköz",
+      "explain": "A kipróbálás lépésköze ({line, hu:art} {line}. sor) pontosan h₂(k). Kétszeres lépésközzel más rekeszekbe jutnál, mint a keresés, így a kulcs nem lenne megtalálható.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.DIVISION_QUOTIENT",
-      "title": "A hányadost veszi a maradék helyett",
-      "explain": "A mod a maradékot jelenti ({line, hu:art} {line}. sor). A hányados nagy kulcsnál kilógna a táblából, a maradék mindig kisebb a modulusnál.",
+      "title": "Hányados a maradék helyett",
+      "explain": "A mod művelet a maradékot adja ({line, hu:art} {line}. sor). A hányados nagy kulcsnál a táblázaton kívülre mutatna, a maradék viszont mindig kisebb a modulusnál.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.DIVISION_FROM_ONE",
-      "title": "Egytől számozza a rekeszeket",
-      "explain": "A maradék ({line, hu:art} {line}. sor) már maga a rekesz sorszáma: a számozás nullától indul. Ha egyet hozzáadsz, a legnagyobb maradék kilóg a táblából.",
+      "title": "Számozás egytől",
+      "explain": "A maradék ({line, hu:art} {line}. sor) maga a rekesz sorszáma, mert a számozás nullától indul. Ha egyet hozzáadnál, a legnagyobb maradék a táblázaton kívülre mutatna.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.MULTIPLICATION_LOWER_BITS",
-      "title": "Az alsó biteket veszi a felsők helyett",
-      "explain": "Az r₀ felső bitjei kellenek ({line, hu:art} {line}. sor), mert azokra a kulcs minden bitje hat. Az alsó bitek csak a kulcs alsó bitjeitől függnek.",
+      "title": "Alsó bitek a felsők helyett",
+      "explain": "Az r₀ felső bitjei kellenek ({line, hu:art} {line}. sor), mert ezeket a kulcs minden bitje befolyásolja. Az alsó bitek csak a kulcs alsó bitjeitől függnek.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BST_MIRRORED",
       "title": "Tükrözött fa",
-      "explain": "Bejáráskor a(z) {line}. sor a bal részfával kezdi: ott a kisebbek laknak. Ha a két mutatót felcseréled, a fa tükörképe épül fel, és a bejárás fordított sorrendet ad.",
+      "explain": "Bejáráskor {line, hu:art} {line}. sor a bal részfával kezd, mert ott állnak a kisebb kulcsok. Ha felcseréled a két mutatót, a fa tükörképe épül fel, és a bejárás fordított sorrendet ad.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BST_FLAT",
       "title": "Lapos fa",
-      "explain": "Minden csúcs a saját szülője alá láncolódik (a(z) {line}. sor): csak a gyökér gyerekei közvetlenek. Ha minden szülőt a gyökérre mutatsz, a fa egyetlen szintre lapul.",
+      "explain": "Minden csúcs a saját szülője alá kerül ({line, hu:art} {line}. sor), a gyökérnek csak a közvetlen gyerekei. Ha minden szülőmutató a gyökérre mutat, a fa egyetlen szintre lapul.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BST_SEARCH_MIRROR",
-      "title": "Tükörbe keres",
-      "explain": "Kereséskor a(z) {line}. sor a kisebb kulccsal balra lép: ott laknak a kisebbek. Tükrözött mutatókkal a keresés rossz oldalra fordul.",
+      "title": "Keresés tükrözött irányban",
+      "explain": "Kereséskor {line, hu:art} {line}. sor kisebb kulcsnál balra lép, mert ott állnak a kisebbek. Felcserélt irányokkal a keresés a rossz részfában folytatódik.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BST_SEARCH_FLAT",
-      "title": "Csak a gyökérből keres",
-      "explain": "Ha minden szülőt a gyökérre mutatsz, a keresés egy szint után megáll: a mélyebb kulcsokat sosem éri el.",
+      "title": "Keresés csak a gyökér alatt",
+      "explain": "Ha minden szülőmutató a gyökérre mutat, a keresés egy szint után véget ér, és a mélyebben álló kulcsokat nem éri el.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BST_SUCCESSOR_MIRROR",
-      "title": "Tükörben mászik fel",
-      "explain": "Jobb részfa nélkül a(z) {line}. sor az első olyan őshöz mászik, amelynek bal részfájában állsz. Tükrözött mutatókkal rossz irányba indulsz el.",
+      "title": "Felfelé lépés tükrözött irányban",
+      "explain": "Ha nincs jobb részfa, {line, hu:art} {line}. sor addig lép felfelé, amíg egy ős bal részfájából érkezik. Felcserélt irányokkal rossz őst talál.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BST_SUCCESSOR_FLAT",
-      "title": "A gyökérnél megáll",
-      "explain": "Ha minden szülő a gyökér, a felfelé mászás egy lépésben megáll: a(z) {line}. sor a gyökért adja vissza, pedig a válasz mélyebben lenne.",
+      "title": "Megállás a gyökérnél",
+      "explain": "Ha minden szülő a gyökér, a felfelé lépés egy lépés után véget ér: {line, hu:art} {line}. sor a gyökeret adja vissza, pedig a válasz mélyebben van.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BST_EDIT_MIRRORED",
-      "title": "Tükörbe fűzi be",
-      "explain": "Beszúráskor a(z) {line}. sor a kulcs-összehasonlítás szerint köt be: kisebb balra, nagyobb jobbra. Tükrözve a fa rendezése borul fel.",
+      "title": "Beszúrás tükrözött irányban",
+      "explain": "Beszúráskor {line, hu:art} {line}. sor az összehasonlítás alapján dönt: a kisebb kulcs balra, a nagyobb jobbra kerül. Felcserélt irányokkal sérül a keresőfa-tulajdonság.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.BST_EDIT_FLAT",
-      "title": "Mindent a gyökér alá",
-      "explain": "Törléskor és beszúráskor is a(z) {line}. sor őrzi a szülőkapcsolatot. Ha minden szülő a gyökér, a részfák szerkezete vész el.",
+      "title": "Minden csúcs a gyökér alatt",
+      "explain": "Beszúráskor és törléskor {line, hu:art} {line}. sor állítja be a szülőmutatót. Ha minden szülő a gyökér, a részfák szerkezete elveszik.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.ROTATE_MIRRORED",
-      "title": "Tükrözve forgat",
-      "explain": "Forgatáskor a(z) {line}. sor a belső részfát tartja a helyén: az inorder-sorrend nem változik. Tükrözött átkötéssel a sorrend borul.",
+      "title": "Forgatás tükrözött irányban",
+      "explain": "Forgatáskor {line, hu:art} {line}. sor a középső részfát áthelyezi, így az inorder sorrend nem változik. Tükrözött átkötéssel ez a sorrend felborul.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.ROTATE_FLAT",
-      "title": "Lapos fát forgat",
-      "explain": "A forgatás a(z) {line}. sor szerint csak a forgatott csúcs környezetét köti át. Lapos szülőkkel a forgatás értelmét veszti: nincs mély részfa.",
+      "title": "Forgatás lapos fában",
+      "explain": "A forgatás {line, hu:art} {line}. sor szerint csak a forgatott csúcs közvetlen környezetét köti át. Ha minden szülő a gyökér, nincs mit forgatni.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.RB_INSERT_MIRRORED",
-      "title": "Tükrözött javítás",
-      "explain": "A javító ciklus a(z) {line}. sor szerint a nagybácsi színe alapján választ esetet. Tükrözött mutatókkal rossz oldalra forgat.",
+      "title": "Javítás tükrözött irányban",
+      "explain": "A javító ciklus {line, hu:art} {line}. sor szerint a nagybácsi színe alapján választ esetet. Felcserélt irányokkal a forgatás a rossz oldalon történik.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.RB_INSERT_FLAT",
-      "title": "Lapos fát javít",
-      "explain": "A javítás a szülő- és nagybácsi-mutatókon mászik fel (a(z) {line}. sor). Ha minden szülő a gyökér, a ciklus sosem a valódi sérüléshez lép.",
+      "title": "Javítás lapos fában",
+      "explain": "A javítás a szülő- és nagybácsimutatók mentén halad felfelé ({line, hu:art} {line}. sor). Ha minden szülő a gyökér, a ciklus nem jut el a valódi hibához.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.OS_SELECT_MIRRORED",
-      "title": "Tükrözött sorszám",
-      "explain": "Az RM-kiválasztás a(z) {line}. sor szerint a bal méretből számolt ranggal dönt: kisebb balra, nagyobb jobbra. Tükrözve rossz részfába mész.",
+      "title": "Kiválasztás tükrözött irányban",
+      "explain": "Az RM-kiválasztás {line, hu:art} {line}. sor szerint a bal részfa méretéből számolt ranggal dönt: kisebb sorszámnál balra, nagyobbnál jobbra lép. Felcserélt irányokkal rossz részfában folytatódik.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.OS_SELECT_FLAT",
-      "title": "Lapos fában rangsorol",
-      "explain": "A rang a részfa-méretekből jön (a(z) {line}. sor): minden szinten szűkül a keresés. Lapos szülőkkel a méretek nem a valódi részfát mérik.",
+      "title": "Rang lapos fában",
+      "explain": "A rang a részfaméretekből adódik ({line, hu:art} {line}. sor), és a keresés szintről szintre szűkül. Ha minden szülő a gyökér, a méretek nem a valódi részfákat írják le.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.INTERVAL_MIRRORED",
-      "title": "Tükörben keres átfedést",
-      "explain": "Az intervallum-keresés a(z) {line}. sor szerint csak akkor megy balra, ha a bal maximum fedi a lekérdezés alját. Tükrözve rossz irányba indulsz.",
+      "title": "Intervallumkeresés tükrözött irányban",
+      "explain": "Az intervallumkeresés {line, hu:art} {line}. sor szerint csak akkor lép balra, ha a bal részfa maximuma eléri a lekérdezés alsó végpontját. Felcserélt irányokkal rossz részfában keres.",
       "author": "content-author",
       "reviewer": "függőben"
     },
     {
       "key": "buggy.INTERVAL_FLAT",
-      "title": "Lapos fában keres",
-      "explain": "A leereszkedés a szülőmutatók láncán halad (a(z) {line}. sor). Ha minden csúcs a gyökér gyereke, a keresés sosem ér a mélyebb intervallumokhoz.",
+      "title": "Intervallumkeresés lapos fában",
+      "explain": "A keresés a gyökértől lefelé halad a mutatók mentén ({line, hu:art} {line}. sor). Ha minden csúcs a gyökér gyereke, a mélyebben álló intervallumokat nem éri el.",
       "author": "content-author",
       "reviewer": "függőben"
     }

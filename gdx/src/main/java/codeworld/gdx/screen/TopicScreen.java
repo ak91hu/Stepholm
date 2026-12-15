@@ -70,9 +70,11 @@ public final class TopicScreen extends MenuScreen {
                 : msg().get("topic.yardLocked", "topics", String.join(", ", missing)), this::practise);
         item(() -> msg().get("today.quiz"), () -> msg().get("today.quizNew"),
                 () -> game.showQuiz(EnumSet.of(topic), () -> game.showTopic(id)));
+        lockedItem(() -> msg().get("topic.trial"));
         item(() -> msg().get("settings.back"), () -> null, this::back);
         panelW = 560;
-        panelY = 300;
+        panelY = 290;
+        rowH = 80;
     }
 
     private void practise() {

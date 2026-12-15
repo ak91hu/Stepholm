@@ -46,7 +46,8 @@ class SceneSoundsTest {
             }
         }
         assertThat(SceneSounds.bed("sector:4", 3)).isEqualTo("mus_post_state3");
-        assertThat(SceneSounds.stem("sector:5", 1)).isNull();
+        assertThat(SceneSounds.stem("sector:9", 4)).isEqualTo("mus_vault_L4");
+        assertThat(SceneSounds.stem(SceneSounds.MENU, 1)).isNull();
     }
 
     @Test

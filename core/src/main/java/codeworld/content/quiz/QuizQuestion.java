@@ -7,11 +7,10 @@ import java.util.Objects;
 /**
  * One theory-quiz question (spec 3.11, 9.6 S12): a stem, exactly one correct option,
  * a misconception explanation behind every wrong option (spec 3.2: no hand-written
- * distractors without a false model), a hint and a 1–2 sentence explanation with a
- * textbook chapter reference. Numbers in the texts are validated by tests that
+ * distractors without a false model), a hint and a 1–2 sentence explanation. Numbers in the texts are validated by tests that
  * recompute them with the core functions; they are never trusted blindly.
  */
-public record QuizQuestion(String id, Topic topic, String chapter, String stem, List<Option> options,
+public record QuizQuestion(String id, Topic topic, String stem, List<Option> options,
         int correct, String explanation, String hint, String author, String reviewer) {
 
     /** One answer option; {@code misconception} is blank for the correct option. */
@@ -28,7 +27,6 @@ public record QuizQuestion(String id, Topic topic, String chapter, String stem, 
     public QuizQuestion {
         Objects.requireNonNull(id, "id");
         Objects.requireNonNull(topic, "topic");
-        Objects.requireNonNull(chapter, "chapter");
         Objects.requireNonNull(stem, "stem");
         Objects.requireNonNull(options, "options");
         Objects.requireNonNull(explanation, "explanation");
@@ -36,7 +34,7 @@ public record QuizQuestion(String id, Topic topic, String chapter, String stem, 
         Objects.requireNonNull(author, "author");
         Objects.requireNonNull(reviewer, "reviewer");
         options = List.copyOf(options);
-        if (id.isBlank() || chapter.isBlank() || stem.isBlank() || explanation.isBlank() || hint.isBlank()
+        if (id.isBlank() || stem.isBlank() || explanation.isBlank() || hint.isBlank()
                 || author.isBlank() || reviewer.isBlank()) {
             throw new IllegalArgumentException("quiz question has a blank field: " + id);
         }

@@ -4,7 +4,6 @@
     {
       "id": "T01-Q1",
       "topic": "T01",
-      "chapter": "Chapter 2",
       "stem": "Insertion sort runs on 32 reversed containers. How many comparisons does it make?",
       "options": [
         {"text": "160 comparisons", "why": "160 is the merge-sort bound for 32 elements, not the insertion-sort worst case."},
@@ -21,7 +20,6 @@
     {
       "id": "T01-Q2",
       "topic": "T01",
-      "chapter": "Chapter 2",
       "stem": "Merge sort runs on 32 reversed containers. What is the upper bound on its comparisons?",
       "options": [
         {"text": "496 comparisons", "why": "496 is the insertion-sort worst case; merge sort measures far fewer."},
@@ -38,7 +36,6 @@
     {
       "id": "T01-Q3",
       "topic": "T01",
-      "chapter": "Chapter 2",
       "stem": "Insertion sort runs on 8 sorted containers. How many comparisons does it make?",
       "options": [
         {"text": "7 comparisons", "why": ""},
@@ -55,7 +52,6 @@
     {
       "id": "T02-Q1",
       "topic": "T02",
-      "chapter": "Chapter 3",
       "stem": "Order these from slowest to fastest: lg n, n, n lg n, n². Which order is right?",
       "options": [
         {"text": "lg n, n, n lg n, n²", "why": ""},
@@ -72,7 +68,6 @@
     {
       "id": "T02-Q2",
       "topic": "T02",
-      "chapter": "Chapter 3",
       "stem": "Which statement is true?",
       "options": [
         {"text": "2n² + 5n = Θ(n³)", "why": "No cubic term dominates here: the highest degree is two."},
@@ -89,7 +84,6 @@
     {
       "id": "T02-Q3",
       "topic": "T02",
-      "chapter": "Chapter 3",
       "stem": "Which statement is true?",
       "options": [
         {"text": "n lg n = Ω(n²)", "why": "n lg n never catches up with n² from below: the lower bound fails."},
@@ -106,8 +100,7 @@
     {
       "id": "T03-Q1",
       "topic": "T03",
-      "chapter": "Chapter 2",
-      "stem": "Insertion sort runs on the textbook array ⟨5, 2, 4, 6, 1, 3⟩. How many comparisons does it make?",
+      "stem": "Insertion sort runs on the array ⟨5, 2, 4, 6, 1, 3⟩. How many comparisons does it make?",
       "options": [
         {"text": "12 comparisons", "why": ""},
         {"text": "9 comparisons", "why": "9 is the inversion count: three rounds also stop with a comparison."},
@@ -123,7 +116,6 @@
     {
       "id": "T03-Q2",
       "topic": "T03",
-      "chapter": "Chapter 2",
       "stem": "The same run: how many shifts does it make?",
       "options": [
         {"text": "12 shifts", "why": "12 is the comparison count: setting a key down is no shift."},
@@ -140,7 +132,6 @@
     {
       "id": "T03-Q3",
       "topic": "T03",
-      "chapter": "Chapter 2",
       "stem": "Two equal keys meet. What does insertion sort do?",
       "options": [
         {"text": "it carries on, treating equal as larger", "why": "Equal is not larger: A[i] > key is false, so nothing moves."},
@@ -157,7 +148,6 @@
     {
       "id": "T04-Q1",
       "topic": "T04",
-      "chapter": "Chapter 2",
       "stem": "Merge sort runs on 8 reversed containers. How many comparisons does the run measure?",
       "options": [
         {"text": "28 comparisons", "why": "28 is the insertion-sort worst case for 8 elements."},
@@ -174,7 +164,6 @@
     {
       "id": "T04-Q2",
       "topic": "T04",
-      "chapter": "Chapter 2",
       "stem": "Which equation describes the running time of merge sort?",
       "options": [
         {"text": "T(n) = 2T(n/2) + Θ(n)", "why": ""},
@@ -191,7 +180,6 @@
     {
       "id": "T04-Q3",
       "topic": "T04",
-      "chapter": "Chapter 2",
       "stem": "What closes the L and R helper arrays in the merge step?",
       "options": [
         {"text": "the value 0", "why": "0 is a valid key: the guard must beat every possible element."},
@@ -208,7 +196,6 @@
     {
       "id": "T05-Q1",
       "topic": "T05",
-      "chapter": "Chapter 6",
       "stem": "MAX-HEAPIFY stands at the root of ⟨1, 9, 5⟩. Which child does it swap with?",
       "options": [
         {"text": "the smaller one", "why": "The smaller child would break the heap: the root must hold the largest element."},
@@ -225,7 +212,6 @@
     {
       "id": "T05-Q2",
       "topic": "T05",
-      "chapter": "Chapter 6",
       "stem": "Where does the BUILD-MAX-HEAP loop start?",
       "options": [
         {"text": "at the root", "why": "The root comes last: the loop walks backwards to it."},
@@ -242,8 +228,7 @@
     {
       "id": "T05-Q3",
       "topic": "T05",
-      "chapter": "Chapter 6",
-      "stem": "What does HEAPSORT take out of the heap first?",
+      "stem": "Which element reaches its final place first in HEAPSORT?",
       "options": [
         {"text": "the maximum", "why": ""},
         {"text": "the minimum", "why": "The minimum hides at the bottom: the root holds the maximum."},
@@ -259,7 +244,6 @@
     {
       "id": "T06-Q1",
       "topic": "T06",
-      "chapter": "Chapter 7",
       "stem": "PARTITION runs on ⟨2, 8, 7, 1, 3, 5, 6, 4⟩. What is the result?",
       "options": [
         {"text": "⟨1, 2, 3, 4, 5, 6, 7, 8⟩", "why": "PARTITION never sorts through: only the last element lands in place, both sides stay unsorted."},
@@ -276,7 +260,6 @@
     {
       "id": "T06-Q2",
       "topic": "T06",
-      "chapter": "Chapter 7",
       "stem": "Quicksort runs on 8 sorted containers. How many comparisons does it make?",
       "options": [
         {"text": "28 comparisons", "why": ""},
@@ -293,7 +276,6 @@
     {
       "id": "T06-Q3",
       "topic": "T06",
-      "chapter": "Chapter 7",
       "stem": "Where do equal elements end up in PARTITION?",
       "options": [
         {"text": "right of the closing element", "why": "The test is A[j] ≤ x, not the other way: on equality i grows, so the element goes left."},
@@ -310,7 +292,6 @@
     {
       "id": "T07-Q1",
       "topic": "T07",
-      "chapter": "Chapter 8",
       "stem": "COUNTING-SORT works on ⟨2, 5, 3, 0, 2, 3, 0, 3⟩ (k = 5). What is C[3] after accumulation?",
       "options": [
         {"text": "C[3] = 3", "why": "Three threes sit in the input, but C[3] counts everything not larger: smaller values count too."},
@@ -327,7 +308,6 @@
     {
       "id": "T07-Q2",
       "topic": "T07",
-      "chapter": "Chapter 8",
       "stem": "How many threes does the same input hold?",
       "options": [
         {"text": "2 items", "why": "More than two: check the second half of the array too."},
@@ -344,7 +324,6 @@
     {
       "id": "T07-Q3",
       "topic": "T07",
-      "chapter": "Chapter 8",
       "stem": "How large is the C array in the same run?",
       "options": [
         {"text": "6 slots", "why": ""},
@@ -361,7 +340,6 @@
     {
       "id": "T08-Q1",
       "topic": "T08",
-      "chapter": "Chapter 8",
       "stem": "RADIX-SORT runs on ⟨329, 457, 657, 839, 436, 720, 355⟩. How many passes does it need?",
       "options": [
         {"text": "7 passes", "why": "7 is the element count: passes follow the digit count, not the elements."},
@@ -378,7 +356,6 @@
     {
       "id": "T08-Q2",
       "topic": "T08",
-      "chapter": "Chapter 8",
       "stem": "What does the array look like after the first pass?",
       "options": [
         {"text": "⟨720, 355, 436, 457, 657, 329, 839⟩", "why": ""},
@@ -395,7 +372,6 @@
     {
       "id": "T08-Q3",
       "topic": "T08",
-      "chapter": "Chapter 8",
       "stem": "Why must every pass sort stably?",
       "options": [
         {"text": "else the run gets slower", "why": "Stability never slows a pass: counting sort stays linear either way."},
@@ -412,7 +388,6 @@
     {
       "id": "T09-Q1",
       "topic": "T09",
-      "chapter": "Chapter 8",
       "stem": "BUCKET-SORT runs on 10 elements. Which bucket takes the value 0.78?",
       "options": [
         {"text": "B[7]", "why": ""},
@@ -429,8 +404,7 @@
     {
       "id": "T09-Q2",
       "topic": "T09",
-      "chapter": "Chapter 8",
-      "stem": "BUCKET-SORT runs on ⟨78, 17, 39, 26, 72, 94, 21, 12, 23, 68⟩ (10 elements). Which bucket stays empty?",
+      "stem": "BUCKET-SORT runs on these values, given in hundredths: ⟨78, 17, 39, 26, 72, 94, 21, 12, 23, 68⟩ (10 elements). Which bucket stays empty?",
       "options": [
         {"text": "B[1]", "why": "Two smaller values land in this bucket: it never stays empty."},
         {"text": "B[2]", "why": "Three values land in this bucket: it is one of the fullest."},
@@ -446,7 +420,6 @@
     {
       "id": "T09-Q3",
       "topic": "T09",
-      "chapter": "Chapter 8",
       "stem": "When does BUCKET-SORT run in expected linear time?",
       "options": [
         {"text": "on reversed input", "why": "Reversed order alone decides nothing about buckets: the spread counts."},
@@ -463,7 +436,6 @@
     {
       "id": "T10-Q1",
       "topic": "T10",
-      "chapter": "Chapter 6",
       "stem": "The priority queue works on the heap ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩. What does HEAP-MAXIMUM return?",
       "options": [
         {"text": "16", "why": ""},
@@ -480,7 +452,6 @@
     {
       "id": "T10-Q2",
       "topic": "T10",
-      "chapter": "Chapter 6",
       "stem": "You extract the maximum from the same heap. Which element ends up at the root once the sinking finishes?",
       "options": [
         {"text": "16", "why": "16 already left the heap: the extraction removes exactly that."},
@@ -497,24 +468,22 @@
     {
       "id": "T10-Q3",
       "topic": "T10",
-      "chapter": "Chapter 6",
-      "stem": "In the heap ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩ you raise the last element until it beats every parent. Where does it float?",
+      "stem": "In the heap ⟨16, 14, 10, 8, 7, 9, 3, 2, 4, 1⟩ you raise the last key above all of its ancestors. Where does it end up?",
       "options": [
         {"text": "to the first position, the root", "why": ""},
-        {"text": "to the second position", "why": "It would stop there if one parent beat it: here none does."},
-        {"text": "to the third position", "why": "It would swap only once if the grandparent beat it: here all are smaller."},
+        {"text": "to the second position", "why": "It would stop there only if the key at the root were larger."},
+        {"text": "to the fifth position", "why": "It would stop there only if the parent of that node were larger."},
         {"text": "nowhere: it stays in place", "why": "It would stay put only if its parent matched it: here the parent is smaller."}
       ],
       "correct": 0,
-      "explanation": "The raised key beats every parent on its way up: it floats all the way to the root, the first position.",
-      "hint": "Compare the raised key with its parents going upwards.",
+      "explanation": "The raised key is larger than every ancestor, so it rises all the way to the root, the first position.",
+      "hint": "Compare the raised key with its ancestors, moving upwards.",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "id": "T11-Q1",
       "topic": "T11",
-      "chapter": "Chapter 9",
       "stem": "MINIMUM-AND-MAXIMUM runs on ⟨7, 2, 9, 4, 1, 8, 5, 3, 6, 10⟩. How many comparisons does it make?",
       "options": [
         {"text": "13 comparisons", "why": ""},
@@ -531,7 +500,6 @@
     {
       "id": "T11-Q2",
       "topic": "T11",
-      "chapter": "Chapter 9",
       "stem": "The same procedure runs on 9 elements. How many comparisons does it make?",
       "options": [
         {"text": "12 comparisons", "why": ""},
@@ -548,7 +516,6 @@
     {
       "id": "T11-Q3",
       "topic": "T11",
-      "chapter": "Chapter 9",
       "stem": "In one pair (a, b) you hold the larger one. Which candidate do you compare it against?",
       "options": [
         {"text": "the maximum", "why": ""},
@@ -565,7 +532,6 @@
     {
       "id": "T12-Q1",
       "topic": "T12",
-      "chapter": "Chapter 9",
       "stem": "RANDOMIZED-SELECT looks for the 7th smallest in ⟨3, 8, 2, 9, 1, 7, 5, 10, 4, 6⟩. What does it return?",
       "options": [
         {"text": "7", "why": ""},
@@ -582,7 +548,6 @@
     {
       "id": "T12-Q2",
       "topic": "T12",
-      "chapter": "Chapter 9",
       "stem": "The partition puts the pivot at q in a segment between p and r. How many elements stand on the left side with the pivot?",
       "options": [
         {"text": "q − p + 1", "why": ""},
@@ -599,7 +564,6 @@
     {
       "id": "T12-Q3",
       "topic": "T12",
-      "chapter": "Chapter 9",
       "stem": "You step right, and you need the new rank for the new segment. How do you get it?",
       "options": [
         {"text": "you subtract the value of k from the old rank", "why": ""},
@@ -616,7 +580,6 @@
     {
       "id": "T13-Q1",
       "topic": "T13",
-      "chapter": "Chapter 10",
       "stem": "The sorted set holds ⟨3, 7, 12, 18, 21, 26, 33, 41⟩. You insert ⟨13⟩. How many comparisons does it take to find the place?",
       "options": [
         {"text": "3 comparisons", "why": "The third comparison against 12 does not stop you yet: 13 is larger."},
@@ -633,7 +596,6 @@
     {
       "id": "T13-Q2",
       "topic": "T13",
-      "chapter": "Chapter 10",
       "stem": "The sorted set holds ⟨3, 7, 12, 18, 21, 26, 33, 41⟩. Which key comes right before ⟨20⟩?",
       "options": [
         {"text": "21", "why": "21 is already larger than the key you ask about: that is the successor, not the predecessor."},
@@ -650,7 +612,6 @@
     {
       "id": "T13-Q3",
       "topic": "T13",
-      "chapter": "Chapter 10",
       "stem": "The sorted set holds ⟨3, 7, 12, 18, 21, 26, 33, 41⟩. You insert ⟨13⟩. How many elements shift right?",
       "options": [
         {"text": "4 elements", "why": "Shifting four is one short: the last larger key moves too."},
@@ -667,7 +628,6 @@
     {
       "id": "T14-Q1",
       "topic": "T14",
-      "chapter": "Chapter 10",
       "stem": "You push ⟨4⟩, ⟨1⟩ and ⟨7⟩ onto a stack of capacity six, then you pop one. What do you get back?",
       "options": [
         {"text": "4", "why": "4 went in first: the stack hands back the last arrival."},
@@ -684,7 +644,6 @@
     {
       "id": "T14-Q2",
       "topic": "T14",
-      "chapter": "Chapter 10",
       "stem": "You enqueue ⟨4⟩ and ⟨1⟩ into a queue of six, dequeue one, enqueue ⟨7⟩ and ⟨2⟩, then dequeue again. What is the second value out?",
       "options": [
         {"text": "4", "why": "4 was the first value out: another value is waiting at the head."},
@@ -701,7 +660,6 @@
     {
       "id": "T14-Q3",
       "topic": "T14",
-      "chapter": "Chapter 10",
       "stem": "You enqueue five values into a queue of capacity five. You number the places from one. Where does the tail point?",
       "options": [
         {"text": "6", "why": "There is no sixth place: with capacity five the fifth one is the last."},
@@ -718,7 +676,6 @@
     {
       "id": "T15-Q1",
       "topic": "T15",
-      "chapter": "Chapter 10",
       "stem": "You delete ⟨2⟩ from the chain starting at the head of ⟨5, 2, 8, 1, 7⟩. How many pointer writes does the delete perform?",
       "options": [
         {"text": "1", "why": "One changed pointer is not enough: both the predecessor and the successor change."},
@@ -735,7 +692,6 @@
     {
       "id": "T15-Q2",
       "topic": "T15",
-      "chapter": "Chapter 10",
       "stem": "You insert ⟨9⟩ into ⟨5, 2, 8, 1, 7⟩. Which key becomes the head?",
       "options": [
         {"text": "5", "why": "5 used to be the head: the insert puts the newcomer in front of it."},
@@ -752,7 +708,6 @@
     {
       "id": "T15-Q3",
       "topic": "T15",
-      "chapter": "Chapter 10",
       "stem": "You search ⟨5, 2, 8, 1, 7⟩ for ⟨100⟩. What does the search return?",
       "options": [
         {"text": "100", "why": "The search can only return a stored key: 100 is not in the list."},
@@ -769,7 +724,6 @@
     {
       "id": "T16-Q1",
       "topic": "T16",
-      "chapter": "Chapter 10",
       "stem": "Eight cells hold ⟨5, 2, 8⟩ on list 1 and ⟨1, 7⟩ on the second list. You free ⟨2⟩, then you insert ⟨4⟩ on the first list. Which cell takes it?",
       "options": [
         {"text": "6", "why": "Cell 6 used to head the free list before the free: the freed cell jumps to the head."},
@@ -786,7 +740,6 @@
     {
       "id": "T16-Q2",
       "topic": "T16",
-      "chapter": "Chapter 10",
       "stem": "The same eight cells run: search, free, allocate, search, free, allocate. Which cell heads the free list at the end?",
       "options": [
         {"text": "2", "why": "Cell 2 found an owner again: it no longer heads the free list."},
@@ -803,8 +756,7 @@
     {
       "id": "T16-Q3",
       "topic": "T16",
-      "chapter": "Chapter 10",
-      "stem": "In the single-array layout, list 1 holds ⟨1, 2, 3⟩ and list 2 holds ⟨4, 5⟩. Where does ⟨3⟩ sit in the main array?",
+      "stem": "In the single-array layout, two lists with the keys ⟨1, 2, 3⟩ and ⟨4, 5⟩ take the cells in this order. The key of cell c sits at index 3 · c. At which index is key ⟨3⟩?",
       "options": [
         {"text": "3", "why": "Array cell 3 is the key of the first cell: every cell takes three array cells."},
         {"text": "6", "why": "Array cell 6 belongs to the second cell: 3 sits in the third cell."},
@@ -820,24 +772,22 @@
     {
       "id": "T17-Q1",
       "topic": "T17",
-      "chapter": "Chapter 10",
-      "stem": "In the encoding of the textbook tree, which node becomes the left child of the node with key 2?",
+      "stem": "The root has the second and the third node as children. The only child of the second node is the fourth; the children of the third are the fifth and the sixth. Which node is the left child of the second node in the left-child, right-sibling form?",
       "options": [
         {"text": "the fourth node", "why": ""},
-        {"text": "the fifth node", "why": "The fifth node is a child of the sibling with key 3, not of the node you ask about."},
-        {"text": "the sixth node", "why": "The sixth node is the other child of the sibling, not the first one."},
-        {"text": "none (NIL)", "why": "The node with key 2 has a child: its pointer does not stay empty."}
+        {"text": "the fifth node", "why": "The parent of the fifth node is the third node."},
+        {"text": "the sixth node", "why": "The parent of the sixth node is the third node."},
+        {"text": "none (NIL)", "why": "The second node has a child, so the pointer is not empty."}
       ],
       "correct": 0,
-      "explanation": "The only child of the node with key 2 is the fourth: it becomes the left child.",
-      "hint": "Which nodes are children of the node with key 2?",
+      "explanation": "The left-child pointer leads to the first child of a node. The only child of the second node is the fourth.",
+      "hint": "Which node has the second node as its parent?",
       "author": "content-author",
       "reviewer": "pending"
     },
     {
       "id": "T17-Q2",
       "topic": "T17",
-      "chapter": "Chapter 10",
       "stem": "In the same encoding, which node is the right sibling of the root?",
       "options": [
         {"text": "the second node", "why": "The second node is a child of the root, not its sibling."},
@@ -854,12 +804,11 @@
     {
       "id": "T17-Q3",
       "topic": "T17",
-      "chapter": "Chapter 10",
-      "stem": "What value does the left child of the leaf with key 1 hold in the table?",
+      "stem": "What is the value of the left-child pointer of a leaf?",
       "options": [
-        {"text": "5", "why": "5 is the key of the root: the pointer of a leaf does not point at the root."},
-        {"text": "2", "why": "2 is the key of the parent of the leaf: a child pointer would point downwards."},
-        {"text": "8", "why": "8 is the key of the neighbouring branch: the leaf has nothing to do with it."},
+        {"text": "the index of the root", "why": "The left-child pointer leads to the first child of a node, not to the root."},
+        {"text": "the index of its parent", "why": "The parent has a pointer of its own; the left-child pointer leads downwards."},
+        {"text": "the index of its right sibling", "why": "The right-sibling pointer leads to the sibling."},
         {"text": "none (NIL)", "why": ""}
       ],
       "correct": 3,
@@ -871,7 +820,6 @@
     {
       "id": "T18-Q1",
       "topic": "T18",
-      "chapter": "Chapter 11",
       "stem": "Three keys sit in sixty-four slots. Is the direct table wasteful?",
       "options": [
         {"text": "yes, few keys over many slots", "why": ""},
@@ -888,7 +836,6 @@
     {
       "id": "T18-Q2",
       "topic": "T18",
-      "chapter": "Chapter 11",
       "stem": "The eight-slot table holds ⟨0, 1, 2, 3, 4, 5, 6⟩. You search for ⟨7⟩. What do you get?",
       "options": [
         {"text": "7", "why": "7 is not in the table: the search can only return a stored key."},
@@ -905,7 +852,6 @@
     {
       "id": "T18-Q3",
       "topic": "T18",
-      "chapter": "Chapter 11",
       "stem": "You insert ⟨7⟩ into the same table. Which slot takes it?",
       "options": [
         {"text": "0", "why": "Slot 0 is busy: the insert parks the key in its own slot."},
@@ -922,7 +868,6 @@
     {
       "id": "T19-Q1",
       "topic": "T19",
-      "chapter": "Chapter 11",
       "stem": "On the seven-slot table the keys ⟨1, 8, 15, 22⟩ land in one chain. Which slot owns that chain?",
       "options": [
         {"text": "0", "why": "Keys of remainder 0 form a different chain: these all share the same other remainder."},
@@ -939,7 +884,6 @@
     {
       "id": "T19-Q2",
       "topic": "T19",
-      "chapter": "Chapter 11",
       "stem": "The seven-slot table holds ⟨0, 1, 2⟩. You insert ⟨7⟩. Which chain takes it?",
       "options": [
         {"text": "1", "why": "Chain 1 holds key 1: the remainder of 7 is zero."},
@@ -956,7 +900,6 @@
     {
       "id": "T19-Q3",
       "topic": "T19",
-      "chapter": "Chapter 11",
       "stem": "You delete ⟨8⟩ from the seven-slot table, then you search for it. What does the search return?",
       "options": [
         {"text": "8", "why": "The deleted key is off the chain: the search cannot find it."},
@@ -973,7 +916,6 @@
     {
       "id": "T20-Q1",
       "topic": "T20",
-      "chapter": "Chapter 11",
       "stem": "The division method works on key ⟨10⟩ with modulus ⟨8⟩. What is the remainder?",
       "options": [
         {"text": "1", "why": "Remainder 1 would belong to key 9: 10 runs one higher."},
@@ -990,7 +932,6 @@
     {
       "id": "T20-Q2",
       "topic": "T20",
-      "chapter": "Chapter 11",
       "stem": "The modulus ⟨8⟩ is a power of two. What does that mean for the division method?",
       "options": [
         {"text": "a good choice", "why": "Powers of two spell trouble: only the low bits count."},
@@ -1007,7 +948,6 @@
     {
       "id": "T20-Q3",
       "topic": "T20",
-      "chapter": "Chapter 11",
       "stem": "The multiplication method works on key ⟨123⟩ (s = 159, w = 8, p = 3). Which slot takes the key?",
       "options": [
         {"text": "6", "why": "6 would be the first three bits if you dropped the leading zero: the topmost of the eight bits is zero."},
@@ -1024,16 +964,15 @@
     {
       "id": "T21-Q1",
       "topic": "T21",
-      "chapter": "Chapter 11",
-      "stem": "You insert key ⟨32⟩ into the eleven-slot table. Which slot takes it?",
+      "stem": "In an eleven-slot table with linear probing, slots 10 and 0 are busy and slot 1 is empty. Which slot takes key ⟨32⟩?",
       "options": [
-        {"text": "0", "why": "Slot 0 belongs to an earlier key: 32 walks one further."},
+        {"text": "0", "why": "Slot 0 is busy, so the probe moves on."},
         {"text": "1", "why": ""},
-        {"text": "2", "why": "Slot 2 would only come up after this: 32 stops earlier."},
-        {"text": "5", "why": "Slot 5 holds key 5: the probe never reaches that far."}
+        {"text": "2", "why": "The probe stops earlier, at the first empty slot."},
+        {"text": "5", "why": "The probe stops at the first empty slot, so slot 5 is never reached."}
       ],
       "correct": 1,
-      "explanation": "The home of 32 is 10, and that is busy, as is 0: 1 is the first empty slot.",
+      "explanation": "The probe starts at slot 10, the remainder of 32 modulo eleven. That slot and slot 0 are busy, so slot 1 is the first empty one.",
       "hint": "Where does the probe start, and which slots are busy?",
       "author": "content-author",
       "reviewer": "pending"
@@ -1041,7 +980,6 @@
     {
       "id": "T21-Q2",
       "topic": "T21",
-      "chapter": "Chapter 11",
       "stem": "In the same table you search for ⟨4⟩. How many slots do you look at?",
       "options": [
         {"text": "2", "why": "You would look at two only on a collision: here the first slot is empty."},
@@ -1058,7 +996,6 @@
     {
       "id": "T21-Q3",
       "topic": "T21",
-      "chapter": "Chapter 11",
       "stem": "The probes of key ⟨21⟩ cross the end of the table. Which slot is probed first?",
       "options": [
         {"text": "0", "why": "0 is the second probe: the first one still sits before the end of the table."},
@@ -1075,11 +1012,10 @@
     {
       "id": "T22-Q1",
       "topic": "T22",
-      "chapter": "Chapter 11",
-      "stem": "You insert key ⟨20⟩ into the seven-slot table. Which slot takes it?",
+      "stem": "A seven-slot table uses double hashing: h₁(k) = k mod 7, h₂(k) = 1 + (k mod 6). Slots 6 and 2 are busy, slot 5 is empty. Which slot takes key ⟨20⟩?",
       "options": [
-        {"text": "6", "why": "6 is the home: key 6 sits in it, so you walk on."},
-        {"text": "1", "why": "Slot 1 holds 13, and the step of three does not even lead there."},
+        {"text": "6", "why": "Slot 6 is where the probe starts, but it is busy."},
+        {"text": "1", "why": "The step is three, so slot 1 is not among the first three probes."},
         {"text": "0", "why": "Slot 0 would come up with linear steps: here the step is three."},
         {"text": "5", "why": ""}
       ],
@@ -1092,8 +1028,7 @@
     {
       "id": "T22-Q2",
       "topic": "T22",
-      "chapter": "Chapter 11",
-      "stem": "What is the value of the second hash for key ⟨20⟩ on the seven-slot table?",
+      "stem": "What is the value of h₂(k) = 1 + (k mod 6) for key ⟨20⟩?",
       "options": [
         {"text": "2", "why": "2 would be the remainder: the second function adds one."},
         {"text": "6", "why": "6 is the value of the first function: the second one counts differently."},
@@ -1109,7 +1044,6 @@
     {
       "id": "T22-Q3",
       "topic": "T22",
-      "chapter": "Chapter 11",
       "stem": "The step of three and the modulus of seven are coprime. How many different slots does the probe run touch?",
       "options": [
         {"text": "3", "why": "There is no end after three probes: the run circles the table."},
@@ -1126,7 +1060,6 @@
     {
       "id": "T23-Q1",
       "topic": "T23",
-      "chapter": "Chapter 12",
       "stem": "In which order does the inorder walk list the tree built from ⟨8, 3, 10, 1, 6, 14, 4, 7, 13⟩?",
       "options": [
         {"text": "8, 3, 10, 1, 6, 14, 4, 7, 13", "why": "That is the insertion order: the inorder walk lists the keys sorted because of the search-tree property."},
@@ -1143,7 +1076,6 @@
     {
       "id": "T23-Q2",
       "topic": "T23",
-      "chapter": "Chapter 12",
       "stem": "Which key starts the preorder walk on the tree of ⟨8, 3, 10, 1, 6, 14, 4, 7, 13⟩?",
       "options": [
         {"text": "8", "why": ""},
@@ -1160,7 +1092,6 @@
     {
       "id": "T23-Q3",
       "topic": "T23",
-      "chapter": "Chapter 12",
       "stem": "Which key closes the postorder walk on the tree of ⟨8, 3, 10, 1, 6, 14, 4, 7, 13⟩?",
       "options": [
         {"text": "7", "why": "Seven ends the left subtree: the root comes after both subtrees."},
@@ -1177,7 +1108,6 @@
     {
       "id": "T24-Q1",
       "topic": "T24",
-      "chapter": "Chapter 12",
       "stem": "How many nodes does the search for ⟨5⟩ touch on the tree of ⟨4, 2, 6, 1, 3, 5, 7⟩?",
       "options": [
         {"text": "3", "why": ""},
@@ -1194,7 +1124,6 @@
     {
       "id": "T24-Q2",
       "topic": "T24",
-      "chapter": "Chapter 12",
       "stem": "What does the search for ⟨100⟩ return on the tree of ⟨4, 2, 6, 1, 3, 5, 7⟩?",
       "options": [
         {"text": "100", "why": "A search only returns a stored key: one hundred is not in the tree."},
@@ -1211,7 +1140,6 @@
     {
       "id": "T24-Q3",
       "topic": "T24",
-      "chapter": "Chapter 12",
       "stem": "Which key is the minimum of ⟨4, 2, 6, 1, 3, 5, 7⟩?",
       "options": [
         {"text": "2", "why": "Two is the left child of the root: the minimum sits at the end of the left spine."},
@@ -1228,7 +1156,6 @@
     {
       "id": "T25-Q1",
       "topic": "T25",
-      "chapter": "Chapter 12",
       "stem": "What does the successor of ⟨7⟩ return on the tree of ⟨4, 2, 6, 1, 3, 5, 7⟩?",
       "options": [
         {"text": "6", "why": "Six is the predecessor of seven: the question asks for the successor."},
@@ -1245,7 +1172,6 @@
     {
       "id": "T25-Q2",
       "topic": "T25",
-      "chapter": "Chapter 12",
       "stem": "Which key is the successor of ⟨1⟩ on the tree of ⟨4, 2, 6, 1, 3, 5, 7⟩?",
       "options": [
         {"text": "2", "why": ""},
@@ -1262,7 +1188,6 @@
     {
       "id": "T25-Q3",
       "topic": "T25",
-      "chapter": "Chapter 12",
       "stem": "How many levels does the successor of ⟨7⟩ climb on the tree of ⟨4, 2, 6, 1, 3, 5, 7⟩?",
       "options": [
         {"text": "1", "why": "One level is short: seven arrives from the right twice."},
@@ -1279,7 +1204,6 @@
     {
       "id": "T26-Q1",
       "topic": "T26",
-      "chapter": "Chapter 12",
       "stem": "Which delete case removes ⟨3⟩ from ⟨5, 3, 7, 2, 4, 6, 8⟩?",
       "options": [
         {"text": "leaf", "why": "⟨3⟩ has children on both sides: a leaf has none."},
@@ -1296,7 +1220,6 @@
     {
       "id": "T26-Q2",
       "topic": "T26",
-      "chapter": "Chapter 12",
       "stem": "Which key moves into the root when ⟨5⟩ is deleted from ⟨5, 3, 7, 2, 4, 6, 8⟩?",
       "options": [
         {"text": "6", "why": ""},
@@ -1313,7 +1236,6 @@
     {
       "id": "T26-Q3",
       "topic": "T26",
-      "chapter": "Chapter 12",
       "stem": "Where does ⟨10⟩ land when inserted into ⟨5, 3, 7, 2, 4, 6, 8⟩?",
       "options": [
         {"text": "right child of ⟨8⟩", "why": ""},
@@ -1330,7 +1252,6 @@
     {
       "id": "T27-Q1",
       "topic": "T27",
-      "chapter": "Chapter 13",
       "stem": "What does a rotation preserve on ⟨4, 2, 6, 1, 3, 5, 7⟩?",
       "options": [
         {"text": "the heights", "why": "Heights may change: a rotation adjusts the balance."},
@@ -1347,7 +1268,6 @@
     {
       "id": "T27-Q2",
       "topic": "T27",
-      "chapter": "Chapter 13",
       "stem": "Who becomes the root after the left rotation on ⟨4, 2, 6, 1, 3, 5, 7⟩?",
       "options": [
         {"text": "4", "why": "Four was the root: a left rotation lifts the right child into its place."},
@@ -1364,7 +1284,6 @@
     {
       "id": "T27-Q3",
       "topic": "T27",
-      "chapter": "Chapter 13",
       "stem": "What becomes the right child of ⟨4⟩ after the left rotation on ⟨4, 2, 6, 1, 3, 5, 7⟩?",
       "options": [
         {"text": "6", "why": "⟨6⟩ is the root after the rotation: the right child of ⟨4⟩ is the untouched inner subtree."},
@@ -1381,7 +1300,6 @@
     {
       "id": "T28-Q1",
       "topic": "T28",
-      "chapter": "Chapter 13",
       "stem": "What colour is the root after the insertion sequence ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩?",
       "options": [
         {"text": "black", "why": ""},
@@ -1398,7 +1316,6 @@
     {
       "id": "T28-Q2",
       "topic": "T28",
-      "chapter": "Chapter 13",
       "stem": "Which fixup case runs first in ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩?",
       "options": [
         {"text": "the first case on the left", "why": ""},
@@ -1415,7 +1332,6 @@
     {
       "id": "T28-Q3",
       "topic": "T28",
-      "chapter": "Chapter 13",
       "stem": "How many inserts run in ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩?",
       "options": [
         {"text": "8", "why": "Eight inserts miss one: the sequence holds nine keys."},
@@ -1432,7 +1348,6 @@
     {
       "id": "T29-Q1",
       "topic": "T29",
-      "chapter": "Chapter 14",
       "stem": "Which key has rank ⟨1⟩ on ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩?",
       "options": [
         {"text": "2", "why": "Two is the second smallest: rank one is the minimum."},
@@ -1449,7 +1364,6 @@
     {
       "id": "T29-Q2",
       "topic": "T29",
-      "chapter": "Chapter 14",
       "stem": "Which key has rank ⟨9⟩ on ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩?",
       "options": [
         {"text": "14", "why": "Fourteen is the second largest: the last rank is the maximum."},
@@ -1466,7 +1380,6 @@
     {
       "id": "T29-Q3",
       "topic": "T29",
-      "chapter": "Chapter 14",
       "stem": "What is the rank of node ⟨1⟩ on ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩?",
       "options": [
         {"text": "6", "why": "Six smaller keys are one short: seven keys precede it."},
@@ -1483,7 +1396,6 @@
     {
       "id": "T30-Q1",
       "topic": "T30",
-      "chapter": "Chapter 14",
       "stem": "How many stored intervals cover the query ⟨25, 38⟩?",
       "options": [
         {"text": "3", "why": ""},
@@ -1500,7 +1412,6 @@
     {
       "id": "T30-Q2",
       "topic": "T30",
-      "chapter": "Chapter 14",
       "stem": "Which interval does the search for ⟨62, 63⟩ return?",
       "options": [
         {"text": "(60, 65)", "why": ""},
@@ -1517,7 +1428,6 @@
     {
       "id": "T30-Q3",
       "topic": "T30",
-      "chapter": "Chapter 14",
       "stem": "What does the search for ⟨1, 5⟩ return?",
       "options": [
         {"text": "(10, 30)", "why": "That interval starts above the query: the search passes it with no overlap."},

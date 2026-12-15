@@ -170,7 +170,7 @@ public final class QuizBank {
         if (!(correct instanceof Double)) {
             throw new IllegalArgumentException("quiz question has no correct index: " + id);
         }
-        return new QuizQuestion(id, topic, text(m, "chapter"), text(m, "stem"), options,
+        return new QuizQuestion(id, topic, text(m, "stem"), options,
                 ((Double) correct).intValue(), text(m, "explanation"), text(m, "hint"),
                 text(m, "author"), text(m, "reviewer"));
     }

@@ -8,6 +8,7 @@ import codeworld.puzzle.PuzzleTexts;
 import codeworld.puzzle.PuzzleTextsLoader;
 import codeworld.puzzle.Puzzles;
 import com.badlogic.gdx.utils.Align;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,13 +16,17 @@ import java.util.Map;
 /** The puzzles of the workshop (spec 3.12): one row each with the steps done, and the story of the focused one. */
 public final class WorkshopListScreen extends MenuScreen {
 
-    private static final Rect PANEL = new Rect(760, 150, 780, 600);
+    private static final Rect PANEL = new Rect(760, 346, 780, 404);
+    /** The puzzles that are not built yet, behind padlocks. */
+    private static final Rect LOCKED = new Rect(760, 126, 780, 208);
+    private static final int PUZZLES = 12;
     /** Understand, plan, two parts and the look back. */
     private static final int STEPS = 5;
 
     private final List<PuzzleDefinition> puzzles = Puzzles.all().stream()
             .sorted((a, b) -> a.spec().id().compareTo(b.spec().id())).toList();
     private final Map<String, PuzzleTexts.PuzzleText> texts = new HashMap<>();
+    private final List<String> locked = new ArrayList<>();
     private final String modeName;
     private final int world;
 
@@ -37,6 +42,12 @@ public final class WorkshopListScreen extends MenuScreen {
             item(() -> id + " · " + msg().get("puzzle." + id + ".title"),
                     () -> msg().get("puzzle.steps", "n", stage, "max", STEPS), () -> game.showWorkshop(id));
         }
+        for (int i = 1; i <= PUZZLES; i++) {
+            String id = (i < 10 ? "P0" : "P") + i;
+            if (puzzles.stream().noneMatch(d -> d.spec().id().equals(id))) {
+                locked.add(id);
+            }
+        }
         item(() -> msg().get("settings.back"), () -> null, game::showMenu);
         panelW = 600;
         panelY = 150;
@@ -46,6 +57,23 @@ public final class WorkshopListScreen extends MenuScreen {
     @Override
     protected boolean frostedPanel() {
         return false;
+    }
+
+    @Override
+    protected boolean click(float x, float y) {
+        if (locked.isEmpty() || x < LOCKED.x() || x > LOCKED.right() || y < LOCKED.y() || y > LOCKED.top()) {
+            return false;
+        }
+        services.play("ui_error");
+        return true;
+    }
+
+    private float lockedX(int i) {
+        return LOCKED.x() + 40 + (i / 4) * (LOCKED.w() - 80) / 2;
+    }
+
+    private float lockedY(int i) {
+        return LOCKED.top() - 74 - (i % 4) * 34;
     }
 
     @Override
@@ -76,7 +104,26 @@ public final class WorkshopListScreen extends MenuScreen {
             draw.boxText(services.body, msg().formatPattern(texts.get(d.spec().id()).story(),
                     WorkshopScreen.storyArgs(d.spec().id())), x, y, w, y - PANEL.y() - 30, p.text, Align.left);
         }
+        if (!locked.isEmpty()) {
+            drawLocked(p);
+        }
         draw.text(services.small, msg().get("today.hint"), menuX(), panelY - 24, p.textSecondary);
         draw.batch.end();
+    }
+
+    private void drawLocked(Palette p) {
+        surfaces.band(draw.batch, LOCKED.x(), LOCKED.y(), LOCKED.w(), LOCKED.h(), 1f);
+        draw.text(services.small, msg().get("lock.later"), LOCKED.x() + 40, LOCKED.top() - 20, p.signal);
+        for (int i = 0; i < locked.size(); i++) {
+            draw.fitText(services.small, locked.get(i) + " · " + msg().get("puzzle." + locked.get(i) + ".title"),
+                    lockedX(i) + 34, lockedY(i) + 8, (LOCKED.w() - 80) / 2 - 44, p.textSecondary, Align.left);
+        }
+        draw.batch.end();
+        draw.beginShapes();
+        for (int i = 0; i < locked.size(); i++) {
+            draw.lock(lockedX(i) + 11, lockedY(i), 22, p.textSecondary);
+        }
+        draw.endShapes();
+        draw.batch.begin();
     }
 }

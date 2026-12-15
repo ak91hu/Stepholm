@@ -42,10 +42,13 @@ public final class Numerals {
     private Numerals() {
     }
 
-    /** Hungarian form: {@code art} → "a"/"az", otherwise number + suffix, e.g. hu(6, "ins") = "6-tal". */
+    /** Hungarian form: {@code art} → "a"/"az" ({@code Art} at the start of a sentence), otherwise number + suffix, e.g. hu(6, "ins") = "6-tal". */
     public static String hu(long n, String form) {
         if ("art".equals(form)) {
             return huArticle(n);
+        }
+        if ("Art".equals(form)) {
+            return startsWithVowel(n) ? "Az" : "A";
         }
         int idx = -1;
         for (int i = 0; i < CASES.length; i++) {

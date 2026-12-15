@@ -6,8 +6,8 @@ import java.util.List;
 
 /**
  * Asset ids of the sound world per theme (spec 8A.4, 8A.5), shared by the three music engines. A sector with its
- * own recording has five layers, five state beds, four cues and three ambiences; a later sector still plays the
- * single bed of its theme. GL-free.
+ * own recording has five layers, five state beds, four cues and three ambiences; the menu plays a single bed.
+ * GL-free.
  */
 public final class SceneSounds {
 
@@ -16,7 +16,7 @@ public final class SceneSounds {
     /** Cues of every recorded sector. */
     public static final List<String> CUES = List.of("correct", "streak", "mastery", "worldstate");
     /** Sectors with their own layers, beds, cues and ambience. */
-    private static final int RECORDED = 4;
+    private static final int RECORDED = 9;
 
     private SceneSounds() {
     }
@@ -75,6 +75,16 @@ public final class SceneSounds {
                 return put ? "warehouse_crate" : link ? "warehouse_rope" : null;
             case POST_OFFICE:
                 return put ? "post_slot" : link ? "post_paper" : null;
+            case FOREST:
+                return put ? "forest_leaves" : link ? "forest_rope" : step instanceof Step.Swap ? "forest_disc" : null;
+            case ARCHIVE:
+                return put ? "archive_box" : link ? "archive_shelf" : null;
+            case DRAFTING_OFFICE:
+                return put || link ? "drafting_pencil" : step instanceof Step.Swap ? "drafting_compass" : null;
+            case SIGNAL_TOWER:
+                return put ? "signal_telegraph" : link ? "signal_needle" : null;
+            case VAULT:
+                return put ? "vault_bolt" : link ? "vault_dial" : step instanceof Step.Swap ? "vault_hinge" : null;
             default:
                 return null;
         }

@@ -133,7 +133,6 @@ class QuizBankTest {
                     }
                 }
                 assertThat(optionTexts(q)).doesNotHaveDuplicates();
-                assertThat(q.chapter()).isNotBlank();
                 assertThat(q.stem()).isNotBlank();
                 assertThat(q.hint()).isNotBlank();
                 assertThat(q.author()).isNotBlank();
@@ -156,7 +155,7 @@ class QuizBankTest {
 
     @Test
     void loaderAndModelRejectBadData() {
-        String item = "{\"id\":\"T01-Q1\",\"topic\":\"T01\",\"chapter\":\"c\",\"stem\":\"s\","
+        String item = "{\"id\":\"T01-Q1\",\"topic\":\"T01\",\"stem\":\"s\","
                 + "\"options\":[{\"text\":\"a\",\"why\":\"\"},{\"text\":\"b\",\"why\":\"w\"}],"
                 + "\"correct\":0,\"explanation\":\"e.\",\"hint\":\"h\",\"author\":\"a\",\"reviewer\":\"r\"}";
         QuizBank one = QuizBank.parse(Lang.HU, "{\"lang\":\"hu\",\"items\":[" + item + "]}");
@@ -173,14 +172,14 @@ class QuizBankTest {
         QuizQuestion.Option wrong = new QuizQuestion.Option("b", "w");
         QuizQuestion.Option right = new QuizQuestion.Option("a", "");
         assertThatThrownBy(() -> new QuizQuestion.Option("", "w")).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new QuizQuestion("T01-Q1", Topic.T01, "c", "s",
+        assertThatThrownBy(() -> new QuizQuestion("T01-Q1", Topic.T01, "s",
                 List.of(new QuizQuestion.Option("a", "w"), new QuizQuestion.Option("b", "x")), 0, "e.",
                 "h", "a", "r")).isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("correct option with a misconception");
-        assertThatThrownBy(() -> new QuizQuestion("T01-Q1", Topic.T01, "c", "s", List.of(right, right), 0, "e.",
+        assertThatThrownBy(() -> new QuizQuestion("T01-Q1", Topic.T01, "s", List.of(right, right), 0, "e.",
                 "h", "a", "r")).isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("without a misconception");
-        assertThatThrownBy(() -> new QuizQuestion("T01-Q1", Topic.T01, "", "s", List.of(right, wrong), 0, "e.",
+        assertThatThrownBy(() -> new QuizQuestion("T01-Q1", Topic.T01, "", List.of(right, wrong), 0, "e.",
                 "h", "a", "r")).isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -715,7 +714,7 @@ class QuizBankTest {
         assertThat(DivisionHash.isTrap(8)).isTrue();
         assertThat(LevelCatalog.byId("T20-L1").trace().steps())
                 .contains(new Step.Note(DivisionHash.TRAP_NOTE, 10, 8));
-        checkToken(HU, "T20-Q2", "csapda");
+        checkToken(HU, "T20-Q2", "alsó bitek");
         checkToken(EN, "T20-Q2", "trap");
     }
 
