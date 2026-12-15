@@ -1,7 +1,22 @@
 # Sprint-állapot
 
-Aktuális sprint: 4 – "Raktárváros és Postahivatal: alapvető adatszerkezetek és a teljes hasítás-fejezet"
-Ág: sprint/4 (a sprint/3-ból ágazva, main-merge előtt – 0010 döntés mintája)
+Aktuális sprint: 5 – „Erdő: bináris keresőfák, piros-fekete fák, augmentált fák"
+Ág: sprint/5 (a main-ről ágazva, sprint-4 merge után)
+
+| Story | Cím | Agent | Státusz | Megjegyzés |
+|-------|-----|-------|---------|------------|
+| S5-01 | BST: bejárások, keresés, min/max, megelőző/rákövetkező | algo-engineer | DONE | T23–T25 → ENGINE; `check` zöld |
+| S5-02 | BST beszúrás és törlés (rákövetkező kulcsának átmásolása) | algo-engineer | DONE | T26 → ENGINE; `check` zöld |
+| S5-03 | Forgatások, RB-INSERT, RB-INSERT-FIXUP | algo-engineer | DONE | T27–T28 → ENGINE; `check` zöld |
+| S5-04 | Rendezett-minta-fa: size mező, OS-SELECT, OS-RANK | algo-engineer | DONE | T29 → ENGINE; `check` zöld |
+| S5-05 | Intervallum-fa: max mező, INTERVAL-SEARCH | algo-engineer | DONE | T30 → ENGINE; `check` zöld |
+| S5-06 | Fa-renderelő: automatikus elrendezés, forgatás-animáció | gdx-engineer | DONE | tree-view probe + kontraszt/stretch zöld; `check` zöld |
+| S5-07 | Erdő-képernyő, Végrehajtás interakciók | gdx-engineer | DONE | tree-execute probe + kontraszt/stretch zöld; `check` zöld |
+| S5-08 | Szintek, tévhitek, kvíz T23–T30 | content-author | DONE | 24 szint + 16 tévhit + 24+24 kvíz; T23–T30 → COMPLETE; `check` zöld |
+| S5-F1 | P10 Magszóródás (K06), P11 Rakománypakolás (K12), HU/EN | puzzle-designer | DONE | puzzleGate 7×10k zöld; `check` zöld |
+| S5-09 | Probe-képek, lefedettségi riport | gdx-engineer | DONE | tree/tree_en/rb-rotate/tree-execute + README + coverage; sprintGate S5 PASSED |
+
+Előző sprint (4 – lezárva, merge-ölve `main`-re, tag `sprint-4`):
 
 | Story | Cím | Agent | Státusz | Megjegyzés |
 |-------|-----|-------|---------|------------|
@@ -21,4 +36,4 @@ Státuszok: TODO, IN_PROGRESS, DONE, BLOCKED (ok a megjegyzésben). A story-k a 
 
 Megjegyzések:
 - Sprint 2 és 3: minden story kész, review: `docs/sprints/S2-review.md`, `S3-review.md`; követelményeiket a kumulatív `sprintGate -Psprint=4` ellenőrzi. A specifikáció szerinti átnézés és a nyitott pontok: `docs/decisions/0032-spec-review-s1-s4.md`, `0033-open-points-s1-s4.md`.
-- A Sprint 1 lezárva: tag `sprint-1`, review: `docs/sprints/S1-review.md`.
+- Lezárt sprintek: Sprint 1 (tag `sprint-1`, review: `docs/sprints/S1-review.md`), Sprint 4 (tag `sprint-4`, review: `docs/sprints/S4-review.md`), Sprint 5 (tag `sprint-5`, review: `docs/sprints/S5-review.md`).

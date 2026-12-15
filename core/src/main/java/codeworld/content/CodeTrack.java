@@ -14,6 +14,12 @@ import codeworld.algo.sort.RandomizedQuickSort;
 import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
+import codeworld.algo.tree.BinarySearchTree;
+import codeworld.algo.tree.BstInsertDelete;
+import codeworld.algo.tree.IntervalTree;
+import codeworld.algo.tree.LeftChildRightSibling;
+import codeworld.algo.tree.OrderStatisticTree;
+import codeworld.algo.tree.RedBlackTree;
 import codeworld.learn.Structures;
 import java.util.ArrayList;
 import java.util.List;
@@ -70,7 +76,10 @@ public final class CodeTrack {
             Map.entry(RandomizedQuickSort.ID, 4), Map.entry(CountingSort.ID, 11), Map.entry(RadixSort.ID, 2),
             Map.entry(BucketSort.ID, 6), Map.entry(PriorityQueue.MAXIMUM, 1), Map.entry(PriorityQueue.EXTRACT, 7),
             Map.entry(PriorityQueue.INCREASE, 6), Map.entry(PriorityQueue.INSERT, 3), Map.entry(MIN_MAX, 3),
-            Map.entry(RandomizedSelect.ID, 6));
+            Map.entry(RandomizedSelect.ID, 6),
+            Map.entry(BinarySearchTree.ID, 1), Map.entry(BstInsertDelete.ID, 1),
+            Map.entry(RedBlackTree.ID, 1), Map.entry(OrderStatisticTree.ID, 1),
+            Map.entry(IntervalTree.ID, 1));
 
     /** One active procedure call. */
     private static final class Active {

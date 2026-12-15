@@ -6,6 +6,10 @@ import codeworld.algo.select.RandomizedSelect;
 import codeworld.algo.sort.QuickSort;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
+import codeworld.algo.trace.ArrayState;
+import codeworld.algo.trace.TraceReplayer;
+import codeworld.algo.tree.RedBlackTree;
+import codeworld.learn.RedBlackRotateGenerator;
 import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
 import codeworld.content.LevelInput;
@@ -15,6 +19,7 @@ import codeworld.curriculum.Topic;
 import codeworld.audio.music.MusicData;
 import codeworld.game.LevelSession;
 import codeworld.game.Mode;
+import codeworld.game.PlayerAction;
 import codeworld.game.SessionState;
 import codeworld.gdx.audio.GdxAudioDeviceMusicEngine;
 import codeworld.gdx.audio.MusicEngine;
@@ -28,6 +33,8 @@ import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
+import codeworld.gdx.level.TreeExecute;
+import codeworld.gdx.level.TreeView;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
 import codeworld.gdx.screen.MainMenuScreen;
@@ -58,6 +65,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.ScreenUtils;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -336,6 +344,45 @@ public class CodeWorldGame extends ApplicationAdapter {
                 showStep(LevelCatalog.byId("T21-L1"), "HASH-INSERT", step -> step instanceof Step.Write);
                 break;
             }
+            case "tree-view": {
+                Task task = new RedBlackRotateGenerator().generate(TREE_VIEW_SEED,
+                        new Difficulty(5, 20, 8, false),
+                        Set.of(new CaseId("T27", "LEFT_ROTATE")));
+                Trace trace = task.reference();
+                Level probeLevel = new Level("T27-L1", Topic.T27, RedBlackTree.ID,
+                        new LevelInput.IntArray(trace.initial()), TREE_VIEW_SEED, List.of(Mode.WATCH));
+                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
+                        new LevelSession("T27-L1", trace, Mode.WATCH, TREE_VIEW_SEED), Mode.WATCH, true);
+                advanceTreeView(s);
+                show(s);
+                break;
+            }
+            case "tree-execute": {
+                Task task = new RedBlackRotateGenerator().generate(TREE_VIEW_SEED,
+                        new Difficulty(5, 20, 8, false),
+                        Set.of(new CaseId("T27", "LEFT_ROTATE")));
+                Trace trace = task.reference();
+                Level probeLevel = new Level("T27-L1", Topic.T27, RedBlackTree.ID,
+                        new LevelInput.IntArray(trace.initial()), TREE_VIEW_SEED, List.of(Mode.EXECUTE));
+                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
+                        new LevelSession("T27-L1", trace, Mode.EXECUTE, TREE_VIEW_SEED), Mode.EXECUTE, true);
+                advanceTreeExecute(s);
+                show(s);
+                break;
+            }
+            case "rb-rotate": {
+                Task task = new RedBlackRotateGenerator().generate(TREE_VIEW_SEED,
+                        new Difficulty(5, 20, 8, false),
+                        Set.of(new CaseId("T27", "RIGHT_ROTATE")));
+                Trace trace = task.reference();
+                Level probeLevel = new Level("T27-L2", Topic.T27, RedBlackTree.ID,
+                        new LevelInput.IntArray(trace.initial()), TREE_VIEW_SEED, List.of(Mode.WATCH));
+                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
+                        new LevelSession("T27-L2", trace, Mode.WATCH, TREE_VIEW_SEED), Mode.WATCH, true);
+                advanceTreeView(s, true);
+                show(s);
+                break;
+            }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }
@@ -407,6 +454,9 @@ public class CodeWorldGame extends ApplicationAdapter {
     /** Fixed seed of the pq-view probe (a T12 generator task with repeated right moves). */
     private static final long PQ_VIEW_SEED = 20261212L;
 
+    /** Fixed seed of the tree-view probe (a T27 generator task with a left rotation). */
+    private static final long TREE_VIEW_SEED = 20262707L;
+
     /** Shows the diagram of {@code level} right after the first {@code match} in an operation {@code proc}. */
     private void showStep(Level level, String proc, java.util.function.Predicate<Step> match) {
         ArrayLevelScreen s = new ArrayLevelScreen(this, level, Mode.WATCH, true);
@@ -423,6 +473,94 @@ public class CodeWorldGame extends ApplicationAdapter {
             }
         }
         throw new IllegalStateException("No such step in " + level.id());
+    }
+
+    /**
+     * S5-06 probe set-up: just after the first link rewiring inside a rotation frame, so the
+     * rotating triple carries the amber rings with the struck old value and the amber edge.
+     */
+    private static void advanceTreeView(ArrayLevelScreen s) {
+        advanceTreeView(s, false);
+    }
+
+    /**
+     * Same as {@link #advanceTreeView(ArrayLevelScreen)}, but only a right-rotation frame
+     * counts (the {@code rb-rotate} probe shows a RIGHT-ROTATE, not just any rotation).
+     */
+    private static void advanceTreeView(ArrayLevelScreen s, boolean rightOnly) {
+        Trace trace = s.session().trace();
+        TraceReplayer replayer = new TraceReplayer(trace);
+        int target = trace.size();
+        List<String> stack = new ArrayList<>();
+        for (int k = 0; k < trace.size(); k++) {
+            Step step = trace.step(k);
+            if (step instanceof Step.Call c) {
+                stack.add(c.proc());
+                continue;
+            }
+            if (step instanceof Step.Return) {
+                stack.remove(stack.size() - 1);
+                continue;
+            }
+            if (!(step instanceof Step.WriteAt w) || w.oldValue() == w.newValue()) {
+                continue;
+            }
+            if (!RedBlackTree.LEFT.equals(w.array()) && !RedBlackTree.RIGHT.equals(w.array())
+                    && !RedBlackTree.PARENT.equals(w.array())) {
+                continue;
+            }
+            boolean rotating = rightOnly ? stack.contains(RedBlackTree.RIGHT_ROTATE)
+                    : stack.contains(RedBlackTree.LEFT_ROTATE)
+                            || stack.contains(RedBlackTree.RIGHT_ROTATE);
+            if (!rotating) {
+                continue;
+            }
+            boolean shown = false;
+            ArrayState probe = replayer.stateAt(k + 1);
+            for (TreeView.Node n : TreeView.nodesOf(probe,
+                    TreeView.rootOf(probe, trace.algorithmId()))) {
+                if (n.id() == w.index()) {
+                    shown = true;
+                    break;
+                }
+            }
+            if (shown) {
+                target = k + 1;
+                break;
+            }
+        }
+        s.session().seek(target);
+        s.snap();
+    }
+
+    /**
+     * S5-07 probe set-up: plays the EXECUTE session with correct actions (confirming FIXUP cases
+     * on the way) until a rotation choice is open, so the rotating triple, the choice buttons
+     * and the mistake-free counters are on screen at once.
+     */
+    private static void advanceTreeExecute(ArrayLevelScreen s) {
+        LevelSession session = s.session();
+        Set<Integer> confirmed = new HashSet<>();
+        for (int guard = 0; guard < 10000
+                && session.state() == SessionState.AWAITING_ACTION; guard++) {
+            TreeExecute.Choice choice = TreeExecute.choiceFor(session.trace(), session.position(),
+                    confirmed);
+            if (choice != null && choice.kind() == TreeExecute.Kind.FIXUP_CASE) {
+                confirmed.add(session.position());
+                continue;
+            }
+            if (choice != null && choice.kind() == TreeExecute.Kind.ROTATION
+                    && TreeExecute.choiceFor(session.trace(), session.position(), Set.of())
+                            .equals(choice)) {
+                break;
+            }
+            if (choice != null) {
+                session.act(choice.options().get(choice.correctIndex()).action());
+            } else {
+                session.act(PlayerAction.from(session.nextStep()));
+            }
+        }
+        s.snap();
     }
 
     /**

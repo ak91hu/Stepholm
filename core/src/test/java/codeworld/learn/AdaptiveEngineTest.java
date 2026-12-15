@@ -206,6 +206,22 @@ class AdaptiveEngineTest {
                 return new Difficulty(10, 99, 3, false);
             case "T22":
                 return new Difficulty(8, 99, 3, false);
+            case "T23":
+                return new Difficulty(11, 99, 3, false);
+            case "T24":
+                return new Difficulty(10, 99, 3, false);
+            case "T25":
+                return new Difficulty(10, 99, 3, false);
+            case "T26":
+                return new Difficulty(10, 99, 3, false);
+            case "T27":
+                return new Difficulty(9, 99, 3, false);
+            case "T28":
+                return new Difficulty(9, 99, 3, false);
+            case "T29":
+                return new Difficulty(10, 99, 3, false);
+            case "T30":
+                return new Difficulty(9, 99, 3, false);
             case "T11":
                 return new Difficulty(9, 99, 3, false);
             case "T12":

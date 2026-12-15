@@ -13,9 +13,14 @@ import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Frame;
+import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TracedIntArray;
+import codeworld.algo.tree.BstInsertDelete;
+import codeworld.algo.tree.IntervalTree;
+import codeworld.algo.tree.OrderStatisticTree;
+import codeworld.algo.tree.RedBlackTree;
 import codeworld.game.BuggyDecoys;
 import codeworld.game.PredictionSet;
 import codeworld.growth.GrowthQuestions;
@@ -156,6 +161,11 @@ public final class Narration {
             Step.SetRegister s = (Step.SetRegister) step;
             return line("narr.setReg", "to", s.register(), "value", s.newValue());
         }
+        if (step instanceof Step.Mark m) {
+            if (m.kind() == MarkKind.EXAMINED) {
+                return line("narr.visit", "pos", m.index());
+            }
+        }
         return new Line("narr.start", Map.of());
     }
 
@@ -175,6 +185,10 @@ public final class Narration {
         if (step instanceof Step.Note s && s.args().length > 0) {
             if (PriorityQueue.MAXIMUM_NOTE.equals(s.messageKey()) || PriorityQueue.EXTRACT_NOTE.equals(s.messageKey())) {
                 return line("narr.returned", "value", s.args()[0]);
+            }
+            Line tree = treeLine(s);
+            if (tree != null) {
+                return tree;
             }
         }
         if (step instanceof Step.Call s && proc.isEmpty() && !MergeSort.ID.equals(s.proc())
@@ -614,6 +628,38 @@ public final class Narration {
         m.put("shiftLine", 6);
         m.put("first", 1);
         return m;
+    }
+
+    /**
+     * Narration of a forest note (story S5-08): operation summaries ride as calls, rotations
+     * and fixup iterations as their own notes. Tree runs are not covered by
+     * {@code Structures}, so this fallback handles their summary notes; every step is told
+     * by the generic branches otherwise.
+     */
+    private static Line treeLine(Step.Note s) {
+        String key = s.messageKey();
+        if (BstInsertDelete.INSERT.equals(key) || BstInsertDelete.DELETE.equals(key)) {
+            return line("narr.s.call", "name", key);
+        }
+        if (RedBlackTree.INSERT.equals(key)) {
+            return line("narr.s.call", "name", key);
+        }
+        if (RedBlackTree.LEFT_ROTATE.equals(key) || RedBlackTree.RIGHT_ROTATE.equals(key)) {
+            return line("narr.rotate", "name", key, "pos", s.args()[0]);
+        }
+        if (RedBlackTree.FIXUP.equals(key)) {
+            return line("narr.fixup", "count", (Integer) s.args()[0] + 1, "pos", s.args()[2]);
+        }
+        if (OrderStatisticTree.SELECT.equals(key) || OrderStatisticTree.RANK.equals(key)) {
+            return line("narr.s.call", "name", key);
+        }
+        if (IntervalTree.SEARCH.equals(key)) {
+            return line("narr.s.call", "name", key);
+        }
+        if (IntervalTree.SEARCH_STEP.equals(key)) {
+            return line("narr.searchStep", "pos", s.args()[0], "count", s.args()[2]);
+        }
+        return null;
     }
 
     private static Line line(String key, Object... kv) {

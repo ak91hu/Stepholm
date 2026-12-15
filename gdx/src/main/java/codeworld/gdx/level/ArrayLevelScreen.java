@@ -44,9 +44,11 @@ import com.badlogic.gdx.utils.Align;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Array level (spec S05 Observe, S06 Predict, S07 misconception feedback): the photographic
@@ -121,6 +123,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private final List<Rect> tabRects = new ArrayList<>();
     private Rect undoRect;
     private Rect cardCloseRect;
+    /** Case-gate positions the player already confirmed (S5-07 forest EXECUTE). */
+    private final Set<Integer> confirmedCases = new HashSet<>();
+    /** Choice buttons of the forest EXECUTE side panel, in option order. */
+    private final List<Rect> treeChoiceRects = new ArrayList<>();
+    private int treeChoiceFocus;
 
     public ArrayLevelScreen(CodeWorldGame game, Level level, Mode mode, boolean probe) {
         this(game, level, level.session(mode), mode, probe);
@@ -147,7 +154,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         execute = mode.performs();
         String topic = level.topic().name();
         structure = StructureView.covers(topic);
-        hasDiagram = topic.compareTo("T04") >= 0 && topic.compareTo("T22") <= 0;
+        hasDiagram = topic.compareTo("T04") >= 0 && topic.compareTo("T30") <= 0;
         hasScene = structure ? StructureScene.fits(session.trace())
                 : !"T09".equals(topic) || session.trace().initial().length <= BucketStripView.PADS;
         sceneView = !hasDiagram || !execute && hasScene && startsInScene(topic);
@@ -460,6 +467,10 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     /** Cursor spots of EXECUTE: main array, aux arrays, then buckets (with list index). */
     private List<ExecuteMapper.Tap> cursorSpots() {
+        List<ExecuteMapper.Tap> tree = treeCursorSpots();
+        if (tree != null) {
+            return tree;
+        }
         ArrayState st = state();
         List<ExecuteMapper.Tap> out = new ArrayList<>();
         if (structure) {
@@ -496,6 +507,59 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         cursorPanel = Math.max(0, Math.min(cursorPanel, spots.size() - 1));
     }
 
+    /**
+     * Cursor spots of the forest EXECUTE WRITE path: the live nodes as taps on the written
+     * field, or null while a choice is open or the step is not a tree write (S5-07).
+     */
+    private List<ExecuteMapper.Tap> treeCursorSpots() {
+        if (!execute || !TreeExecute.isTreeTopic(level.topic().name()) || treeChoice() != null) {
+            return null;
+        }
+        String forced = treeForcedArray();
+        if (forced == null) {
+            return null;
+        }
+        List<TreeView.Node> nodes = treeNodes();
+        if (nodes.isEmpty()) {
+            return null;
+        }
+        List<ExecuteMapper.Tap> out = new ArrayList<>();
+        for (TreeView.Node node : nodes) {
+            out.add(new ExecuteMapper.Tap(forced, node.id()));
+        }
+        return out;
+    }
+
+    /** Live tree nodes of the current state, or an empty list outside the forest sector. */
+    private List<TreeView.Node> treeNodes() {
+        ArrayState st = state();
+        int root = TreeView.rootOf(st, session().trace().algorithmId());
+        return TreeView.nodesOf(st, root);
+    }
+
+    /** The array a forest node tap addresses: the expected write's field (S2-02 carrier rule). */
+    private String treeForcedArray() {
+        if (session().state() != SessionState.AWAITING_ACTION) {
+            return null;
+        }
+        Step next = session().nextStep();
+        if (next instanceof Step.WriteAt w) {
+            return w.array();
+        }
+        return next instanceof Step.Write ? ArrayState.MAIN : null;
+    }
+
+    /** Forest EXECUTE choice at the current step, or null (plain tap-and-type write, S5-07). */
+    private TreeExecute.Choice treeChoice() {
+        if (!execute || !TreeExecute.isTreeTopic(level.topic().name())) {
+            return null;
+        }
+        if (session().state() != SessionState.AWAITING_ACTION) {
+            return null;
+        }
+        return TreeExecute.choiceFor(session().trace(), session().position(), confirmedCases);
+    }
+
     /** Cell tapped at design point: main strip, aux strips, then bucket pads. */
     private ExecuteMapper.Tap tapAt(float x, float y) {
         ArrayState st = state();
@@ -530,7 +594,25 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             return new ExecuteMapper.Tap(ArrayState.bucketName(hit[0]),
                     Math.max(0, Math.min(len - 1, len - 1 - hit[1])));
         }
+        if (execute && TreeExecute.isTreeTopic(level.topic().name()) && treeChoice() == null) {
+            String forced = treeForcedArray();
+            if (forced != null) {
+                List<TreeView.Node> nodes = treeNodes();
+                if (!nodes.isEmpty()) {
+                    Integer node = TreeExecute.nodeAt(nodes,
+                            TreeView.layout(nodes, treeRoot(), Hud.EXTRA), x, y);
+                    if (node != null) {
+                        return new ExecuteMapper.Tap(forced, node);
+                    }
+                }
+            }
+        }
         return null;
+    }
+
+    /** Root of the current tree state for the shared TreeView layout. */
+    private int treeRoot() {
+        return TreeView.rootOf(state(), session().trace().algorithmId());
     }
 
     /** Aux strips with their panel geometry, shared by drawing and hit-testing. */
@@ -593,6 +675,27 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 execVerdict = null;
             }
             return true;
+        }
+        TreeExecute.Choice choice = treeChoice();
+        if (choice != null) {
+            int digit = digitOf(keycode);
+            if (digit >= 1 && digit <= choice.options().size()) {
+                confirmTreeChoice(choice, digit - 1);
+                return true;
+            }
+            if (keycode == Input.Keys.LEFT || keycode == Input.Keys.RIGHT) {
+                treeChoiceFocus = Math.floorMod(
+                        treeChoiceFocus + (keycode == Input.Keys.RIGHT ? 1 : -1),
+                        choice.options().size());
+                services.play("ui_hover");
+                return true;
+            }
+            if (keycode == Input.Keys.SPACE || keycode == Input.Keys.ENTER
+                    || keycode == Input.Keys.NUMPAD_ENTER) {
+                confirmTreeChoice(choice,
+                        Math.max(0, Math.min(treeChoiceFocus, choice.options().size() - 1)));
+                return true;
+            }
         }
         if (keycode == Input.Keys.U) {
             executeUndo();
@@ -781,6 +884,15 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             executeUndo();
             return true;
         }
+        TreeExecute.Choice choice = treeChoice();
+        if (choice != null && treeChoiceRects.size() == choice.options().size()) {
+            for (int i = 0; i < treeChoiceRects.size(); i++) {
+                if (inside(x, y, treeChoiceRects.get(i))) {
+                    confirmTreeChoice(choice, i);
+                    return true;
+                }
+            }
+        }
         if (inside(x, y, Hud.SIDE)) {
             if (hintLevel < 3 && s.state() != SessionState.FINISHED) {
                 hintLevel++;
@@ -916,13 +1028,35 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         Step expected = s.nextStep();
         Integer typedValue = DigitPad.value(typed, level.algorithmId());
-        PlayerAction action = structure
-                ? ExecuteMapper.structureAction(level.algorithmId(), taps, typedValue, s.current())
-                : ExecuteMapper.actionFor(expected, taps, typedValue, s.current());
-        if (action == null) {
-            return false;
+        PlayerAction action;
+        if (TreeExecute.isTreeTopic(level.topic().name())
+                && (expected instanceof Step.WriteAt || expected instanceof Step.Write)) {
+            action = TreeExecute.actionFor(expected, taps, typedValue);
+            if (action == null) {
+                return false;
+            }
+        } else {
+            action = structure
+                    ? ExecuteMapper.structureAction(level.algorithmId(), taps, typedValue, s.current())
+                    : ExecuteMapper.actionFor(expected, taps, typedValue, s.current());
+            if (action == null) {
+                return false;
+            }
         }
         execExpectedType = expected.getClass();
+        judgeExecuteAction(action);
+        return true;
+    }
+
+    /**
+     * Judges an EXECUTE action against the trace's next executable step (the S2-01 pattern): a
+     * correct action executes with animation and sound; a wrong one leaves the state unchanged,
+     * counts one mistake and shows the verdict card with its explanation. Mistakes never end
+     * the session.
+     */
+    private void judgeExecuteAction(PlayerAction action) {
+        LevelSession s = session();
+        Step expected = s.nextStep();
         StepJudge.Verdict v = s.act(action);
         if (v.correct()) {
             taps = new ArrayList<>();
@@ -944,7 +1078,32 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             services.play("predict_fail");
             services.buzz(Haptics.Effect.WRONG);
         }
-        return true;
+    }
+
+    /**
+     * Confirms a forest EXECUTE choice (S5-07): direction and rotation options carry their
+     * action and are judged at once; the case gate only unlocks the write underneath (no state
+     * change either way), a wrong case is judged through a deliberately wrong write so the
+     * mistake is counted and the state is kept.
+     */
+    private void confirmTreeChoice(TreeExecute.Choice choice, int index) {
+        treeChoiceFocus = index;
+        if (choice.kind() == TreeExecute.Kind.FIXUP_CASE) {
+            if (index == choice.correctIndex()) {
+                confirmedCases.add(session().position());
+                taps = new ArrayList<>();
+                typed.setLength(0);
+                execToast = TracePlayer.TOAST_SECONDS;
+                services.play("predict_ok");
+                services.buzz(Haptics.Effect.CORRECT);
+            } else {
+                execExpectedType = session().nextStep().getClass();
+                judgeExecuteAction(TreeExecute.decoyFor(session().nextStep()));
+            }
+            return;
+        }
+        execExpectedType = session().nextStep().getClass();
+        judgeExecuteAction(choice.options().get(index).action());
     }
 
     /** Step sound of a correct EXECUTE action. */
@@ -1164,15 +1323,17 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     }
 
     /**
-     * Abstract views of the T04–T12 chapters (S2-07, S3-05) and of the data structures T13–T22
-     * ({@link StructureView}): every one refreshed from the trace state, never from the scene.
+     * Abstract views of the T04–T12 chapters (S2-07, S3-05), of the data structures T13–T22
+     * ({@link StructureView}) and of the forest T23–T30 (S5-06 {@code TreeView}): every one
+     * refreshed from the trace state, never from the scene.
      */
     private void extraViews(LevelSession s) {
         String topic = level.topic().name();
         boolean sorting = "T04".equals(topic) || "T05".equals(topic) || "T06".equals(topic)
                 || "T07".equals(topic) || "T08".equals(topic) || "T09".equals(topic)
                 || "T10".equals(topic) || "T11".equals(topic) || "T12".equals(topic);
-        if (!sorting && !structure) {
+        boolean trees = topic.compareTo("T23") >= 0 && topic.compareTo("T30") <= 0;
+        if (!sorting && !structure && !trees) {
             return;
         }
         ArrayState st = state();
@@ -1180,6 +1341,11 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         if (structure) {
             hud.panel(StructureView.PANEL);
             StructureView.draw(services, draw, s.trace(), k, st, false);
+            return;
+        }
+        if (trees) {
+            hud.panel(Hud.EXTRA);
+            TreeView.draw(services, draw, Hud.EXTRA, st, s.trace(), k);
             return;
         }
         Step last = k > 0 ? s.lastStep() : null;
@@ -1242,6 +1408,17 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 DispatcherView.drawSelect(services, draw, Hud.EXTRA_TREE, Hud.EXTRA_AUX, recursion,
                         s.trace(), st, k);
                 break;
+            case "T23":
+            case "T24":
+            case "T25":
+            case "T26":
+            case "T27":
+            case "T28":
+            case "T29":
+            case "T30":
+                hud.panel(Hud.EXTRA);
+                TreeView.draw(services, draw, Hud.EXTRA, st, s.trace(), k);
+                break;
         }
     }
 
@@ -1276,6 +1453,12 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     /** Cell rectangle of a tap, or null for unknown arrays. */
     Rect tapRect(ExecuteMapper.Tap tap) {
+        if (execute && TreeExecute.isTreeTopic(level.topic().name())) {
+            Rect node = treeTapRect(tap);
+            if (node != null) {
+                return node;
+            }
+        }
         ArrayState st = state();
         if (structure) {
             return StructureView.cell(level.algorithmId(), st, tap.array(), tap.index());
@@ -1316,6 +1499,22 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         return null;
     }
 
+    /** Circle rectangle of a tapped forest node, or null when the node is not on screen. */
+    private Rect treeTapRect(ExecuteMapper.Tap tap) {
+        List<TreeView.Node> nodes = treeNodes();
+        if (nodes.isEmpty()) {
+            return null;
+        }
+        TreeView.Placed[] placed = TreeView.layout(nodes, treeRoot(), Hud.EXTRA);
+        for (int i = 0; i < nodes.size(); i++) {
+            if (nodes.get(i).id() == tap.index()) {
+                TreeView.Placed c = placed[i];
+                return new Rect(c.x() - c.r(), c.y() - c.r(), 2 * c.r(), 2 * c.r());
+            }
+        }
+        return null;
+    }
+
     /** Selection, error and cursor frames plus the drag chip (EXECUTE). */
     private void drawSelection(ArrayView v) {
         Palette p = services.palette;
@@ -1336,7 +1535,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             }
         }
         List<ExecuteMapper.Tap> spots = cursorSpots();
-        if (!spots.isEmpty()) {
+        if (treeChoice() == null && !spots.isEmpty()) {
             syncCursor();
             ExecuteMapper.Tap cursor = spots.get(cursorPanel);
             Rect r = tapRect(cursor);
@@ -1362,6 +1561,9 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
 
     /** Short cell name of a tap: A[3], L[1], B[2][0] (no words, needs no i18n key). */
     private String tapLabel(ExecuteMapper.Tap tap) {
+        if (TreeExecute.isTreeTopic(level.topic().name())) {
+            return tap.array() + "[" + services.msg().number(tap.index()) + "]";
+        }
         if (structure) {
             return StructureText.cell(msg(), level.algorithmId(), state(), tap.array(), tap.index());
         }
@@ -1479,6 +1681,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                 s.correctAnswers() + s.errors()) + " · " + msg().get("result.errors", "n", s.errors())
                 + " · " + msg().get("result.hints", "n", s.hints());
         y -= draw.boxText(services.small, counts, r.x() + 34, y, r.w() - 68, 30, p.text, Align.left) + 8;
+        y = drawTreeChoice(y);
         if (typed.length() > 0) {
             y -= draw.boxText(services.heading, typed.toString(), r.x() + 34, y, r.w() - 68, 44, p.signal,
                     Align.left) + 4;
@@ -1494,12 +1697,68 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
     }
 
-    /** Watch panel in EXECUTE: digit pad for a typed value, else undo, confirm and the selection. */
+    /**
+     * Forest EXECUTE choice buttons in the side panel (S5-07): the next-step prompt plus two
+     * or three brass buttons with language-neutral labels (arrows for direction and rotation,
+     * digits for the FIXUP case). Returns the content top below the buttons.
+     */
+    private float drawTreeChoice(float y) {
+        treeChoiceRects.clear();
+        TreeExecute.Choice choice = treeChoice();
+        if (choice == null) {
+            return y;
+        }
+        Rect r = Hud.SIDE;
+        Palette p = services.palette;
+        treeChoiceFocus = Math.max(0, Math.min(treeChoiceFocus, choice.options().size() - 1));
+        y -= draw.boxText(services.body, msg().get("q.NEXT_STEP"), r.x() + 34, y, r.w() - 68, 44,
+                p.text, Align.left) + 10;
+        int n = choice.options().size();
+        float gap = 12;
+        float bw = (r.w() - 68 - (n - 1) * gap) / n;
+        float bh = 76;
+        float top = y;
+        for (int i = 0; i < n; i++) {
+            treeChoiceRects.add(new Rect(r.x() + 34 + i * (bw + gap), top - bh, bw, bh));
+        }
+        for (int i = 0; i < n; i++) {
+            Rect o = treeChoiceRects.get(i);
+            surfaces.plaque(draw.batch, o.x(), o.y(), o.w(), o.h(), 1f);
+        }
+        draw.batch.end();
+        draw.beginShapes();
+        for (int i = 0; i < n; i++) {
+            Rect o = treeChoiceRects.get(i);
+            float btn = Math.min(64, o.h() - 12);
+            draw.ring(o.x() + 8 + btn / 2, o.cy(), Surfaces.bezelRadius(btn) + 5, 3,
+                    i == treeChoiceFocus ? p.signal : p.textSecondary);
+        }
+        draw.endShapes();
+        draw.batch.begin();
+        Color disc = new Color(0.05f, 0.06f, 0.08f, 0.92f);
+        for (int i = 0; i < n; i++) {
+            Rect o = treeChoiceRects.get(i);
+            float btn = Math.min(64, o.h() - 12);
+            surfaces.button(draw.batch, o.x() + 8 + btn / 2, o.cy(), btn, "normal", 1f);
+            float dw = Math.min(40, btn - 4);
+            draw.batch.end();
+            draw.beginShapes();
+            draw.shapes.setColor(disc.r, disc.g, disc.b, disc.a);
+            draw.shapes.circle(o.x() + 8 + btn / 2, o.cy(), Math.max(15, btn * 0.32f), 24);
+            draw.endShapes();
+            draw.batch.begin();
+            draw.text(services.body, choice.options().get(i).label(), o.x() + 8 + btn / 2 - dw / 2,
+                    o.cy() + 8, dw, p.text, Align.center);
+        }
+        return top - bh - 8;
+    }
+
+    /** Watch panel in EXECUTE: digit pad for WriteAt, else undo and the selection. */
     private void executeWatch(LevelSession s) {
         Rect r = Hud.WATCH;
         Palette p = services.palette;
         undoRect = null;
-        if (padShown()) {
+        if (padShown() && treeChoice() == null) {
             DigitPad.draw(services, draw, surfaces, padNil());
         } else {
             Rect b = new Rect(r.x() + 12, r.y() + 14, 76, 76);

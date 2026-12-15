@@ -6,7 +6,9 @@ package codeworld.game;
  * {@code codeworld.learn.SortingBuggyModels} (spec 3.6, stories S2-14 and S2-11); the next eight
  * are the runnable T10–T12 models (priority queue, min-max, select; story S3-07); the last
  * twenty are the runnable T13–T22 models (dynamic set, stack and queue, sentinel list,
- * array objects, rooted trees and the hashing tables; story S4-09). A buggy constant
+ * array objects, rooted trees and the hashing tables; story S4-09); the last sixteen are
+ * the runnable T23–T30 models (binary search trees, red-black trees, order-statistic
+ * trees and interval trees; story S5-08). A buggy constant
  * explains with the model's own {@code buggy.<ID>.explain} text, so a wrong option always carries
  * the explanation of the real buggy step it came from, never a hand-written one.
  */
@@ -110,7 +112,39 @@ public enum Misconception {
     /** DOUBLE-HASHING ignores the second hash and walks by one. */
     DOUBLE_LINEAR_STEP(true),
     /** DOUBLE-HASHING steps by twice the second hash. */
-    DOUBLE_DOUBLE_STEP(true);
+    DOUBLE_DOUBLE_STEP(true),
+    /** Inorder walk on the mirrored tree: left and right are exchanged. */
+    BST_MIRRORED(true),
+    /** Every node hangs directly under the root: no deep subtree exists. */
+    BST_FLAT(true),
+    /** TREE-SEARCH descends into the mirrored subtree. */
+    BST_SEARCH_MIRROR(true),
+    /** TREE-SEARCH walks a tree where every node is a child of the root. */
+    BST_SEARCH_FLAT(true),
+    /** TREE-SUCCESSOR climbs into the mirrored parent chain. */
+    BST_SUCCESSOR_MIRROR(true),
+    /** TREE-SUCCESSOR stops at the root, the parent of every node. */
+    BST_SUCCESSOR_FLAT(true),
+    /** TREE-INSERT and TREE-DELETE link into the mirrored child. */
+    BST_EDIT_MIRRORED(true),
+    /** TREE-INSERT and TREE-DELETE hang every node directly under the root. */
+    BST_EDIT_FLAT(true),
+    /** LEFT-ROTATE and RIGHT-ROTATE rewire the mirrored child. */
+    ROTATE_MIRRORED(true),
+    /** Rotations keep every node directly under the root. */
+    ROTATE_FLAT(true),
+    /** RB-INSERT-FIXUP rotates the mirrored subtree. */
+    RB_INSERT_MIRRORED(true),
+    /** RB-INSERT-FIXUP climbs a tree where every node is a child of the root. */
+    RB_INSERT_FLAT(true),
+    /** OS-SELECT walks down the mirrored subtree. */
+    OS_SELECT_MIRRORED(true),
+    /** OS-SELECT walks a tree where every node is a child of the root. */
+    OS_SELECT_FLAT(true),
+    /** INTERVAL-SEARCH descends into the mirrored subtree. */
+    INTERVAL_MIRRORED(true),
+    /** INTERVAL-SEARCH walks a tree where every node is a child of the root. */
+    INTERVAL_FLAT(true);
 
     private final String prefix;
 

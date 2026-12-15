@@ -420,6 +420,118 @@
       "explain": "Az r₀ felső bitjei kellenek ({line, hu:art} {line}. sor), mert azokra a kulcs minden bitje hat. Az alsó bitek csak a kulcs alsó bitjeitől függnek.",
       "author": "content-author",
       "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BST_MIRRORED",
+      "title": "Tükrözött fa",
+      "explain": "Bejáráskor a(z) {line}. sor a bal részfával kezdi: ott a kisebbek laknak. Ha a két mutatót felcseréled, a fa tükörképe épül fel, és a bejárás fordított sorrendet ad.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BST_FLAT",
+      "title": "Lapos fa",
+      "explain": "Minden csúcs a saját szülője alá láncolódik (a(z) {line}. sor): csak a gyökér gyerekei közvetlenek. Ha minden szülőt a gyökérre mutatsz, a fa egyetlen szintre lapul.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BST_SEARCH_MIRROR",
+      "title": "Tükörbe keres",
+      "explain": "Kereséskor a(z) {line}. sor a kisebb kulccsal balra lép: ott laknak a kisebbek. Tükrözött mutatókkal a keresés rossz oldalra fordul.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BST_SEARCH_FLAT",
+      "title": "Csak a gyökérből keres",
+      "explain": "Ha minden szülőt a gyökérre mutatsz, a keresés egy szint után megáll: a mélyebb kulcsokat sosem éri el.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BST_SUCCESSOR_MIRROR",
+      "title": "Tükörben mászik fel",
+      "explain": "Jobb részfa nélkül a(z) {line}. sor az első olyan őshöz mászik, amelynek bal részfájában állsz. Tükrözött mutatókkal rossz irányba indulsz el.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BST_SUCCESSOR_FLAT",
+      "title": "A gyökérnél megáll",
+      "explain": "Ha minden szülő a gyökér, a felfelé mászás egy lépésben megáll: a(z) {line}. sor a gyökért adja vissza, pedig a válasz mélyebben lenne.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BST_EDIT_MIRRORED",
+      "title": "Tükörbe fűzi be",
+      "explain": "Beszúráskor a(z) {line}. sor a kulcs-összehasonlítás szerint köt be: kisebb balra, nagyobb jobbra. Tükrözve a fa rendezése borul fel.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.BST_EDIT_FLAT",
+      "title": "Mindent a gyökér alá",
+      "explain": "Törléskor és beszúráskor is a(z) {line}. sor őrzi a szülőkapcsolatot. Ha minden szülő a gyökér, a részfák szerkezete vész el.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.ROTATE_MIRRORED",
+      "title": "Tükrözve forgat",
+      "explain": "Forgatáskor a(z) {line}. sor a belső részfát tartja a helyén: az inorder-sorrend nem változik. Tükrözött átkötéssel a sorrend borul.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.ROTATE_FLAT",
+      "title": "Lapos fát forgat",
+      "explain": "A forgatás a(z) {line}. sor szerint csak a forgatott csúcs környezetét köti át. Lapos szülőkkel a forgatás értelmét veszti: nincs mély részfa.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.RB_INSERT_MIRRORED",
+      "title": "Tükrözött javítás",
+      "explain": "A javító ciklus a(z) {line}. sor szerint a nagybácsi színe alapján választ esetet. Tükrözött mutatókkal rossz oldalra forgat.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.RB_INSERT_FLAT",
+      "title": "Lapos fát javít",
+      "explain": "A javítás a szülő- és nagybácsi-mutatókon mászik fel (a(z) {line}. sor). Ha minden szülő a gyökér, a ciklus sosem a valódi sérüléshez lép.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.OS_SELECT_MIRRORED",
+      "title": "Tükrözött sorszám",
+      "explain": "Az RM-kiválasztás a(z) {line}. sor szerint a bal méretből számolt ranggal dönt: kisebb balra, nagyobb jobbra. Tükrözve rossz részfába mész.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.OS_SELECT_FLAT",
+      "title": "Lapos fában rangsorol",
+      "explain": "A rang a részfa-méretekből jön (a(z) {line}. sor): minden szinten szűkül a keresés. Lapos szülőkkel a méretek nem a valódi részfát mérik.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.INTERVAL_MIRRORED",
+      "title": "Tükörben keres átfedést",
+      "explain": "Az intervallum-keresés a(z) {line}. sor szerint csak akkor megy balra, ha a bal maximum fedi a lekérdezés alját. Tükrözve rossz irányba indulsz.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "key": "buggy.INTERVAL_FLAT",
+      "title": "Lapos fában keres",
+      "explain": "A leereszkedés a szülőmutatók láncán halad (a(z) {line}. sor). Ha minden csúcs a gyökér gyereke, a keresés sosem ér a mélyebb intervallumokhoz.",
+      "author": "content-author",
+      "reviewer": "függőben"
     }
   ]
 }

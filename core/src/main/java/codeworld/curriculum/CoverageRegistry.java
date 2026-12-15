@@ -118,6 +118,30 @@ public final class CoverageRegistry {
         map.put(Topic.T22, complete("codeworld.algo.hash.DoubleHashing",
                 "codeworld.algo.hash.OpenAddressingTest", "T22", "codeworld.learn.HashGenerator",
                 "codeworld.learn.HashGeneratorTest"));
+        map.put(Topic.T23, completeTree("codeworld.algo.tree.BinarySearchTree",
+                "codeworld.algo.tree.BinarySearchTreeTest", "T23",
+                "codeworld.learn.BstTraversalGenerator", "codeworld.learn.BstTraversalGeneratorTest"));
+        map.put(Topic.T24, completeTree("codeworld.algo.tree.BinarySearchTree",
+                "codeworld.algo.tree.BinarySearchTreeTest", "T24",
+                "codeworld.learn.BstSearchGenerator", "codeworld.learn.BstSearchGeneratorTest"));
+        map.put(Topic.T25, completeTree("codeworld.algo.tree.BinarySearchTree",
+                "codeworld.algo.tree.BinarySearchTreeTest", "T25",
+                "codeworld.learn.BstSuccessorGenerator", "codeworld.learn.BstSuccessorGeneratorTest"));
+        map.put(Topic.T26, completeTree("codeworld.algo.tree.BstInsertDelete",
+                "codeworld.algo.tree.BstInsertDeleteTest", "T26",
+                "codeworld.learn.BstInsertDeleteGenerator", "codeworld.learn.BstInsertDeleteGeneratorTest"));
+        map.put(Topic.T27, completeTree("codeworld.algo.tree.RedBlackTree",
+                "codeworld.algo.tree.RedBlackTreeTest", "T27",
+                "codeworld.learn.RedBlackRotateGenerator", "codeworld.learn.RedBlackRotateGeneratorTest"));
+        map.put(Topic.T28, completeTree("codeworld.algo.tree.RedBlackTree",
+                "codeworld.algo.tree.RedBlackTreeTest", "T28",
+                "codeworld.learn.RedBlackInsertGenerator", "codeworld.learn.RedBlackInsertGeneratorTest"));
+        map.put(Topic.T29, completeTree("codeworld.algo.tree.OrderStatisticTree",
+                "codeworld.algo.tree.OrderStatisticTreeTest", "T29",
+                "codeworld.learn.OrderStatisticGenerator", "codeworld.learn.OrderStatisticGeneratorTest"));
+        map.put(Topic.T30, completeTree("codeworld.algo.tree.IntervalTree",
+                "codeworld.algo.tree.IntervalTreeTest", "T30",
+                "codeworld.learn.IntervalSearchGenerator", "codeworld.learn.IntervalSearchGeneratorTest"));
         return new CoverageRegistry(map);
     }
 
@@ -163,6 +187,24 @@ public final class CoverageRegistry {
                 List.of(topic + "-L1", topic + "-L2", topic + "-L3"),
                 generatorClass, generatorTestClass,
                 List.of()));
+    }
+
+    /**
+     * COMPLETE entry of a forest topic (story S5-08): the engine test, the forest buggy
+     * models and the level tests, the generator with its 10k-seed test class, and the
+     * EXECUTE levels of the catalog. Every T23–T30 topic has an executable algorithm
+     * (the 0027 no-executable mark applies to none of them: even the read-only walks and
+     * queries link the shape with player-performed link writes).
+     */
+    private static Entry completeTree(String algorithmClass, String algoTest, String topic,
+            String generatorClass, String generatorTestClass) {
+        return new Entry(CoverageLevel.COMPLETE, new Evidence(algorithmClass,
+                List.of(algoTest, "codeworld.learn.ForestBuggyModelsTest",
+                        "codeworld.content.LevelCatalogTest", "codeworld.content.TreeLevelsTest",
+                        generatorTestClass),
+                List.of(topic + "-L1", topic + "-L2", topic + "-L3"),
+                generatorClass, generatorTestClass,
+                List.of(topic + "-L1", topic + "-L2", topic + "-L3")));
     }
 
     /** PLAYABLE entry of a sorting topic: engine tests plus the level and Predict/Execute tests. */

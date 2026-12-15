@@ -11,6 +11,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import codeworld.algo.heap.PriorityQueue;
+import codeworld.algo.tree.BinarySearchTree;
+import codeworld.algo.tree.BstInsertDelete;
+import codeworld.algo.tree.IntervalTree;
+import codeworld.algo.tree.OrderStatisticTree;
+import codeworld.algo.tree.RedBlackTree;
 import codeworld.util.SeededRandom;
 
 /**
@@ -96,7 +101,18 @@ public final class AdaptiveEngine {
             Map.entry("T19", List.of("EMPTY_SLOT", "LONG_CHAIN")),
             Map.entry("T20", List.of("MULT_UPPER_BITS", "TRAP_MODULUS")),
             Map.entry("T21", List.of("CLUSTERING", "WRAPAROUND")),
-            Map.entry("T22", List.of("BIG_STEP")));
+            Map.entry("T22", List.of("BIG_STEP")),
+            Map.entry("T23", List.of("DEGENERATE")),
+            Map.entry("T24", List.of("MINIMUM_AT_ROOT", "UNSUCCESSFUL")),
+            Map.entry("T25", List.of("MULTI_LEVEL_UP", "SUCCESSOR_OF_MAX_NIL")),
+            Map.entry("T26", List.of("DELETE_LEAF", "DELETE_ONE_CHILD", "DELETE_ROOT",
+                    "DELETE_TWO_CHILDREN")),
+            Map.entry("T27", List.of("LEFT_ROTATE", "RIGHT_ROTATE", "ROTATE_ROOT")),
+            Map.entry("T28", List.of("CASE1_LEFT", "CASE1_RIGHT", "CASE2_LEFT", "CASE2_RIGHT",
+                    "CASE3_LEFT", "CASE3_RIGHT", "ROOT_RECOLOR")),
+            Map.entry("T29", List.of("RANK_QUERY", "SELECT_FIRST", "SELECT_LAST",
+                    "SIZE_AFTER_ROTATE")),
+            Map.entry("T30", List.of("HIT", "MISS", "MULTIPLE")));
 
     /** Input-size range and value-range parameter per topic (spec 4.7, 12). */
     private static final Map<String, Ladder> LADDERS = Map.ofEntries(
@@ -121,7 +137,15 @@ public final class AdaptiveEngine {
             Map.entry("T19", new Ladder(6, 14, 99)),
             Map.entry("T20", new Ladder(8, 12, 99)),
             Map.entry("T21", new Ladder(7, 13, 99)),
-            Map.entry("T22", new Ladder(8, 12, 99)));
+            Map.entry("T22", new Ladder(8, 12, 99)),
+            Map.entry("T23", new Ladder(7, 15, 99)),
+            Map.entry("T24", new Ladder(6, 14, 99)),
+            Map.entry("T25", new Ladder(6, 14, 99)),
+            Map.entry("T26", new Ladder(6, 14, 99)),
+            Map.entry("T27", new Ladder(6, 12, 99)),
+            Map.entry("T28", new Ladder(6, 12, 99)),
+            Map.entry("T29", new Ladder(6, 14, 99)),
+            Map.entry("T30", new Ladder(6, 12, 99)));
 
     private final GeneratorRegistry registry;
     private final SeededRandom random;
@@ -257,6 +281,9 @@ public final class AdaptiveEngine {
         if (in instanceof int[] a) {
             content = java.util.Arrays.hashCode(a);
         } else if (in instanceof PriorityQueue.Scenario || in instanceof SelectGenerator.Input
+                || in instanceof BinarySearchTree.Scenario || in instanceof BstInsertDelete.Scenario
+                || in instanceof RedBlackTree.Scenario || in instanceof OrderStatisticTree.Scenario
+                || in instanceof IntervalTree.Scenario
                 || Structures.covers(task.reference().algorithmId())) {
             // these records hold arrays, whose own hash is their identity: the recorded run is canonical
             content = 31L * java.util.Arrays.hashCode(task.reference().initial()) + task.reference().steps().hashCode();

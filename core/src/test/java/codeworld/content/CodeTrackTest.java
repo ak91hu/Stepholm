@@ -189,7 +189,7 @@ class CodeTrackTest {
                     assertThat(msg.format(key, Narration.explanationArgs(key))).as(key).doesNotContain("{");
                 }
             }
-            assertThat(cards).isEqualTo(56);
+            assertThat(cards).isEqualTo(72);
         }
     }
 }

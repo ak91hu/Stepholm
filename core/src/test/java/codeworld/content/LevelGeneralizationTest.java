@@ -20,7 +20,12 @@ import codeworld.algo.set.Operation;
 import codeworld.algo.set.SortedArraySet;
 import codeworld.algo.stack.ArrayQueue;
 import codeworld.algo.stack.ArrayStack;
+import codeworld.algo.tree.BinarySearchTree;
+import codeworld.algo.tree.BstInsertDelete;
+import codeworld.algo.tree.IntervalTree;
 import codeworld.algo.tree.LeftChildRightSibling;
+import codeworld.algo.tree.OrderStatisticTree;
+import codeworld.algo.tree.RedBlackTree;
 import codeworld.algo.sort.BucketSort;
 import codeworld.algo.sort.CountingSort;
 import codeworld.algo.sort.HeapSort;
@@ -112,7 +117,8 @@ class LevelGeneralizationTest {
                 GrowthQuestions.ORDER_CLASS_RACE, SortedArraySet.ID, ArrayStack.ID, ArrayQueue.ID,
                 SentinelList.ID, ArrayObjects.ID, LeftChildRightSibling.ID, DirectTable.ID,
                 ChainedTable.ID, DivisionHash.ID, MultiplicationHash.ID, LinearProbing.ID,
-                QuadraticProbing.ID, DoubleHashing.ID);
+                QuadraticProbing.ID, DoubleHashing.ID, BinarySearchTree.ID, BstInsertDelete.ID,
+                RedBlackTree.ID, OrderStatisticTree.ID, IntervalTree.ID);
         int[] whole = {329, 457, 657, 839, 436, 720, 355};
         int[] sorted = whole.clone();
         Arrays.sort(sorted);

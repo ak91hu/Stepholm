@@ -84,7 +84,23 @@ public final class BuggyDecoys {
             Map.entry("LINEAR_OVERSHOOT", new int[] {3, 3}),
             Map.entry("QUADRATIC_LINEAR", new int[] {2, 2}),
             Map.entry("DOUBLE_LINEAR_STEP", new int[] {2, 2}),
-            Map.entry("DOUBLE_DOUBLE_STEP", new int[] {2, 2}));
+            Map.entry("DOUBLE_DOUBLE_STEP", new int[] {2, 2}),
+            Map.entry("BST_MIRRORED", new int[] {1, 1}),
+            Map.entry("BST_FLAT", new int[] {1, 1}),
+            Map.entry("BST_SEARCH_MIRROR", new int[] {1, 1}),
+            Map.entry("BST_SEARCH_FLAT", new int[] {1, 1}),
+            Map.entry("BST_SUCCESSOR_MIRROR", new int[] {1, 1}),
+            Map.entry("BST_SUCCESSOR_FLAT", new int[] {1, 1}),
+            Map.entry("BST_EDIT_MIRRORED", new int[] {1, 1}),
+            Map.entry("BST_EDIT_FLAT", new int[] {1, 1}),
+            Map.entry("ROTATE_MIRRORED", new int[] {1, 1}),
+            Map.entry("ROTATE_FLAT", new int[] {1, 1}),
+            Map.entry("RB_INSERT_MIRRORED", new int[] {1, 1}),
+            Map.entry("RB_INSERT_FLAT", new int[] {1, 1}),
+            Map.entry("OS_SELECT_MIRRORED", new int[] {1, 1}),
+            Map.entry("OS_SELECT_FLAT", new int[] {1, 1}),
+            Map.entry("INTERVAL_MIRRORED", new int[] {1, 1}),
+            Map.entry("INTERVAL_FLAT", new int[] {1, 1}));
 
     private BuggyDecoys() {
     }

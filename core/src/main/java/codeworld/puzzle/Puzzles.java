@@ -4,7 +4,8 @@ import java.util.List;
 
 /**
  * Production puzzles of the workshop. Every entry is an original task of the game world (spec
- * 3.12); P01 and P08 came from stories S2-F2 and S3-F1, P03/P05/P06 from S4-F1.
+ * 3.12); P01 and P08 came from stories S2-F2 and S3-F1, P03/P05/P06 from S4-F1, P10/P11 from
+ * S5-F1.
  */
 public final class Puzzles {
 
@@ -13,7 +14,7 @@ public final class Puzzles {
 
     /** All production puzzles in registration order. */
     public static List<PuzzleDefinition> all() {
-        return List.of(p01(), p03(), p05(), p06(), p08());
+        return List.of(p01(), p03(), p05(), p06(), p08(), p10(), p11());
     }
 
     /**
@@ -207,6 +208,86 @@ public final class Puzzles {
             @Override
             public String description() {
                 return "trying every button order depth-first without a visited set";
+            }
+        };
+        return new PuzzleDefinition(spec, generator, reference, independent, naive);
+    }
+
+    /**
+     * P10 Magszóródás (K06 count propagation instead of set propagation, topics: T33): seed
+     * dispersal timelines on the forest floor of the Erdő. Seeds drift from the mother tree to
+     * the far glade, one step right or down at a time; storm-felled trunks block cells. Part 1
+     * counts every timeline, part 2 the timelines through the sunny clearing that avoid the fresh
+     * windfall. The reference is a memoized depth-first count, the independent solution a
+     * bottom-up table in row-major order (the spec 3.12 control), and the naive model counts
+     * listing every timeline one by one.
+     */
+    public static PuzzleDefinition p10() {
+        PuzzleSpec spec = new PuzzleSpec("P10", "Erdő", List.of("T33"), List.of("K06"),
+                "Every dispersal timeline from the mother tree to the far glade",
+                "Timelines through the clearing avoiding the fresh windfall");
+        InputGenerator generator = (seed, level) -> SeedScatter.generate("P10", seed, level);
+        ReferenceSolver reference = (input, ops) -> {
+            SeedScatter.Data data = SeedScatter.parse(input.text());
+            int clearing = SeedScatter.clearingOf(input.seed(), input.level());
+            int windfall = SeedScatter.windfallOf(input.seed(), input.level());
+            return new PuzzleAnswer(Long.toString(SeedScatter.part1(data, ops)),
+                    Long.toString(SeedScatter.part2(data, clearing, windfall, ops)));
+        };
+        IndependentSolver independent = (input, ops) -> {
+            SeedScatter.Data data = SeedScatter.parse(input.text());
+            int clearing = SeedScatter.clearingOf(input.seed(), input.level());
+            int windfall = SeedScatter.windfallOf(input.seed(), input.level());
+            return new PuzzleAnswer(Long.toString(SeedScatter.tablePart1(data, ops)),
+                    Long.toString(SeedScatter.tablePart2(data, clearing, windfall, ops)));
+        };
+        NaiveModel naive = new NaiveModel() {
+            @Override
+            public long naiveOps(PuzzleInput input) {
+                return SeedScatter.naiveOps(SeedScatter.parse(input.text()));
+            }
+
+            @Override
+            public String description() {
+                return "listing every dispersal timeline one by one";
+            }
+        };
+        return new PuzzleDefinition(spec, generator, reference, independent, naive);
+    }
+
+    /**
+     * P11 Rakománypakolás (K12 necessary conditions, pruning and backtracking, topics: T36):
+     * parcels into carts at the forest loading yard. Every cart carries a bounded total parcel
+     * size; part 1 asks how many carts the total size alone already forces (the area-based
+     * necessary condition), part 2 for the fewest carts that truly suffice. The reference is a
+     * branch-and-bound backtracking search pruned by the greedy start and the area bound, the
+     * independent solution an exact subset dynamic program over masks (the spec 3.12 control),
+     * and the naive model counts trying every assignment of parcels to carts.
+     */
+    public static PuzzleDefinition p11() {
+        PuzzleSpec spec = new PuzzleSpec("P11", "Erdő", List.of("T36"), List.of("K12"),
+                "Carts forced by the total parcel size alone",
+                "Fewest carts that truly hold every parcel");
+        InputGenerator generator = (seed, level) -> CargoPack.generate("P11", seed, level);
+        ReferenceSolver reference = (input, ops) -> {
+            CargoPack.Data data = CargoPack.parse(input.text());
+            return new PuzzleAnswer(Integer.toString(CargoPack.part1(data, ops)),
+                    Integer.toString(CargoPack.part2(data, ops)));
+        };
+        IndependentSolver independent = (input, ops) -> {
+            CargoPack.Data data = CargoPack.parse(input.text());
+            return new PuzzleAnswer(Integer.toString(CargoPack.part1(data, new OpCounter())),
+                    Integer.toString(CargoPack.subsetPart2(data, ops)));
+        };
+        NaiveModel naive = new NaiveModel() {
+            @Override
+            public long naiveOps(PuzzleInput input) {
+                return CargoPack.naiveOps(CargoPack.parse(input.text()));
+            }
+
+            @Override
+            public String description() {
+                return "trying every assignment of parcels to carts";
             }
         };
         return new PuzzleDefinition(spec, generator, reference, independent, naive);

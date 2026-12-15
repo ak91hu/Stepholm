@@ -420,6 +420,118 @@
       "explain": "Line {line} takes the top bits of r₀, because every bit of the key affects them. The low bits depend only on the low bits of the key.",
       "author": "content-author",
       "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BST_MIRRORED",
+      "title": "Mirrored tree",
+      "explain": "A walk starts with the left subtree on line {line}: the smaller keys live there. Swap the two links and the walk reads the mirror image.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BST_FLAT",
+      "title": "Flat tree",
+      "explain": "Every node chains under its own parent on line {line}: only the children of the root are direct. Point every parent at the root and the tree flattens to one level.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BST_SEARCH_MIRROR",
+      "title": "Searching the mirror",
+      "explain": "A search steps left with the smaller key on line {line}: the smaller keys live there. With mirrored links the search turns the wrong way.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BST_SEARCH_FLAT",
+      "title": "Searching from the root only",
+      "explain": "Point every parent at the root and the search stops after one level: it never reaches the deeper keys.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BST_SUCCESSOR_MIRROR",
+      "title": "Climbing the mirror",
+      "explain": "Without a right subtree line {line} climbs to the first ancestor whose left subtree you stand in. Mirrored links send you the wrong way.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BST_SUCCESSOR_FLAT",
+      "title": "Stopping at the root",
+      "explain": "When every parent is the root, the climb ends in one step: line {line} returns the root although the answer sits deeper.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BST_EDIT_MIRRORED",
+      "title": "Linking into the mirror",
+      "explain": "An insert links by key comparison on line {line}: smaller left, larger right. Mirrored, the order of the tree breaks.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.BST_EDIT_FLAT",
+      "title": "Everything under the root",
+      "explain": "Inserts and deletes keep the parent relation on line {line}. When every parent is the root, the shape of the subtrees is lost.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ROTATE_MIRRORED",
+      "title": "Rotating mirrored",
+      "explain": "A rotation keeps the inner subtree in place on line {line}: the inorder order never changes. Rewired mirrored, the order breaks.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.ROTATE_FLAT",
+      "title": "Rotating a flat tree",
+      "explain": "A rotation rewires only the neighbourhood of the pivot on line {line}. With flat parents the rotation loses its point: there is no deep subtree.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.RB_INSERT_MIRRORED",
+      "title": "Mirrored fixup",
+      "explain": "The fixup loop picks its case from the colour of the uncle on line {line}. With mirrored links it rotates the wrong side.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.RB_INSERT_FLAT",
+      "title": "Fixing a flat tree",
+      "explain": "The fixup climbs the parent and uncle links on line {line}. When every parent is the root, the loop never steps to the real violation.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.OS_SELECT_MIRRORED",
+      "title": "Mirrored rank",
+      "explain": "Order-statistic select decides from the left size on line {line}: smaller left, larger right. Mirrored, you walk into the wrong subtree.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.OS_SELECT_FLAT",
+      "title": "Ranking a flat tree",
+      "explain": "The rank comes from the subtree sizes on line {line}: the search narrows on every level. With flat parents the sizes do not measure the real subtree.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.INTERVAL_MIRRORED",
+      "title": "Searching the mirror for overlap",
+      "explain": "Interval search goes left only when the left maximum covers the low of the query on line {line}. Mirrored, you start the wrong way.",
+      "author": "content-author",
+      "reviewer": "pending"
+    },
+    {
+      "key": "buggy.INTERVAL_FLAT",
+      "title": "Searching a flat tree",
+      "explain": "The descent follows the chain of parent links on line {line}. When every node is a child of the root, the search never reaches the deeper intervals.",
+      "author": "content-author",
+      "reviewer": "pending"
     }
   ]
 }

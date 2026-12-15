@@ -41,7 +41,12 @@ import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TraceReplayer;
 import codeworld.algo.trace.TracedIntArray;
 import codeworld.algo.trace.TraceRecorder;
+import codeworld.algo.tree.BinarySearchTree;
+import codeworld.algo.tree.BstInsertDelete;
+import codeworld.algo.tree.IntervalTree;
 import codeworld.algo.tree.LeftChildRightSibling;
+import codeworld.algo.tree.OrderStatisticTree;
+import codeworld.algo.tree.RedBlackTree;
 import codeworld.content.Level;
 import codeworld.content.LevelCatalog;
 import codeworld.content.LevelInput;
@@ -52,7 +57,15 @@ import codeworld.growth.GrowthFunction;
 import codeworld.growth.GrowthRace;
 import codeworld.i18n.Lang;
 import codeworld.i18n.Numerals;
+import codeworld.learn.BstInsertDeleteGenerator;
+import codeworld.learn.BstSearchGenerator;
+import codeworld.learn.BstSuccessorGenerator;
+import codeworld.learn.BstTraversalGenerator;
 import codeworld.learn.HashGenerator;
+import codeworld.learn.IntervalSearchGenerator;
+import codeworld.learn.OrderStatisticGenerator;
+import codeworld.learn.RedBlackInsertGenerator;
+import codeworld.learn.RedBlackRotateGenerator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
@@ -82,9 +95,9 @@ class QuizBankTest {
 
     @Test
     void threeQuestionsPerTopicInBothLanguages() {
-        assertThat(HU.questions()).hasSize(66);
-        assertThat(EN.questions()).hasSize(66);
-        for (int t = 1; t <= 22; t++) {
+        assertThat(HU.questions()).hasSize(90);
+        assertThat(EN.questions()).hasSize(90);
+        for (int t = 1; t <= 30; t++) {
             Topic topic = Topic.valueOf(String.format("T%02d", t));
             assertThat(HU.count(topic)).as("hu " + topic).isGreaterThanOrEqualTo(3);
             assertThat(EN.count(topic)).as("en " + topic).isGreaterThanOrEqualTo(3);
@@ -110,7 +123,7 @@ class QuizBankTest {
             for (QuizQuestion q : bank.questions()) {
                 Matcher id = ID.matcher(q.id());
                 assertThat(id.matches()).as(q.id()).isTrue();
-                assertThat(Integer.parseInt(id.group(1))).isBetween(1, 22);
+                assertThat(Integer.parseInt(id.group(1))).isBetween(1, 30);
                 assertThat(q.topic()).isEqualTo(Topic.valueOf("T" + id.group(1)));
                 assertThat(q.options()).hasSize(4);
                 assertThat(q.answer().misconception()).isBlank();
@@ -764,6 +777,179 @@ class QuizBankTest {
         assertThat(seen).hasSize(13);
         assertThat(table.coprime(table.secondHash(38))).isTrue();
         checkNumber("T22-Q3", "7", "7");
+    }
+
+    @Test
+    void treeWalkOrdersAreMeasured() {
+        int[] keys = intsIn(HU.byId("T23-Q1").stem());
+        assertThat(BinarySearchTree.inorderNodes(keys)).containsExactly(4, 2, 7, 5, 8, 1, 3, 9, 6);
+        assertThat(BinarySearchTree.preorderNodes(keys)).containsExactly(1, 2, 4, 5, 7, 8, 3, 6, 9);
+        assertThat(BinarySearchTree.postorderNodes(keys)).containsExactly(4, 7, 8, 5, 2, 9, 6, 3, 1);
+        Trace t = LevelCatalog.byId("T23-L1").trace();
+        List<Integer> visits = BinarySearchTree.visitOrder(t);
+        assertThat(visits.subList(0, 9)).containsExactly(4, 2, 7, 5, 8, 1, 3, 9, 6);
+        assertThat(visits).hasSize(27);
+        checkNumber("T23-Q1", "1, 3, 4, 6, 7, 8, 10, 13, 14",
+                "1, 3, 4, 6, 7, 8, 10, 13, 14");
+        checkNumber("T23-Q2", "8", "8");
+        checkNumber("T23-Q3", "8", "8");
+    }
+
+    @Test
+    void searchPathAndExtremesAreMeasured() {
+        int[] keys = {4, 2, 6, 1, 3, 5, 7};
+        assertThat(BinarySearchTree.searchPath(keys, 5)).containsExactly(1, 3, 6);
+        assertThat(keys[BinarySearchTree.minimumNode(keys) - 1]).isEqualTo(1);
+        Trace t = BinarySearchTree.run(
+                new BinarySearchTree.Scenario(keys, List.of(new BinarySearchTree.Op.Search(100))),
+                0);
+        assertThat(BinarySearchTree.opFrames(t).get(0).result()).isEqualTo(BinarySearchTree.NIL);
+        assertThat(BstSearchGenerator.cases(LevelCatalog.byId("T24-L1").trace()))
+                .contains(BstSearchGenerator.Case.UNSUCCESSFUL);
+        assertThat(BstSearchGenerator.cases(LevelCatalog.byId("T24-L3").trace())).contains(
+                BstSearchGenerator.Case.UNSUCCESSFUL, BstSearchGenerator.Case.MINIMUM_AT_ROOT);
+        checkNumber("T24-Q1", "3", "3");
+        checkToken(HU, "T24-Q2", "NIL");
+        checkToken(EN, "T24-Q2", "NIL");
+        checkNumber("T24-Q3", "1", "1");
+    }
+
+    @Test
+    void successorQueriesAreMeasured() {
+        int[] keys = {4, 2, 6, 1, 3, 5, 7};
+        assertThat(BinarySearchTree.successorNode(keys, 4)).isEqualTo(2);
+        assertThat(keys[1]).isEqualTo(2);
+        assertThat(BinarySearchTree.successorUpSteps(keys, 7)).isEqualTo(2);
+        Trace t = BinarySearchTree.run(
+                new BinarySearchTree.Scenario(keys, List.of(new BinarySearchTree.Op.Successor(7))),
+                0);
+        assertThat(BinarySearchTree.opFrames(t).get(0).result()).isEqualTo(BinarySearchTree.NIL);
+        assertThat(BstSuccessorGenerator.cases(LevelCatalog.byId("T25-L1").trace()))
+                .contains(BstSuccessorGenerator.Case.SUCCESSOR_OF_MAX_NIL);
+        assertThat(BstSuccessorGenerator.cases(LevelCatalog.byId("T25-L3").trace())).contains(
+                BstSuccessorGenerator.Case.SUCCESSOR_OF_MAX_NIL,
+                BstSuccessorGenerator.Case.MULTI_LEVEL_UP);
+        checkToken(HU, "T25-Q1", "NIL");
+        checkToken(EN, "T25-Q1", "NIL");
+        checkNumber("T25-Q2", "2", "2");
+        checkNumber("T25-Q3", "2", "2");
+    }
+
+    @Test
+    void deleteCasesAreMeasured() {
+        LevelInput.BstEditOps ops =
+                (LevelInput.BstEditOps) LevelCatalog.byId("T26-L1").levelInput();
+        Trace t = LevelCatalog.byId("T26-L1").trace();
+        assertThat(BstInsertDeleteGenerator.cases(t))
+                .contains(BstInsertDeleteGenerator.Case.DELETE_TWO_CHILDREN);
+        BstInsertDelete.LiveTree live =
+                BstInsertDelete.simulate(ops.keys(), new ArrayList<>(ops.ops()));
+        assertThat(live.key()[live.root()]).isEqualTo(6);
+        assertThat(BstInsertDelete.liveKeysOf(t.finalState())).containsExactly(4, 6, 7, 8, 10);
+        BstInsertDelete.LiveTree beforeInsert = BstInsertDelete.simulate(
+                new int[] {5, 3, 7, 2, 4, 6, 8},
+                List.of(new BstInsertDelete.Op.Delete(2), new BstInsertDelete.Op.Delete(3),
+                        new BstInsertDelete.Op.Insert(10)));
+        assertThat(beforeInsert.key()[beforeInsert.parent()[beforeInsert.maxId()]]).isEqualTo(8);
+        checkToken(HU, "T26-Q1", "kétgyerekes");
+        checkToken(EN, "T26-Q1", "two children");
+        checkNumber("T26-Q2", "6", "6");
+        checkNumber("T26-Q3", "8", "8");
+    }
+
+    @Test
+    void rotationResultsAreMeasured() {
+        Trace t = LevelCatalog.byId("T27-L1").trace();
+        assertThat(t.finalState().register(RedBlackTree.ROOT)).isEqualTo(3);
+        assertThat(t.finalState().value(3)).isEqualTo(6);
+        assertThat(t.finalState().array(RedBlackTree.RIGHT)[1]).isEqualTo(6);
+        assertThat(t.finalState().value(6)).isEqualTo(5);
+        assertThat(RedBlackRotateGenerator.cases(LevelCatalog.byId("T27-L3").trace())).contains(
+                RedBlackRotateGenerator.Case.LEFT_ROTATE,
+                RedBlackRotateGenerator.Case.RIGHT_ROTATE,
+                RedBlackRotateGenerator.Case.ROTATE_ROOT);
+        checkToken(HU, "T27-Q1", "inorder");
+        checkToken(EN, "T27-Q1", "inorder");
+        checkNumber("T27-Q2", "6", "6");
+        checkNumber("T27-Q3", "5", "5");
+    }
+
+    @Test
+    void fixupCasesAreMeasured() {
+        Trace t = LevelCatalog.byId("T28-L1").trace();
+        assertThat(RedBlackTree.rbOk(t.finalState())).isTrue();
+        assertThat(t.finalState().array(RedBlackTree.COLOR)[t.finalState()
+                .register(RedBlackTree.ROOT)]).isEqualTo(RedBlackTree.BLACK);
+        List<RedBlackTree.OpFrame> frames = RedBlackTree.opFrames(t);
+        assertThat(frames).hasSize(9);
+        assertThat(frames.get(3).fixups().get(0).kase()).isEqualTo(RedBlackTree.FixupCase.CASE1);
+        assertThat(frames.get(3).fixups().get(0).mirror()).isFalse();
+        assertThat(RedBlackInsertGenerator.cases(LevelCatalog.byId("T28-L3").trace())).contains(
+                RedBlackInsertGenerator.Case.CASE1_LEFT,
+                RedBlackInsertGenerator.Case.CASE1_RIGHT,
+                RedBlackInsertGenerator.Case.CASE2_LEFT,
+                RedBlackInsertGenerator.Case.CASE2_RIGHT,
+                RedBlackInsertGenerator.Case.CASE3_LEFT,
+                RedBlackInsertGenerator.Case.CASE3_RIGHT,
+                RedBlackInsertGenerator.Case.ROOT_RECOLOR);
+        checkNumber("T28-Q1", "fekete", "black");
+        checkToken(HU, "T28-Q2", "az első eset bal oldalon");
+        checkToken(EN, "T28-Q2", "the first case on the left");
+        checkNumber("T28-Q3", "9", "9");
+    }
+
+    @Test
+    void orderStatisticsAreMeasured() {
+        Trace t = LevelCatalog.byId("T29-L1").trace();
+        List<OrderStatisticTree.QueryFrame> queries = OrderStatisticTree.queryFrames(t);
+        assertThat(queries).hasSize(3);
+        int[] keys = {11, 2, 14, 1, 7, 15, 5, 8, 4};
+        assertThat(queries.get(0).answer()).isEqualTo(4);
+        assertThat(keys[queries.get(0).answer() - 1]).isEqualTo(1);
+        assertThat(queries.get(1).answer()).isEqualTo(6);
+        assertThat(keys[queries.get(1).answer() - 1]).isEqualTo(15);
+        assertThat(queries.get(2).answer()).isEqualTo(7);
+        assertThat(OrderStatisticGenerator.cases(LevelCatalog.byId("T29-L3").trace())).contains(
+                OrderStatisticGenerator.Case.SELECT_FIRST,
+                OrderStatisticGenerator.Case.SELECT_LAST,
+                OrderStatisticGenerator.Case.RANK_QUERY,
+                OrderStatisticGenerator.Case.SIZE_AFTER_ROTATE);
+        checkNumber("T29-Q1", "1", "1");
+        checkNumber("T29-Q2", "15", "15");
+        checkNumber("T29-Q3", "7", "7");
+    }
+
+    @Test
+    void intervalSearchesAreMeasured() {
+        LevelInput.IntervalOps in =
+                (LevelInput.IntervalOps) LevelCatalog.byId("T30-L1").levelInput();
+        Trace t = LevelCatalog.byId("T30-L1").trace();
+        List<IntervalTree.OpFrame> searches = new ArrayList<>();
+        for (IntervalTree.OpFrame f : IntervalTree.opFrames(t)) {
+            if (IntervalTree.SEARCH.equals(f.proc())) {
+                searches.add(f);
+            }
+        }
+        assertThat(searches).hasSize(3);
+        int overlaps = 0;
+        for (IntervalTree.Interval iv : in.intervals()) {
+            if (iv.low() <= 38 && 25 <= iv.high()) {
+                overlaps++;
+            }
+        }
+        assertThat(overlaps).isEqualTo(3);
+        assertThat(searches.get(0).node()).isNotEqualTo(IntervalTree.NIL);
+        assertThat(in.intervals().get(searches.get(1).node() - 1))
+                .isEqualTo(new IntervalTree.Interval(60, 65));
+        assertThat(searches.get(2).node()).isEqualTo(IntervalTree.NIL);
+        assertThat(IntervalSearchGenerator.cases(t)).contains(
+                IntervalSearchGenerator.Case.HIT, IntervalSearchGenerator.Case.MISS,
+                IntervalSearchGenerator.Case.MULTIPLE);
+        checkNumber("T30-Q1", "3", "3");
+        checkToken(HU, "T30-Q2", "(60, 65)");
+        checkToken(EN, "T30-Q2", "(60, 65)");
+        checkToken(HU, "T30-Q3", "NIL");
+        checkToken(EN, "T30-Q3", "NIL");
     }
 
     // Language gates -------------------------------------------------------------

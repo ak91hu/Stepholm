@@ -33,7 +33,11 @@ public final class GeneratorRegistry {
                 new SelectGenerator(), new DynamicSetGenerator(), new StackQueueGenerator(),
                 new ListGenerator(), new HashGenerator("T18"), new HashGenerator("T19"),
                 new HashGenerator("T20"), new HashGenerator("T21"), new HashGenerator("T22"),
-                new ObjectGenerator(), new TreeGenerator()));
+                new ObjectGenerator(), new TreeGenerator(), new BstTraversalGenerator(),
+                new BstSearchGenerator(), new BstSuccessorGenerator(),
+                new BstInsertDeleteGenerator(), new RedBlackRotateGenerator(),
+                new RedBlackInsertGenerator(), new OrderStatisticGenerator(),
+                new IntervalSearchGenerator()));
     }
 
     /** Generator of the topic; throws for unknown topics. */
@@ -68,8 +72,13 @@ public final class GeneratorRegistry {
             case "T10":
             case "T11":
             case "T13":
+            case "T24":
+            case "T25":
+            case "T26":
+            case "T30":
                 return DecisionType.COMPARE_SHIFT_SWAP;
             case "T02":
+            case "T28":
                 return DecisionType.CASE_IDENTIFICATION;
             case "T07":
             case "T08":
@@ -80,6 +89,9 @@ public final class GeneratorRegistry {
             case "T16":
             case "T17":
             case "T18":
+            case "T23":
+            case "T27":
+            case "T29":
                 return DecisionType.INDEX_ADDRESS;
             case "T19":
                 return DecisionType.TABLE_CELL;

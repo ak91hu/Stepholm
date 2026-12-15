@@ -25,12 +25,21 @@ import codeworld.algo.sort.QuickSort;
 import codeworld.algo.sort.RadixSort;
 import codeworld.algo.sort.RandomizedQuickSort;
 import codeworld.algo.trace.Trace;
+import codeworld.algo.tree.BinarySearchTree;
+import codeworld.algo.tree.BstInsertDelete;
+import codeworld.algo.tree.IntervalTree;
+import codeworld.algo.tree.OrderStatisticTree;
+import codeworld.algo.tree.RedBlackTree;
 import codeworld.growth.GrowthQuestions;
+import codeworld.learn.BstBuggyModels;
 import codeworld.learn.HashBuggyModels;
+import codeworld.learn.IntervalBuggyModels;
 import codeworld.learn.ListBuggyModels;
 import codeworld.learn.MinMaxBuggyModels;
 import codeworld.learn.ObjectBuggyModels;
+import codeworld.learn.OrderStatisticBuggyModels;
 import codeworld.learn.PriorityQueueBuggyModels;
+import codeworld.learn.RedBlackBuggyModels;
 import codeworld.learn.SelectBuggyModels;
 import codeworld.learn.SelectGenerator;
 import codeworld.learn.SetBuggyModels;
@@ -64,7 +73,8 @@ public final class AlgorithmRegistry {
             priorityQueue(), minMax(), randomizedSelect(),
             stepCountRace(), orderClassRace(), dynamicSet(), arrayStack(), arrayQueue(), sentinelList(),
             arrayObjects(), lcrs(), directTable(), chainedTable(), divisionHash(), multiplicationHash(),
-            linearProbing(), quadraticProbing(), doubleHashing()));
+            linearProbing(), quadraticProbing(), doubleHashing(), bst(), bstEdit(), redBlack(),
+            orderStatistic(), intervalTree()));
 
     private final Map<String, PlayableAlgorithm> byId;
 
@@ -242,6 +252,46 @@ public final class AlgorithmRegistry {
                 DoubleHashing.run(((LevelInput.DoubleOps) input).scenario(), seed),
                 QuestionSelector.decoyBacked(HashBuggyModels.forTopic("T22"),
                         (input, trace) -> ((LevelInput.DoubleOps) input).scenario()));
+    }
+
+    /** BST runner (T23–T25): the insertion-order keys and the walk/query ops come from the input. */
+    private static PlayableAlgorithm bst() {
+        return new PlayableAlgorithm(BinarySearchTree.ID, LevelInput.BstOps.class, (input, seed) ->
+                BinarySearchTree.run(((LevelInput.BstOps) input).scenario(), seed),
+                QuestionSelector.nextStep(BstBuggyModels.bst(),
+                        (input, trace) -> ((LevelInput.BstOps) input).scenario()));
+    }
+
+    /** BST edit runner (T26): the insertion-order keys and the insert/delete ops come from the input. */
+    private static PlayableAlgorithm bstEdit() {
+        return new PlayableAlgorithm(BstInsertDelete.ID, LevelInput.BstEditOps.class, (input, seed) ->
+                BstInsertDelete.run(((LevelInput.BstEditOps) input).scenario(), seed),
+                QuestionSelector.nextStep(BstBuggyModels.edit(),
+                        (input, trace) -> ((LevelInput.BstEditOps) input).scenario()));
+    }
+
+    /** Red-black runner (T27–T28): the insertion-order keys and the rotate ops come from the input. */
+    private static PlayableAlgorithm redBlack() {
+        return new PlayableAlgorithm(RedBlackTree.ID, LevelInput.RbOps.class, (input, seed) ->
+                RedBlackTree.run(((LevelInput.RbOps) input).scenario(), seed),
+                QuestionSelector.nextStep(RedBlackBuggyModels.all(),
+                        (input, trace) -> ((LevelInput.RbOps) input).scenario()));
+    }
+
+    /** Order-statistic runner (T29): the insertion-order keys and the queries come from the input. */
+    private static PlayableAlgorithm orderStatistic() {
+        return new PlayableAlgorithm(OrderStatisticTree.ID, LevelInput.OsOps.class, (input, seed) ->
+                OrderStatisticTree.run(((LevelInput.OsOps) input).scenario(), seed),
+                QuestionSelector.nextStep(OrderStatisticBuggyModels.all(),
+                        (input, trace) -> ((LevelInput.OsOps) input).scenario()));
+    }
+
+    /** Interval-tree runner (T30): the intervals and the search queries come from the input. */
+    private static PlayableAlgorithm intervalTree() {
+        return new PlayableAlgorithm(IntervalTree.ID, LevelInput.IntervalOps.class, (input, seed) ->
+                IntervalTree.run(((LevelInput.IntervalOps) input).scenario(), seed),
+                QuestionSelector.nextStep(IntervalBuggyModels.all(),
+                        (input, trace) -> ((LevelInput.IntervalOps) input).scenario()));
     }
 
     /** Race runner asking the measured step count: one race run plus a STEP_COUNT question. */

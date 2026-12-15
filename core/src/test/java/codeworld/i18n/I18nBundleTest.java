@@ -183,7 +183,7 @@ class I18nBundleTest {
         for (String lang : List.of("hu", "en")) {
             @SuppressWarnings("unchecked")
             List<Object> items = (List<Object>) codeworld.util.Json.object(Resources.text("i18n/misconceptions_" + lang + ".json")).get("items");
-            assertThat(items).hasSize(60);
+            assertThat(items).hasSize(76);
             for (Object o : items) {
                 @SuppressWarnings("unchecked")
                 Map<String, Object> item = (Map<String, Object>) o;

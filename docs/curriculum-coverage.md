@@ -26,14 +26,14 @@ Generálva: `codeworld.curriculum.WriteCoverageReport`. Ne szerkeszd kézzel.
 | T20 | Hasító függvények | Postahivatal | COMPLETE | `DivisionHash`, `HashFunctionTest`, `StructuresBuggyModelsTest`, `LevelCatalogTest`, `StructuresLevelsTest`, `HashGeneratorTest`; szintek: T20-L1, T20-L2, T20-L3 |
 | T21 | Nyílt címzés: lineáris és négyzetes kipróbálás | Postahivatal | COMPLETE | `LinearProbing`, `OpenAddressingTest`, `StructuresBuggyModelsTest`, `LevelCatalogTest`, `StructuresLevelsTest`, `HashGeneratorTest`; szintek: T21-L1, T21-L2, T21-L3 |
 | T22 | Dupla hasítás | Postahivatal | COMPLETE | `DoubleHashing`, `OpenAddressingTest`, `StructuresBuggyModelsTest`, `LevelCatalogTest`, `StructuresLevelsTest`, `HashGeneratorTest`; szintek: T22-L1, T22-L2, T22-L3 |
-| T23 | Bináris keresőfák: fabejárás | Erdő | NONE | – |
-| T24 | Adott kulcsú elem, maximum és minimum keresése | Erdő | NONE | – |
-| T25 | Megelőző és rákövetkező meghatározása | Erdő | NONE | – |
-| T26 | Beszúrás és törlés bináris keresőfában | Erdő | NONE | – |
-| T27 | Piros-fekete fák: forgatások | Erdő | NONE | – |
-| T28 | Piros-fekete fák: beszúrás | Erdő | NONE | – |
-| T29 | Adatszerkezetek kibővítése: rendezett-minta-fák | Erdő | NONE | – |
-| T30 | Intervallum-fák | Erdő | NONE | – |
+| T23 | Bináris keresőfák: fabejárás | Erdő | COMPLETE | `BinarySearchTree`, `BinarySearchTreeTest`, `ForestBuggyModelsTest`, `LevelCatalogTest`, `TreeLevelsTest`, `BstTraversalGeneratorTest`; szintek: T23-L1, T23-L2, T23-L3 |
+| T24 | Adott kulcsú elem, maximum és minimum keresése | Erdő | COMPLETE | `BinarySearchTree`, `BinarySearchTreeTest`, `ForestBuggyModelsTest`, `LevelCatalogTest`, `TreeLevelsTest`, `BstSearchGeneratorTest`; szintek: T24-L1, T24-L2, T24-L3 |
+| T25 | Megelőző és rákövetkező meghatározása | Erdő | COMPLETE | `BinarySearchTree`, `BinarySearchTreeTest`, `ForestBuggyModelsTest`, `LevelCatalogTest`, `TreeLevelsTest`, `BstSuccessorGeneratorTest`; szintek: T25-L1, T25-L2, T25-L3 |
+| T26 | Beszúrás és törlés bináris keresőfában | Erdő | COMPLETE | `BstInsertDelete`, `BstInsertDeleteTest`, `ForestBuggyModelsTest`, `LevelCatalogTest`, `TreeLevelsTest`, `BstInsertDeleteGeneratorTest`; szintek: T26-L1, T26-L2, T26-L3 |
+| T27 | Piros-fekete fák: forgatások | Erdő | COMPLETE | `RedBlackTree`, `RedBlackTreeTest`, `ForestBuggyModelsTest`, `LevelCatalogTest`, `TreeLevelsTest`, `RedBlackRotateGeneratorTest`; szintek: T27-L1, T27-L2, T27-L3 |
+| T28 | Piros-fekete fák: beszúrás | Erdő | COMPLETE | `RedBlackTree`, `RedBlackTreeTest`, `ForestBuggyModelsTest`, `LevelCatalogTest`, `TreeLevelsTest`, `RedBlackInsertGeneratorTest`; szintek: T28-L1, T28-L2, T28-L3 |
+| T29 | Adatszerkezetek kibővítése: rendezett-minta-fák | Erdő | COMPLETE | `OrderStatisticTree`, `OrderStatisticTreeTest`, `ForestBuggyModelsTest`, `LevelCatalogTest`, `TreeLevelsTest`, `OrderStatisticGeneratorTest`; szintek: T29-L1, T29-L2, T29-L3 |
+| T30 | Intervallum-fák | Erdő | COMPLETE | `IntervalTree`, `IntervalTreeTest`, `ForestBuggyModelsTest`, `LevelCatalogTest`, `TreeLevelsTest`, `IntervalSearchGeneratorTest`; szintek: T30-L1, T30-L2, T30-L3 |
 | T31 | B-fák: létrehozás, keresés | Archívum | NONE | – |
 | T32 | B-fák: csúcs szétvágása, kulcs beszúrása | Archívum | NONE | – |
 | T33 | Dinamikus programozás | Tervezőiroda | NONE | – |
@@ -52,7 +52,7 @@ Generálva: `codeworld.curriculum.WriteCoverageReport`. Ne szerkeszd kézzel.
 | T46 | A Rivest-Shamir-Adleman nyilvános kulcsú titkosírás | Trezor | NONE | – |
 | T47 | Az RSA számelméleti alapjai | Trezor | NONE | – |
 
-- NONE: 25
+- NONE: 17
 - ENGINE: 0
 - PLAYABLE: 0
-- COMPLETE: 22
+- COMPLETE: 30

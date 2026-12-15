@@ -14,11 +14,15 @@ import codeworld.game.Mode;
 import codeworld.game.OpKind;
 import codeworld.game.PlayerAction;
 import codeworld.learn.BuggyModel;
+import codeworld.learn.BstBuggyModels;
 import codeworld.learn.HashBuggyModels;
+import codeworld.learn.IntervalBuggyModels;
 import codeworld.learn.ListBuggyModels;
 import codeworld.learn.MinMaxBuggyModels;
 import codeworld.learn.ObjectBuggyModels;
+import codeworld.learn.OrderStatisticBuggyModels;
 import codeworld.learn.PriorityQueueBuggyModels;
+import codeworld.learn.RedBlackBuggyModels;
 import codeworld.learn.SelectBuggyModels;
 import codeworld.learn.SelectGenerator;
 import codeworld.learn.SetBuggyModels;
@@ -156,6 +160,18 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
         if (topic.ordinal() >= Topic.T18.ordinal() && topic.ordinal() <= Topic.T22.ordinal()) {
             return HashBuggyModels.forTopic(topic.name());
         }
+        if (topic == Topic.T23 || topic == Topic.T24 || topic == Topic.T25 || topic == Topic.T26) {
+            return BstBuggyModels.forTopic(topic.name());
+        }
+        if (topic == Topic.T27 || topic == Topic.T28) {
+            return RedBlackBuggyModels.forTopic(topic.name());
+        }
+        if (topic == Topic.T29) {
+            return OrderStatisticBuggyModels.forTopic(topic.name());
+        }
+        if (topic == Topic.T30) {
+            return IntervalBuggyModels.forTopic(topic.name());
+        }
         if (topic.ordinal() < Topic.T04.ordinal() || topic.ordinal() > Topic.T09.ordinal()) {
             return List.of();
         }
@@ -239,6 +255,21 @@ public record Level(String id, Topic topic, String algorithmId, LevelInput level
             return ops.scenario();
         }
         if (levelInput instanceof LevelInput.DoubleOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.BstOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.BstEditOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.RbOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.OsOps ops) {
+            return ops.scenario();
+        }
+        if (levelInput instanceof LevelInput.IntervalOps ops) {
             return ops.scenario();
         }
         return levelInput.values();
