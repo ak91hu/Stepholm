@@ -13,3 +13,9 @@ radix-sort      # full CLRS procedure name with hyphen
 randomized-select  # full CLRS procedure name with hyphen
 coprime         # spec 12/T22 term (relatively prime step)
 quadratically   # in QUADRATIC probing texts
+inorder         # CLRS walk name (INORDER-TREE-WALK)
+preorder        # CLRS walk name (PREORDER-TREE-WALK)
+postorder       # CLRS walk name (POSTORDER-TREE-WALK)
+subtree         # standard term (order-statistic and interval trees)
+subtrees        # plural of subtree
+fixup           # in RB-INSERT-FIXUP (spec C procedure name)

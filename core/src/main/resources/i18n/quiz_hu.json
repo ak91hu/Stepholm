@@ -1122,6 +1122,414 @@
       "hint": "Mit garantál a relatív prím feltétel?",
       "author": "content-author",
       "reviewer": "függőben"
+    },
+    {
+      "id": "T23-Q1",
+      "topic": "T23",
+      "chapter": "12. fejezet",
+      "stem": "A ⟨8, 3, 10, 1, 6, 14, 4, 7, 13⟩ kulcsokból épült fa melyik sorrendben írja ki az inorder-bejárás?",
+      "options": [
+        {"text": "8, 3, 10, 1, 6, 14, 4, 7, 13", "why": "Ez a beszúrási sorrend: az inorder-bejárás a keresőfa-tulajdonság miatt rendezetten adja a kulcsokat."},
+        {"text": "1, 3, 4, 6, 7, 8, 10, 13, 14", "why": ""},
+        {"text": "14, 13, 10, 8, 7, 6, 4, 3, 1", "why": "Ez a csökkenő sorrend: az inorder-bejárás növekvően adja a kulcsokat."},
+        {"text": "8, 3, 1, 6, 4, 7, 10, 14, 13", "why": "Ez a preorder-sorrend: a gyökér nem az inorder-bejárás elején jön."}
+      ],
+      "correct": 1,
+      "explanation": "Az inorder-bejárás a bal részfát, a csúcsot, majd a jobb részfát járja: a keresőfa-tulajdonság miatt ez növekvő sorrend.",
+      "hint": "Rajzold fel: bal, csúcs, jobb.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T23-Q2",
+      "topic": "T23",
+      "chapter": "12. fejezet",
+      "stem": "Melyik kulccsal kezd a preorder-bejárás a ⟨8, 3, 10, 1, 6, 14, 4, 7, 13⟩ kulcsok fáján?",
+      "options": [
+        {"text": "8", "why": ""},
+        {"text": "1", "why": "Az egyes a legkisebb kulcs: az inorder-bejárás kezd vele, a preorder-bejárás a gyökérrel."},
+        {"text": "7", "why": "A hetes mélyen ül a bal részfában: a preorder-bejárás a fa tetején kezd."},
+        {"text": "13", "why": "A tizenhármas mélyen ül a jobb részfában: a preorder-bejárás a fa tetején kezd."}
+      ],
+      "correct": 0,
+      "explanation": "A preorder-bejárás a gyökérrel kezd: a gyökér az elsőként beszúrt kulcs.",
+      "hint": "Melyik kulcs érkezett elsőként?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T23-Q3",
+      "topic": "T23",
+      "chapter": "12. fejezet",
+      "stem": "Melyik kulccsal zár a postorder-bejárás a ⟨8, 3, 10, 1, 6, 14, 4, 7, 13⟩ kulcsok fáján?",
+      "options": [
+        {"text": "7", "why": "A hetes a bal részfa utolsó eleme: a gyökér mindkét részfa után jön."},
+        {"text": "1", "why": "Az egyes az inorder-bejárás eleje: a postorder-bejárás a gyökérrel zár."},
+        {"text": "8", "why": ""},
+        {"text": "4", "why": "A négyes belső csúcs a bal oldalon: a gyökér mindkét részfa után jön."}
+      ],
+      "correct": 2,
+      "explanation": "A postorder-bejárás a részfák után írja ki a csúcsot: a gyökér kerül utoljára sorra.",
+      "hint": "Melyik csúcsot írja ki mindkét részfája után?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T24-Q1",
+      "topic": "T24",
+      "chapter": "12. fejezet",
+      "stem": "Hány csúcsot érint az ⟨5⟩-ös keresése a ⟨4, 2, 6, 1, 3, 5, 7⟩ kulcsok fáján?",
+      "options": [
+        {"text": "3", "why": ""},
+        {"text": "2", "why": "Két lépés kihagy egy szintet: a keresés a gyökértől a kulcsig jár."},
+        {"text": "4", "why": "Négy csúcs túl sok: a kulcs három szint mélyen ül."},
+        {"text": "1", "why": "Egy csúcs csak a gyökérnél állna meg: a kulcs mélyebben ül."}
+      ],
+      "correct": 0,
+      "explanation": "A keresés a ⟨4⟩-esből indul, jobbra lép a ⟨6⟩-oshoz, majd balra az ⟨5⟩-öshöz: három csúcsot érint.",
+      "hint": "Indulj a gyökértől: merre lépsz minden kulcsnál?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T24-Q2",
+      "topic": "T24",
+      "chapter": "12. fejezet",
+      "stem": "Mit ad vissza a ⟨100⟩-as keresése a ⟨4, 2, 6, 1, 3, 5, 7⟩ kulcsok fáján?",
+      "options": [
+        {"text": "100", "why": "A keresés csak tárolt kulcsot adhat vissza: a százas nincs a fában."},
+        {"text": "7", "why": "A hetes az út utolsó kulcsa, nem a válasz: a mellélövés ürességet jelez."},
+        {"text": "nincs (NIL)", "why": ""},
+        {"text": "hibát jelez", "why": "A hiányzó kulcs nem hiba: a keresés ilyenkor jelzi az ürességet."}
+      ],
+      "correct": 2,
+      "explanation": "A keresés végigmegy a fán, és nem találja a kulcsot: ilyenkor jelzi az ürességet.",
+      "hint": "Meddig megy a keresés, ha nincs találat?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T24-Q3",
+      "topic": "T24",
+      "chapter": "12. fejezet",
+      "stem": "Melyik kulcs a minimum a ⟨4, 2, 6, 1, 3, 5, 7⟩ kulcsok fáján?",
+      "options": [
+        {"text": "2", "why": "A kettes a gyökér bal gyereke: a minimum a bal gerinc végén áll."},
+        {"text": "1", "why": ""},
+        {"text": "4", "why": "A négyes a gyökér: a minimum a legkisebb kulcs, nem a gyökér."},
+        {"text": "3", "why": "A hármas a kettes jobb gyereke: a minimumtól jobbra áll."}
+      ],
+      "correct": 1,
+      "explanation": "A minimum a bal gerinc végén áll: kétszer balra lépve az ⟨1⟩-eshez jutsz.",
+      "hint": "Menj balra, amíg van bal gyerek.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T25-Q1",
+      "topic": "T25",
+      "chapter": "12. fejezet",
+      "stem": "Mit ad vissza a ⟨7⟩-es rákövetkezője a ⟨4, 2, 6, 1, 3, 5, 7⟩ kulcsok fáján?",
+      "options": [
+        {"text": "6", "why": "A hatos a hetes megelőzője: a kérdés a rákövetkezőre vonatkozik."},
+        {"text": "nincs (NIL)", "why": ""},
+        {"text": "4", "why": "A négyes a gyökér: a maximumnak nincs rákövetkezője fölötte."},
+        {"text": "hibát jelez", "why": "A hiányzó rákövetkező nem hiba: a lekérdezés ilyenkor jelzi az ürességet."}
+      ],
+      "correct": 1,
+      "explanation": "A legnagyobb kulcsnak nincs rákövetkezője: a felmászás a gyökér fölé futna.",
+      "hint": "Melyik a legnagyobb kulcs, és mi követi?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T25-Q2",
+      "topic": "T25",
+      "chapter": "12. fejezet",
+      "stem": "Melyik kulcs az ⟨1⟩-es rákövetkezője a ⟨4, 2, 6, 1, 3, 5, 7⟩ kulcsok fáján?",
+      "options": [
+        {"text": "2", "why": ""},
+        {"text": "1", "why": "Az egyesnek nincs jobb részfája: a rákövetkező az első felette álló ős."},
+        {"text": "3", "why": "A hármas a kettes jobb részfájában áll: a felmászás egy szinttel lejjebb megáll."},
+        {"text": "nincs (NIL)", "why": "A fában van nagyobb kulcs: csak a maximum válasza üresség."}
+      ],
+      "correct": 0,
+      "explanation": "Az ⟨1⟩-esnek nincs jobb részfája: a rákövetkező az első olyan ős, amelynek bal részfájában áll.",
+      "hint": "Ha nincs jobb részfa, mássz fel, amíg balról érkezel.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T25-Q3",
+      "topic": "T25",
+      "chapter": "12. fejezet",
+      "stem": "Hány szintet mászik fel a ⟨7⟩-es rákövetkezője a ⟨4, 2, 6, 1, 3, 5, 7⟩ kulcsok fáján?",
+      "options": [
+        {"text": "1", "why": "Egy szint kevés: a hetes kétszer is jobbról érkezik a szülőjéhez."},
+        {"text": "3", "why": "Három szint sok: a gyökér fölé futás előtt a mászás kétszer lép."},
+        {"text": "0", "why": "Nulla szint csak jobb részfánál jönne ki: itt felmászás történik."},
+        {"text": "2", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "A felmászás kétszer lép feljebb, aztán a gyökér fölé fut: nincs rákövetkező.",
+      "hint": "Mássz fel a hetesből, amíg jobbról érkezel.",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T26-Q1",
+      "topic": "T26",
+      "chapter": "12. fejezet",
+      "stem": "Melyik törlési eset törli a ⟨3⟩-ast a ⟨5, 3, 7, 2, 4, 6, 8⟩ kulcsok fájából?",
+      "options": [
+        {"text": "levél", "why": "A ⟨3⟩-asnak két gyereke van: a levélnek egy sincs."},
+        {"text": "egygyerekes", "why": "A ⟨3⟩-asnak két gyereke van: eggyel kevesebb adná az egygyerekes esetet."},
+        {"text": "kétgyerekes", "why": ""},
+        {"text": "a gyökér", "why": "A ⟨3⟩-as nem gyökér: a gyökérben az ⟨5⟩-ös áll."}
+      ],
+      "correct": 2,
+      "explanation": "A ⟨3⟩-asnak két gyereke van: a rákövetkező kulcsa lép a helyére, majd a rákövetkezőt fűzik ki.",
+      "hint": "Hány gyereke van a ⟨3⟩-asnak?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T26-Q2",
+      "topic": "T26",
+      "chapter": "12. fejezet",
+      "stem": "Melyik kulcs kerül a gyökérbe az ⟨5⟩-ös törlése után a ⟨5, 3, 7, 2, 4, 6, 8⟩ kulcsok fáján?",
+      "options": [
+        {"text": "6", "why": ""},
+        {"text": "5", "why": "Az ötös kikerül a fából: a helyére sorrendben a következő kulcs lép."},
+        {"text": "7", "why": "A hetes a jobb részfában marad: sorrendben a következő kulcs lép fel."},
+        {"text": "3", "why": "A hármas a bal részfában marad: sorrendben a következő kulcs lép fel."}
+      ],
+      "correct": 0,
+      "explanation": "A kétgyerekes gyökér törlésekor a rákövetkező kulcsa kerül a gyökérbe: sorrendben a ⟨6⟩-os következik.",
+      "hint": "Melyik tárolt kulcs követi az ⟨5⟩-öst rendezett sorrendben?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T26-Q3",
+      "topic": "T26",
+      "chapter": "12. fejezet",
+      "stem": "Hová kerül a ⟨10⟩-es beszúrása a ⟨5, 3, 7, 2, 4, 6, 8⟩ kulcsok fáján?",
+      "options": [
+        {"text": "a ⟨8⟩-as jobb gyereke", "why": ""},
+        {"text": "a ⟨7⟩-es jobb gyereke", "why": "A tízes nagyobb minden tárolt kulcsnál: a jobb gerinc végén túlhalad a ⟨7⟩-esen."},
+        {"text": "a ⟨6⟩-os bal gyereke", "why": "A ⟨10⟩-es minden tárolt kulcsnál nagyobb: a végén sosem fordul balra."},
+        {"text": "a gyökér bal gyereke", "why": "A gyökérben az ⟨5⟩-ös áll: a nagyobb kulcs ott mindig jobbra fordul."}
+      ],
+      "correct": 0,
+      "explanation": "A ⟨10⟩-es minden tárolt kulcsnál nagyobb: a jobb gerinc végén, a ⟨8⟩-as alatt kap helyet.",
+      "hint": "Indulj a gyökértől: merre fordul minden kulcsnál?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T27-Q1",
+      "topic": "T27",
+      "chapter": "13. fejezet",
+      "stem": "Mit őriz meg a forgatás a ⟨4, 2, 6, 1, 3, 5, 7⟩ kulcsok fáján?",
+      "options": [
+        {"text": "a magasságot", "why": "A magasság változhat: a forgatás éppen az egyensúlyon igazít."},
+        {"text": "a színeket", "why": "A színek a javítás dolga: a forgatás csak a mutatókat köti át."},
+        {"text": "az inorder-sorrend", "why": ""},
+        {"text": "a gyökeret", "why": "A gyökér változik: a forgatás éppen a gyökér helyére emel."}
+      ],
+      "correct": 2,
+      "explanation": "A forgatás csak a mutatókat köti át: az inorder-sorrend változatlan marad.",
+      "hint": "Sorold fel a kulcsokat előtte és utána: mi marad ugyanaz?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T27-Q2",
+      "topic": "T27",
+      "chapter": "13. fejezet",
+      "stem": "Ki lesz a gyökér a balra-forgatás után a ⟨4, 2, 6, 1, 3, 5, 7⟩ kulcsok fáján?",
+      "options": [
+        {"text": "4", "why": "A ⟨4⟩-es volt a gyökér: a balra-forgatás a jobb gyereket emeli a helyére."},
+        {"text": "6", "why": ""},
+        {"text": "2", "why": "A ⟨2⟩-es a bal gyerek: az új gyökér a jobb oldalról jön."},
+        {"text": "7", "why": "A ⟨7⟩-es a jobb unoka: az új gyökér a közvetlen jobb gyerek."}
+      ],
+      "correct": 1,
+      "explanation": "A balra-forgatás a jobb gyereket emeli a gyökér helyére: a ⟨6⟩-os kerül felülre.",
+      "hint": "Melyik csúcs a gyökér közvetlen jobb gyereke?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T27-Q3",
+      "topic": "T27",
+      "chapter": "13. fejezet",
+      "stem": "Mi lesz a ⟨4⟩-es jobb gyereke a balra-forgatás után a ⟨4, 2, 6, 1, 3, 5, 7⟩ kulcsok fáján?",
+      "options": [
+        {"text": "6", "why": "A ⟨6⟩-os a forgatás utáni gyökér: a ⟨4⟩-es jobb gyereke a kimaradó belső részfa gyökere lesz."},
+        {"text": "3", "why": "A ⟨3⟩-as a bal oldalon marad: a forgatás a gyökér jobb oldalán dolgozik."},
+        {"text": "5", "why": ""},
+        {"text": "7", "why": "A ⟨7⟩-es a jobb unoka marad: a belső részfa gyökere kerül a ⟨4⟩-es alá."}
+      ],
+      "correct": 2,
+      "explanation": "A forgatás átadja a belső részfát: a ⟨4⟩-es jobb gyereke a forgatásban részt nem vevő részfa gyökere lesz.",
+      "hint": "Melyik részfa lóg a két forgatott csúcs között?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T28-Q1",
+      "topic": "T28",
+      "chapter": "13. fejezet",
+      "stem": "Milyen színű a gyökér a ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩ beszúrási sorozat után?",
+      "options": [
+        {"text": "fekete", "why": ""},
+        {"text": "piros", "why": "Az újonnan beszúrt csúcs piros, de a gyökér a futás végén sosem marad ilyen."},
+        {"text": "mindkettő felváltva", "why": "A gyökér egyszer színeződik át: utána sötét marad."},
+        {"text": "változó", "why": "A szabályok rögzítik a gyökér színét: a futás végén mindig ugyanaz."}
+      ],
+      "correct": 0,
+      "explanation": "Beszúráskor a gyökér mindig feketére színeződik: a fa tetején sosem marad piros csúcs.",
+      "hint": "Mit állít be a javítás utolsó lépése?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T28-Q2",
+      "topic": "T28",
+      "chapter": "13. fejezet",
+      "stem": "Melyik javító eset fut le először a ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩ sorozatban?",
+      "options": [
+        {"text": "az első eset bal oldalon", "why": ""},
+        {"text": "az első eset jobb oldalon", "why": "A szülő és a nagybácsi a tükörképen cserél helyet: itt a szülő bal gyerek."},
+        {"text": "a második eset bal oldalon", "why": "A cikk-cakk később jön: az első sérülés egyenes átszínezés."},
+        {"text": "a harmadik eset jobb oldalon", "why": "Az egyenes forgatás később jön, és a másik oldalon."}
+      ],
+      "correct": 0,
+      "explanation": "Az ⟨1⟩-es beszúrásakor a szülő és a nagybácsi is piros: az első eset színezi át őket.",
+      "hint": "Milyen színű a szülő és a nagybácsi az ⟨1⟩-es érkezésekor?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T28-Q3",
+      "topic": "T28",
+      "chapter": "13. fejezet",
+      "stem": "Hány beszúrás fut le a ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩ sorozatban?",
+      "options": [
+        {"text": "8", "why": "Nyolc beszúrás kevés: a sorozat kilenc kulcsot tartalmaz."},
+        {"text": "7", "why": "Hét kulcs kettővel kevesebb: számold meg a sorozat kulcsait."},
+        {"text": "10", "why": "Tíz beszúrás eggyel több: a sorozat kilenc kulcsot tartalmaz."},
+        {"text": "9", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "A sorozat minden kulcsa egy-egy keretezett beszúrás: kilenc fut le.",
+      "hint": "Hány kulcsot tartalmaz a sorozat?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T29-Q1",
+      "topic": "T29",
+      "chapter": "14. fejezet",
+      "stem": "Melyik kulcs az ⟨1⟩. sorszámú a ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩ kulcsok fáján?",
+      "options": [
+        {"text": "2", "why": "A kettes a második legkisebb: az első sorszámú a minimum."},
+        {"text": "4", "why": "A négyes sorrendben harmadik: az első sorszámú a minimum."},
+        {"text": "1", "why": ""},
+        {"text": "7", "why": "A hetes középen áll: az első sorszámú a minimum."}
+      ],
+      "correct": 2,
+      "explanation": "Az első sorszámú a legkisebb kulcs: a ⟨11⟩-es fában az ⟨1⟩-es.",
+      "hint": "A rendezett sor melyik végét jelenti az első sorszám?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T29-Q2",
+      "topic": "T29",
+      "chapter": "14. fejezet",
+      "stem": "Melyik kulcs a ⟨9⟩. sorszámú a ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩ kulcsok fáján?",
+      "options": [
+        {"text": "14", "why": "A tizennégyes a második legnagyobb: az utolsó sorszámú a maximum."},
+        {"text": "11", "why": "A tizenegyes középen áll: az utolsó sorszámú a maximum."},
+        {"text": "8", "why": "A nyolcas középen áll: az utolsó sorszámú a maximum."},
+        {"text": "15", "why": ""}
+      ],
+      "correct": 3,
+      "explanation": "Az utolsó sorszámú a legnagyobb kulcs: a ⟨11⟩-es fában a ⟨15⟩-ös.",
+      "hint": "A rendezett sor melyik végét jelenti az utolsó sorszám?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T29-Q3",
+      "topic": "T29",
+      "chapter": "14. fejezet",
+      "stem": "Hányadik az ⟨1⟩-es csúcs kulcsa a ⟨11, 2, 14, 1, 7, 15, 5, 8, 4⟩ kulcsok fáján?",
+      "options": [
+        {"text": "6", "why": "Hat kisebb kulcs kevés: a tizenegyes előtt hét kisebb áll."},
+        {"text": "7", "why": ""},
+        {"text": "8", "why": "Nyolc kisebb kulcs sok: a tizenegyes előtt hét kisebb áll."},
+        {"text": "9", "why": "Kilenc kisebb kulcs az egész fa lenne: a tizenegyes nem a maximum."}
+      ],
+      "correct": 1,
+      "explanation": "Az ⟨1⟩-es csúcs kulcsa a hetedik legkisebb: ennyi kisebb kulcs előzi meg.",
+      "hint": "Rendezd a kulcsokat: hány kisebb előzi meg?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T30-Q1",
+      "topic": "T30",
+      "chapter": "14. fejezet",
+      "stem": "Hány tárolt intervallum fedi a ⟨25, 38⟩ lekérdezést?",
+      "options": [
+        {"text": "3", "why": ""},
+        {"text": "2", "why": "Kettő kevés: a lekérdezés három tárolt intervallumba is belelóg."},
+        {"text": "4", "why": "Négy sok: csak három tárolt intervallum fedi a lekérdezést."},
+        {"text": "1", "why": "Egy kevés: a lekérdezés három tárolt intervallumba is belelóg."}
+      ],
+      "correct": 0,
+      "explanation": "A lekérdezést három tárolt intervallum fedi: a válasz ezek egyike.",
+      "hint": "Melyik tárolt intervallumok lógnak bele a lekérdezésbe?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T30-Q2",
+      "topic": "T30",
+      "chapter": "14. fejezet",
+      "stem": "Melyik intervallumot adja vissza a ⟨62, 63⟩ keresése?",
+      "options": [
+        {"text": "(60, 65)", "why": ""},
+        {"text": "(70, 75)", "why": "Az az intervallum a lekérdezés fölött kezdődik: a keresés az első átfedésnél megáll."},
+        {"text": "(35, 50)", "why": "Az az intervallum a lekérdezés alatt végződik: a keresés sosem jár arra."},
+        {"text": "nincs (NIL)", "why": "A lekérdezés átfed egy tárolt intervallumot: a keresés megtalálja."}
+      ],
+      "correct": 0,
+      "explanation": "A ⟨62⟩-es alsó határ a ⟨60⟩-as intervallumba esik: a keresés azt adja vissza.",
+      "hint": "Melyik tárolt intervallum tartja a lekérdezés alját?",
+      "author": "content-author",
+      "reviewer": "függőben"
+    },
+    {
+      "id": "T30-Q3",
+      "topic": "T30",
+      "chapter": "14. fejezet",
+      "stem": "Mit ad vissza az ⟨1, 5⟩ keresése?",
+      "options": [
+        {"text": "(10, 30)", "why": "Az az intervallum a lekérdezés fölött kezdődik: átfedés nélkül halad el mellette a keresés."},
+        {"text": "(20, 40)", "why": "Az az intervallum a lekérdezés fölött kezdődik: egyetlen tárolt intervallum sem fedi."},
+        {"text": "nincs (NIL)", "why": ""},
+        {"text": "hibát jelez", "why": "Az üres találat nem hiba: a keresés ilyenkor jelzi az ürességet."}
+      ],
+      "correct": 2,
+      "explanation": "Egy tárolt intervallum sem fedi a lekérdezést: a keresés ürességet jelez.",
+      "hint": "Lenyúlik-e valamelyik tárolt intervallum a lekérdezésig?",
+      "author": "content-author",
+      "reviewer": "függőben"
     }
   ]
 }

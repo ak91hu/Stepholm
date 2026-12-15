@@ -27,9 +27,14 @@ import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.DecisionKind;
 import codeworld.algo.trace.DecisionPoint;
 import codeworld.algo.trace.Frame;
+import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
 import codeworld.algo.trace.TracedIntArray;
+import codeworld.algo.tree.BstInsertDelete;
+import codeworld.algo.tree.IntervalTree;
+import codeworld.algo.tree.OrderStatisticTree;
+import codeworld.algo.tree.RedBlackTree;
 import codeworld.game.BuggyDecoys;
 import codeworld.game.PredictionSet;
 import codeworld.growth.GrowthQuestions;
@@ -167,6 +172,11 @@ public final class Narration {
             Step.SetRegister s = (Step.SetRegister) step;
             return line("narr.setReg", "to", s.register(), "value", s.newValue());
         }
+        if (step instanceof Step.Mark m) {
+            if (m.kind() == MarkKind.EXAMINED) {
+                return line("narr.visit", "pos", m.index());
+            }
+        }
         return new Line("narr.start", Map.of());
     }
 
@@ -194,6 +204,10 @@ public final class Narration {
             Line hash = hashLine(s);
             if (hash != null) {
                 return hash;
+            }
+            Line tree = treeLine(s);
+            if (tree != null) {
+                return tree;
             }
         }
         if (step instanceof Step.Note s) {
@@ -679,6 +693,43 @@ public final class Narration {
         m.put("shiftLine", 6);
         m.put("first", 1);
         return m;
+    }
+
+    /**
+     * Narration of a forest note (story S5-08): operation summaries ride as cards, rotations
+     * and fixup iterations as their own notes. Arguments are display positions the message
+     * formatters can render.
+     */
+    private static Line treeLine(Step.Note s) {
+        String key = s.messageKey();
+        if (BstInsertDelete.INSERT.equals(key) || BstInsertDelete.DELETE.equals(key)) {
+            return line("narr.card", "name", key, "value", s.args()[1]);
+        }
+        if (RedBlackTree.INSERT.equals(key)) {
+            return line("narr.card", "name", key, "value",
+                    s.args()[s.args().length == 4 ? 2 : 1]);
+        }
+        if (RedBlackTree.LEFT_ROTATE.equals(key) || RedBlackTree.RIGHT_ROTATE.equals(key)) {
+            return line("narr.rotate", "name", key, "pos", s.args()[0]);
+        }
+        if (RedBlackTree.FIXUP.equals(key)) {
+            return line("narr.fixup", "count", (Integer) s.args()[0] + 1, "pos", s.args()[2]);
+        }
+        if (OrderStatisticTree.SELECT.equals(key) || OrderStatisticTree.RANK.equals(key)) {
+            return line("narr.card", "name", key, "value", nilLabel(s.args()[1]));
+        }
+        if (IntervalTree.SEARCH.equals(key)) {
+            return line("narr.card", "name", key, "value", nilLabel(s.args()[2]));
+        }
+        if (IntervalTree.SEARCH_STEP.equals(key)) {
+            return line("narr.searchStep", "pos", s.args()[0], "count", s.args()[2]);
+        }
+        return null;
+    }
+
+    /** Node answer or the NIL label when the search found nothing. */
+    private static Object nilLabel(Object answer) {
+        return Integer.valueOf(0).equals(answer) ? "NIL" : answer;
     }
 
     private static Line line(String key, Object... kv) {

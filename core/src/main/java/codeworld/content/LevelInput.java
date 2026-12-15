@@ -12,7 +12,12 @@ import codeworld.algo.stack.QueueOperation;
 import codeworld.algo.stack.StackOperation;
 import codeworld.algo.trace.Hundredths;
 import codeworld.algo.trace.SeededInputs;
+import codeworld.algo.tree.BinarySearchTree;
+import codeworld.algo.tree.BstInsertDelete;
+import codeworld.algo.tree.IntervalTree;
 import codeworld.algo.tree.LeftChildRightSibling;
+import codeworld.algo.tree.OrderStatisticTree;
+import codeworld.algo.tree.RedBlackTree;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -23,7 +28,8 @@ public sealed interface LevelInput permits LevelInput.IntArray, LevelInput.Fract
         LevelInput.HeapOps, LevelInput.SelectQuery, LevelInput.DynamicSetOps, LevelInput.StackOps,
         LevelInput.QueueOps, LevelInput.ListOps, LevelInput.ObjectOps, LevelInput.TreeOps, LevelInput.DirectOps,
         LevelInput.ChainedOps, LevelInput.HashQueryOps, LevelInput.LinearOps, LevelInput.QuadraticOps,
-        LevelInput.DoubleOps {
+        LevelInput.DoubleOps, LevelInput.BstOps, LevelInput.BstEditOps, LevelInput.RbOps, LevelInput.OsOps,
+        LevelInput.IntervalOps {
 
     /** Initial main array {@code A} of the run; empty for inputs that are not a single array. */
     int[] values();
@@ -596,6 +602,176 @@ public sealed interface LevelInput permits LevelInput.IntArray, LevelInput.Fract
         @Override
         public String toString() {
             return "DoubleOps" + m + Arrays.toString(keys) + ops;
+        }
+    }
+
+    /** BST level input (T23–T25): the insertion-order keys plus the query and walk operations. */
+    record BstOps(int[] keys, List<BinarySearchTree.Op> ops) implements LevelInput {
+        public BstOps {
+            keys = Objects.requireNonNull(keys, "keys").clone();
+            ops = List.copyOf(Objects.requireNonNull(ops, "ops"));
+        }
+
+        @Override
+        public int[] values() {
+            return keys.clone();
+        }
+
+        /** The scenario the level runs. */
+        public BinarySearchTree.Scenario scenario() {
+            return new BinarySearchTree.Scenario(keys.clone(), ops);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            return o instanceof BstOps b && Arrays.equals(keys, b.keys) && ops.equals(b.ops);
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * Arrays.hashCode(keys) + ops.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "BstOps" + Arrays.toString(keys) + ops;
+        }
+    }
+
+    /** BST edit level input (T26): the insertion-order keys plus the insert/delete operations. */
+    record BstEditOps(int[] keys, List<BstInsertDelete.Op> ops) implements LevelInput {
+        public BstEditOps {
+            keys = Objects.requireNonNull(keys, "keys").clone();
+            ops = List.copyOf(Objects.requireNonNull(ops, "ops"));
+        }
+
+        @Override
+        public int[] values() {
+            return keys.clone();
+        }
+
+        /** The scenario the level runs. */
+        public BstInsertDelete.Scenario scenario() {
+            return new BstInsertDelete.Scenario(keys.clone(), ops);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            return o instanceof BstEditOps b && Arrays.equals(keys, b.keys) && ops.equals(b.ops);
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * Arrays.hashCode(keys) + ops.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "BstEditOps" + Arrays.toString(keys) + ops;
+        }
+    }
+
+    /** Red-black level input (T27–T28): the insertion-order keys plus the rotate operations. */
+    record RbOps(int[] keys, List<RedBlackTree.Op> ops) implements LevelInput {
+        public RbOps {
+            keys = Objects.requireNonNull(keys, "keys").clone();
+            ops = List.copyOf(Objects.requireNonNull(ops, "ops"));
+        }
+
+        @Override
+        public int[] values() {
+            return keys.clone();
+        }
+
+        /** The scenario the level runs. */
+        public RedBlackTree.Scenario scenario() {
+            return new RedBlackTree.Scenario(keys.clone(), ops);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            return o instanceof RbOps r && Arrays.equals(keys, r.keys) && ops.equals(r.ops);
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * Arrays.hashCode(keys) + ops.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "RbOps" + Arrays.toString(keys) + ops;
+        }
+    }
+
+    /** Order-statistic level input (T29): the insertion-order keys plus the select/rank queries. */
+    record OsOps(int[] keys, List<OrderStatisticTree.Op> ops) implements LevelInput {
+        public OsOps {
+            keys = Objects.requireNonNull(keys, "keys").clone();
+            ops = List.copyOf(Objects.requireNonNull(ops, "ops"));
+        }
+
+        @Override
+        public int[] values() {
+            return keys.clone();
+        }
+
+        /** The scenario the level runs. */
+        public OrderStatisticTree.Scenario scenario() {
+            return new OrderStatisticTree.Scenario(keys.clone(), ops);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            return o instanceof OsOps r && Arrays.equals(keys, r.keys) && ops.equals(r.ops);
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * Arrays.hashCode(keys) + ops.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "OsOps" + Arrays.toString(keys) + ops;
+        }
+    }
+
+    /** Interval level input (T30): the intervals in insertion order plus the search queries. */
+    record IntervalOps(List<IntervalTree.Interval> intervals, List<IntervalTree.Op> ops)
+            implements LevelInput {
+        public IntervalOps {
+            intervals = List.copyOf(Objects.requireNonNull(intervals, "intervals"));
+            ops = List.copyOf(Objects.requireNonNull(ops, "ops"));
+        }
+
+        @Override
+        public int[] values() {
+            int[] lows = new int[intervals.size()];
+            for (int i = 0; i < lows.length; i++) {
+                lows[i] = intervals.get(i).low();
+            }
+            return lows;
+        }
+
+        /** The scenario the level runs. */
+        public IntervalTree.Scenario scenario() {
+            return new IntervalTree.Scenario(intervals, ops);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            return o instanceof IntervalOps i && intervals.equals(i.intervals) && ops.equals(i.ops);
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * intervals.hashCode() + ops.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "IntervalOps" + intervals + ops;
         }
     }
 }

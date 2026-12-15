@@ -33,7 +33,10 @@ class LevelCatalogTest {
                 "T11-L1", "T11-L2", "T11-L3", "T12-L1", "T12-L2", "T12-L3", "T13-L1", "T13-L2", "T13-L3",
                 "T14-L1", "T14-L2", "T14-L3", "T15-L1", "T15-L2", "T15-L3", "T16-L1", "T16-L2", "T16-L3",
                 "T17-L1", "T17-L2", "T17-L3", "T18-L1", "T18-L2", "T18-L3", "T19-L1", "T19-L2", "T19-L3",
-                "T20-L1", "T20-L2", "T20-L3", "T21-L1", "T21-L2", "T21-L3", "T22-L1", "T22-L2", "T22-L3");
+                "T20-L1", "T20-L2", "T20-L3", "T21-L1", "T21-L2", "T21-L3", "T22-L1", "T22-L2", "T22-L3",
+                "T23-L1", "T23-L2", "T23-L3", "T24-L1", "T24-L2", "T24-L3", "T25-L1", "T25-L2", "T25-L3",
+                "T26-L1", "T26-L2", "T26-L3", "T27-L1", "T27-L2", "T27-L3", "T28-L1", "T28-L2", "T28-L3",
+                "T29-L1", "T29-L2", "T29-L3", "T30-L1", "T30-L2", "T30-L3");
         assertThat(LevelCatalog.forTopic(Topic.T03)).hasSize(3);
         assertThat(LevelCatalog.forTopic(Topic.T01)).extracting(Level::id)
                 .containsExactly("T01-L1", "T01-L2", "T01-L3");
@@ -83,7 +86,8 @@ class LevelCatalogTest {
             }
         }
         for (Topic t : List.of(Topic.T13, Topic.T14, Topic.T15, Topic.T16, Topic.T17, Topic.T19,
-                Topic.T21, Topic.T22)) {
+                Topic.T21, Topic.T22, Topic.T23, Topic.T24, Topic.T25, Topic.T26, Topic.T27, Topic.T28,
+                Topic.T29, Topic.T30)) {
             assertThat(LevelCatalog.forTopic(t)).hasSize(3);
             int n = 1;
             for (Level l : LevelCatalog.forTopic(t)) {
