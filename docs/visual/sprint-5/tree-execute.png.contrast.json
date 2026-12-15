@@ -1,7 +1,7 @@
 {
  "runs": [
   {"text": "Erdő", "ratio": 11.91, "required": 4.5},
-  {"text": "[level.T27-L1.title]", "ratio": 8.38, "required": 3.0},
+  {"text": "Balra-forgatás", "ratio": 8.31, "required": 3.0},
   {"text": "Végrehajtás", "ratio": 5.24, "required": 4.5},
   {"text": "19", "ratio": 8.00, "required": 3.0},
   {"text": "Összehasonlítás", "ratio": 4.68, "required": 4.5},
@@ -9,6 +9,9 @@
   {"text": "Olvasás", "ratio": 5.17, "required": 4.5},
   {"text": "54", "ratio": 11.68, "required": 3.0},
   {"text": "Írás", "ratio": 6.31, "required": 4.5},
+  {"text": "Piros-fekete-fa(T)", "ratio": 6.07, "required": 4.5},
+  {"text": "1", "ratio": 6.32, "required": 4.5},
+  {"text": "beszúrás piros csúccsal, majd a piros-fekete tulajdonságok helyreállítása forgatással", "ratio": 6.51, "required": 4.5},
   {"text": "A", "ratio": 5.29, "required": 3.0},
   {"text": "0", "ratio": 8.48, "required": 3.0},
   {"text": "1", "ratio": 5.70, "required": 4.5},

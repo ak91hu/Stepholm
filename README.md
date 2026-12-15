@@ -19,6 +19,20 @@ műveleti költség, keretgazdálkodás, néma végrehajtás, végső összesít
 **Diszpécser-nézet** (hívásfa + rangsor) és a P08 Fénypanel Feladatműhely-feladat;
 az **Ismétlés-ütemező** a Napi gyakorlás adagját számolja.
 
+Sprint 5 („Erdő”): T23–T30 = COMPLETE. Új a **Fa-nézet**
+(rétegenkénti automatikus elrendezés, forgatás-animáció, RB-színezés, size/max
+feliratok az augmentált csúcsokon) az Erdő szektorban (T23–T30, 24 új szint),
+Végrehajtás módban irány-, FIXUP-eset- és forgatás-választással.
+A Feladatműhely P10 Magszóródás és P11 Rakománypakolás feladatokkal bővült.
+
+| Fa-nézet (balra-forgatás) | Fa-nézet (angol) |
+|---|---|
+| ![Fa-nézet](docs/visual/sprint-5/tree-view.png) | ![Fa-nézet angolul](docs/visual/sprint-5/tree-view_en.png) |
+
+| Jobbra-forgatás | Végrehajtás mód (Erdő) |
+|---|---|
+| ![Jobbra-forgatás](docs/visual/sprint-5/rb-rotate.png) | ![Végrehajtás](docs/visual/sprint-5/tree-execute.png) |
+
 Sprint 4 („Raktárváros és Postahivatal”): T13–T22 = COMPLETE. Új a **Mutató-nézet**
 (csomópontok + nyilak + memóriatömb: verem, sor, láncolt lista, tömbös objektumtároló,
 gyökeres fa) és a **Postahivatal-nézet** (rekeszek, láncok, kipróbálási sorozat:
@@ -74,7 +88,7 @@ minőségű plate-ek; a konténerek külön, árnyékfogóval renderelt sprite-o
 ```
 ./gradlew :lwjgl3:run                 # játék (asztali, fejlesztői indító)
 ./gradlew check                       # tesztek, ArchUnit, JaCoCo, tiltott kifejezések
-./gradlew sprintGate -Psprint=4       # sprint-kapu
+./gradlew sprintGate -Psprint=5       # sprint-kapu
 ./gradlew :core:puzzleGate            # Feladatműhely-kapu: 10 000 seed minden feladatra
 ```
 
@@ -86,7 +100,7 @@ Windows alatt `gradlew.bat`. VisualProbe (képernyőkép n frame után, majd kil
 
 Kapcsolók: `--probe=<menu|sector-map|settings|level-watch|level-predict|level-feedback|level-correct|level-result|
 level-execute|growth-race|growth-order|growth-claims|growth-t01|practice-yard|workshop-plan|heap-view|merge-view|
-challenge|pq-view|list-view|hash-view>`,
+challenge|pq-view|list-view|hash-view|tree-view|tree-execute|rb-rotate>`,
 `--out=<png>` (a projektgyökérhez képest), `--frames=<n>` (alapértelmezés 30), `--lang=<hu|en>`, `--pseudo`
 (pszeudo-lokalizáció). A probe a képpel együtt `<png>.contrast.json`-t ír: minden szövegfutam kontrasztja a
 valódi (szöveg nélkül renderelt) háttéren, a küszöb 4,5 : 1 (nagy szövegnél 3 : 1).

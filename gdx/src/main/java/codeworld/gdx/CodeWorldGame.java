@@ -339,6 +339,19 @@ public class CodeWorldGame extends ApplicationAdapter {
                 show(s);
                 break;
             }
+            case "rb-rotate": {
+                Task task = new RedBlackRotateGenerator().generate(TREE_VIEW_SEED,
+                        new Difficulty(5, 20, 8, false),
+                        Set.of(new CaseId("T27", "RIGHT_ROTATE")));
+                Trace trace = task.reference();
+                Level probeLevel = new Level("T27-L2", Topic.T27, RedBlackTree.ID,
+                        new LevelInput.IntArray(trace.initial()), TREE_VIEW_SEED, List.of(Mode.WATCH));
+                ArrayLevelScreen s = new ArrayLevelScreen(this, probeLevel,
+                        new LevelSession("T27-L2", trace, Mode.WATCH, TREE_VIEW_SEED), Mode.WATCH, true);
+                advanceTreeView(s, true);
+                show(s);
+                break;
+            }
             default:
                 throw new IllegalArgumentException("Unknown probe: " + probe);
         }
@@ -440,6 +453,14 @@ public class CodeWorldGame extends ApplicationAdapter {
      * rotating triple carries the amber rings with the struck old value and the amber edge.
      */
     private static void advanceTreeView(ArrayLevelScreen s) {
+        advanceTreeView(s, false);
+    }
+
+    /**
+     * Same as {@link #advanceTreeView(ArrayLevelScreen)}, but only a right-rotation frame
+     * counts (the {@code rb-rotate} probe shows a RIGHT-ROTATE, not just any rotation).
+     */
+    private static void advanceTreeView(ArrayLevelScreen s, boolean rightOnly) {
         Trace trace = s.session().trace();
         TraceReplayer replayer = new TraceReplayer(trace);
         int target = trace.size();
@@ -461,8 +482,9 @@ public class CodeWorldGame extends ApplicationAdapter {
                     && !RedBlackTree.PARENT.equals(w.array())) {
                 continue;
             }
-            boolean rotating = stack.contains(RedBlackTree.LEFT_ROTATE)
-                    || stack.contains(RedBlackTree.RIGHT_ROTATE);
+            boolean rotating = rightOnly ? stack.contains(RedBlackTree.RIGHT_ROTATE)
+                    : stack.contains(RedBlackTree.LEFT_ROTATE)
+                            || stack.contains(RedBlackTree.RIGHT_ROTATE);
             if (!rotating) {
                 continue;
             }
