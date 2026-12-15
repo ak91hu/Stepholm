@@ -1,173 +1,167 @@
+<p align="center">
+  <a href="https://ak91hu.github.io/Stepholm/"><img src="docs/media/banner.jpg" alt="Stepholm: a freight yard at night with numbered containers waiting to be sorted" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://ak91hu.github.io/Stepholm/"><img src="https://img.shields.io/badge/play-in%20your%20browser-f2b544?style=for-the-badge&labelColor=14110d" alt="Play in your browser"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ak91hu/Stepholm/actions/workflows/pages.yml"><img src="https://github.com/ak91hu/Stepholm/actions/workflows/pages.yml/badge.svg" alt="Web build"></a>
+  <img src="https://img.shields.io/badge/topics-22%20of%2047%20playable-2f8f6b" alt="22 of 47 topics playable">
+  <img src="https://img.shields.io/badge/languages-English%20%7C%20Hungarian-4a6fa5" alt="English and Hungarian">
+  <img src="https://img.shields.io/badge/works-offline-5c6b7a" alt="Works offline">
+  <img src="https://img.shields.io/badge/ads%20%26%20tracking-none-5c6b7a" alt="No ads, no tracking">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-17-e76f00?logo=openjdk&logoColor=white" alt="Java 17">
+  <img src="https://img.shields.io/badge/libGDX-1.14.2-d0312d" alt="libGDX 1.14.2">
+  <img src="https://img.shields.io/badge/gdx--teavm-1.6.2-6f4e9c" alt="gdx-teavm 1.6.2">
+  <img src="https://img.shields.io/badge/Blender-5.0.1-e87d0d?logo=blender&logoColor=white" alt="Blender 5.0.1">
+  <img src="https://img.shields.io/badge/Gradle-9-02303a?logo=gradle&logoColor=white" alt="Gradle 9">
+</p>
+
 # Stepholm
 
-**Játék a böngészőben / Play in the browser: https://ak91hu.github.io/Stepholm/**
+**A city where every building runs on an algorithm, and you take it one step at a time.**
 
-Lépésről lépésre bejárható város az algoritmusokhoz: végtelen, adaptív oktatójáték az algoritmusok és adatszerkezetek tananyagához (47 téma), fotorealisztikus,
-előre renderelt világban, saját szintézisű hanggal, magyar és angol felülettel. Minden lépés egy determinisztikus
-algoritmus-trace visszajátszása: a képernyő soha nem futtat algoritmust, a játékos döntéseit a `StepJudge`
-ítéli meg a referencia-trace-hez képest.
+Sort a freight train with a crane. Answer calls in order of priority. Rewire a linked list between warehouse shelves.
+Drop letters into the pigeonholes of a hash table. Stepholm teaches algorithms and data structures in a photorealistic
+world, and it never just tells you the answer: you watch a step, you predict the next one, and then you carry it out
+yourself.
 
-Sprint 1 („Járható váz”): a beszúró rendezés (T03) a Rendezőpályaudvaron **Megfigyelés** és **Jóslás** módban
-játszható; főmenü, szektortérkép, beállítások, nyelvváltás (HU · EN) újraindítás nélkül.
+### [Play it now](https://ak91hu.github.io/Stepholm/) &nbsp;·&nbsp; nothing to install, no account
 
-Sprint 2 („Rendezőpályaudvar”): T01–T09 = COMPLETE. Új a **Végrehajtás** mód (a játékos maga rakja le
-a lépéseket; T03–T09), a **Növekedési verseny** Labor (grafikon, sorrend, kártya-állítások),
-a végtelen **Gyakorlópálya** (adaptív feladatok a témákból) és a **Feladatműhely** (P01 Vágányfoglalás:
-Megértés → Terv → Saját kód letöltéssel → Visszatekintés). A főmenü és a szektortérkép saját
-rendereket kapott (fényváltás, dioráma üvegbúrákkal).
+![The marshalling yard at dusk](docs/media/scene-yard-dusk.jpg)
 
-Sprint 3 („Diszpécserközpont”): T10–T12 = COMPLETE. Új a **Kihívás** mód (súlyozott
-műveleti költség, keretgazdálkodás, néma végrehajtás, végső összesítés), a
-**Diszpécser-nézet** (hívásfa + rangsor) és a P08 Fénypanel Feladatműhely-feladat;
-az **Ismétlés-ütemező** a Napi gyakorlás adagját számolja.
+## The city
 
-Sprint 4 („Raktárváros és Postahivatal”): T13–T22 = COMPLETE. Új a **Mutató-nézet**
-(csomópontok + nyilak + memóriatömb: verem, sor, láncolt lista, tömbös objektumtároló,
-gyökeres fa) és a **Postahivatal-nézet** (rekeszek, láncok, kipróbálási sorozat:
-közvetlen címzés, láncolás, hasítófüggvények, nyílt címzés, dupla hasítás);
-a Raktárváros (T13–T17) és a Postahivatal (T18–T22) szektor 30 új szinttel,
-tévhit-magyarázatokkal és kvízzel. A Feladatműhely P03 Levélútvonalak,
-P05 Csomagszámok és P06 Rakodótér feladatokkal bővült.
+Every scene is modelled in code and path-traced with Blender Cycles. The light changes with your progress, from a
+misty dawn to a rainy night.
 
-Tanulás a pályákon túl: a **Ma** képernyő napi adagot állít össze (esedékes ismétlés, egy új lépcsőfok, Heti kihívás),
-a **Végtelen műszak** vegyes feladatokat ad három biztonsági ponttal, a **Téma részletei** a tudásszintet, a kötelező
-eseteket és a felejtési görbét mutatja, a **Kvíz** az elméletet kérdezi. A Jóslás és a Végrehajtás között a **Kiegészítés**
-áll: a lépések fele készen van. A mentés kódként átvihető másik eszközre;
-a webes változat az első teljes betöltés után internet nélkül is indul.
-
-| Ma | Téma részletei |
+| Dispatch Centre: heaps, priority queues, selection | Warehouse District: stacks, queues, lists, trees |
 |---|---|
-| ![Ma](docs/visual/sprint-4/today.png) | ![Téma részletei](docs/visual/sprint-4/topic.png) |
+| ![The call board of the Dispatch Centre](docs/media/scene-dispatch.jpg) | ![The shelves of the Warehouse District](docs/media/scene-warehouse.jpg) |
+| **Post Office: hash tables and collisions** | **Marshalling Yard: every sorting algorithm** |
+| ![The pigeonholes of the Post Office](docs/media/scene-post.jpg) | ![The Marshalling Yard on a rainy night](docs/media/scene-yard-night.jpg) |
 
-| Végtelen műszak | Kvíz |
+Five more sectors are under construction: the Forest, the Archive, the Drafting Office, the Signal Tower and the Vault.
+On the map they wait under glass domes, behind a padlock.
+
+## How you learn
+
+| | |
 |---|---|
-| ![Végtelen műszak](docs/visual/sprint-4/shift.png) | ![Kvíz](docs/visual/sprint-4/quiz.png) |
+| ![Predict mode: the player chooses the next step of insertion sort](docs/media/screen-predict.jpg) | **Predict the next step.** The run stops at every decision. A wrong answer is never random: it is the real step of a faulty algorithm, and the game shows you which misconception leads there. |
+| ![A doubly linked list with its pointers and its arrays](docs/media/screen-list.jpg) | **See what the machine sees.** Pseudocode, pointers, arrays and counters move together, for every single step. |
+| ![Challenge mode with a budget of operations](docs/media/screen-challenge.jpg) | **Work within a budget.** In Challenge mode you run the algorithm yourself, and each comparison, read and write costs you. |
+| ![The sector map](docs/media/screen-map.jpg) | **Climb at your own pace.** Observe, predict, complete, execute, then practise without end on tasks matched to your level. Forgotten topics return just before they fade. |
 
-![Raktárváros: láncolt lista mutatókábelekkel](docs/visual/sprint-4/warehouse-scene.png)
+There is more behind the main menu: a daily plan, an endless shift of mixed tasks, a weekly challenge, a theory quiz, a
+growth-rate lab, and the Puzzle Workshop, where you solve two-part programming puzzles with your own code, in any
+language.
 
-![Postahivatal: láncolt hasító táblázat](docs/visual/sprint-4/post-scene.png)
+No ads, no loot boxes, no energy bars, no time pressure while you learn, and no penalty for a day off. All music and
+sound is synthesised by this repository as well.
 
-![Mutató-nézet (Raktárváros)](docs/visual/sprint-4/list-view.png)
+## What is playable
 
-| Postahivatal-nézet | Postahivatal-nézet (angol) |
-|---|---|
-| ![Postahivatal-nézet](docs/visual/sprint-4/hash-view.png) | ![Postahivatal-nézet angolul](docs/visual/sprint-4/hash-view_en.png) |
-
-![Kihívás mód](docs/visual/sprint-3/challenge.png)
-
-| Diszpécser-nézet | Kihívás mód |
-|---|---|
-| ![Diszpécser-nézet](docs/visual/sprint-3/pq-view.png) | ![Kihívás](docs/visual/sprint-3/challenge.png) |
-
-![Végrehajtás mód](docs/visual/sprint-2/level-execute.png)
-
-| Főmenü (új render) | Szektortérkép (dioráma) | Feladatműhely |
+| Sector | Topics | Status |
 |---|---|---|
-| ![Főmenü](docs/visual/sprint-2/menu.png) | ![Szektortérkép](docs/visual/sprint-2/sector-map.png) | ![Műhely](docs/visual/sprint-2/workshop-plan.png) |
+| Marshalling Yard | Efficiency, growth of functions, insertion, merge, heap, quick, counting, radix and bucket sort | Playable |
+| Dispatch Centre | Priority queues, minimum and maximum, randomized selection | Playable |
+| Warehouse District | Dynamic sets, stacks, queues, linked lists, objects in arrays, rooted trees | Playable |
+| Post Office | Direct addressing, chaining, hash functions, open addressing, double hashing | Playable |
+| Forest | Binary search trees, red-black trees, augmented trees | Locked |
+| Archive | B-trees | Locked |
+| Drafting Office | Dynamic programming, greedy algorithms, approximation | Locked |
+| Signal Tower | String matching | Locked |
+| Vault | Public-key cryptography and its number theory | Locked |
 
-![Jóslás mód a Rendezőpályaudvaron](docs/visual/sprint-1/level-predict.png)
+Of the twelve workshop puzzles, five are open. The mock exam and the mastery trials are still locked.
 
-| Főmenü | Megfigyelés mód |
-|---|---|
-| ![Főmenü](docs/visual/sprint-1/menu.png) | ![Megfigyelés mód](docs/visual/sprint-1/level-watch.png) |
+## Controls
 
-A Rendezőpályaudvar öt világa ugyanabból a Blender-jelenetből, Cycles-szel renderelve (3200 × 1440, a teljes
-minőségű plate-ek; a konténerek külön, árnyékfogóval renderelt sprite-ok):
+Everything works with touch or mouse. On a keyboard:
 
-| 2. világ – reggel | 5. világ – esős éjszaka |
-|---|---|
-| ![2. világ](assets/plates/rail/rail_game_w2_high.jpg) | ![5. világ](assets/plates/rail/rail_game_w5_high.jpg) |
-
-## Követelmények
-
-- JDK 17 vagy újabb a Gradle futtatásához (a toolchain-t a Gradle maga tölti le; a kód nyelvi szintje 17).
-- Hálózat az első buildhez (Maven Central, services.gradle.org).
-- Asztali futtatáshoz OpenGL 3.2-képes grafikus kijelző.
-- A `check` helyesírás-ellenőrzéséhez (`:core:spellcheck`): Python 3.11+ és a `spylls` csomag egy `.venv-i18n`
-  környezetben (`python -m venv .venv-i18n`, majd `.venv-i18n/Scripts/python -m pip install spylls`, Unixon
-  `.venv-i18n/bin/python`); a hu_HU és en_GB szótárakat az első futás tölti le a `tools/i18n/.dict-cache/` mappába.
-- Csak az asset-pipeline-hoz: Blender 5.0.1 (bpy, Python 3.11), Python 3.11 + numpy/scipy, ffmpeg.
-- Webes és Android buildhez: lásd `web/` és `android/` (gdx-teavm 1.6.2, AGP 9.5.1, Android SDK).
-
-## Futtatás
-
-```
-./gradlew :lwjgl3:run                 # játék (asztali, fejlesztői indító)
-./gradlew check                       # tesztek, ArchUnit, JaCoCo, tiltott kifejezések
-./gradlew sprintGate -Psprint=4       # sprint-kapu
-./gradlew :core:puzzleGate            # Feladatműhely-kapu: 10 000 seed minden feladatra
-```
-
-Windows alatt `gradlew.bat`. VisualProbe (képernyőkép n frame után, majd kilépés 0 kóddal):
-
-```
-./gradlew :lwjgl3:run --args="--probe=level-predict --out=docs/visual/sprint-1/level-predict.png"
-```
-
-Kapcsolók: `--probe=<menu|sector-map|settings|level-watch|level-predict|level-feedback|level-correct|level-result|
-level-execute|growth-race|growth-order|growth-claims|growth-t01|practice-yard|workshop-plan|heap-view|merge-view|
-challenge|pq-view|list-view|hash-view|today|topic|quiz|shift|weekly|workshop|save-code|lens>`, továbbá `smoke` (minden pálya végigjátszása érintéssel),
-`view.<pálya>.<lépés>[.alt]`, `predict.<pálya>.<kérdés>`, `execute.<pálya>.<lépés>`, `practice.<téma>`,
-`--out=<png>` (a projektgyökérhez képest), `--frames=<n>` (alapértelmezés 30), `--lang=<hu|en>`, `--pseudo`
-(pszeudo-lokalizáció), `--size=<szélesség>x<magasság>`. A `lens` kép a nagyított nézetet mutatja, a kontrasztmérése nem értelmezhető. A probe a képpel együtt `<png>.contrast.json`-t ír: minden szövegfutam kontrasztja a
-valódi (szöveg nélkül renderelt) háttéren, a küszöb 4,5 : 1 (nagy szövegnél 3 : 1).
-
-## Webes kiadás (GitHub Pages)
-
-A böngészős változat a `./gradlew :web:webDist` kimenete (`web/build/dist/js/release/webapp/`), és GitHub Pagesen
-fut: https://ak91hu.github.io/Stepholm/. A `.github/workflows/pages.yml` minden `main`-re érkező push után JDK 25-tel
-lefordítja a webes buildet, és közzéteszi. Egyszeri beállítás a repóban: **Settings → Pages → Source: GitHub Actions**.
-
-Helyi próba: `./gradlew :web:gdx_teavm_web_js_release_run` (helyi szerver, 8080-as port).
-Két webes backend: Wasm GC (`web/build/dist/wasm`, ha a böngésző tudja) és JS-fallback (`web/build/dist/js`)
-egyetlen `index.html`-lel; a zenét MP3-stemekből keveri a `WebAudioMusicEngine`.
-
-## Vezérlés
-
-| Hol | Billentyű | Hatás |
+| Where | Keys | Action |
 |---|---|---|
-| Menük | ↑ / ↓, Enter, Esc | választás, indítás, vissza / kilépés |
-| Beállítások | ← / → | hangerő |
-| Szektortérkép | nyilak, Enter, Esc | szektor; a Rendezőpályaudvaron ↑/↓ szint, ←/→ mód; T: téma részletei, L: labor |
-| Szint | Szóköz | lejátszás / szünet |
-| | → / ← | következő / előző lépés (Jóslásban a megválaszolatlan döntési pont után zárolt) |
-| | + / − | sebesség 0,25×–4× |
-| | R, Esc | újrakezdés, vissza a térképre |
-| Jóslás | 1–4 (vagy ↑/↓ + Enter, kattintás) | válasz |
-| | H | tipp (háromszintű; a harmadik csillagba kerül) |
-| | Enter | tovább a tévhit-kártya után a helyes lépéssel |
+| Menus | Up / Down, Enter, Esc | choose, start, go back |
+| Sector map | arrows, Enter, Page Up / Page Down | sector and level, start, change topic |
+| Sector map | T, L | topic details, lab |
+| Level | Space, Left / Right, + / −, R | play or pause, step, speed, restart |
+| Predict and quiz | 1–4, H, Enter | answer, hint, continue |
 
-## Fejlesztői parancsok
+## Run it yourself
 
-```
-./gradlew :core:generateSfx                                  # hangeffektek (assets/sfx/*.wav)
-java tools/fonts/BuildFonts.java                             # BMFont-ok (assets/fonts), lásd docs/decisions/0002-font.md
-java -cp "core/build/classes/java/main;core/build/resources/main" codeworld.curriculum.WriteCoverageReport docs/curriculum-coverage.md   # Unixon ':' elválasztó
-./gradlew forbiddenTerms forbiddenBrands                     # tiltott kifejezések és márkanév
-python tools/art/ui_kit.py -- --out build/ui/ui_kit@3x.png   # UI-anyagkészlet (Blender)
-python3 tools/art/gate/ui_gate.py build/ui/ui_kit@3x.png assets/ui/kit
-python3 tools/i18n/numerals.py --test                        # számnév-formák
+You need JDK 17 or newer; Gradle downloads its own toolchain.
+
+```bash
+./gradlew :lwjgl3:run                          # desktop build for development
+./gradlew :web:webDist                         # browser build, in web/build/dist/webapp
+./gradlew check                                # tests, architecture rules, coverage, spelling
 ```
 
-A teljes lista: `CLAUDE.md`, „Hasznos parancsok”.
+The spelling check in `check` needs Python 3.11+ in a local environment:
 
-## Mappaszerkezet
-
-```
-core/        tiszta Java (nyelvi szint 17), libGDX nélkül: algo (algoritmusok + trace), game (szabályok, módok,
-             pontozás), curriculum (T01–T47, lefedettség), content (szintek, narráció), learn (tudásszint,
-             adaptív motor, hibás modellek), i18n (Msg, számnevek, HU/EN szövegek), audio, puzzle, gate
-gdx/         libGDX megjelenítés: screen (főmenü, szektortérkép, beállítások), level (ArrayLevelScreen,
-             TracePlayer, LayeredCompositor, SlotView, Hud), ui (Palette, tokenek, UI-kit, matt üveg, skin)
-lwjgl3/      asztali indító és VisualProbe
-web/         gdx-teavm indító és betöltő          android/  Android-modul (AAB)
-assets/      generált assetek: plates/, sprites/, ui/, fonts/, sfx/, audio/, manifest.json
-tools/       art (Blender-szkriptek, kapuk), audio, fonts, i18n, puzzles, ci
-docs/        spec, döntések (decisions/), probe-képek (visual/sprint-N/), lefedettség, sprint-review-k
-stories/     a sprintek story-jai          SPRINT_STATUS.md  a sprint állapota
+```bash
+python -m venv .venv-i18n
+.venv-i18n/bin/python -m pip install spylls    # Windows: .venv-i18n\Scripts\python
 ```
 
-## Licencek
+<details>
+<summary><b>Screenshots and gates</b></summary>
 
-Betűk: Inter és Anton (SIL Open Font License 1.1), DejaVu Sans Mono (Bitstream Vera / DejaVu licenc) –
-a szövegek az `assets/fonts/` alatt. Minden kép és hang a repó saját pipeline-jából, seedből készül.
+The probe renders one screen, saves it, and measures the contrast of every text on it against the real background.
+
+```bash
+./gradlew :lwjgl3:run --args="--probe=level-predict --lang=en --out=build/level-predict.png"
+./gradlew :lwjgl3:run --args="--probe=smoke --out=build/smoke.png"   # plays every level by touch
+./gradlew :core:puzzleGate                     # 10 000 seeds for every workshop puzzle
+./gradlew sprintGate -Psprint=4
+```
+
+Options: `--probe=<screen>`, `--out=<png>`, `--lang=<en|hu>`, `--size=<width>x<height>`, `--frames=<n>`, `--pseudo`. The
+screens are listed in `CodeWorldGame.openProbe`.
+
+</details>
+
+<details>
+<summary><b>Regenerating images, sound and the logo</b></summary>
+
+No binary asset is edited by hand. Images come from `tools/art` (Blender 5.0.1 as a Python module), sound from
+`tools/audio` (numpy, scipy, ffmpeg), interface sounds from the `core` module.
+
+```bash
+python tools/art/logo.py                       # logo, favicon, app icons, banner
+python tools/audio/build_sectors.py build/audio --only 5
+python tools/audio/build_sectors.py build/audio --publish assets/audio
+./gradlew :core:generateSfx
+```
+
+</details>
+
+## How it works
+
+Every algorithm runs once, in pure Java, and records a deterministic trace. The screen replays that trace and never runs
+an algorithm in a frame; the judge compares each of your moves with the next recorded step. The same seed always gives
+the same input, the same trace and the same task.
+
+```
+core/      pure Java, no libGDX: algorithms and traces, game rules, learning model, texts, puzzles
+gdx/       rendering, screens, input, interface
+web/       browser launcher and loader (TeaVM)
+android/   Android launcher
+lwjgl3/    desktop launcher for development
+tools/     art, audio, fonts, languages, puzzles, checks
+assets/    generated images, sound and fonts
+docs/      specification, decisions, sprint reviews
+```
+
+Every push to `main` builds the browser version and publishes it on GitHub Pages.
+
+## Credits
+
+Fonts: Inter and Anton (SIL Open Font License 1.1), DejaVu Sans Mono (Bitstream Vera / DejaVu licence); the licence texts
+are in `assets/fonts/`. All images, music and sounds are generated by this repository.

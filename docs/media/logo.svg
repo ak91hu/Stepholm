@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Stepholm">
+  <rect width="512" height="512" rx="112" fill="#14110d"/>
+  <g transform="translate(0 0) scale(1)">
+    <path d="M366,136 L210,136 Q170,136 170,176 L170,216 Q170,256 210,256 L302,256 Q342,256 342,296 L342,336 Q342,376 302,376 L146,376" fill="none" stroke="#f2b544" stroke-width="50"/>
+    <circle cx="366" cy="136" r="46" fill="#f2b544"/><circle cx="366" cy="136" r="19" fill="#14110d"/><circle cx="146" cy="376" r="46" fill="#f2b544"/><circle cx="146" cy="376" r="19" fill="#14110d"/>
+  </g>
+</svg>
