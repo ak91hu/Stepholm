@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://ak91hu.github.io/Stepholm/"><img src="docs/media/banner.jpg" alt="Stepholm: a freight yard at night with numbered containers waiting to be sorted" width="100%"></a>
+  <a href="https://stepholm.pages.dev/"><img src="docs/media/banner.jpg" alt="Stepholm: a freight yard at night with numbered containers waiting to be sorted" width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="https://ak91hu.github.io/Stepholm/"><img src="https://img.shields.io/badge/play-in%20your%20browser-f2b544?style=for-the-badge&labelColor=14110d" alt="Play in your browser"></a>
+  <a href="https://stepholm.pages.dev/"><img src="https://img.shields.io/badge/play-in%20your%20browser-f2b544?style=for-the-badge&labelColor=14110d" alt="Play in your browser"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@ Drop letters into the pigeonholes of a hash table. Rotate the branches of a red-
 world, and it never just tells you the answer: you watch a step, you predict the next one, and then you carry it out
 yourself.
 
-### [Play it now](https://ak91hu.github.io/Stepholm/) &nbsp;·&nbsp; nothing to install, no account
+### [Play it now](https://stepholm.pages.dev/) &nbsp;·&nbsp; nothing to install, no account
 
 ![The marshalling yard at dusk](docs/media/scene-yard-dusk.jpg)
 
