@@ -28,3 +28,12 @@ Cím: https://ak91hu.github.io/stepholm/.
   Source: GitHub Actions.
 - A gdx-teavm a teljes `assets/` mappát a webes kimenetbe teszi (most kb. 64 MB, benne az Android OGG-k és a
   plate-ek minden szintje); ez lassú első betöltést jelent. Webes asset-szűrés későbbi platform-story feladata.
+
+**Kiegészítés (2026-12-17): saját cím.** A felhasználó önálló címet kért; a választás az ingyenes
+`https://stepholm.pages.dev` (Cloudflare Pages) lett, saját domain helyett. Ugyanaz a workflow ugyanazt a
+`web/build/dist/webapp` kimenetet a GitHub Pages mellett a Cloudflare Pagesre is telepíti (`wrangler pages deploy`,
+`stepholm` projekt, amelyet az első futás hoz létre). A lépés csak akkor fut, ha a repóban megvan a
+`CLOUDFLARE_API_TOKEN` (jogosultság: Account → Cloudflare Pages → Edit) és a `CLOUDFLARE_ACCOUNT_ID` secret; enélkül
+kimarad, és a GitHub Pages-telepítés változatlanul megy. A betöltő oldalrelatív útvonalakat használ, így a
+gyökér alatt is működik; a legnagyobb fájl (5 MB) és a fájlszám (kb. 3,7 ezer) a Cloudflare korlátain (25 MiB,
+20 000 fájl) belül van. A `github.io` cím megmarad.
