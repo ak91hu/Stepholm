@@ -17,7 +17,7 @@ from PIL import Image
 TOKENS = {
     "color": {
         "bg.depth": "#0E1116", "panel.base": "#1A1E24", "panel.tint": [0.62, 0.74],
-        "text.1": "#F4F1EA", "text.2": "#B9B3A7", "text.cap": "#9C968A",
+        "text.1": "#F4F1EA", "text.2": "#C6C0B4", "text.cap": "#9C968A",
         "signal": "#F2B233", "key": "#7AA7FF",
         "ok": "#3FBF7F", "bad": "#E5484D", "info": "#4FB0C6"
     },
@@ -26,7 +26,7 @@ TOKENS = {
              "touch.min.dp": 48, "grid": 8,
              "button.pad.x": 30, "icon.button": 64, "icon": 28, "chip.h": 36,
              "toggle": [64, 36], "slider.track": 6, "slider.knob": 28, "focus.ring": 3},
-    "motion": {"step.ms": 280, "panel.ms": [220, 160], "ease": [0.2, 0, 0, 1], "metric.pop.ms": 120, "metric.pop.scale": 1.15},
+    "motion": {"step.ms": 650, "panel.ms": [220, 160], "ease": [0.2, 0, 0, 1], "metric.pop.ms": 120, "metric.pop.scale": 1.15},
     "glass": {"kawase.passes": 4, "tint.dark": 0.64, "tint.light": 0.48},
     "font": {"ui": "Inter", "code": "JetBrains Mono", "display": "Anton"}
 }

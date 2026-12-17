@@ -279,7 +279,7 @@ public abstract class BaseScreen extends ScreenAdapter {
         }
         float w = H * plate.getWidth() / plate.getHeight();
         draw.batch.setColor(1, 1, 1, 1);
-        draw.batch.draw(plate, (W - w) / 2, 0, w, H);
+        services.plates().draw(draw.batch, plate, (W - w) / 2, 0, w, H, false, false);
     }
 
     /** Horizontal shade gradient over the visible area, strongest at the left edge. */

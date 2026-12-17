@@ -171,7 +171,11 @@ public final class AudioTrackMusicEngine implements MusicEngine {
     @Override
     public void setMusicVolume(float volume) {
         musicVolume = Math.max(0f, Math.min(1f, volume));
-        ambience.setVolume(musicVolume);
+    }
+
+    @Override
+    public void setAmbienceVolume(float volume) {
+        ambience.setVolume(Math.max(0f, Math.min(1f, volume)));
     }
 
     @Override

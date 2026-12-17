@@ -26421,7 +26421,7 @@
   {
    "path": "ui/tokens.json",
    "bytes": 970,
-   "sha256": "ff64cbba17aab1a9dc5ac60d4ab33dda41ed4c8a9e509b5f4c7c964454fa6279",
+   "sha256": "d541d6f1fc7ffb9c1b213bd9c8ccdfd38d358e4f307c8439920fb977002af4b3",
    "generator": "tools/art/lib3d.py+tools/art/ui_kit.py+tools/art/gate/ui_gate.py+tools/art/ui_assets.py",
    "script_sha256": "6a2e9d0827e235bbc63172016234ecfb871c2ca9fce7b33dcf0f9d0f7f31f351",
    "seed": 0

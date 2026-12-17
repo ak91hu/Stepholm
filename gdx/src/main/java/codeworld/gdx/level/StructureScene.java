@@ -192,7 +192,7 @@ final class StructureScene implements Disposable {
     }
 
     void drawWorld(SpriteBatch batch, WorldView.Frame f) {
-        LayeredCompositor.drawFramed(batch, plate, frame);
+        LayeredCompositor.drawFramed(batch, services.plates(), plate, frame);
         if (!post) {
             if (SentinelList.ID.equals(f.trace().algorithmId())) {
                 sprite(batch, "sentinel_b0");
@@ -341,5 +341,10 @@ final class StructureScene implements Disposable {
     @Override
     public void dispose() {
         sprites.dispose();
+    }
+
+    /** The photographic plate of the scene (null if it is missing). */
+    Texture plate() {
+        return plate;
     }
 }

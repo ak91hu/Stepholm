@@ -73,6 +73,8 @@ public final class ChallengeScreen extends BaseScreen {
     private boolean paused;
     private int pauseFocus;
     private boolean saved;
+    /** Whether the 80 % frame warning has sounded (spec 8.2 budget_warning). */
+    private boolean budgetWarned;
     private LevelResult result;
     private ChallengeSummary summary;
 
@@ -477,6 +479,10 @@ public final class ChallengeScreen extends BaseScreen {
             return false;
         }
         session.act(action);
+        if (!budgetWarned && session.weightedBudget() > 0 && session.weightedUsage() * 5 >= session.weightedBudget() * 4) {
+            budgetWarned = true;
+            services.play("budget_warning");
+        }
         taps.clear();
         typed.setLength(0);
         return true;
@@ -569,6 +575,12 @@ public final class ChallengeScreen extends BaseScreen {
         WorldView.Frame frame = new WorldView.Frame(v, null, null, 1f, -1, 0, 1f, trace, session.position(), state());
         renderWorld(() -> world.drawWorld(draw.batch, frame));
         presentWorld();
+        if (!structure && !SidingLayout.dispatch(level.topic().name())) {
+            draw.batch.end();
+            world.drawMarks(frame);
+            draw.batch.begin();
+            world.drawLabels(frame);
+        }
         hud.panels(true, false);
         hud.header(level, Mode.CHALLENGE);
         framePanel();

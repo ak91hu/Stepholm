@@ -30,7 +30,7 @@ class FontCoverageTest {
             s.filter(p -> p.toString().endsWith(".fnt")).sorted().forEach(l::add);
         }
         assertThat(l).extracting(p -> p.getFileName().toString())
-                .contains("inter-20.fnt", "inter-26.fnt", "inter-34.fnt", "inter-52.fnt", "anton-96.fnt", "mono-22.fnt");
+                .contains("barlow-20.fnt", "barlow-26.fnt", "barlowc-34.fnt", "barlowc-52.fnt", "stencil-96.fnt", "mono-22.fnt");
         return l.stream();
     }
 
@@ -54,7 +54,7 @@ class FontCoverageTest {
     @ParameterizedTest
     @MethodSource("fonts")
     void hasTextbookSymbols(Path fnt) throws IOException {
-        if (fnt.getFileName().toString().startsWith("anton")) {
+        if (fnt.getFileName().toString().startsWith("stencil")) {
             return;
         }
         Set<Integer> ids = chars(fnt);
@@ -66,7 +66,7 @@ class FontCoverageTest {
     @ParameterizedTest
     @MethodSource("fonts")
     void hasEveryCharacterOfTheTexts(Path fnt) throws IOException {
-        if (fnt.getFileName().toString().startsWith("anton")) {
+        if (fnt.getFileName().toString().startsWith("stencil")) {
             return;
         }
         Set<Integer> ids = chars(fnt);

@@ -54,7 +54,7 @@ public final class Hud {
 
     /** Even darkening of the band, so its texts stay readable over bright containers. */
     private static final com.badlogic.gdx.graphics.Color BAND_FILL =
-            new com.badlogic.gdx.graphics.Color(0.03f, 0.04f, 0.05f, 0.55f);
+            new com.badlogic.gdx.graphics.Color(0.03f, 0.04f, 0.05f, 0.45f);
 
     private final Services services;
     private final Draw draw;
@@ -332,6 +332,12 @@ public final class Hud {
         }
         draw.endShapes();
         draw.batch.begin();
+        String widest = "";
+        for (int c = 0; c < v.used(); c++) {
+            String text = CellText.of(msg(), v.values()[c], fractions);
+            widest = draw.width(services.heading, text) > draw.width(services.heading, widest) ? text : widest;
+        }
+        BitmapFont f = fit(widest, cell - 20, services.heading, services.body, services.small);
         for (int c = 0; c < n; c++) {
             Rect box = stripCell(n, c);
             float x = box.x() - 3;
@@ -339,7 +345,6 @@ public final class Hud {
             if (!hole) {
                 MarkKind m = v.mark(c);
                 String text = c < v.used() ? CellText.of(msg(), v.values()[c], fractions) : "–";
-                BitmapFont f = fit(text, cell - 12, services.heading, services.body, services.small);
                 draw.fitText(f, text, x + 6, y0 + ch / 2 + f.getCapHeight() / 2, cell - 12,
                         m == null ? p.text : p.mark(m), Align.center);
             }

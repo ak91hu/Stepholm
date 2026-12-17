@@ -14,7 +14,7 @@ public final class Palette {
     public final Color panel = Color.valueOf("1A1E24");
     public final Color panelTint = new Color(0.10f, 0.12f, 0.14f, 0.74f);
     public final Color text = Color.valueOf("F4F1EA");
-    public final Color textSecondary = Color.valueOf("B9B3A7");
+    public final Color textSecondary = Color.valueOf("C6C0B4");
     public final Color caption = Color.valueOf("9C968A");
     public final Color signal = Color.valueOf("F2B233");
     public final Color key = Color.valueOf("7AA7FF");

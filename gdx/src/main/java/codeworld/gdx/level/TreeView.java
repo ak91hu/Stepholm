@@ -546,7 +546,7 @@ public final class TreeView {
     /** Rotation and rewrite captions in the action-safe header strip. */
     private static void header(Services services, Draw draw, Palette p, Rect panel, Triple triple,
             Rewire hot) {
-        float y = panel.top() - 4;
+        float y = panel.top() - 12;
         if (triple != null) {
             String proc = triple.left() ? RedBlackTree.LEFT_ROTATE : RedBlackTree.RIGHT_ROTATE;
             draw.text(services.small, proc + " " + services.msg().number(triple.pivot()),
@@ -564,10 +564,9 @@ public final class TreeView {
         String label = hot.field() + " ";
         String old = linkText(services, hot);
         String current = services.msg().number(hot.newValue());
-        draw.text(services.small, label, x, y, p.textSecondary);
+        draw.text(services.small, label + old, x, y, p.textSecondary);
         float wLabel = draw.width(services.small, label);
-        draw.text(services.small, old, x + wLabel, y, p.textSecondary);
-        float wOld = draw.width(services.small, old);
+        float wOld = draw.width(services.small, label + old) - wLabel;
         draw.text(services.small, "/", x + wLabel + wOld, y, p.textSecondary);
         float wSep = draw.width(services.small, "/");
         draw.text(services.small, current, x + wLabel + wOld + wSep, y,

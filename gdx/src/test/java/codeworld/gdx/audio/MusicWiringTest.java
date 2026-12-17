@@ -127,6 +127,10 @@ class MusicWiringTest {
         }
 
         @Override
+        public void setAmbienceVolume(float volume) {
+        }
+
+        @Override
         public void pause() {
         }
 

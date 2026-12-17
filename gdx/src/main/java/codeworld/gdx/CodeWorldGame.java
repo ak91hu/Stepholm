@@ -33,10 +33,12 @@ import codeworld.gdx.audio.MusicWiring;
 import codeworld.gdx.audio.SilentMusicEngine;
 import codeworld.gdx.level.ArrayLevelScreen;
 import codeworld.gdx.level.ChallengeScreen;
+import codeworld.gdx.level.SidingLayout;
 import codeworld.gdx.level.TreeExecute;
 import codeworld.gdx.level.TreeView;
 import codeworld.gdx.screen.BaseScreen;
 import codeworld.gdx.screen.GrowthLabScreen;
+import codeworld.gdx.screen.LoadingScreen;
 import codeworld.gdx.screen.MainMenuScreen;
 import codeworld.gdx.screen.PracticeScreen;
 import codeworld.gdx.screen.WorkshopListScreen;
@@ -87,6 +89,7 @@ public class CodeWorldGame extends ApplicationAdapter {
     private int frames;
     private MusicEngine music = new SilentMusicEngine();
     private boolean musicInstalled;
+    private AssetStream assetStream = AssetStream.LOCAL;
     private FileExport exports = new FileExport.Silent();
     private final MusicWiring.MusicTracker musicTracker = new MusicWiring.MusicTracker();
     private Level musicLevel;
@@ -95,6 +98,8 @@ public class CodeWorldGame extends ApplicationAdapter {
     private Mode lastMode = Mode.WATCH;
     /** World state behind the music, taken when a screen opens. */
     private int musicWorld = 1;
+    /** Ambience volume last given to the engine. */
+    private float ambienceVolume = Float.NaN;
     /** World state of the probes (the reference light unless the smoke run changes it). */
     private int probeWorld = 3;
 
@@ -116,6 +121,61 @@ public class CodeWorldGame extends ApplicationAdapter {
         this(LaunchOptions.none(), haptics, display);
     }
 
+    /** Platform entry: the web launcher passes the files it downloads in the background. */
+    public void setAssetStream(AssetStream stream) {
+        assetStream = stream;
+    }
+
+    /** The files still downloading (web); everything is local elsewhere. */
+    public AssetStream assets() {
+        return assetStream;
+    }
+
+    /**
+     * Opens a scene once the folders it draws from are downloaded; until then a loading screen waits for them.
+     */
+    private void whenReady(List<String> folders, int world, Runnable open) {
+        if (assetStream.ready(folders, world)) {
+            open.run();
+        } else {
+            show(new LoadingScreen(this, folders, world, open));
+        }
+    }
+
+    /** One topic of each scene: rail yard (and forest), dispatch centre, warehouse, post office. */
+    private static final List<String> SCENE_TOPICS = List.of("T03", "T10", "T13", "T18");
+
+    /** The scene files of every sector's current light state come first in the background download. */
+    private void prefetchCurrentLight() {
+        for (int i = SCENE_TOPICS.size() - 1; i >= 0; i--) {
+            String topic = SCENE_TOPICS.get(i);
+            assetStream.prioritize(SidingLayout.assetFolders(topic), worldState(Topic.valueOf(topic).sector()));
+        }
+    }
+
+    /** Whether every scene can be drawn in its sector's current light (mixed practice). */
+    private boolean scenesReady() {
+        for (String topic : SCENE_TOPICS) {
+            if (!assetStream.ready(SidingLayout.assetFolders(topic), worldState(Topic.valueOf(topic).sector()))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Opens a mixed practice once every scene is there, waiting for them one by one. */
+    private void whenScenesReady(Runnable open) {
+        for (String topic : SCENE_TOPICS) {
+            List<String> folders = SidingLayout.assetFolders(topic);
+            int world = worldState(Topic.valueOf(topic).sector());
+            if (!assetStream.ready(folders, world)) {
+                whenReady(folders, world, () -> whenScenesReady(open));
+                return;
+            }
+        }
+        open.run();
+    }
+
     public CodeWorldGame(LaunchOptions options, Haptics haptics, DisplayState display) {
         this.options = options;
         this.haptics = haptics == null ? new LibGdxHaptics() : haptics;
@@ -125,10 +185,13 @@ public class CodeWorldGame extends ApplicationAdapter {
     @Override
     public void create() {
         services = new Services(options, haptics, display);
+        services.setAssets(assetStream);
+        assetStream.start();
+        prefetchCurrentLight();
         if (!musicInstalled && !options.probing()) {
             music = GdxAudioDeviceMusicEngine.create(MusicData.load());
         }
-        music.setMusicVolume(services.volume());
+        applyVolumes();
         kit = new UiKit(UiKit.density(Gdx.graphics.getBackBufferHeight()));
         skin = SkinFactory.create(services, kit);
         draw = new Draw();
@@ -142,7 +205,13 @@ public class CodeWorldGame extends ApplicationAdapter {
         }
     }
 
-    private void openProbe(String probe) {
+    private void openProbe(String name) {
+        // "level-watch@w1": the same probe in light state 1.
+        int at = name.indexOf("@w");
+        if (at > 0) {
+            probeWorld = Integer.parseInt(name.substring(at + 2));
+        }
+        String probe = at > 0 ? name.substring(0, at) : name;
         Level l1 = LevelCatalog.byId("T03-L1");
         if (probe.startsWith("view.")) {
             openViewProbe(probe.split("\\."));
@@ -198,6 +267,14 @@ public class CodeWorldGame extends ApplicationAdapter {
                 break;
             }
             case "level-watch": {
+                ArrayLevelScreen s = new ArrayLevelScreen(this, l1, Mode.WATCH, true);
+                s.session().seek(16);
+                s.snap();
+                show(s);
+                break;
+            }
+            case "level-explain": {
+                services.setExplanations(true);
                 ArrayLevelScreen s = new ArrayLevelScreen(this, l1, Mode.WATCH, true);
                 s.session().seek(16);
                 s.snap();
@@ -638,7 +715,7 @@ public class CodeWorldGame extends ApplicationAdapter {
             music = engine;
             musicInstalled = true;
             if (services != null) {
-                music.setMusicVolume(services.volume());
+                applyVolumes();
             }
         }
     }
@@ -673,6 +750,12 @@ public class CodeWorldGame extends ApplicationAdapter {
     }
 
     public void showLevel(Level level, Mode mode) {
+        List<String> folders = SidingLayout.assetFolders(level.topic().name());
+        int world = worldState(level.topic().sector());
+        if (!assetStream.ready(folders, world)) {
+            whenReady(folders, world, () -> showLevel(level, mode));
+            return;
+        }
         remember(level, mode);
         musicLevel = level;
         musicMode = mode;
@@ -685,6 +768,12 @@ public class CodeWorldGame extends ApplicationAdapter {
 
     /** Challenge mode (spec 9.6 S09): the silent frame run with the end summary. */
     public void showChallenge(Level level) {
+        List<String> folders = SidingLayout.assetFolders(level.topic().name());
+        int world = worldState(level.topic().sector());
+        if (!assetStream.ready(folders, world)) {
+            whenReady(folders, world, () -> showChallenge(level));
+            return;
+        }
         remember(level, Mode.CHALLENGE);
         musicLevel = level;
         musicMode = Mode.CHALLENGE;
@@ -700,22 +789,39 @@ public class CodeWorldGame extends ApplicationAdapter {
 
     /** The practice yard of a topic (S2-19): endless adaptive tasks. */
     public void showPractice(String topic) {
+        List<String> folders = SidingLayout.assetFolders(topic);
+        if (!assetStream.ready(folders, worldState(topic))) {
+            whenReady(folders, worldState(topic), () -> showPractice(topic));
+            return;
+        }
         run(new PracticeSession(topic, GeneratorRegistry.sortingYard(), services.saveGame(), newSeed()), null);
     }
 
     /** The Endless Shift (spec 9.6 S17). */
     public void showShift() {
+        if (!scenesReady()) {
+            whenScenesReady(this::showShift);
+            return;
+        }
         run(PracticeSession.shift(GeneratorRegistry.sortingYard(), services.saveGame(), newSeed()), null);
     }
 
     /** The Weekly Challenge (spec 3.4): its seed is the week, so everyone plays the same tasks. */
     public void showWeekly() {
+        if (!scenesReady()) {
+            whenScenesReady(this::showWeekly);
+            return;
+        }
         run(PracticeSession.weekly(GeneratorRegistry.sortingYard(), services.saveGame(),
                 RepeatScheduler.weeklySeed(services.day()) & 0xFFFFFFL), null);
     }
 
     /** One task per topic of the daily plan; finishing them closes {@code block}. */
     public void showDose(List<String> topics, String block) {
+        if (!scenesReady()) {
+            whenScenesReady(() -> showDose(topics, block));
+            return;
+        }
         run(PracticeSession.dose(topics, GeneratorRegistry.sortingYard(), services.saveGame(), newSeed()), block);
     }
 
@@ -795,7 +901,14 @@ public class CodeWorldGame extends ApplicationAdapter {
         lastLevel = null;
         lastMode = Mode.WATCH;
         services.putPrefString(LAST_LEVEL, "");
-        music.setMusicVolume(services.volume());
+        applyVolumes();
+    }
+
+    /** Music bus and ambience from the Settings (the ambience follows the sound volume, not the music switch). */
+    private void applyVolumes() {
+        music.setMusicVolume(services.musicVolume());
+        ambienceVolume = services.volume();
+        music.setAmbienceVolume(ambienceVolume);
     }
 
     /** Mode of {@link #lastLevel()}. */
@@ -837,7 +950,11 @@ public class CodeWorldGame extends ApplicationAdapter {
         } else {
             info = MusicWiring.SceneInfo.menu();
         }
-        musicTracker.track(music, services.volume(), musicWorld, screen, info);
+        musicTracker.track(music, services.musicVolume(), musicWorld, screen, info);
+        if (services.volume() != ambienceVolume) {
+            ambienceVolume = services.volume();
+            music.setAmbienceVolume(ambienceVolume);
+        }
     }
 
     /** Replaces the current screen and disposes the old one. */

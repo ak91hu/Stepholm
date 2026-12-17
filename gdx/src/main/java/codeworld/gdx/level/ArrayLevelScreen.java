@@ -94,6 +94,10 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private static final float PAUSE_ROW_H = 96;
     /** Switch between diagram and scene, in the gap between the code and the side panel. */
     static final Rect VIEW_SWITCH = new Rect(572, 700, 288, 64);
+    /** Explanation switch, bottom right of the narration panel. */
+    static final Rect EXPLAIN_SWITCH = new Rect(Hud.SIDE.right() - 34 - 250, Hud.SIDE.y() + 12, 250, 48);
+    /** Whether the explanation switch was drawn in the last frame (narration panel showing). */
+    private boolean explainShown;
     private float errorTime = -1;
     private int errorCell = -1;
     private LevelResult result;
@@ -151,6 +155,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         mapping = new ValueMapping(level.input());
         player = new TracePlayer(session, services.tokens().stepSeconds(),
                 !probe && !mode.performs(), this);
+        player.setPause(services.explanations() ? TracePlayer.EXPLANATION_PAUSE : TracePlayer.NARRATION_PAUSE);
         execute = mode.performs();
         String topic = level.topic().name();
         structure = StructureView.covers(topic);
@@ -179,6 +184,14 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
     private static boolean startsInScene(String topic) {
         return "T04".equals(topic) || "T09".equals(topic) || SidingLayout.dispatch(topic)
                 || StructureView.covers(topic) && !"T17".equals(topic) && !"T20".equals(topic);
+    }
+
+    /** Shows or hides the explanation of the executed code line; it gets a longer reading pause. */
+    public void toggleExplanations() {
+        boolean on = !services.explanations();
+        services.setExplanations(on);
+        player.setPause(on ? TracePlayer.EXPLANATION_PAUSE : TracePlayer.NARRATION_PAUSE);
+        services.play("ui_click");
     }
 
     /** Switches between the abstract diagram and the photographic scene. */
@@ -253,6 +266,10 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
                     toggleView();
                     return true;
                 }
+                if (explainShown && inside(tmp.x, tmp.y, EXPLAIN_SWITCH)) {
+                    toggleExplanations();
+                    return true;
+                }
                 for (int i = 0; i < optionRects.size(); i++) {
                     Rect r = optionRects.get(i);
                     if (tmp.x >= r.x() && tmp.x <= r.right() && tmp.y >= r.y() && tmp.y <= r.top()) {
@@ -306,6 +323,10 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         if (keycode == Input.Keys.V && hasDiagram) {
             toggleView();
+            return true;
+        }
+        if (keycode == Input.Keys.E) {
+            toggleExplanations();
             return true;
         }
         LevelSession s = session();
@@ -1297,6 +1318,7 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
         }
         hud.timeline(s, player, answers, hint);
         optionRects.clear();
+        explainShown = false;
         if (s.state() == SessionState.FINISHED && !player.animating()) {
             result(s);
         } else if (execute) {
@@ -1857,11 +1879,41 @@ public final class ArrayLevelScreen extends BaseScreen implements TracePlayer.Li
             args.computeIfPresent("name", (key, id) -> Hud.procedureName(msg(), (String) id));
         }
         String text = msg().format(line.key(), args);
-        float room = top - 4 - (r.y() + 62 + 52 + 8);
-        BitmapFont f = draw.height(services.heading, text, r.w() - 68) <= room ? services.heading : services.body;
-        draw.boxText(f, text, r.x() + 34, top - 4, r.w() - 68, room, p.text, Align.left);
-        String goal = msg().get(level.goalKey());
-        draw.boxText(services.small, goal, r.x() + 34, r.y() + 62, r.w() - 68, 52, p.textSecondary, Align.left);
+        explainShown = true;
+        Rect sw = EXPLAIN_SWITCH;
+        if (services.explanations()) {
+            float room = top - 4 - (sw.top() + 10);
+            float h = draw.boxText(services.body, text, r.x() + 34, top - 4, r.w() - 68, Math.min(room, 70), p.text,
+                    Align.left);
+            CodeTrack.Position at = code.at(s.position());
+            String key = at == null ? null : at.explainKey(at.line());
+            if (key != null && msg().has(key)) {
+                float y = top - 4 - h - 14;
+                draw.batch.end();
+                draw.beginShapes();
+                draw.shapes.setColor(p.signal);
+                draw.shapes.rect(r.x() + 34, sw.top() + 10, 4, y - sw.top() - 10);
+                draw.endShapes();
+                draw.batch.begin();
+                draw.boxText(services.small, msg().get(key), r.x() + 50, y, r.w() - 84, y - sw.top() - 10, p.text,
+                        Align.left);
+            }
+        } else {
+            float room = top - 4 - (r.y() + 62 + 52 + 8);
+            BitmapFont f = draw.height(services.heading, text, r.w() - 68) <= room ? services.heading : services.body;
+            draw.boxText(f, text, r.x() + 34, top - 4, r.w() - 68, room, p.text, Align.left);
+            String goal = msg().get(level.goalKey());
+            draw.boxText(services.small, goal, r.x() + 34, r.y() + 62, sw.x() - r.x() - 50, 52, p.textSecondary,
+                    Align.left);
+        }
+        draw.batch.end();
+        draw.beginShapes();
+        draw.roundRect(sw.x(), sw.y(), sw.w(), sw.h(), 12, SWITCH_FILL);
+        draw.endShapes();
+        draw.batch.begin();
+        surfaces.button(draw.batch, sw.x() + 26, sw.cy(), 40, services.explanations() ? "hover" : "normal", 1f);
+        draw.fitText(services.small, msg().get("hud.explain", "pct", services.explanations() ? 1 : 0), sw.x() + 54,
+                sw.cy() + 9, sw.w() - 64, p.text, Align.left);
     }
 
     /**

@@ -56,6 +56,9 @@ public final class WebAudioMusicEngine implements MusicEngine {
     private JSObject ctx;
     private JSObject bus;
     private JSObject volume;
+    /** Gain of the ambience, beside the music bus: it stays when the music is switched off. */
+    private JSObject ambienceGain;
+    private float ambienceVolume = 1f;
     private JSObject l2gain;
     private final Map<String, JSObject> bufs = new HashMap<>();
     private final java.util.Set<String> pending = new java.util.LinkedHashSet<>();
@@ -200,6 +203,14 @@ public final class WebAudioMusicEngine implements MusicEngine {
     }
 
     @Override
+    public void setAmbienceVolume(float volume) {
+        ambienceVolume = Math.max(0f, Math.min(1f, volume));
+        if (ambienceGain != null && ctx != null && "running".equals(JsMusic.state(ctx))) {
+            JsMusic.setValue(JsMusic.gainOf(ambienceGain), ambienceVolume, JsMusic.currentTime(ctx) + 0.02);
+        }
+    }
+
+    @Override
     public void pause() {
         if (ctx != null) {
             JsMusic.suspend(ctx);
@@ -267,6 +278,9 @@ public final class WebAudioMusicEngine implements MusicEngine {
         JsMusic.connect(bus, volume);
         JsMusic.connect(volume, JsMusic.destination(ctx));
         JsMusic.setValue(JsMusic.gainOf(volume), musicVolume, 0);
+        ambienceGain = JsMusic.createGain(ctx);
+        JsMusic.connect(ambienceGain, JsMusic.destination(ctx));
+        JsMusic.setValue(JsMusic.gainOf(ambienceGain), ambienceVolume, 0);
         l2gain = JsMusic.createGain(ctx);
         JsMusic.connect(l2gain, bus);
         JsMusic.armUnlock(ctx);
@@ -303,7 +317,7 @@ public final class WebAudioMusicEngine implements MusicEngine {
         }
         if (want != null && ambienceId == null && calibMeasured && bufs.containsKey(want)) {
             double start = loopStartSeconds(mp3Offset);
-            ambienceSrc = JsMusic.startLoop(ctx, volume, bufs.get(want), now + LEAD, start, start, start + AMBIENCE_SECONDS);
+            ambienceSrc = JsMusic.startLoop(ctx, ambienceGain, bufs.get(want), now + LEAD, start, start, start + AMBIENCE_SECONDS);
             ambienceId = want;
         }
     }

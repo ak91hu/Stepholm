@@ -7,6 +7,7 @@ import codeworld.curriculum.Topic;
 import codeworld.game.Progress;
 import codeworld.gdx.level.WorkshopTech;
 import codeworld.gdx.ui.Palette;
+import codeworld.gdx.ui.PlateLight;
 import codeworld.gdx.ui.SkinFactory;
 import codeworld.gdx.ui.Tokens;
 import codeworld.i18n.Lang;
@@ -72,8 +73,16 @@ public final class Services implements Disposable {
     private boolean hapticsEnabled;
     /** Reduced motion (Settings): ambient light changes and dome flights stay static. */
     private boolean reducedMotion;
+    /** Explanations (Settings, E in a level): the meaning of the executed pseudocode line beside the narration. */
+    private boolean explanations;
+    /** Background music switch (Settings); the sound effects and the ambience stay. */
+    private boolean music;
     /** Platform-reported system-bar and cutout insets, in screen pixels. */
     private final DisplayState display;
+    /** Files still downloading (web); everything is local elsewhere. */
+    private AssetStream assets = AssetStream.LOCAL;
+    /** Tone curve of the photographic plates. */
+    private final PlateLight plates = new PlateLight();
     /** The save as loaded; practice answers replace it wholesale (see {@link #adoptSave}). */
     private SaveGame loaded;
     private final Map<String, MasteryTracker> mastery = new LinkedHashMap<>();
@@ -89,11 +98,11 @@ public final class Services implements Disposable {
 
     /** Full entry: everything the Android launcher shares with the game. */
     public Services(LaunchOptions options, Haptics haptics, DisplayState display) {
-        small = font("inter-20");
-        body = font("inter-26");
-        heading = font("inter-34");
-        large = font("inter-52");
-        title = font("anton-96");
+        small = font("barlow-20");
+        body = font("barlow-26");
+        heading = font("barlowc-34");
+        large = font("barlowc-52");
+        title = font("stencil-96");
         mono = font("mono-22");
         for (SfxRecipe r : SfxCatalog.all()) {
             FileHandle f = Gdx.files.internal("sfx/" + r.id() + ".wav");
@@ -118,6 +127,8 @@ public final class Services implements Disposable {
         this.haptics = haptics == null ? new LibGdxHaptics() : haptics;
         this.hapticsEnabled = options.probing() ? false : prefs.getBoolean("haptics", true);
         this.reducedMotion = prefs.getBoolean("reducedMotion", false);
+        this.explanations = prefs.getBoolean("explanations", false);
+        this.music = prefs.getBoolean("music", true);
         this.display = display == null ? new DisplayState() : display;
         Map<String, String> stored = new HashMap<>();
         if (!options.probing()) {
@@ -207,6 +218,43 @@ public final class Services implements Disposable {
         prefs.flush();
     }
 
+    /**
+     * Level of the background music relative to the sound volume: the music stays quietly behind the
+     * learning (about −7 dB below the sound effects).
+     */
+    public static final float MUSIC_LEVEL = 0.45f;
+
+    /** Whether the background music plays (Settings). */
+    public boolean music() {
+        return music;
+    }
+
+    public void setMusic(boolean on) {
+        music = on;
+        if (!probing) {
+            prefs.putBoolean("music", on);
+            prefs.flush();
+        }
+    }
+
+    /** Volume of the music bus: the sound volume scaled down to {@link #MUSIC_LEVEL}, or 0 when the music is off. */
+    public float musicVolume() {
+        return music ? volume * MUSIC_LEVEL : 0f;
+    }
+
+    /** Whether the explanation of the executed pseudocode line is shown (Settings, E in a level). */
+    public boolean explanations() {
+        return explanations;
+    }
+
+    public void setExplanations(boolean on) {
+        explanations = on;
+        if (!probing) {
+            prefs.putBoolean("explanations", on);
+            prefs.flush();
+        }
+    }
+
     /** The platform haptic channel (Android vibration, web navigator.vibrate, desktop no-op). */
     public Haptics haptics() {
         return haptics;
@@ -272,6 +320,9 @@ public final class Services implements Disposable {
             return textures.get(path);
         }
         FileHandle f = available(path);
+        if (!f.exists() && !assets.ready(path)) {
+            return null;
+        }
         Texture t = null;
         if (f.exists()) {
             Pixmap pm = new Pixmap(f);
@@ -279,6 +330,9 @@ public final class Services implements Disposable {
                 SkinFactory.premultiply(pm);
             }
             t = new Texture(pm, true);
+            if (path.startsWith("plates/") && path.endsWith(".jpg")) {
+                plates.measure(t, pm);
+            }
             pm.dispose();
             t.setFilter(Texture.TextureFilter.MipMapLinearLinear, Texture.TextureFilter.Linear);
             t.setWrap(Texture.TextureWrap.ClampToEdge, Texture.TextureWrap.ClampToEdge);
@@ -297,6 +351,20 @@ public final class Services implements Disposable {
             f = Gdx.files.internal(path.replaceFirst("_(low|mid|high)(_blur)?\\.jpg$", "_" + tier + "$2.jpg"));
         }
         return f.exists() ? f : Gdx.files.internal(path);
+    }
+
+    /** Draws the photographic plates brighter (decision 0035). */
+    public PlateLight plates() {
+        return plates;
+    }
+
+    /** The platform's background download; the web launcher installs its own before the game starts. */
+    public AssetStream assets() {
+        return assets;
+    }
+
+    void setAssets(AssetStream stream) {
+        assets = stream;
     }
 
     /** Text content of an internal file, or null if it does not exist. */
@@ -437,6 +505,8 @@ public final class Services implements Disposable {
         all.put("volume", Float.toString(volume));
         all.put("haptics", Boolean.toString(hapticsEnabled));
         all.put("reducedMotion", Boolean.toString(reducedMotion));
+        all.put("explanations", Boolean.toString(explanations));
+        all.put("music", Boolean.toString(music));
         all.put("puzzle.seed", Long.toString(puzzleSeed()));
         for (Map.Entry<String, ?> e : prefs.get().entrySet()) {
             if (workshopKey(e.getKey())) {
@@ -473,6 +543,8 @@ public final class Services implements Disposable {
         setVolume(newVolume);
         setHapticsEnabled(Boolean.parseBoolean(all.getOrDefault("haptics", "true")));
         setReducedMotion(Boolean.parseBoolean(all.getOrDefault("reducedMotion", "false")));
+        setExplanations(Boolean.parseBoolean(all.getOrDefault("explanations", "false")));
+        setMusic(Boolean.parseBoolean(all.getOrDefault("music", "true")));
         setLang(Lang.fromCode(newSave.settings().getOrDefault("lang", lang.code()), lang));
         save();
     }
@@ -530,6 +602,7 @@ public final class Services implements Disposable {
 
     @Override
     public void dispose() {
+        plates.dispose();
         for (BitmapFont f : new BitmapFont[] {small, body, heading, large, title, mono}) {
             f.dispose();
         }

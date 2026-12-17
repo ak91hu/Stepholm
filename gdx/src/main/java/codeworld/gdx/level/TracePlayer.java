@@ -16,8 +16,10 @@ public final class TracePlayer {
 
     /** Playback speeds; index 2 is 1×. */
     private static final float[] SPEEDS = {0.25f, 0.5f, 1f, 2f, 4f};
-    /** Pause after each step at 1× so the narration can be read (spec S05). */
-    public static final float NARRATION_PAUSE = 0.6f;
+    /** Pause after each step at 1× so the narration can be read (spec S05, lengthened by decision 0035). */
+    public static final float NARRATION_PAUSE = 1.5f;
+    /** Pause after each step at 1× while the explanation of the code line is shown as well. */
+    public static final float EXPLANATION_PAUSE = 3f;
     /** How long the correct-answer confirmation stays before the step plays (spec 9.5). */
     public static final float TOAST_SECONDS = 1.6f;
     /** Delay of the misconception card after the error sound (spec S07). */
@@ -48,6 +50,7 @@ public final class TracePlayer {
     private boolean animForward;
     private float anim = 1f;
     private float hold;
+    private float pause = NARRATION_PAUSE;
     private float toast;
     private float card;
     private boolean slow;
@@ -66,7 +69,12 @@ public final class TracePlayer {
         for (int k = 0; k <= session.size(); k++) {
             views[k] = ArrayView.of(r, k);
         }
-        hold = NARRATION_PAUSE;
+        hold = pause;
+    }
+
+    /** Sets the reading pause after each step at 1× (seconds). */
+    public void setPause(float seconds) {
+        pause = seconds;
     }
 
     public LevelSession session() {
@@ -148,7 +156,7 @@ public final class TracePlayer {
             anim = Math.min(1f, anim + dt * rate / stepSeconds);
             if (!animating()) {
                 slow = false;
-                hold = NARRATION_PAUSE;
+                hold = pause;
                 checkFinished();
             }
             return;
