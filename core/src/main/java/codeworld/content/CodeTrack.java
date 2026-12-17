@@ -60,6 +60,11 @@ public final class CodeTrack {
             return "code." + (InsertionSort.ID.equals(proc) ? "T03" : proc) + "." + n;
         }
 
+        /** i18n key of the explanation of code line {@code n}: why the line is there (Settings: explanations). */
+        public String explainKey(int n) {
+            return "explain" + lineKey(n).substring("code".length());
+        }
+
         /** Number of code lines of the procedure. */
         public int lines() {
             return LINES.containsKey(proc) ? LINES.get(proc) : StructureTrack.LINES.get(proc);

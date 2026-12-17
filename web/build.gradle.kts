@@ -42,7 +42,8 @@ gdxTeaVM {
         // Own loader (web/src/main/webapp/index.html), installed by webDist.
         generateIndexHtml.set(false)
         copyLoadingAsset.set(false)
-        obfuscated.set(false)
+        // Minified names: the script is about a third of the readable build (decision 0035).
+        obfuscated.set(true)
     }
     wasm("release") {
         mainClass.set("codeworld.web.WebLauncher")

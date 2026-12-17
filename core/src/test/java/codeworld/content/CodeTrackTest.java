@@ -44,6 +44,7 @@ class CodeTrackTest {
                     assertThat(msg.has(at.titleKey())).as(at.titleKey()).isTrue();
                     for (int n = 1; n <= at.lines(); n++) {
                         assertThat(msg.has(at.lineKey(n))).as(at.lineKey(n)).isTrue();
+                        assertThat(msg.has(at.explainKey(n))).as(at.explainKey(n)).isTrue();
                     }
                 }
             }

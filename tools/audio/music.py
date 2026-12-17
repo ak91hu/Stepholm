@@ -3,6 +3,10 @@
 
 A partitúra determinisztikus: ugyanaz a (szektor, seed) ugyanazt a hangeseménylistát és bitre
 ugyanazt a mintasort adja (rögzített numpy/scipy verzión). Forma: AABA, 4 × 8 ütem = 32 ütem.
+
+Nyugodt, tanulást kísérő hangszerelés (0036-os döntés): nincs dob és shaker; a pulzus lassú arpeggio, a dallam
+ritka és hosszú hangú, a ritmusréteg helyén puha mélyhang és két ütemenként egy lélegzetszerű zajhullám.
+A tempó, a metrum és a hurokhossz változatlan, így a zenei motor ütemrácsa is.
 """
 import numpy as np
 import synth as S
@@ -16,39 +20,39 @@ MODES = {
 # hangszer rétegenként: L0 alap, L1 pulzus, L2 dallam, L3 ritmus, L4 teljesség
 SECTOR_MUSIC = {
     1: dict(name='Rendezőpályaudvar', root=50, mode='mix', bpm=92, meter=(4, 2), A=[1, 7, 4, 1, 1, 7, 4, 5], B=[6, 4, 2, 5, 6, 4, 5, 5],
-            L1='pluck', L2='vibes', L3='brushkit', L4='strings', pad_cut=1500, seed=101),
+            L1='harp', L2='vibes', L3='breath', L4='strings', pad_cut=1200, seed=101),
     2: dict(name='Diszpécserközpont', root=57, mode='dor', bpm=84, meter=(4, 2), A=[1, 4, 1, 7, 1, 4, 3, 7], B=[4, 5, 1, 1, 4, 5, 7, 7],
-            L1='epiano', L2='bell', L3='brushkit', L4='strings', pad_cut=1100, seed=202),
+            L1='epiano', L2='bell', L3='breath', L4='strings', pad_cut=900, seed=202),
     3: dict(name='Raktárváros', root=52, mode='aeo', bpm=100, meter=(4, 2), A=[1, 6, 7, 1, 1, 6, 4, 5], B=[4, 6, 7, 1, 4, 6, 7, 5],
-            L1='marimba', L2='vibes', L3='kickkit', L4='strings', pad_cut=1300, seed=303),
+            L1='vibes', L2='bell', L3='breath', L4='strings', pad_cut=1050, seed=303),
     4: dict(name='Postahivatal', root=55, mode='ion', bpm=96, meter=(4, 2), A=[1, 5, 6, 4, 1, 5, 4, 5], B=[6, 3, 4, 1, 6, 2, 4, 5],
-            L1='pluck', L2='bell', L3='shakerkit', L4='strings', pad_cut=1700, seed=404),
+            L1='harp', L2='bell', L3='breath', L4='strings', pad_cut=1350, seed=404),
     5: dict(name='Erdő', root=48, mode='lyd', bpm=72, meter=(2, 3), A=[1, 2, 1, 5, 1, 2, 6, 5], B=[4, 2, 1, 5, 4, 2, 5, 5],
-            L1='pluck', L2='vibes', L3='shakerkit', L4='strings', pad_cut=1200, seed=505),
+            L1='harp', L2='vibes', L3='breath', L4='strings', pad_cut=950, seed=505),
     6: dict(name='Archívum', root=58, mode='ion', bpm=66, meter=(4, 2), A=[1, 3, 4, 5, 1, 3, 4, 1], B=[6, 4, 1, 5, 6, 4, 2, 5],
-            L1='epiano', L2='vibes', L3='brushkit', L4='strings', pad_cut=1000, seed=606),
+            L1='epiano', L2='vibes', L3='breath', L4='strings', pad_cut=800, seed=606),
     7: dict(name='Tervezőiroda', root=57, mode='ion', bpm=88, meter=(4, 2), A=[1, 4, 6, 5, 1, 4, 2, 5], B=[4, 5, 3, 6, 4, 5, 1, 1],
-            L1='marimba', L2='epiano', L3='shakerkit', L4='bell', pad_cut=1600, seed=707),
+            L1='vibes', L2='epiano', L3='breath', L4='bell', pad_cut=1300, seed=707),
     8: dict(name='Jeltorony', root=49, mode='aeo', bpm=108, meter=(4, 2), A=[1, 6, 3, 7, 1, 6, 4, 5], B=[6, 7, 1, 1, 6, 7, 5, 5],
-            L1='pluck', L2='epiano', L3='kickkit', L4='bell', pad_cut=1400, seed=808),
+            L1='harp', L2='epiano', L3='breath', L4='bell', pad_cut=1100, seed=808),
     9: dict(name='Trezor', root=50, mode='aeo', bpm=80, meter=(4, 2), A=[1, 1, 6, 7, 1, 1, 4, 5], B=[6, 4, 6, 5, 6, 4, 2, 5],
-            L1='marimba', L2='bell', L3='kickkit', L4='strings', pad_cut=900, seed=909),
+            L1='vibes', L2='bell', L3='breath', L4='strings', pad_cut=750, seed=909),
 }
 
 # menütéma (S2-28): a 8A.4 egyetlen recept nélküli tétele; nyugodt, ütő nélküli hurok.
 # F dúr (a szektorok egyikében sem használt alaphang), 76 BPM, 4/4, 16 ütem (4 + 4 + 4 + 4: A A B A).
-# Hangszerelés csak a 8A.3 modelljeiből: pad + mélyhang (L0), puha FM-zongora osztinátó (L1),
-# vibrafon-dallam (L2), shaker + basszus lábdob és seprű nélkül (L3 = 'nokit'), vonós + csillogás (L4).
+# Hangszerelés csak a 8A.3 modelljeiből: pad + mélyhang (L0), puha FM-zongora arpeggio (L1),
+# vibrafon-dallam (L2), puha mélyhang és lélegzet (L3), vonós + csillogás (L4).
 # Nincs ének, beszéd; a lecsengés a hurok elejére hajtva (tail folding, lásd render_stems).
 MENU_MUSIC = dict(name='Menü', root=53, mode='ion', bpm=76, meter=(4, 2), A=[1, 5, 6, 4], B=[6, 4, 5, 5],
-                  L1='epiano', L2='vibes', L3='nokit', L4='strings', pad_cut=1000, seed=777,
+                  L1='epiano', L2='vibes', L3='breath', L4='strings', pad_cut=850, seed=777,
                   section_bars=4, bars=16)
 
 LAYERS = ['L0', 'L1', 'L2', 'L3', 'L4']
-LAYER_NAMES = {'L0': 'alap (pad + mélyhang)', 'L1': 'pulzus (osztinátó)', 'L2': 'dallam', 'L3': 'ritmus + basszus', 'L4': 'teljesség (ellenszólam, csillogás)'}
+LAYER_NAMES = {'L0': 'alap (pad + mélyhang)', 'L1': 'pulzus (lassú arpeggio)', 'L2': 'dallam', 'L3': 'mélyhang + lélegzet', 'L4': 'teljesség (ellenszólam, csillogás)'}
 STEM_LUFS = {'L0': -23.0, 'L1': -25.0, 'L2': -24.5, 'L3': -25.0, 'L4': -27.0}   # szólóban mért célhangosság
-SEND = {'L0': 0.35, 'L1': 0.25, 'L2': 0.45, 'L3': 0.12, 'L4': 0.5}
-PAN = {'pad': 0.0, 'L1': -0.35, 'L2': 0.3, 'bass': 0.0, 'kick': 0.0, 'brush': 0.15, 'shaker': -0.25, 'L4': 0.4, 'shimmer': -0.45}
+SEND = {'L0': 0.45, 'L1': 0.4, 'L2': 0.5, 'L3': 0.3, 'L4': 0.55}
+PAN = {'pad': 0.0, 'L1': -0.35, 'L2': 0.3, 'bass': 0.0, 'L4': 0.4, 'shimmer': -0.45}
 
 
 class Score:
@@ -97,12 +101,12 @@ class Score:
         r = self.rng
         prev = None
         n_steps = self.beats * self.sub
-        arps = [[0, 1, 2, 3, 2, 1, 0, 2], [0, 2, 1, 3, 0, 2, 1, 3], [0, 1, 2, 1, 3, 2, 1, 2], [0, 3, 2, 1, 0, 3, 1, 2]]
+        every = self.sub * 2 if self.beats == 4 else self.sub      # arpeggio: félhang 4/4-ben, pontozott negyed 6/8-ban
+        arps = [[0, 2, 1, 3], [0, 1, 2, 1], [0, 2, 3, 1], [2, 1, 0, 1]]
         arp = arps[int(r.integers(len(arps)))]
-        if n_steps != 8:
-            arp = [0, 1, 2, 3, 2, 1][:n_steps]
-        rhythms = [[1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0],
-                   [0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0]]
+        per_bar = n_steps // every
+        rhythms = [[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                   [0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
         motif_cache = {}
         mel_pool = self.scale_pitches(self.cfg['root'] + 10, self.cfg['root'] + 29)
         for b, deg in enumerate(self.prog):
@@ -112,7 +116,6 @@ class Score:
             cands = []
             for inv in range(4):
                 v = sorted([(p - self.cfg['root']) % 12 + self.cfg['root'] + (12 if k < inv else 0) for k, p in enumerate(ch)])
-                v = [p + 0 for p in v]
                 cands.append(v)
             if prev is None:
                 voicing = cands[0]
@@ -122,35 +125,25 @@ class Score:
             for p in voicing:
                 self._add('L0', 'pad', t0, self.bar_s, p, 0.7, 0.0)
             self._add('L0', 'drone', t0, self.bar_s, ch[0] - 24 if ch[0] - 24 >= 33 else ch[0] - 12, 0.5, 0.0)
-            # L1: osztinátó
-            for k in range(n_steps):
-                p = voicing[arp[k % len(arp)] % len(voicing)] + 12
-                v = (0.85 if k % self.sub == 0 else 0.6) * r.uniform(0.9, 1.05)
-                self._add('L1', self.cfg['L1'], self._hum(t0 + k * self.step), self.step * 2.2, p, v, PAN['L1'])
-            # L3: ritmus és basszus ('nokit': lábdob nélküli, puha kíséret a menütémához)
-            kit = self.cfg['L3']
-            for k in range(n_steps):
-                tk = t0 + k * self.step
-                beat, pos = divmod(k, self.sub)
-                if kit != 'nokit' and pos == 0 and (beat == 0 or (beat == 2 and kit != 'shakerkit')):
-                    self._add('L3', 'kick', self._hum(tk, 3), 0.4, None, 0.9 if beat == 0 else 0.7, 0.0)
-                if pos == 0 and beat % 2 == 1 and kit == 'brushkit':
-                    self._add('L3', 'brush', self._hum(tk, 4), 0.4, None, 0.75, PAN['brush'])
-                if kit in ('shakerkit', 'kickkit', 'brushkit', 'nokit'):
-                    self._add('L3', 'shaker', self._hum(tk, 5), 0.09, None, (0.7 if pos == 0 else 0.45) * r.uniform(0.85, 1.1), PAN['shaker'])
-            bass_steps = [0, self.sub * 2] if self.beats == 4 else [0, self.sub]
-            for i, k in enumerate(bass_steps):
-                p = ch[0] - 12 if i == 0 else (ch[2] - 12 if r.random() < 0.5 else ch[0] - 12)
-                while p > self.cfg['root'] - 2:
-                    p -= 12
-                self._add('L3', 'bass', self._hum(t0 + k * self.step, 3), self.step * (self.sub * 2 - 0.3), p, 0.85, 0.0)
+            # L1: lassú arpeggio, hosszan zengő hangokkal
+            for i in range(per_bar):
+                p = voicing[arp[(b * per_bar + i) % len(arp)] % len(voicing)] + 12
+                v = (0.6 if i == 0 else 0.5) * r.uniform(0.92, 1.04)
+                self._add('L1', self.cfg['L1'], self._hum(t0 + i * every * self.step, 4), every * self.step * 1.8, p, v, PAN['L1'])
+            # L3: puha, ütemnyi mélyhang és két ütemenként egy lélegzet (be- és kifújás)
+            p = ch[0] - 12
+            while p > self.cfg['root'] - 2:
+                p -= 12
+            self._add('L3', 'softbass', t0, self.bar_s - 0.2, p, 0.6, 0.0)
+            if b % 2 == 0:
+                self._add('L3', 'breath', t0, self.bar_s * 2, None, 0.6, 0.0)
             # L4: ellenszólam és csillogás
             if b % 2 == 0:
                 tgt = ch[1] + 12 if r.random() < 0.6 else ch[3] + 12
                 self._add('L4', self.cfg['L4'], t0, self.bar_s * 2 - 0.1, tgt, 0.6, PAN['L4'])
             if b % 4 == 0:
-                self._add('L4', 'shimmer', t0 + self.step * 2, 3.0, ch[0] + 36, 0.35, PAN['shimmer'])
-        # L2: dallam – kétütemes motívumok, az A-részekben ismételve (felismerhetőség)
+                self._add('L4', 'shimmer', t0 + self.step * 2, 3.0, ch[0] + 36, 0.3, PAN['shimmer'])
+        # L2: dallam – ritka, kétütemes motívumok, az A-részekben ismételve (felismerhetőség)
         sec_len = 8
         for b0 in range(0, self.bars, 2):
             section = 'B' if (b0 // sec_len) % 4 == 2 else 'A'
@@ -177,45 +170,57 @@ class Score:
                     cur = mel_pool[int(np.clip(i + contour[j], 0, len(mel_pool) - 1))]
                 nxt = onsets[j + 1] if j + 1 < len(onsets) else 2 * n_steps
                 dur = (nxt - k) * self.step
-                self._add('L2', self.cfg['L2'], self._hum(b0 * self.bar_s + k * self.step, 5), max(dur, self.step) + 0.4, cur, 0.75, PAN['L2'])
+                # a dallam nem kezdődhet a hurok eleje előtt: a ritka rétegben a varratra eső hangindítás ugrásnak mérődne
+                t = max(0.0, self._hum(b0 * self.bar_s + k * self.step, 5))
+                self._add('L2', self.cfg['L2'], t, max(dur, self.step) + 0.8, cur, 0.6, PAN['L2'])
+
+
+def _breath(rng, dur):
+    """Lélegzet: sávszűrt zaj, lassú be- és kifújás burkolóval."""
+    n = int(dur * S.FS)
+    t = np.arange(n) / n
+    env = np.sin(np.pi * t) ** 2
+    return S.bp(S.noise(rng, n), 250, 1400) * env
+
+
+def _softbass(rng, f, dur):
+    """Puha mélyhang: szinusz és halk második felhang, lassú felfutással."""
+    n = int((dur + 0.6) * S.FS)
+    t = np.arange(n) / S.FS
+    y = np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) + 0.15 * np.sin(4 * np.pi * f * t)
+    return S.lp(y * S.adsr(n, 0.25, 0.5, 0.8, 0.6, hold=dur), 500, 2)
 
 
 def _voice(rng, inst, f, dur, vel, cfg):
     if inst == 'pad':
-        return S.pad_voice(rng, f, dur, cutoff=cfg['pad_cut']) * 0.32
+        return S.pad_voice(rng, f, dur, a=1.2, r=2.0, cutoff=cfg['pad_cut']) * 0.32
     if inst == 'drone':
         return S.bass(rng, f, dur, 0.5) * 0.6
-    if inst == 'pluck':
-        return S.ks_pluck(rng, f, max(dur, 1.4), t60=2.2, bright=0.45 + 0.3 * vel) * vel
+    if inst == 'harp':
+        return S.ks_pluck(rng, f, max(dur, 2.6), t60=3.2, bright=0.3) * 0.8 * vel
     if inst == 'epiano':
-        return S.epiano(rng, f, max(dur, 1.6), vel) * 0.55 * vel
-    if inst == 'marimba':
-        return S.marimba(rng, f, max(dur, 1.0)) * 0.7 * vel
+        return S.epiano(rng, f, max(dur, 2.4), vel * 0.7) * 0.55 * vel
     if inst == 'vibes':
-        return S.vibes(rng, f, max(dur, 2.4)) * 0.6 * vel
+        return S.vibes(rng, f, max(dur, 3.0)) * 0.6 * vel
     if inst == 'bell':
-        return S.bell(rng, f, max(dur, 3.0)) * 0.35 * vel
+        return S.bell(rng, f, max(dur, 3.5)) * 0.35 * vel
     if inst == 'strings':
-        return S.strings(rng, f, dur) * 0.28 * vel
+        return S.strings(rng, f, dur, a=1.2, r=1.6) * 0.28 * vel
     if inst == 'shimmer':
         return S.bell(rng, f, 3.2) * 0.12 * vel
-    if inst == 'bass':
-        return S.bass(rng, f, dur, vel) * 0.8
-    if inst == 'kick':
-        return S.kick(rng, vel) * 0.8
-    if inst == 'brush':
-        return S.brush(rng, vel) * 0.5
-    if inst == 'shaker':
-        return S.shaker(rng, vel) * 0.6
+    if inst == 'softbass':
+        return _softbass(rng, f, dur) * vel
+    if inst == 'breath':
+        return _breath(rng, dur) * 0.5 * vel
     raise ValueError(inst)
 
 
-def render_stems(score, tail=4.0, ir_seed=7):
+def render_stems(score, tail=5.0, ir_seed=7):
     """Rétegenkénti sztereó render, terem-küldéssel, a lecsengés a hurok elejére hajtva (varrat nélküli hurok)."""
     cfg = score.cfg
     n_loop = int(round(score.length * S.FS))
     n_buf = n_loop + int(tail * S.FS)
-    ir = S.room_ir(np.random.default_rng(ir_seed), t60=1.9)
+    ir = S.room_ir(np.random.default_rng(ir_seed), t60=2.6, length=3.2)
     stems = {}
     for L in LAYERS:
         rng = np.random.default_rng(cfg['seed'] * 10 + LAYERS.index(L))

@@ -1,5 +1,7 @@
 package codeworld.gdx.level;
 
+import java.util.List;
+
 /**
  * Which plate a topic plays on and how it is framed (decision 0010: sidings and buckets share the
  * {@code rail_sort} plate; T10–T12 play in the dispatch centre, T13–T17 in the warehouse and T18–T22 in
@@ -62,6 +64,24 @@ public final class SidingLayout {
             return "rail_game";
         }
         return "rail_game";
+    }
+
+    /** Every folder a scene draws from. */
+    static final List<String> ALL_FOLDERS = List.of("plates/rail/", "plates/dispatch/", "plates/warehouse/",
+            "plates/post/", "sprites/rail/", "sprites/rail_sort/", "sprites/dispatch/", "sprites/warehouse/",
+            "sprites/post/");
+
+    /** The plate and sprite folders the scene of a topic draws from. */
+    public static List<String> assetFolders(String topicName) {
+        String prefix = prefixFor(topicName);
+        String plates = "plates/" + (prefix.startsWith("rail") ? "rail" : prefix) + "/";
+        if (StructureView.covers(topicName)) {
+            return List.of(plates, "sprites/warehouse/", "sprites/post/");
+        }
+        if (dispatch(topicName)) {
+            return List.of(plates, "sprites/dispatch/");
+        }
+        return List.of(plates, "sprites/rail/", "sprites/rail_sort/");
     }
 
     /** Framing of the plate of a topic. */

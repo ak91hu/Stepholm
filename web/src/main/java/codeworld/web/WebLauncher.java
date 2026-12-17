@@ -29,6 +29,8 @@ public final class WebLauncher {
         CodeWorldGame game = new CodeWorldGame();
         game.setMusicEngine(new WebAudioMusicEngine(MusicData.load()));
         game.setFileExport(new WebFileExport());
-        new WebApplication(game, new Preloader(), config);
+        WebAssetStream stream = new WebAssetStream();
+        game.setAssetStream(stream);
+        new WebApplication(game, new Preloader(stream), config);
     }
 }

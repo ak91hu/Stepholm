@@ -30,17 +30,21 @@ public final class SettingsScreen extends MenuScreen {
         world = game.worldState();
         valueItem(() -> msg().get("settings.volume", "pct", Math.round(services.volume() * 100)),
                 () -> changeVolume(-0.1f), () -> changeVolume(0.1f));
+        item(() -> msg().get("settings.music", "pct", services.music() ? 1 : 0), () -> null,
+                () -> services.setMusic(!services.music()));
         item(() -> msg().get("settings.haptics", "pct", services.hapticsEnabled() ? 1 : 0), () -> null,
                 () -> services.setHapticsEnabled(!services.hapticsEnabled()));
         item(() -> msg().get("settings.motion", "pct", services.reducedMotion() ? 0 : 1), () -> null,
                 () -> services.setReducedMotion(!services.reducedMotion()));
+        item(() -> msg().get("settings.explanations", "pct", services.explanations() ? 1 : 0), () -> null,
+                () -> services.setExplanations(!services.explanations()));
         item(() -> msg().get("settings.language"), () -> null, () -> services.setLang(services.lang().other()));
         item(() -> msg().get("settings.export"), () -> null, this::exportSave);
         item(() -> msg().get("settings.import"), () -> null, this::importSave);
         item(() -> msg().get("settings.back"), () -> null, game::showMenu);
         panelW = 560;
-        panelY = 104;
-        rowH = 88;
+        panelY = 96;
+        rowH = 74;
     }
 
     /** The rows no longer fit a glass nine-patch (2.0 stretch gate): the smoke band. */
@@ -165,7 +169,7 @@ public final class SettingsScreen extends MenuScreen {
             drawSample(x, y, w, h);
         }
         float cy = panelY + panelH() - 24 - rowH / 2;
-        surfaces.fader(draw.batch, menuX() + 136, cy - 8 - surfaces.faderHeight(), 300, services.volume(), 1f);
+        surfaces.fader(draw.batch, menuX() + 334, cy - surfaces.faderHeight() / 2, 186, services.volume(), 1f);
         if (status != null) {
             draw.boxText(services.body, msg().get(status), x + 40, y - 24, w - 80, 70, services.palette.signal, Align.left);
         }

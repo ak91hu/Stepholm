@@ -4,10 +4,10 @@ import codeworld.algo.trace.ArrayState;
 import codeworld.algo.trace.MarkKind;
 import codeworld.algo.trace.Step;
 import codeworld.algo.trace.Trace;
-import codeworld.algo.trace.TracedIntArray;
 import codeworld.gdx.Services;
 import codeworld.gdx.ui.Draw;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Align;
@@ -89,8 +89,18 @@ public final class WorldView implements Disposable {
         return out;
     }
 
-    /** The world layer (inside the off-screen pass, batch running). */
+    /**
+     * The world layer (inside the off-screen pass, batch running): the plate and the objects rendered with it share
+     * the plate's tone curve, so they stay in the same light.
+     */
     public void drawWorld(SpriteBatch batch, Frame f) {
+        Texture plate = structure != null ? structure.plate() : dispatch != null ? dispatch.plate() : compositor.plate();
+        services.plates().begin(batch, plate);
+        drawScene(batch, f);
+        services.plates().end(batch);
+    }
+
+    private void drawScene(SpriteBatch batch, Frame f) {
         if (structure != null) {
             structure.drawWorld(batch, f);
             return;
@@ -161,35 +171,59 @@ public final class WorldView implements Disposable {
         slots.drawLabels(compositor, f.view());
         for (Chip c : chips(f)) {
             Rect r = c.rect();
-            BitmapFont font = r.h() >= 40 && draw.width(services.body, c.text()) <= r.w() - 8 ? services.body
-                    : services.small;
+            BitmapFont font = chipFont(r.h());
             draw.text(font, c.text(), r.cx() - 50, r.cy() + font.getCapHeight() / 2, 100, services.palette.text,
                     Align.center);
         }
     }
 
-    /** Whether the stencil of a container shows {@code v} itself. */
-    private boolean stencilled(int v) {
-        return v == TracedIntArray.SENTINEL || !fractions && v >= 1 && v <= LayeredCompositor.VALUES;
+    /** Font of a number plate {@code h} u high. */
+    private BitmapFont chipFont(float h) {
+        return h >= 44 ? services.heading : h >= 30 ? services.body : services.small;
     }
 
-    private void chip(List<Chip> out, Rect r, int v) {
-        if (r != null && !stencilled(v)) {
+    /**
+     * A dark number plate over the painted number of a container ({@code at}: its centre as fractions of the
+     * bounds); the paint alone cannot be read on a pale container in the dusk light.
+     */
+    private void chip(List<Chip> out, Rect r, int v, float[] at) {
+        if (r != null) {
             String text = CellText.of(services.msg(), v, fractions);
-            float w = Math.max(r.w() * 0.56f, draw.width(services.small, text) + 10);
-            out.add(new Chip(new Rect(r.x() + r.w() * 0.58f - w / 2, r.y() + r.h() * 0.24f, w, r.h() * 0.52f), text));
+            float h = Math.min(56f, r.h() * 0.36f);
+            float w = Math.max(Math.max(h * 0.85f, r.w() * 0.25f), draw.width(chipFont(h), text) + 20);
+            out.add(new Chip(new Rect(r.x() + r.w() * at[0] - w / 2, r.y() + r.h() * at[1] - h / 2, w, h), text));
         }
     }
 
-    /** True keys over the stencils that cannot show them, and the keys in the buckets. */
+    /** Number plates of every container, on the same path as the sprites, and the keys in the buckets. */
     private List<Chip> chips(Frame f) {
         List<Chip> out = new ArrayList<>();
         ArrayView v = f.view();
-        if (!(f.step() instanceof Step.Swap) && f.motion() == null) {
-            for (int c = 0; c < v.size(); c++) {
-                if (v.occupied(c)) {
-                    chip(out, compositor.cellBounds(c, v.size(), v.values()[c]), v.values()[c]);
+        int n = v.size();
+        if (f.step() instanceof Step.Swap s && s.i() != s.j()) {
+            Rect[] moving = compositor.exchangeBounds(v, s.i(), s.j(), f.t());
+            for (int c = 0; c < n; c++) {
+                if (c != s.i() && c != s.j() && v.occupied(c)) {
+                    chip(out, compositor.cellBounds(c, n, v.values()[c]), v.values()[c], compositor.stencil(c, n));
                 }
+            }
+            chip(out, moving[0], v.values()[s.i()], compositor.stencil(s.i(), n));
+            chip(out, moving[1], v.values()[s.j()], compositor.stencil(s.j(), n));
+        } else {
+            Motion m = f.motion();
+            for (int c = 0; c < n; c++) {
+                if (v.occupied(c) && (m == null || m.to() != c)) {
+                    Rect r = compositor.cellBounds(c, n, v.values()[c]);
+                    chip(out, c == f.errorCell() ? r.translate(f.shake(), 0) : r, v.values()[c],
+                            compositor.stencil(c, n));
+                }
+            }
+            boolean craneMoves = m != null && (m.to() == Motion.CRANE || m.from() == Motion.CRANE);
+            if (v.keyHeld() && !craneMoves) {
+                chip(out, compositor.keyBounds(v.key()), v.key(), compositor.stencil(Motion.CRANE, n));
+            }
+            if (m != null) {
+                chip(out, compositor.movingBounds(m, n, f.t()), m.value(), compositor.movingStencil(m, n, f.t()));
             }
         }
         for (String array : f.state().auxArrays()) {
@@ -197,8 +231,16 @@ public final class WorldView implements Disposable {
             boolean[] written = written(f.trace(), f.k(), array, cells.length);
             for (int c = 0; c < cells.length; c++) {
                 if (written[c]) {
-                    chip(out, compositor.sidingBounds(array, c, cells.length, cells[c]), cells[c]);
+                    chip(out, compositor.sidingBounds(array, c, cells.length, cells[c]), cells[c],
+                            compositor.sidingStencil(array, c, cells.length));
                 }
+            }
+        }
+        for (int b = 0; b < f.state().bucketCount(); b++) {
+            float[] at = compositor.binOpening(b);
+            if (at != null) {
+                float x = at[0] + (at[0] - 800) * 0.03f;
+                out.add(new Chip(new Rect(x - 14, at[1] - 46, 28, 26), services.msg().number(b)));
             }
         }
         for (int b = 0; b < f.state().bucketCount(); b++) {

@@ -195,8 +195,9 @@ public final class MainMenuScreen extends MenuScreen {
             return;
         }
         float w = H * plate.getWidth() / plate.getHeight();
-        draw.batch.setColor(1, 1, 1, alpha);
-        draw.batch.draw(plate, (W - w) / 2, 0, w, H);
+        // The batch blends premultiplied: the colour carries the fade as well, or the plates add up.
+        draw.batch.setColor(alpha, alpha, alpha, alpha);
+        services.plates().draw(draw.batch, plate, (W - w) / 2, 0, w, H, false, false);
         draw.batch.setColor(1, 1, 1, 1);
     }
 }

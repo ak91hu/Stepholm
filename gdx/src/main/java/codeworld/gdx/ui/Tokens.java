@@ -12,7 +12,7 @@ import java.util.Map;
 public final class Tokens {
 
     private final Map<String, String> colors = new LinkedHashMap<>();
-    private float stepMs = 280;
+    private float stepMs = 650;
     private float panelInMs = 220;
     private float panelOutMs = 160;
     private float[] ease = {0.2f, 0f, 0f, 1f};
@@ -24,7 +24,7 @@ public final class Tokens {
         colors.put("bg.depth", "#0E1116");
         colors.put("panel.base", "#1A1E24");
         colors.put("text.1", "#F4F1EA");
-        colors.put("text.2", "#B9B3A7");
+        colors.put("text.2", "#C6C0B4");
         colors.put("text.cap", "#9C968A");
         colors.put("signal", "#F2B233");
         colors.put("key", "#7AA7FF");

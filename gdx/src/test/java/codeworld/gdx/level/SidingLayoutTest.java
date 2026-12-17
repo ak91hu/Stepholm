@@ -12,6 +12,21 @@ import org.junit.jupiter.api.Test;
 /** Every topic plays on its rendered plate, framed into the free band of the HUD (S2-07, S3-05). */
 class SidingLayoutTest {
 
+    @Test
+    void everySceneWaitsForTheFoldersItDrawsFrom() throws IOException {
+        assertThat(SidingLayout.assetFolders("T03")).containsExactly("plates/rail/", "sprites/rail/", "sprites/rail_sort/");
+        assertThat(SidingLayout.assetFolders("T11")).containsExactly("plates/dispatch/", "sprites/dispatch/");
+        assertThat(SidingLayout.assetFolders("T15")).containsExactly("plates/warehouse/", "sprites/warehouse/",
+                "sprites/post/");
+        assertThat(SidingLayout.assetFolders("T19")).containsExactly("plates/post/", "sprites/warehouse/", "sprites/post/");
+        for (String t : List.of("T01", "T04", "T10", "T13", "T18", "T23", "T30")) {
+            assertThat(SidingLayout.ALL_FOLDERS).containsAll(SidingLayout.assetFolders(t));
+            for (String folder : SidingLayout.assetFolders(t)) {
+                assertThat(Files.isDirectory(Path.of("..", "assets", folder))).as(folder).isTrue();
+            }
+        }
+    }
+
     private static final Path ASSETS = Path.of("..", "assets");
     private static final List<String> TOPICS = List.of("T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09",
             "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "T22");

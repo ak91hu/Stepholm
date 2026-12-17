@@ -38,6 +38,9 @@ public interface MusicEngine {
     /** Volume of the Zene bus, 0–1 (linear UI slider value). */
     void setMusicVolume(float volume);
 
+    /** Volume of the scene ambience, 0–1; it stays when the music is switched off. */
+    void setAmbienceVolume(float volume);
+
     /** Suspends playback; the sample clock freezes. */
     void pause();
 

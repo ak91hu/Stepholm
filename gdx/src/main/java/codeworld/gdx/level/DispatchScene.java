@@ -44,7 +44,7 @@ final class DispatchScene implements Disposable {
     }
 
     void drawWorld(SpriteBatch batch, ArrayView v) {
-        LayeredCompositor.drawFramed(batch, plate, frame);
+        LayeredCompositor.drawFramed(batch, services.plates(), plate, frame);
         for (int c = 0; c < cells(v); c++) {
             drawSprite(batch, (heap ? "bulb_p" : "card_c") + (c + 1));
         }
@@ -93,5 +93,10 @@ final class DispatchScene implements Disposable {
     @Override
     public void dispose() {
         sprites.dispose();
+    }
+
+    /** The photographic plate of the scene (null if it is missing). */
+    Texture plate() {
+        return plate;
     }
 }

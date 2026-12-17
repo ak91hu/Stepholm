@@ -38,7 +38,7 @@ class UiDataTest {
     @Test
     void tokenDefaultsMatchTheSpec() {
         Tokens t = Tokens.defaults();
-        assertThat(t.stepSeconds()).isEqualTo(0.28f);
+        assertThat(t.stepSeconds()).isEqualTo(0.65f);
         assertThat(t.panelInSeconds()).isEqualTo(0.22f);
         assertThat(t.panelOutSeconds()).isEqualTo(0.16f);
         assertThat(t.color("signal")).isEqualTo("#F2B233");

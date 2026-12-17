@@ -3,6 +3,7 @@ package codeworld.gdx.level;
 import codeworld.algo.trace.TracedIntArray;
 import codeworld.gdx.Services;
 import codeworld.gdx.ui.Ease;
+import codeworld.gdx.ui.PlateLight;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
@@ -24,6 +25,17 @@ public final class LayeredCompositor implements Disposable {
     /** Values 1..VALUES have rendered containers. */
     public static final int VALUES = 8;
 
+    /**
+     * Centre of the painted number in a container's tight bounds, as fractions of its width and height,
+     * measured on the renders: per main-track slot, per siding slot, and on the crane.
+     */
+    private static final float[] SLOT_STENCIL_X = {0.51f, 0.56f, 0.61f, 0.545f, 0.585f, 0.69f};
+    private static final float SLOT_STENCIL_Y = 0.41f;
+    private static final float[] SIDING_L_STENCIL_X = {0.49f, 0.52f, 0.55f, 0.53f, 0.51f};
+    private static final float[] SIDING_R_STENCIL_X = {0.60f, 0.62f, 0.65f, 0.67f, 0.675f};
+    private static final float SIDING_STENCIL_Y = 0.455f;
+    private static final float[] KEY_STENCIL = {0.61f, 0.455f};
+
     /** Physical buckets on the plate. */
     private static final int BINS = 10;
     /** Rendered fill levels of a bucket. */
@@ -39,12 +51,14 @@ public final class LayeredCompositor implements Disposable {
     private final float viewTop = PlateLayout.VIEW_H + 20;
     private Texture steelTexture;
     private TextureRegion steel;
+    private final PlateLight light;
 
     /** The scene of {@code topic} in world state {@code world} at plate resolution {@code tier}. */
     public LayeredCompositor(Services services, String topic, int world, String tier, Ease ease) {
         this.ease = ease;
         this.frame = SidingLayout.frameFor(topic);
         this.sprites = new SpriteStore(services, frame, world);
+        this.light = services.plates();
         this.plate = services.texture(SidingLayout.plateJpg(topic, world, tier));
         String anchors = services.text(SidingLayout.anchorsJson(topic, world));
         this.layout = PlateLayout.parse(anchors, frame);
@@ -162,14 +176,14 @@ public final class LayeredCompositor implements Disposable {
 
     /** Draws the framed plate; the batch must be running. */
     public void drawPlate(SpriteBatch batch) {
-        drawFramed(batch, plate, frame);
+        drawFramed(batch, light, plate, frame);
     }
 
     /**
      * Draws a 20:9 plate with {@code frame}. Where a reduced plate leaves the view uncovered, its
      * mirrored copy continues it, so there is no visible edge.
      */
-    static void drawFramed(SpriteBatch batch, Texture plate, SceneFrame frame) {
+    static void drawFramed(SpriteBatch batch, PlateLight light, Texture plate, SceneFrame frame) {
         if (plate == null) {
             return;
         }
@@ -178,13 +192,12 @@ public final class LayeredCompositor implements Disposable {
         float x = (PlateLayout.VIEW_W - w) / 2;
         batch.setColor(1, 1, 1, 1);
         if (frame.scale() >= 1f) {
-            batch.draw(plate, x, frame.dy(), w, h);
+            light.draw(batch, plate, x, frame.dy(), w, h, false, false);
             return;
         }
         for (int row = -1; row <= 1; row++) {
             for (int col = -1; col <= 1; col++) {
-                batch.draw(plate, x + col * w, frame.dy() + row * h, w, h, 0, 0, plate.getWidth(), plate.getHeight(),
-                        col != 0, row != 0);
+                light.draw(batch, plate, x + col * w, frame.dy() + row * h, w, h, col != 0, row != 0);
             }
         }
     }
@@ -206,6 +219,46 @@ public final class LayeredCompositor implements Disposable {
         float[] pb = layout.baseAt(layout.position(b, n));
         drawAt(batch, cellSprite(a, n, view.values()[a]), a, n, (pb[0] - pa[0]) * p, (pb[1] - pa[1]) * p);
         drawAt(batch, cellSprite(b, n, view.values()[b]), b, n, (pa[0] - pb[0]) * p, (pa[1] - pb[1]) * p + arch);
+    }
+
+    /** Where the number is painted on the container in cell {@code pos} (or on the crane), as fractions of its bounds. */
+    public float[] stencil(int pos, int n) {
+        if (pos == Motion.CRANE) {
+            return KEY_STENCIL.clone();
+        }
+        int slot = Math.min(SLOT_STENCIL_X.length - 1, layout.spriteSlot(pos, n));
+        return new float[] {SLOT_STENCIL_X[slot], SLOT_STENCIL_Y};
+    }
+
+    /** Where the number is painted on the siding container of auxiliary cell {@code c}. */
+    public float[] sidingStencil(String array, int c, int n) {
+        PlateLayout track = siding(array);
+        if (track == null) {
+            return new float[] {0.5f, SIDING_STENCIL_Y};
+        }
+        int slot = track.spriteSlot(c, n);
+        int half = Math.max(1, track.slots() / 2);
+        float[] xs = slot < half ? SIDING_L_STENCIL_X : SIDING_R_STENCIL_X;
+        return new float[] {xs[Math.min(xs.length - 1, slot % half)], SIDING_STENCIL_Y};
+    }
+
+    /** The painted number of the moving container: the two renders cross-fade as in {@link #drawContainers}. */
+    public float[] movingStencil(Motion m, int n, float t) {
+        float[] a = stencil(m.from(), n);
+        float[] b = stencil(m.to(), n);
+        float fade = clamp((t - 0.35f) / 0.3f);
+        return new float[] {a[0] + (b[0] - a[0]) * fade, a[1] + (b[1] - a[1]) * fade};
+    }
+
+    /** Tight bounds of the two containers of an exchange, on the path {@link #drawExchange} draws them. */
+    public Rect[] exchangeBounds(ArrayView view, int a, int b, float t) {
+        int n = view.size();
+        float p = 1 - ease.apply(t);
+        float arch = (float) Math.sin(Math.PI * ease.apply(t)) * 60f;
+        float[] pa = layout.baseAt(layout.position(a, n));
+        float[] pb = layout.baseAt(layout.position(b, n));
+        return new Rect[] {cellBounds(a, n, view.values()[a]).translate((pb[0] - pa[0]) * p, (pb[1] - pa[1]) * p),
+            cellBounds(b, n, view.values()[b]).translate((pa[0] - pb[0]) * p, (pa[1] - pb[1]) * p + arch)};
     }
 
     private void drawAt(SpriteBatch batch, SpriteStore.Sprite s, int cell, int n, float dx, float dy) {
@@ -343,5 +396,10 @@ public final class LayeredCompositor implements Disposable {
         if (steelTexture != null) {
             steelTexture.dispose();
         }
+    }
+
+    /** The photographic plate of the scene (null if it is missing). */
+    Texture plate() {
+        return plate;
     }
 }

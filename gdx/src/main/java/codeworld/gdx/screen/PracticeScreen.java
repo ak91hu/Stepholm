@@ -26,7 +26,6 @@ import codeworld.gdx.level.PracticeModel;
 import codeworld.gdx.level.RecursionLayout;
 import codeworld.gdx.level.RecursionTreeView;
 import codeworld.gdx.level.Rect;
-import codeworld.gdx.level.SidingLayout;
 import codeworld.gdx.level.StepFocus;
 import codeworld.gdx.level.StructureView;
 import codeworld.gdx.level.ValueMapping;
@@ -428,7 +427,7 @@ public final class PracticeScreen extends BaseScreen {
         presentWorld();
         draw.batch.end();
         boolean structure = StructureView.covers(topic);
-        boolean scene = view.size() > 0 && ("T03".equals(topic) || SidingLayout.dispatch(topic));
+        boolean scene = view.size() > 0 && !structure;
         if (scene) {
             world.drawMarks(frame);
         }

@@ -20,18 +20,18 @@ import javax.imageio.ImageIO;
  */
 public final class BuildFonts {
 
-    /** {@code fallback} supplies the glyphs the main font lacks (e.g. ‥ in the mono font, ✕ in Inter). */
-    record Spec(String name, String file, String fallback, float size) {}
+    /** {@code fallbacks} supply, in order, the glyphs the main font lacks (e.g. ✕ and ⟨ ⟩ in Barlow). */
+    record Spec(String name, String file, float size, String... fallbacks) {}
 
     record Glyph(int cp, BufferedImage img, int xoff, int yoff, int adv) {}
 
     static final Spec[] SPECS = {
-        new Spec("inter-20", "Inter-Regular.otf", "DejaVuSansMono.ttf", 20),
-        new Spec("inter-26", "Inter-Regular.otf", "DejaVuSansMono.ttf", 26),
-        new Spec("inter-34", "Inter-SemiBold.otf", "DejaVuSansMono.ttf", 34),
-        new Spec("inter-52", "Inter-Bold.otf", "DejaVuSansMono.ttf", 52),
-        new Spec("anton-96", "Anton-Regular.ttf", "Inter-Bold.otf", 96),
-        new Spec("mono-22", "DejaVuSansMono.ttf", "Inter-Regular.otf", 22),
+        new Spec("barlow-20", "Barlow-Regular.ttf", 20, "Inter-Regular.otf", "DejaVuSansMono.ttf"),
+        new Spec("barlow-26", "Barlow-Medium.ttf", 26, "Inter-Regular.otf", "DejaVuSansMono.ttf"),
+        new Spec("barlowc-34", "BarlowCondensed-SemiBold.ttf", 34, "Inter-SemiBold.otf", "DejaVuSansMono.ttf"),
+        new Spec("barlowc-52", "BarlowCondensed-Bold.ttf", 52, "Inter-Bold.otf", "DejaVuSansMono.ttf"),
+        new Spec("stencil-96", "SairaStencilOne-Regular.ttf", 96, "BarlowCondensed-Bold.ttf"),
+        new Spec("mono-22", "SpaceMono-Regular.ttf", 22, "DejaVuSansMono.ttf", "Inter-Regular.otf"),
     };
 
     static final int PAD = 2;
@@ -42,9 +42,10 @@ public final class BuildFonts {
         for (Spec s : SPECS) {
             build(s, out);
         }
-        Files.copy(Path.of("tools/art/fonts/OFL-Inter.txt"), out.resolve("OFL-Inter.txt"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        Files.copy(Path.of("tools/art/fonts/OFL-Anton.txt"), out.resolve("OFL-Anton.txt"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-        Files.copy(Path.of("tools/art/fonts/LICENSE-DejaVu.txt"), out.resolve("LICENSE-DejaVu.txt"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        for (String licence : new String[] {"OFL-Barlow.txt", "OFL-SairaStencil.txt", "OFL-SpaceMono.txt", "OFL-Inter.txt",
+                "LICENSE-DejaVu.txt"}) {
+            Files.copy(Path.of("tools/art/fonts/" + licence), out.resolve(licence), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        }
     }
 
     static List<Integer> charset() {
@@ -61,7 +62,10 @@ public final class BuildFonts {
 
     static void build(Spec spec, Path out) throws Exception {
         Font main = Font.createFont(Font.TRUETYPE_FONT, new File("tools/art/fonts/" + spec.file())).deriveFont(spec.size());
-        Font fallback = Font.createFont(Font.TRUETYPE_FONT, new File("tools/art/fonts/" + spec.fallback())).deriveFont(spec.size());
+        List<Font> fallbacks = new ArrayList<>();
+        for (String file : spec.fallbacks()) {
+            fallbacks.add(Font.createFont(Font.TRUETYPE_FONT, new File("tools/art/fonts/" + file)).deriveFont(spec.size()));
+        }
         FontRenderContext frc = new FontRenderContext(null, true, true);
         java.awt.font.LineMetrics lm = main.getLineMetrics("ÁÉŐŰgjy", frc);
         int ascent = (int) Math.ceil(lm.getAscent());
@@ -69,12 +73,15 @@ public final class BuildFonts {
         List<Glyph> glyphs = new ArrayList<>();
         for (int cp : charset()) {
             boolean space = cp == 0x202F || cp == 0xA0;
-            Font font = space || main.canDisplay(cp) ? main : fallback;
+            Font font = main;
+            for (int f = 0; !space && !font.canDisplay(cp) && f < fallbacks.size(); f++) font = fallbacks.get(f);
             if (!space && !font.canDisplay(cp)) continue;
             String s = new String(Character.toChars(space ? ' ' : cp));
             GlyphVector gv = font.createGlyphVector(frc, s);
             int adv = Math.round(gv.getGlyphMetrics(0).getAdvanceX());
             if (cp == 0x202F) adv = Math.max(1, Math.round(adv * 0.6f));
+            // Barlow's narrow word space reads as run-together words at small sizes.
+            if (cp == 32 || cp == 0xA0) adv = Math.max(adv, Math.round(spec.size() * 0.26f));
             Rectangle b = gv.getPixelBounds(frc, 0, 0);
             if (b.width <= 0 || b.height <= 0 || cp == 32 || cp == 0xA0 || cp == 0x202F) {
                 glyphs.add(new Glyph(cp, null, 0, 0, adv));
